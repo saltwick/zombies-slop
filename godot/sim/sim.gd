@@ -41,6 +41,7 @@ var outbox: Array = []          # [player id or 0 for all, player id left out or
 var fx_end: Dictionary = {}     # timed team power-ups: kind -> end time, G.fx holds the seconds left
 var errors: int = 0
 var hook_depth := 0
+var host_dev: bool = false      # the host may use the dev panel, see may_dev()
 var unknown_actions: Dictionary = {}
 
 ## Per hook only the modules that override it: asking 25 modules that do nothing is what costs time.
@@ -81,6 +82,7 @@ func setup(opts: Dictionary = {}, scripts: Array[GDScript] = []) -> Sim:
 	difficulty = str(opts.get("difficulty", difficulty))
 	game_seed = int(opts.get("seed", 0))
 	dev_mode = bool(opts.get("dev", false))
+	host_dev = bool(opts.get("host_dev", false))
 	rng.seed = game_seed if game_seed != 0 else int(Time.get_unix_time_from_system() * 1000.0) ^ Time.get_ticks_usec()
 	load_world(opts.get("grid"))
 	for script: GDScript in (SimModules.all() if scripts.is_empty() else scripts):
@@ -307,7 +309,7 @@ func message(p: SimPlayer, m: Dictionary) -> void:
 		return
 	var kind: String = m["t"]
 	if not ANY_TIME.has(kind):
-		if G["phase"] != "play" or (kind == "dev" and not dev_mode) or (p.dead and not WHEN_DEAD.has(kind)):
+		if G["phase"] != "play" or (kind == "dev" and not may_dev(p)) or (p.dead and not WHEN_DEAD.has(kind)):
 			return
 		if kind == "dev":
 			_dev(p, m)
@@ -318,6 +320,10 @@ func message(p: SimPlayer, m: Dictionary) -> void:
 	for mod: SimModule in on_message:
 		if mod.on_message(p, m):
 			return
+
+## Started with --dev: everybody. Else only the one who hosts, so a guest cannot cheat in somebody's game.
+func may_dev(p: SimPlayer) -> bool:
+	return dev_mode or (host_dev and int(module("players").get("host_id")) == p.id)
 
 func _dev(p: SimPlayer, m: Dictionary) -> void:
 	touch_state()

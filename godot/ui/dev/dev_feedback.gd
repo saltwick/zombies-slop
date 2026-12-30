@@ -6,6 +6,8 @@ extends Control
 const UiD := preload("res://ui/dev/dev_ui.gd")
 const Canvas := preload("res://ui/dev/dev_canvas.gd")
 const CONFIG := "user://dev_feedback.json"
+## The explorer's server (tools/explorer/serve.py) also takes the pictures, from any computer that reaches it. A bare webhook only gets the folder's name.
+const NOTE_DOOR := "/api/note"
 const COLORS: Array[String] = ["#ff3b30", "#ffd60a", "#32e0ff"]
 
 signal closed
@@ -18,7 +20,6 @@ var facts: Dictionary = {}          # what the game knew at the moment of the pi
 var _eye: Transform3D
 var _fov: float = 75.0
 var _hint: Label
-var _froze: bool = false
 var _busy: bool = false
 
 # ---- where things are kept ----
@@ -40,7 +41,10 @@ static func good_address(url: String) -> bool:
 
 static func set_address(url: String) -> void:
 	var f := FileAccess.open(CONFIG, FileAccess.WRITE)
-	f.store_string(JSON.stringify({"url": url.strip_edges()}))
+	url = url.strip_edges().trim_suffix("/")
+	if good_address(url) and url.get_slice("://", 1).count("/") == 0: # only the explorer page's address was typed
+		url += NOTE_DOOR
+	f.store_string(JSON.stringify({"url": url}))
 
 ## Newest first: [{dir, words, map, room, time, sent}].
 static func notes() -> Array:
@@ -66,12 +70,19 @@ static func deliver(owner: Node, dir: String, note: Dictionary, test: bool = fal
 	if not good_address(url):
 		return "no address"
 	var req := HTTPRequest.new()
-	req.timeout = 12.0
+	req.timeout = 30.0
 	req.max_redirects = 0
 	owner.add_child(req)
 	var body: Dictionary = {"test": test, "folder": dir, "words": note.get("words", ""), "map": note.get("map", ""), "room": note.get("room_name", "")}
+	if url.ends_with(NOTE_DOOR) and not test:
+		body["note"] = note
+		for f: String in ["shot", "shot_marked"]:
+			var img: Image = Image.load_from_file(dir.path_join(f + ".png")) if FileAccess.file_exists(dir.path_join(f + ".png")) else null
+			if img != null:
+				img.convert(Image.FORMAT_RGB8)
+				body[f] = Marshalls.raw_to_base64(img.save_jpg_to_buffer(0.9))
 	var why: String = "cannot reach it"
-	if req.request(url, ["Content-Type: application/json"], HTTPClient.METHOD_POST, JSON.stringify(body)) == OK:
+	if req.request(url, ["Content-Type: application/json", "X-Dead-Silly: feedback"], HTTPClient.METHOD_POST, JSON.stringify(body)) == OK:
 		var done: Array = await req.request_completed
 		why = "" if done[0] == HTTPRequest.RESULT_SUCCESS and int(done[1]) / 100 == 2 else "answer %d" % done[1] if done[0] == HTTPRequest.RESULT_SUCCESS else "cannot reach it"
 	req.queue_free()
@@ -83,14 +94,8 @@ func begin(h: CanvasLayer, picture: Image) -> void:
 	host = h
 	shot = picture
 	_look_around()
-	if host.ctx != null and host.ctx.playing() and host.ctx.players.size() <= 1: # alone: nobody eats me while I type
-		_froze = not bool((host.ctx.G.get("dev", {}) as Dictionary).get("freeze", false))
-		_freeze(true)
+	App.hold("feedback", true) # alone: nobody eats me while I type
 	_build()
-
-func _freeze(on: bool) -> void:
-	if _froze and host.ctx != null:
-		host.ctx.send({"t": "dev", "cmd": "freeze", "on": on})
 
 func _build() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -125,7 +130,7 @@ func _build() -> void:
 	send.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	send.custom_minimum_size.x = 150
 	_hint = UiD.label("Draw on the picture with the mouse. Enter sends, Shift+Enter starts a new line." if good_address(address()) else
-		"Draw on the picture with the mouse. Not connected to the thread yet: the note is saved and its text copied, ready to paste. See Dev panel, Feedback.", "OnNight")
+		"Draw on the picture with the mouse. The note is saved on this computer and its text copied, ready to paste. To send notes by themselves: F2, Feedback.", "OnNight")
 	var all: VBoxContainer = UiD.col([top, canvas, UiD.row([words, send], 8), _hint], 8)
 	add_child(Ui.full(Ui.pad(all, 14, 10, 14, 10)))
 	words.grab_focus.call_deferred()
@@ -161,7 +166,7 @@ func close() -> void:
 	if _busy:
 		return
 	_busy = true
-	_freeze(false)
+	App.hold("feedback", false)
 	closed.emit()
 
 # ---- the note ----
@@ -253,7 +258,7 @@ func submit() -> void:
 		_busy = false
 		_hint.text = "Could not save in %s" % dir
 		return
-	_freeze(false)
+	App.hold("feedback", false)
 	host.feedback_done(dir, n)
 	closed.emit()
 

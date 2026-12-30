@@ -49,6 +49,11 @@ func push(s: Dictionary, now: float) -> void:
 	if _list.size() > KEEP:
 		_list.pop_front()
 
+## The server's clock stood still for a while: find it again with the next packet, keep what is drawn.
+func resync() -> void:
+	_offset = INF
+	_jitter = 0.0
+
 ## Length of the last frame, told before the packets of this one are pushed.
 func note_frame(dt: float) -> void:
 	_frame = maxf(dt, _frame * 0.8)

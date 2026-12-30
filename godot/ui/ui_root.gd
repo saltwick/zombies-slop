@@ -31,6 +31,9 @@ func _ready() -> void:
 		if not base is MainMenu: # the menu shows it by itself
 			_error = why)
 	app.connect("game_ready", _on_game)
+	app.connect("pause_changed", func(on: bool) -> void:
+		if _music: # the game's own mixer stands still too, the buttons should still click
+			_music.call("speak_for_ui", on))
 	show_state(str(app.get("state")))
 
 func _on_game(c: Ctx) -> void:
@@ -101,6 +104,7 @@ func pop() -> void:
 	_tell_hud()
 
 func _tell_hud() -> void:
+	app.call("hold", "menu", str(app.get("state")) == "game" and not stack.is_empty())
 	if ctx and is_instance_valid(ctx.hud) and ctx.hud is Hud:
 		(ctx.hud as Hud).pause_open = not stack.is_empty() or (base != null)
 

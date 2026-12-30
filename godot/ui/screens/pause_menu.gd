@@ -1,11 +1,11 @@
 class_name PauseMenu
 extends UiScreen
-## Esc in a game. The others play on, so it covers only the left third and says so.
+## Esc in a game. Alone the time stands still. With others the game runs on, so it covers only the left third and says so.
 
 func build() -> void:
 	dim(0.5)
 	var lob: Dictionary = lobby()
-	var alone: bool = (lob.get("players", []) as Array).size() < 2
+	var alone: bool = app.has_method("can_pause") and app.call("can_pause")
 	var p: SketchPanel = SketchPanel.make("", {"tape": Pal.GOLD, "seed": 81, "tilt": -0.4, "pad": Vector2(34, 28), "gap": 14})
 	p.set_anchors_preset(Control.PRESET_CENTER_LEFT)
 	p.grow_vertical = Control.GROW_DIRECTION_BOTH
@@ -13,7 +13,12 @@ func build() -> void:
 	p.custom_minimum_size.x = 420
 	add_child(p)
 	p.body.add_child(Ui.label(Data.text("pause_title"), "Display", 54))
-	p.body.add_child(Ui.para(Data.text("pause_text_solo" if alone else "pause_text"), 340, "", 19, Pal.MUTED))
+	var says: Label = Ui.para(Data.text("pause_text_solo" if alone else "pause_text"), 340, "", 19, Pal.MUTED)
+	p.body.add_child(says)
+	if app.has_signal("pause_changed"):
+		app.connect("pause_changed", func(on: bool) -> void: # a friend can come in while I am here
+			if is_instance_valid(says):
+				says.text = Data.text("pause_text_solo" if on else "pause_text"))
 	first = StickerButton.make(Data.text("pause_resume"), back.emit, "Go", "play", -1.0)
 	p.body.add_child(first)
 	for v: Array in [["pause_settings", "gear", "settings", 0.6], ["menu_how", "tutor", "how", -0.5]]:

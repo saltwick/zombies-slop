@@ -252,7 +252,7 @@
  "ask_no": "No, stay",
  "pause_title": "Breather",
  "pause_text": "The game does not stop. The others can see you standing there.",
- "pause_text_solo": "The game does not stop. The zombies do not care about menus.",
+ "pause_text_solo": "The game is paused. It carries on if a friend joins.",
  "pause_resume": "Back in",
  "pause_settings": "Settings",
  "pause_leave": "Leave",

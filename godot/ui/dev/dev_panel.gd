@@ -1,5 +1,5 @@
 extends Node
-## The client module: in a game it only tells the one DevHost about ctx. Without --dev it does nothing at all.
+## The client module: in a game it only tells the one DevHost about ctx. Only the host's commands count, see Sim.may_dev().
 
 const Host := preload("res://ui/dev/dev_host.gd")
 
@@ -7,8 +7,6 @@ var ctx: Ctx
 var _host: Node
 
 func setup(c: Ctx) -> void:
-	if not Args.dev():
-		return
 	ctx = c
 	_host = Host.ensure(get_tree())
 	_host.attach(c)

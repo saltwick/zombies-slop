@@ -10,6 +10,7 @@ var code: String = ""
 var peer_of: Dictionary[int, int] = {}    # player id -> peer id
 var pid_of: Dictionary[int, int] = {}     # peer id -> player id
 var empty_since: int = 0
+var paused: bool = false                  # the only person here has a menu open: SimHost leaves the ticks out
 ## [peer ids: PackedInt32Array, bytes, light] or ["left", peer id, why]
 var packets: Array = []
 
@@ -25,6 +26,10 @@ func handle(peer: int, m: Dictionary) -> void:
 	if t in NOTED:
 		Trail.mark("message %s from player %d%s" % [t, pid_of.get(peer, -1), " " + JSON.stringify(m).left(200) if t in ["dev", "set"] else ""])
 	var p: SimPlayer = sim.players.get(pid_of.get(peer, -1))
+	if t == "pause":
+		if p != null:
+			_pause(m.get("on") == true)
+		return
 	if t == "@gone": # the connection ended, the seat stays warm for a while
 		_forget(peer)
 		if p:
@@ -38,7 +43,18 @@ func handle(peer: int, m: Dictionary) -> void:
 			packets.append(["left", peer, ""])
 	elif t == "join" or t == "create":
 		_join(peer, m)
+	if paused and not _may_pause(): # a friend came in, or the game was left
+		_pause(false)
 	flush()
+
+func _may_pause() -> bool:
+	return humans() == 1 and sim.G["phase"] == "play"
+
+## Time stands still only for somebody alone. Everybody here hears it, so nobody's picture stays frozen.
+func _pause(on: bool) -> void:
+	on = on and _may_pause()
+	paused = on
+	packets.append([PackedInt32Array(pid_of.keys()), Protocol.encode({"t": "pause", "on": on}), false])
 
 ## House rules picked by hand in the lobby. An empty list means none; "random" (or never touching it) leaves them to the seed.
 func _set_rules(p: SimPlayer, wanted: Array) -> void:

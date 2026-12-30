@@ -6,6 +6,7 @@ signal state_changed(state: String)
 signal lobby_changed
 signal join_failed(reason: String)    # ready-to-show text; App.last_why has the code word (version, code, full, busy, kicked, host_left ...)
 signal lobby_event(e: Dictionary)      # chat, toasts and the like while no game is on screen (lobby, game over)
+signal pause_changed(on: bool)          # time stands still, or runs again
 signal game_ready(ctx: RefCounted)           # a new Game node exists and its modules are set up
 
 const UI_ROOT := preload("res://ui/ui_root.gd")
@@ -35,6 +36,8 @@ var _quit_code: int = 0
 var _g: Dictionary = {}
 var _early: Array[Dictionary] = []    # events that came before the game scene existed
 var _auto_start: bool = false
+var paused: bool = false              # the host stopped the time, see hold()
+var _holds: Dictionary[String, bool] = {}
 var _lan: String = ""
 var _after_start: Array[Dictionary] = []
 
@@ -135,6 +138,8 @@ func leave() -> void:
 	_after_start.clear()
 	_early.clear()
 	_g = {}
+	_holds.clear()
+	_set_paused(false)
 	if net:
 		net.quit()
 		net = null
@@ -157,6 +162,36 @@ func leave() -> void:
 ## Starts the game, or the next one after a game over. Leader only.
 func start() -> void:
 	send({"t": "restart" if _g.get("phase") == "over" else "start"})
+
+## A menu wants the time to stand still, or no longer. Works only alone; with friends the game runs on. `who`: one name per menu.
+func hold(who: String, on: bool) -> void:
+	if on == _holds.has(who):
+		return
+	if on:
+		_holds[who] = true
+	else:
+		_holds.erase(who)
+	if server != null: # the room decides, it knows who is really there
+		send({"t": "pause", "on": not _holds.is_empty()})
+
+## My own game with nobody else in it. Bots do not count.
+func can_pause() -> bool:
+	return server != null and _g.get("phase") == "play" and (_g.get("players", []) as Array).filter(func(r: Dictionary) -> bool: return not r.get("bot", false) and r.get("online", true)).size() == 1
+
+func _set_paused(on: bool) -> void:
+	if paused == on:
+		return
+	paused = on
+	Trail.mark("pause" if on else "go on")
+	if game and _loading == null:
+		if on:
+			game.propagate_notification(NOTIFICATION_APPLICATION_FOCUS_OUT) # let go of every key: their release will not be heard
+			if not ctx.player.auto and DisplayServer.get_name() != "headless":
+				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		game.process_mode = Node.PROCESS_MODE_DISABLED if on else Node.PROCESS_MODE_INHERIT # movement, particles, tweens and sounds stop with it
+	if net and not on:
+		net.snaps.resync()
+	pause_changed.emit(on)
 
 func to_lobby() -> void:
 	send({"t": "lobby"})
@@ -245,6 +280,7 @@ func _options(opts: Dictionary) -> Dictionary:
 		"seed": int(opts.get("seed", Args.num("seed", 0))),
 		"bots": int(opts.get("bots", Args.num("bots", 0))),
 		"dev": Args.dev() or bool(opts.get("dev", false)),
+		"host_dev": not Args.has("server"),
 	}
 
 func _who(opts: Dictionary) -> Dictionary:
@@ -280,6 +316,9 @@ func _on_message(m: Dictionary) -> void:
 		else:
 			_loading.inbox.append(m)
 			return
+	if m["t"] == "pause":
+		_set_paused(m.get("on") == true)
+		return
 	if m["t"] == "g":
 		_on_state(m)
 		return

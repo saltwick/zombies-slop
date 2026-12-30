@@ -1,5 +1,5 @@
 extends CanvasLayer
-## The one dev panel, alive for the whole session so pages keep their state across games. Only with --dev.
+## The one dev panel, alive for the whole session so pages keep their state across games. In every copy; --dev adds the button, the other keys and commands for guests.
 ## Opens with F2 or backquote (menu and game). F6 takes feedback (dev_feedback.gd). Other UI may call: get_tree().call_group("dev_panel", "toggle"),
 ## and hide_corner_button() once the main menu has its own entry.
 
@@ -17,9 +17,10 @@ var window: Control
 var is_open: bool = false
 var free_cam: bool = false
 var noting: Control                   # the feedback screen while it is up
-var corner_wanted: bool = true
+var corner_wanted: bool = Args.dev()
 
 var _corner: Button
+var _logging: bool = false
 var _root: Control
 var _said: Label
 var _menu_was_open: bool = false       # the pause menu lay under the feedback screen
@@ -68,14 +69,24 @@ func hide_corner_button() -> void:
 
 func attach(c: Ctx) -> void:
 	ctx = c
-	log.attach(c)
+	_logging = false
+	if Args.dev() or window != null:
+		_log_on()
 	if window:
 		window.rebuild.call_deferred()
+
+## Players who never open the panel do not pay for its log.
+func _log_on() -> void:
+	if not _logging and ctx != null:
+		_logging = true
+		log.attach(ctx)
 
 func detach(c: Ctx) -> void:
 	if ctx != c:
 		return
-	log.detach()
+	if _logging:
+		log.detach()
+	_logging = false
 	ctx = null
 	set_free_cam(false)
 	Engine.time_scale = 1.0
@@ -91,6 +102,10 @@ func toggle() -> void:
 func open(page: String = "") -> void:
 	if not is_inside_tree():
 		return
+	if ctx != null and not Args.dev() and not App.is_leader:
+		say("Only the host can use the developer menu")
+		return
+	_log_on()
 	if not is_open:
 		is_open = true
 		_mouse_before = Input.mouse_mode
@@ -134,6 +149,8 @@ func _input(event: InputEvent) -> void:
 	var k := event as InputEventKey
 	if k == null or not k.pressed or k.echo or noting != null: # the feedback screen has its own keys
 		return
+	if not is_open and not Args.dev() and (not k.keycode in [KEY_F2, KEY_F6] or _taken(k)):
+		return
 	if k.keycode == KEY_F2 or k.physical_keycode == KEY_QUOTELEFT:
 		toggle()
 	elif k.keycode == KEY_ESCAPE and is_open:
@@ -146,6 +163,13 @@ func _input(event: InputEvent) -> void:
 	else:
 		return
 	get_viewport().set_input_as_handled()
+
+## A key the player gave to something in the game stays theirs.
+func _taken(k: InputEventKey) -> bool:
+	for a: StringName in InputMap.get_actions():
+		if a != &"dev_panel" and not str(a).begins_with("ui_") and InputMap.event_is_action(k, a):
+			return true
+	return false
 
 func _process(dt: float) -> void:
 	_corner.visible = corner_wanted and not is_open and ctx == null and App.state == "menu"

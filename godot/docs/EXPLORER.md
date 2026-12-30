@@ -16,5 +16,8 @@ Files lie in `.shots/gallery/`. H.264 yuv420p with AAC sound, `+faststart`, abou
 ## Texts: what Neon changed: `tools/explorer/copy_changes.json`
 `[{"ref": "copy:strings.pause_title", "before": "...", "after": "...", "why": "short"}]`
 
+## Notes from inside the game (F6)
+`POST /api/note` with the header `X-Dead-Silly: feedback`: becomes a sent comment with `ref: "game:MAP"` and `folder` = `.feedback/explorer/game/ID/` (`shot.jpg`, `shot_marked.jpg`, `note.json` with place, view and what is behind each mark). In the game: F2, Feedback, type the address of this page once.
+
 ## Comments: `.feedback/explorer/` (private, never committed)
 `comments.json` = all comments: `{id, ref, title, words, at, page, clip_time?, state: "draft"|"sent"|"answered"|"done", reply?, batch?}`. `batch_<stamp>.json` = what one press of Send sent. `.feedback/explorer_hook` (mode 600) = address that wakes the lead; only the server reads it, it never appears in the page, in an answer or in a log. `tools/explorer/reply.py ID --state done "words"` = the lead's answer, shown on the page.

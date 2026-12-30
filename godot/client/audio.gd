@@ -92,6 +92,13 @@ func _menu_state(state: String) -> void:
 	if show:
 		_hook_ui()
 
+## While the game is paused its own mixer is silent. Its hook comes back with the game.
+func speak_for_ui(on: bool) -> void:
+	if on:
+		_hook_ui()
+	elif App.ctx and App.ctx.audio:
+		App.ctx.audio._hook_ui()
+
 func _exit_tree() -> void:
 	for h: int in _active.keys():
 		stop(h)

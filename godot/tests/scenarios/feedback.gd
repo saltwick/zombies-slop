@@ -19,7 +19,7 @@ func run(_c: Ctx) -> void:
 	check(await until(func() -> bool: return host.noting != null, 3.0), "F6 opens it")
 	await wait(0.4)
 	check(Input.mouse_mode == Input.MOUSE_MODE_VISIBLE, "the mouse is free")
-	check(bool((ctx.G.get("dev", {}) as Dictionary).get("freeze", false)), "alone: the zombies stand still")
+	check(App.paused, "alone: the time stands still")
 	var pic: Control = host.noting.canvas
 	var r := Rect2(pic.global_position + pic.area().position, pic.area().size)
 	for t: Array in [["circle", Vector2(0.42, 0.40), Vector2(0.58, 0.60)], ["arrow", Vector2(0.75, 0.80), Vector2(0.60, 0.58)]]:
@@ -50,7 +50,7 @@ func run(_c: Ctx) -> void:
 	var n: Dictionary = Feedback.notes()[0]
 	check(bool(n["sent"]) == Args.has("arrives"), "sent: %s, message: %s" % [n["sent"], host._said.text])
 	check(str(n["marks"][0]["behind"].get("room", "")) != "", "knows what is behind the circle: %s" % n["marks"][0]["behind"])
-	check(not bool((ctx.G.get("dev", {}) as Dictionary).get("freeze", false)), "the zombies move again")
+	check(not App.paused, "the time runs again")
 	check(not ctx.hud.pause_open, "back in the game")
 	print("[scenario] note ", n["dir"])
 	host.open("feedback")

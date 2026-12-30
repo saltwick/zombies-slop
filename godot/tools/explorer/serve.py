@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Tailnet explorer. The feedback directory and hook are never part of the web root."""
+import base64
 import fcntl
 import http.server
 import json
@@ -125,6 +126,44 @@ def change(folder, action, data):
     return {"batch": batch, "notified": notified}
 
 
+def note(folder, data):
+    """A note out of the game (F6): becomes a sent comment, its pictures lie in .feedback/explorer/game/ID/."""
+    if data.get("test") is True:
+        return {"test": True}
+    facts = data.get("note")
+    if not isinstance(facts, dict):
+        raise ValueError
+    words = data.get("words") if isinstance(data.get("words"), str) else ""
+    words = words.strip()[:5000] or "(only drawn on the picture)"
+    words.encode()
+    pictures = {}
+    for key in ("shot", "shot_marked"):
+        if key in data:
+            buf = base64.b64decode(data[key], validate=True)
+            if not buf.startswith(b"\xff\xd8\xff"):
+                raise ValueError
+            pictures[key + ".jpg"] = buf
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    uid = "game_" + stamp
+    place = folder / "game" / uid
+    place.mkdir(mode=0o700, parents=True)
+    for name, buf in pictures.items():
+        (place / name).write_bytes(buf)
+    store(place / "note.json", facts)
+    where = " · ".join(str(facts[k])[:80] for k in ("map", "room_name") if facts.get(k))
+    row = dict(id=uid, ref="game:" + str(facts.get("map") or facts.get("where") or "menu")[:80], title="In the game" + (" · " + where if where else ""),
+               page="game", at=now(), state="sent", words=words, folder=str(place.resolve()), batch=f"batch_{stamp}.json", notified=False)
+    with locked(folder) as rows:
+        rows.append(row)
+        store(folder / row["batch"], [row])
+    if wake(folder / row["batch"], 1):
+        with locked(folder) as rows:
+            for r in rows:
+                if r["id"] == uid:
+                    r["notified"] = True
+    return {"id": uid}
+
+
 class Handler(http.server.BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -162,6 +201,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self.wfile.write(buf)
 
     def do_POST(self):
+        if self.path == "/api/note":
+            return self.take_note()
         if not self.allowed(True):
             return self.respond(403, {})
         if self.path not in ("/api/draft", "/api/delete", "/api/send", "/api/retry"):
@@ -176,6 +217,28 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if not isinstance(data, dict):
                 raise ValueError
             result = change(self.server.notes, self.path[5:], data)
+        except (TypeError, ValueError, OverflowError, RecursionError):
+            return self.respond(400, {})
+        except OSError:
+            return self.respond(500, {})
+        self.respond(200, result)
+
+    def take_note(self):
+        """From the game, not from a browser: a page of another site cannot set this header without asking, and we never say yes."""
+        hosts = self.headers.get_all("Host", [])
+        names = getattr(self.server, "names", {"%s:%d" % self.server.server_address})
+        if len(hosts) != 1 or hosts[0].lower() not in names or self.headers.get("Origin") or self.headers.get("Sec-Fetch-Site") or self.headers.get("X-Dead-Silly") != "feedback":
+            return self.respond(403, {})
+        if self.headers.get_content_type() != "application/json" or self.headers.get("Transfer-Encoding"):
+            return self.respond(415, {})
+        try:
+            size = int(self.headers.get("Content-Length", "-1"))
+            if not 0 < size <= 40 << 20:
+                return self.respond(413, {})
+            data = json.loads(self.rfile.read(size).decode())
+            if not isinstance(data, dict):
+                raise ValueError
+            result = note(self.server.notes, data)
         except (TypeError, ValueError, OverflowError, RecursionError):
             return self.respond(400, {})
         except OSError:

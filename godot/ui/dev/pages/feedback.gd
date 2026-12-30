@@ -23,14 +23,13 @@ func detail(id: String) -> Control:
 func _connect() -> Control:
 	var linked: bool = Feedback.good_address(Feedback.address())
 	var field := LineEdit.new()
-	field.secret = true
-	field.placeholder_text = "Paste the webhook address here"
+	field.placeholder_text = "Address of the explorer page, for example http://my-computer:8398"
 	field.custom_minimum_size.x = 460
 	var kids: Array = [UiD.heading("Say something about what you see"),
 		UiD.para("Press F6 anywhere, in the game or in a menu. The picture freezes, you draw on it, write a line and press Enter.", 560.0),
 		UiD.row([UiD.button("Take one now (F6)", win.host.take_feedback)]), Ui.gap(0, 8),
 		UiD.heading("Connected to the thread" if linked else "Not connected to the thread yet"),
-		UiD.para("Notes go straight into the chat thread." if linked else "Notes are saved, and their text is copied for you to paste into the thread. To send them there by themselves, paste the address once: T3 Code, Settings, Scheduled tasks, \"Dead Silly: feedback from inside the game\".", 560.0),
+		UiD.para("Notes go straight into the chat thread." if linked else "Notes are saved, and their text is copied for you to paste. To send them with their pictures by themselves, type the address of the explorer page once.", 560.0),
 		UiD.row([field, UiD.button("Save", func() -> void:
 			if not Feedback.good_address(field.text.strip_edges()):
 				_say("An address starts with http:// or https://")

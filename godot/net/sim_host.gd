@@ -82,7 +82,8 @@ func _run(opts: Dictionary) -> void:
 		var now: int = Time.get_ticks_usec()
 		if now >= due:
 			late += 1 if now - due > 25000 else 0
-			room.tick(clampf((now - last) / 1000000.0, 0.001, 0.1))
+			if not room.paused:
+				room.tick(clampf((now - last) / 1000000.0, 0.001, 0.1))
 			last = now
 			due += int(TICK * 1000000.0)
 			if due < now - 200000: # fell far behind (loading, a suspended laptop): do not race to catch up
