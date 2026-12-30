@@ -67,7 +67,7 @@ Open for Sam: softer first llama for solo players (round 7)? Four players last t
 |---|---|---|---|---|
 | UPD | Updates from GitHub Releases, release script | Opus 5.6 | `core/{boot,updater,update_info}.gd`, `ui/screens/update_note.gd`, `data/updates.json`, `data/strings/update.json`, `tools/release*`, `tools/update_check.sh`, `docs/UPDATES.md` | done on Linux, never started on Windows. On the 10:57 checkpoint plus the updater: 513 tests, 0 failed (one timing test needed a second, quiet run). `.builds/{linux,windows}` and the friends zip are that state, without the work begun after 10:57 |
 
-Open for Sam: the GitHub project. Its name goes into `data/updates.json` before the first full version is given to anybody; the copies made until now never look for updates.
+The GitHub project is saltwick/zombies-slop (2026-12-30). Release 0.1.0 is ready there as a draft; publishing it is one command, `tools/publish.sh 0.1.0`. Copies made before that have no update address and never update.
 
 ### When all agents of 2026-12-30 are done (lead)
 1. Full `tools/test.sh` and `tools/check.sh` green (a mid-edit snapshot had 24 failures from crates, slide and wave pool work).
