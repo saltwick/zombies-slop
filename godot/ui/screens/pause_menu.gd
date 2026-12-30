@@ -2,6 +2,8 @@ class_name PauseMenu
 extends UiScreen
 ## Esc in a game. Alone the time stands still. With others the game runs on, so it covers only the left third and says so.
 
+var _says: Label
+
 func build() -> void:
 	dim(0.5)
 	var lob: Dictionary = lobby()
@@ -16,9 +18,8 @@ func build() -> void:
 	var says: Label = Ui.para(Data.text("pause_text_solo" if alone else "pause_text"), 340, "", 19, Pal.MUTED)
 	p.body.add_child(says)
 	if app.has_signal("pause_changed"):
-		app.connect("pause_changed", func(on: bool) -> void: # a friend can come in while I am here
-			if is_instance_valid(says):
-				says.text = Data.text("pause_text_solo" if on else "pause_text"))
+		_says = says
+		app.connect("pause_changed", _on_pause) # a friend can come in while I am here
 	first = StickerButton.make(Data.text("pause_resume"), back.emit, "Go", "play", -1.0)
 	p.body.add_child(first)
 	for v: Array in [["pause_settings", "gear", "settings", 0.6], ["menu_how", "tutor", "how", -0.5]]:
@@ -39,6 +40,9 @@ func build() -> void:
 			DisplayServer.clipboard_set(words)
 			Ui.sound("ui_ready"), "Teal", "copy"))
 		add_child(slip)
+
+func _on_pause(on: bool) -> void:
+	_says.text = Data.text("pause_text_solo" if on else "pause_text")
 
 func _push(page: String) -> void:
 	if ui and ui.has_method("push"):

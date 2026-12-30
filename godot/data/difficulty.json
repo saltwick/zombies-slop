@@ -9,7 +9,7 @@
 		"cruelty": 1.0,
 		"curves": {
 			"zombie_hp": {"base": 50, "segments": [{"from": 1, "linear": 100}, {"from": 10, "exp": 1.118}, {"from": 13, "exp": 1.18}, {"from": 21, "exp": 1.14}], "round": "nearest"},
-			"zombie_dmg": {"base": 0.54, "segments": [{"from": 1, "linear": 0.02}, {"from": 6, "linear": 0.08}, {"from": 13, "linear": 0.032}, {"from": 21, "linear": 0.12}], "cap": 8},
+			"zombie_dmg": {"base": 0.525, "segments": [{"from": 1, "linear": 0.02}, {"from": 6, "linear": 0.08}, {"from": 13, "linear": 0.032}, {"from": 21, "linear": 0.12}], "cap": 8},
 			"walker_speed": {"base": 1.0, "segments": [{"from": 2, "linear": 0.08}, {"from": 9, "linear": 0.04}, {"from": 10, "linear": 0.0}, {"from": 13, "linear": 0.02}], "cap": 1.85},
 			"runner_speed": {"base": 1.0, "segments": [{"from": 1, "linear": 0.011}, {"from": 13, "linear": 0.016}, {"from": 25, "linear": 0.022}], "cap": 1.75},
 			"count": {"base": 6, "segments": [{"from": 1, "linear": 2.2}, {"from": 13, "linear": 5}], "per_player": 0.45, "cap": 34, "cap_per_player": 17, "cap_from": 13, "cap_linear": 5, "cap_linear_per_player": 3, "limit": 600, "round": "nearest"},

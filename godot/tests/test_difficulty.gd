@@ -43,8 +43,8 @@ func test_normal_matches_browser_formulas_to_round_12() -> void:
 ## Sam, 2026-12-30: "way too much damage at round 4, its like 3 hits to kill you". The browser game took 3 from round 1 on.
 func test_hits_a_new_player_survives() -> void:
 	var d := Difficulty.make("normal")
-	var hits: Array = [1, 4, 5, 6, 8, 10, 12].map(func(r: int) -> int: return ceili(100.0 / (float(Data.row("zombies", "walker")["dmg"]) * d.zombie_dmg(r))))
-	eq(hits, [6, 5, 5, 4, 4, 3, 3], "hits of a normal zombie until 100 health are gone, rounds 1 4 5 6 8 10 12")
+	var hits: Array = [1, 4, 5, 6, 9, 10, 12].map(func(r: int) -> int: return ceili(100.0 / roundf(float(Data.row("zombies", "walker")["dmg"]) * d.zombie_dmg(r)))) # a blow is a whole number
+	eq(hits, [6, 5, 5, 4, 4, 3, 3], "hits of a normal zombie until 100 health are gone, rounds 1 4 5 6 9 10 12")
 	near(d.zombie_dmg(12), 1.2, 0.05, "by round 12 as hard as before")
 
 func test_steeper_after_round_12() -> void:

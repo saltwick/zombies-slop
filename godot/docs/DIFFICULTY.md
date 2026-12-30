@@ -5,7 +5,7 @@ The late game figures below come from a paper model. What bots measured is in BA
 
 ## Damage in the first rounds (2026-12-30)
 
-A normal zombie took a third of the health from round 1 on, as in the browser game; too hard for somebody without Big Lunch. Now 6 hits at round 1, 5 to round 5, 4 to round 8, 3 from round 9, and from round 12 on the old curve. Bots alone on Normal, 12 games: 5 ended at round 6 or 7 before, 1 after; the later rounds did not move (median 17 before, 22 after). Speed, spawn interval and shares are still the formulas of the browser game. Test: `test_hits_a_new_player_survives`.
+A normal zombie took a third of the health from round 1 on, as in the browser game; too hard for somebody without Big Lunch. Now 6 hits at round 1, 5 to round 5, 4 to round 9, 3 from round 10, and from round 12 on nearly the old curve. (Call of Duty for comparison: 60 of 100 on every round, so 2 hits, but healing starts after about 2.4 s and is instant; ours starts after 4 s at 40 a second.) Bots alone on Normal, 12 games: 5 ended at round 6 or 7 before, 1 after; the later rounds did not move (median 17 before, 22 after). Speed, spawn interval and shares are still the formulas of the browser game. Test: `test_hits_a_new_player_survives`.
 
 ## Using it
 
