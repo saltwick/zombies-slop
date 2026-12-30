@@ -3,6 +3,10 @@
 Numbers: `data/difficulty.json`. Maths: `core/difficulty.gd` (`class_name Difficulty`). Tests: `tools/test.sh difficulty`.
 The late game figures below come from a paper model. What bots measured is in BALANCE.md, and that is the newer truth.
 
+## Damage in the first rounds (2026-12-30)
+
+A normal zombie took a third of the health from round 1 on, as in the browser game; too hard for somebody without Big Lunch. Now 6 hits at round 1, 5 to round 5, 4 to round 8, 3 from round 9, and from round 12 on the old curve. Bots alone on Normal, 12 games: 5 ended at round 6 or 7 before, 1 after; the later rounds did not move (median 17 before, 22 after). Speed, spawn interval and shares are still the formulas of the browser game. Test: `test_hits_a_new_player_survives`.
+
 ## Using it
 
 `Difficulty.make(preset, overrides)` gives an independent instance; queries never write. `Difficulty.presets()` lists the lobby choices.

@@ -26,7 +26,6 @@ func test_normal_matches_browser_tables_to_round_12() -> void:
 func test_normal_matches_browser_formulas_to_round_12() -> void:
 	var d := Difficulty.make("normal")
 	for r: int in range(1, PARITY + 1):
-		near(d.zombie_dmg(r), minf(1.8, 1.0 + r * 0.02 + maxf(0.0, r - 12) * 0.012), 0.00001, "dmg r%d" % r)
 		near(d.zombie_speed(r, "walker"), 1.0 + minf(0.6, (r - 1) * 0.08) + minf(0.25, maxf(0.0, r - 12) * 0.02), 0.00001, "walker r%d" % r)
 		near(d.zombie_speed(r, "runner"), 1.0 + minf(0.34, r * 0.011), 0.00001, "runner r%d" % r)
 		eq(d.zombie_speed(r, "brute"), 1.0, "brutes never speed up")
@@ -40,6 +39,13 @@ func test_normal_matches_browser_formulas_to_round_12() -> void:
 		for n: int in [1, 4, 8]:
 			near(d.spawn_interval(r, n), maxf(0.16, 2.2 * pow(0.92, r) / (1.0 + (n - 1) * 0.22)), 0.00001, "interval r%d n%d" % [r, n])
 			eq(d.hounds(r, n), mini(6 + n * 4 + r, 70), "hounds r%d n%d" % [r, n])
+
+## Sam, 2026-12-30: "way too much damage at round 4, its like 3 hits to kill you". The browser game took 3 from round 1 on.
+func test_hits_a_new_player_survives() -> void:
+	var d := Difficulty.make("normal")
+	var hits: Array = [1, 4, 5, 6, 8, 10, 12].map(func(r: int) -> int: return ceili(100.0 / (float(Data.row("zombies", "walker")["dmg"]) * d.zombie_dmg(r))))
+	eq(hits, [6, 5, 5, 4, 4, 3, 3], "hits of a normal zombie until 100 health are gone, rounds 1 4 5 6 8 10 12")
+	near(d.zombie_dmg(12), 1.2, 0.05, "by round 12 as hard as before")
 
 func test_steeper_after_round_12() -> void:
 	var d := Difficulty.make("normal")
