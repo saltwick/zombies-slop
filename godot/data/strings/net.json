@@ -1,0 +1,18 @@
+{
+	"net_version": "This game runs another version. Update both sides and try again.",
+	"net_code": "No game found under that code.",
+	"net_full": "That game is full (8 of 8).",
+	"net_busy": "The server has no free rooms right now.",
+	"net_kicked": "The host removed you from the game.",
+	"net_replaced": "You joined this game from another window.",
+	"net_host_left": "The host closed the game.",
+	"net_unreachable": "No answer from that address. Check the invite and try again.",
+	"net_lost": "The connection is gone and would not come back.",
+	"net_address": "That does not look like an address or an invite.",
+	"net_port": "No free port. Friends cannot join this game.",
+	"net_reconnecting": "Connection lost. Trying to get back in...",
+	"net_back": "Reconnected.",
+	"prompt_revive": "Hold to revive {name}",
+	"prompt_reviving": "Reviving {name}",
+	"prompt_rune": "Pick up the rune"
+}

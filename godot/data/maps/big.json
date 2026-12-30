@@ -1,0 +1,498 @@
+{
+	"id": "big",
+	"name": "Pier Pressure",
+	"size": [48, 96],
+	"cast": "pier",
+	"loose_ceilings": true,
+	"rooms": {
+		"clock": {"name": "Doomsday Clock", "theme": "clock", "zone": "clock", "h": 0, "ceil": 12, "sky": true, "rects": [[3, 3, 13, 13]]},
+		"archive": {"name": "Late Fees Library", "theme": "archive", "zone": "archive", "h": 0, "ceil": 10, "sky": false, "rects": [[17, 3, 30, 13]]},
+		"sump": {"name": "Soup Cellar", "theme": "sump", "zone": "sump", "h": -2.4, "ceil": 10, "sky": false, "rects": [[34, 3, 44, 13]]},
+		"casino": {"name": "House Always Dies", "theme": "casino", "zone": "casino", "h": 0, "ceil": 8, "sky": false, "rects": [[3, 17, 13, 28]]},
+		"ball": {"name": "Last Dance Ballroom", "theme": "ball", "zone": "ball", "h": 0, "ceil": 10, "sky": false, "rects": [[17, 17, 30, 28]]},
+		"grill": {"name": "Health Inspector BBQ", "theme": "grill", "zone": "grill", "h": 0, "ceil": 7, "sky": false, "rects": [[34, 17, 44, 28]]},
+		"powerhouse": {"name": "Shock Therapy", "theme": "powerhouse", "zone": "powerhouse", "h": 0, "ceil": 9, "sky": false, "rects": [[3, 32, 13, 43]]},
+		"wheel": {"name": "Wheel of Regret", "theme": "wheel", "zone": "wheel", "h": 0, "ceil": 11, "sky": true, "rects": [[17, 32, 30, 43]]},
+		"fish": {"name": "Unlicensed Aquarium", "theme": "fish", "zone": "fish", "h": 0, "ceil": 9, "sky": false, "rects": [[34, 32, 44, 43]]},
+		"laundry": {"name": "Spin Cycle", "theme": "laundry", "zone": "laundry", "h": 0, "ceil": 7, "sky": false, "rects": [[3, 47, 13, 57]]},
+		"ride": {"name": "Sick-Go-Round", "theme": "ride", "zone": "ride", "h": 0, "ceil": 10, "sky": true, "rects": [[17, 47, 30, 57]]},
+		"tent": {"name": "Flea Circus", "theme": "tent", "zone": "tent", "h": 0, "ceil": 10, "sky": false, "rects": [[34, 47, 44, 57]]},
+		"pier": {"name": "Honk Pier", "theme": "pier", "zone": "pier", "h": 0, "ceil": 9, "sky": true, "rects": [[3, 61, 13, 71]]},
+		"ticket": {"name": "No Refunds", "theme": "ticket", "zone": "ticket", "h": 0, "ceil": 7, "sky": false, "rects": [[17, 61, 30, 71]]},
+		"arcade": {"name": "Claw Enforcement", "theme": "arcade", "zone": "arcade", "h": 0, "ceil": 8, "sky": false, "rects": [[34, 61, 44, 71]]},
+		"void": {"name": "The Overflow", "theme": "void", "zone": "void", "h": 0, "ceil": 30, "sky": true, "rects": [[12, 78, 31, 92]], "oval": {"cx": 21.5, "cz": 85, "rx": 10, "rz": 7.5}, "apart": true},
+		"forge": {"name": "The Boiler Room", "theme": "void", "zone": "void", "h": 0, "ceil": 30, "sky": true, "rects": [[3, 82, 7, 86]], "apart": true}
+	},
+	"joins": [],
+	"doors": [
+		{"id": "d_pier_ticket", "a": "pier", "b": "ticket", "x0": 14, "z0": 65, "x1": 16, "z1": 66, "cost": 750, "label": "Honk Pier"},
+		{"id": "d_ticket_arcade", "a": "ticket", "b": "arcade", "x0": 31, "z0": 66, "x1": 33, "z1": 67, "cost": 750, "label": "Claw Enforcement"},
+		{"id": "d_ride_ticket", "a": "ride", "b": "ticket", "x0": 23, "z0": 58, "x1": 24, "z1": 60, "cost": 1000, "label": "Sick-Go-Round"},
+		{"id": "d_laundry_pier", "a": "laundry", "b": "pier", "x0": 7, "z0": 58, "x1": 8, "z1": 60, "cost": 1000, "label": "Spin Cycle"},
+		{"id": "d_tent_arcade", "a": "tent", "b": "arcade", "x0": 40, "z0": 58, "x1": 41, "z1": 60, "cost": 1000, "label": "Flea Circus"},
+		{"id": "d_laundry_ride", "a": "laundry", "b": "ride", "x0": 14, "z0": 52, "x1": 16, "z1": 53, "cost": 1000, "label": "Spin Cycle"},
+		{"id": "d_ride_tent", "a": "ride", "b": "tent", "x0": 31, "z0": 51, "x1": 33, "z1": 52, "cost": 1000, "label": "Flea Circus"},
+		{"id": "d_powerhouse_laundry", "a": "powerhouse", "b": "laundry", "x0": 9, "z0": 44, "x1": 10, "z1": 46, "cost": 1250, "label": "Shock Therapy"},
+		{"id": "d_wheel_ride", "a": "wheel", "b": "ride", "x0": 20, "z0": 44, "x1": 21, "z1": 46, "cost": 1250, "label": "Wheel of Regret"},
+		{"id": "d_fish_tent", "a": "fish", "b": "tent", "x0": 36, "z0": 44, "x1": 37, "z1": 46, "cost": 1250, "label": "Unlicensed Aquarium"},
+		{"id": "d_powerhouse_wheel", "a": "powerhouse", "b": "wheel", "x0": 14, "z0": 36, "x1": 16, "z1": 37, "cost": 1250, "label": "Shock Therapy"},
+		{"id": "d_wheel_fish", "a": "wheel", "b": "fish", "x0": 31, "z0": 39, "x1": 33, "z1": 40, "cost": 1250, "label": "Unlicensed Aquarium"},
+		{"id": "d_casino_powerhouse", "a": "casino", "b": "powerhouse", "x0": 9, "z0": 29, "x1": 10, "z1": 31, "cost": 1500, "label": "House Always Dies"},
+		{"id": "d_ball_wheel", "a": "ball", "b": "wheel", "x0": 26, "z0": 29, "x1": 27, "z1": 31, "cost": 1500, "label": "Last Dance Ballroom"},
+		{"id": "d_grill_fish", "a": "grill", "b": "fish", "x0": 40, "z0": 29, "x1": 41, "z1": 31, "cost": 1500, "label": "Health Inspector BBQ"},
+		{"id": "d_casino_ball", "a": "casino", "b": "ball", "x0": 14, "z0": 22, "x1": 16, "z1": 23, "cost": 1500, "label": "House Always Dies"},
+		{"id": "d_ball_grill", "a": "ball", "b": "grill", "x0": 31, "z0": 23, "x1": 33, "z1": 24, "cost": 1500, "label": "Health Inspector BBQ"},
+		{"id": "d_clock_casino", "a": "clock", "b": "casino", "x0": 9, "z0": 14, "x1": 10, "z1": 16, "cost": 1750, "label": "Doomsday Clock"},
+		{"id": "d_archive_ball", "a": "archive", "b": "ball", "x0": 22, "z0": 14, "x1": 23, "z1": 16, "cost": 1750, "label": "Late Fees Library"},
+		{"id": "d_sump_grill", "a": "sump", "b": "grill", "x0": 39, "z0": 14, "x1": 40, "z1": 16, "cost": 1750, "label": "Soup Cellar"},
+		{"id": "d_clock_archive", "a": "clock", "b": "archive", "x0": 14, "z0": 10, "x1": 16, "z1": 11, "cost": 2000, "label": "Doomsday Clock"},
+		{"id": "d_archive_sump", "a": "archive", "b": "sump", "x0": 31, "z0": 7, "x1": 33, "z1": 8, "cost": 2000, "label": "Soup Cellar"}
+	],
+	"plats": [
+		{"x0": 17, "z0": 3, "x1": 30, "z1": 4, "h": 3.2},
+		{"x0": 3, "z0": 32, "x1": 4, "z1": 43, "h": 2.8},
+		{"x0": 29, "z0": 17, "x1": 30, "z1": 20, "h": 2.4},
+		{"x0": 22, "z0": 36, "x1": 25, "z1": 39, "h": 0.4},
+		{"x0": 17, "z0": 32, "x1": 18, "z1": 33, "h": 4.5},
+		{"x0": 29, "z0": 42, "x1": 30, "z1": 43, "h": 4.5},
+		{"x0": 3, "z0": 70, "x1": 5, "z1": 71, "h": 4},
+		{"x0": 3, "z0": 3, "x1": 5, "z1": 4, "h": 4.5}
+	],
+	"ramps": [
+		{"x0": 17, "z0": 5, "x1": 18, "z1": 8, "dir": 4, "lo": 0, "hi": 3.2, "stairs": true},
+		{"x0": 29, "z0": 5, "x1": 30, "z1": 6, "dir": 4, "lo": 0, "hi": 3.2, "stairs": true},
+		{"x0": 34, "z0": 7, "x1": 37, "z1": 8, "dir": 2, "lo": -2.4, "hi": 0, "stairs": true},
+		{"x0": 39, "z0": 10, "x1": 40, "z1": 13, "dir": 3, "lo": -2.4, "hi": 0, "stairs": true},
+		{"x0": 5, "z0": 32, "x1": 8, "z1": 33, "dir": 2, "lo": 0, "hi": 2.8, "stairs": true},
+		{"x0": 5, "z0": 42, "x1": 8, "z1": 43, "dir": 2, "lo": 0, "hi": 2.8, "stairs": true},
+		{"x0": 25, "z0": 17, "x1": 28, "z1": 18, "dir": 1, "lo": 0, "hi": 2.4, "stairs": true}
+	],
+	"props": [
+		{"kind": "coffin", "h": 1, "x": 7, "z": 8},
+		{"kind": "coffin", "h": 1, "x": 8, "z": 8},
+		{"kind": "coffin", "h": 1, "x": 9, "z": 8},
+		{"kind": "stack", "h": 2.7, "x": 21, "z": 8},
+		{"kind": "stack", "h": 2.7, "x": 26, "z": 8},
+		{"kind": "stack", "h": 2.7, "x": 21, "z": 9},
+		{"kind": "stack", "h": 2.7, "x": 26, "z": 9},
+		{"kind": "barrels", "h": 1.4, "x": 42, "z": 5},
+		{"kind": "barrels", "h": 1.4, "x": 43, "z": 5},
+		{"kind": "barrels", "h": 1.4, "x": 35, "z": 12},
+		{"kind": "chips", "h": 1, "x": 7, "z": 22},
+		{"kind": "chips", "h": 1, "x": 8, "z": 22},
+		{"kind": "chips", "h": 1, "x": 9, "z": 22},
+		{"kind": "bar", "h": 1.2, "x": 19, "z": 17},
+		{"kind": "bar", "h": 1.2, "x": 20, "z": 17},
+		{"kind": "bar", "h": 1.2, "x": 21, "z": 17},
+		{"kind": "hob", "h": 1.1, "x": 39, "z": 21},
+		{"kind": "hob", "h": 1.1, "x": 39, "z": 22},
+		{"kind": "hob", "h": 1.1, "x": 39, "z": 23},
+		{"kind": "vat", "h": 2, "x": 8, "z": 37},
+		{"kind": "vat", "h": 2, "x": 8, "z": 38},
+		{"kind": "boat", "h": 1, "x": 38, "z": 37},
+		{"kind": "boat", "h": 1, "x": 39, "z": 37},
+		{"kind": "boat", "h": 1, "x": 40, "z": 37},
+		{"kind": "washer", "h": 1.8, "x": 8, "z": 51},
+		{"kind": "washer", "h": 1.8, "x": 8, "z": 52},
+		{"kind": "washer", "h": 1.8, "x": 8, "z": 53},
+		{"kind": "drum", "h": 1.2, "x": 39, "z": 52},
+		{"kind": "crate", "h": 1.4, "x": 7, "z": 67},
+		{"kind": "crate", "h": 1.4, "x": 8, "z": 67},
+		{"kind": "crate", "h": 1.4, "x": 11, "z": 62},
+		{"kind": "bar", "h": 1.2, "x": 20, "z": 64},
+		{"kind": "bar", "h": 1.2, "x": 21, "z": 64},
+		{"kind": "bar", "h": 1.2, "x": 26, "z": 64},
+		{"kind": "bar", "h": 1.2, "x": 27, "z": 64},
+		{"kind": "game", "h": 2.2, "x": 38, "z": 66},
+		{"kind": "game", "h": 2.2, "x": 39, "z": 66},
+		{"kind": "game", "h": 2.2, "x": 40, "z": 66}
+	],
+	"pillars": [
+		{"x": 23, "z": 52},
+		{"x": 24, "z": 52},
+		{"x": 17, "z": 81},
+		{"x": 26, "z": 81},
+		{"x": 17, "z": 89},
+		{"x": 26, "z": 89}
+	],
+	"windows": [
+		{"id": "w1", "room": "ticket", "x": 16, "z": 62, "dx": 1, "dz": 0},
+		{"id": "w2", "room": "ticket", "x": 31, "z": 63, "dx": -1, "dz": 0},
+		{"id": "w3", "room": "ticket", "x": 20, "z": 72, "dx": 0, "dz": -1},
+		{"id": "w4", "room": "ticket", "x": 27, "z": 72, "dx": 0, "dz": -1},
+		{"id": "w5", "room": "pier", "x": 2, "z": 65, "dx": 1, "dz": 0},
+		{"id": "w6", "room": "pier", "x": 10, "z": 72, "dx": 0, "dz": -1},
+		{"id": "w7", "room": "arcade", "x": 45, "z": 63, "dx": -1, "dz": 0},
+		{"id": "w8", "room": "arcade", "x": 38, "z": 72, "dx": 0, "dz": -1},
+		{"id": "w9", "room": "laundry", "x": 2, "z": 50, "dx": 1, "dz": 0},
+		{"id": "w10", "room": "laundry", "x": 2, "z": 55, "dx": 1, "dz": 0},
+		{"id": "w11", "room": "ride", "x": 27, "z": 46, "dx": 0, "dz": 1},
+		{"id": "w12", "room": "tent", "x": 45, "z": 52, "dx": -1, "dz": 0},
+		{"id": "w13", "room": "powerhouse", "x": 14, "z": 40, "dx": -1, "dz": 0},
+		{"id": "w14", "room": "wheel", "x": 24, "z": 44, "dx": 0, "dz": -1},
+		{"id": "w15", "room": "fish", "x": 45, "z": 35, "dx": -1, "dz": 0},
+		{"id": "w16", "room": "fish", "x": 45, "z": 41, "dx": -1, "dz": 0},
+		{"id": "w17", "room": "casino", "x": 2, "z": 20, "dx": 1, "dz": 0},
+		{"id": "w18", "room": "casino", "x": 2, "z": 26, "dx": 1, "dz": 0},
+		{"id": "w19", "room": "ball", "x": 19, "z": 29, "dx": 0, "dz": -1},
+		{"id": "w20", "room": "grill", "x": 45, "z": 21, "dx": -1, "dz": 0},
+		{"id": "w21", "room": "grill", "x": 45, "z": 26, "dx": -1, "dz": 0},
+		{"id": "w22", "room": "clock", "x": 2, "z": 10, "dx": 1, "dz": 0},
+		{"id": "w23", "room": "clock", "x": 11, "z": 2, "dx": 0, "dz": 1},
+		{"id": "w24", "room": "archive", "x": 26, "z": 14, "dx": 0, "dz": -1},
+		{"id": "w25", "room": "sump", "x": 45, "z": 9, "dx": -1, "dz": 0},
+		{"id": "w26", "room": "sump", "x": 38, "z": 2, "dx": 0, "dz": 1}
+	],
+	"spawns": {
+		"players": [
+			[22, 67],
+			[23, 67],
+			[24, 67],
+			[25, 67],
+			[22, 68],
+			[23, 68],
+			[24, 68],
+			[25, 68]
+		],
+		"ground": [
+			{"room": "pier", "x": 5, "z": 63},
+			{"room": "pier", "x": 12, "z": 69},
+			{"room": "arcade", "x": 36, "z": 63},
+			{"room": "arcade", "x": 42, "z": 69},
+			{"room": "laundry", "x": 11, "z": 49},
+			{"room": "tent", "x": 42, "z": 49},
+			{"room": "tent", "x": 36, "z": 55},
+			{"room": "ride", "x": 19, "z": 49},
+			{"room": "ride", "x": 28, "z": 55},
+			{"room": "ride", "x": 19, "z": 55},
+			{"room": "powerhouse", "x": 6, "z": 35},
+			{"room": "powerhouse", "x": 11, "z": 41},
+			{"room": "fish", "x": 36, "z": 40},
+			{"room": "wheel", "x": 20, "z": 35},
+			{"room": "wheel", "x": 28, "z": 36},
+			{"room": "wheel", "x": 19, "z": 41},
+			{"room": "wheel", "x": 26, "z": 41},
+			{"room": "casino", "x": 11, "z": 25},
+			{"room": "ball", "x": 20, "z": 20},
+			{"room": "ball", "x": 27, "z": 26},
+			{"room": "grill", "x": 36, "z": 25},
+			{"room": "clock", "x": 6, "z": 11},
+			{"room": "archive", "x": 20, "z": 6},
+			{"room": "archive", "x": 28, "z": 11},
+			{"room": "sump", "x": 42, "z": 11},
+			{"room": "void", "x": 14, "z": 85},
+			{"room": "void", "x": 29, "z": 85},
+			{"room": "void", "x": 21, "z": 80},
+			{"room": "void", "x": 21, "z": 91}
+		],
+		"arena": [
+			[19, 88],
+			[20, 88],
+			[21, 88],
+			[22, 88],
+			[23, 88],
+			[24, 88],
+			[20, 89],
+			[23, 89]
+		],
+		"forge": [
+			[4, 84],
+			[5, 84],
+			[6, 84],
+			[3, 84],
+			[7, 84],
+			[4, 85],
+			[6, 85],
+			[3, 85]
+		],
+		"boss": [21, 82]
+	},
+	"arena": {"room": "void", "z0": 76, "cx": 21.5, "cz": 85, "rx": 10, "rz": 7.5},
+	"items": [
+		{"id": "toilet", "kind": "toilet", "cx": 30, "cz": 70, "fx": -1, "fz": 0},
+		{"id": "goose", "kind": "goose", "cx": 3, "cz": 68, "fx": 1, "fz": 0},
+		{"id": "power", "kind": "power", "cx": 13, "cz": 33, "fx": -1, "fz": 0},
+		{"id": "shrine", "kind": "shrine", "cx": 23, "cz": 37, "fx": 0, "fz": 1},
+		{"id": "portal", "kind": "portal", "cx": 24, "cz": 3, "fx": 0, "fz": 1},
+		{"id": "case0", "kind": "case", "crate": "stash", "cx": 34, "cz": 61, "fx": 0, "fz": 1},
+		{"id": "pap", "kind": "machine", "cx": 5, "cz": 82, "fx": 0, "fz": 1},
+		{"id": "exit", "kind": "exit", "cx": 5, "cz": 86, "fx": 0, "fz": -1},
+		{"id": "pap2", "kind": "machine", "cx": 21, "cz": 79, "fx": 0, "fz": 1},
+		{"id": "dial0", "kind": "dial", "cx": 18, "cz": 13, "fx": 0, "fz": -1, "dial": 0},
+		{"id": "dial1", "kind": "dial", "cx": 21, "cz": 13, "fx": 0, "fz": -1, "dial": 1},
+		{"id": "dial2", "kind": "dial", "cx": 27, "cz": 13, "fx": 0, "fz": -1, "dial": 2},
+		{"id": "dial3", "kind": "dial", "cx": 30, "cz": 13, "fx": 0, "fz": -1, "dial": 3},
+		{"id": "perk_revive", "kind": "perk", "cx": 18, "cz": 61, "fx": 0, "fz": 1, "perk": "revive"},
+		{"id": "perk_stam", "kind": "perk", "cx": 44, "cz": 68, "fx": -1, "fz": 0, "perk": "stam"},
+		{"id": "perk_jug", "kind": "perk", "cx": 17, "cz": 50, "fx": 1, "fz": 0, "perk": "jug"},
+		{"id": "perk_speed", "kind": "perk", "cx": 3, "cz": 23, "fx": 1, "fz": 0, "perk": "speed"},
+		{"id": "perk_dtap", "kind": "perk", "cx": 34, "cz": 35, "fx": 1, "fz": 0, "perk": "dtap"},
+		{"id": "perk_voidt", "kind": "perk", "cx": 13, "cz": 5, "fx": -1, "fz": 0, "perk": "mana"},
+		{"id": "alt_rats", "kind": "altar", "cx": 3, "cz": 53, "fx": 1, "fz": 0, "school": "toon"},
+		{"id": "alt_gale", "kind": "altar", "cx": 30, "cz": 35, "fx": -1, "fz": 0, "school": "lightning"},
+		{"id": "alt_tether", "kind": "altar", "cx": 44, "cz": 55, "fx": -1, "fz": 0, "school": "shield"},
+		{"id": "alt_time", "kind": "altar", "cx": 17, "cz": 26, "fx": 1, "fz": 0, "school": "holy"},
+		{"id": "alt_shade", "kind": "altar", "cx": 44, "cz": 5, "fx": -1, "fz": 0, "school": "fire"},
+		{"id": "alt_ice", "kind": "altar", "cx": 40, "cz": 43, "fx": 0, "fz": -1, "school": "ice"},
+		{"id": "wb_pistol_30_65", "kind": "wallbuy", "cx": 30, "cz": 65, "fx": -1, "fz": 0, "weapon": "pistol", "cost": 250},
+		{"id": "wb_shotgun_27_61", "kind": "wallbuy", "cx": 27, "cz": 61, "fx": 0, "fz": 1, "weapon": "shotgun", "cost": 1000},
+		{"id": "wb_smg_13_69", "kind": "wallbuy", "cx": 13, "cz": 69, "fx": -1, "fz": 0, "weapon": "smg", "cost": 1200},
+		{"id": "wb_rifle_34_69", "kind": "wallbuy", "cx": 34, "cz": 69, "fx": 1, "fz": 0, "weapon": "rifle", "cost": 1200},
+		{"id": "wb_shotgun_13_55", "kind": "wallbuy", "cx": 13, "cz": 55, "fx": -1, "fz": 0, "weapon": "shotgun", "cost": 1000},
+		{"id": "wb_smg_21_57", "kind": "wallbuy", "cx": 21, "cz": 57, "fx": 0, "fz": -1, "weapon": "smg", "cost": 1200},
+		{"id": "wb_rifle_39_47", "kind": "wallbuy", "cx": 39, "cz": 47, "fx": 0, "fz": 1, "weapon": "rifle", "cost": 1200},
+		{"id": "wb_ak_11_32", "kind": "wallbuy", "cx": 11, "cz": 32, "fx": 0, "fz": 1, "weapon": "ak", "cost": 1800},
+		{"id": "wb_crossbow_17_39", "kind": "wallbuy", "cx": 17, "cz": 39, "fx": 1, "fz": 0, "weapon": "crossbow", "cost": 2600},
+		{"id": "wb_ak_44_38", "kind": "wallbuy", "cx": 44, "cz": 38, "fx": -1, "fz": 0, "weapon": "ak", "cost": 1800},
+		{"id": "wb_minigun_11_17", "kind": "wallbuy", "cx": 11, "cz": 17, "fx": 0, "fz": 1, "weapon": "minigun", "cost": 4500},
+		{"id": "wb_smg_30_26", "kind": "wallbuy", "cx": 30, "cz": 26, "fx": -1, "fz": 0, "weapon": "smg", "cost": 1200},
+		{"id": "wb_shotgun_34_20", "kind": "wallbuy", "cx": 34, "cz": 20, "fx": 1, "fz": 0, "weapon": "shotgun", "cost": 1000},
+		{"id": "wb_raygun_3_7", "kind": "wallbuy", "cx": 3, "cz": 7, "fx": 1, "fz": 0, "weapon": "raygun", "cost": 6000},
+		{"id": "wb_ak_20_3", "kind": "wallbuy", "cx": 20, "cz": 3, "fx": 0, "fz": 1, "weapon": "ak", "cost": 1800},
+		{"id": "wb_crossbow_36_3", "kind": "wallbuy", "cx": 36, "cz": 3, "fx": 0, "fz": 1, "weapon": "crossbow", "cost": 2600},
+		{"id": "box0", "kind": "box", "cx": 5, "cz": 61, "fx": 0, "fz": 1},
+		{"id": "box1", "kind": "box", "cx": 30, "cz": 54, "fx": -1, "fz": 0},
+		{"id": "box2", "kind": "box", "cx": 42, "cz": 71, "fx": 0, "fz": -1},
+		{"id": "box3", "kind": "box", "cx": 5, "cz": 47, "fx": 0, "fz": 1},
+		{"id": "box4", "kind": "box", "cx": 34, "cz": 50, "fx": 1, "fz": 0},
+		{"id": "box5", "kind": "box", "cx": 3, "cz": 38, "fx": 1, "fz": 0},
+		{"id": "box6", "kind": "box", "cx": 24, "cz": 32, "fx": 0, "fz": 1},
+		{"id": "box7", "kind": "box", "cx": 38, "cz": 32, "fx": 0, "fz": 1},
+		{"id": "box8", "kind": "box", "cx": 6, "cz": 28, "fx": 0, "fz": -1},
+		{"id": "box9", "kind": "box", "cx": 25, "cz": 28, "fx": 0, "fz": -1},
+		{"id": "box10", "kind": "box", "cx": 42, "cz": 17, "fx": 0, "fz": 1},
+		{"id": "box11", "kind": "box", "cx": 8, "cz": 3, "fx": 0, "fz": 1},
+		{"id": "box12", "kind": "box", "cx": 28, "cz": 3, "fx": 0, "fz": 1},
+		{"id": "box13", "kind": "box", "cx": 42, "cz": 13, "fx": 0, "fz": -1},
+		{"id": "tutor", "kind": "tutor", "cx": 17, "cz": 68, "fx": 1, "fz": 0},
+		{"id": "bench0", "kind": "bench", "cx": 19, "cz": 57, "fx": 0, "fz": -1},
+		{"id": "bench1", "kind": "bench", "cx": 13, "cz": 38, "fx": -1, "fz": 0},
+		{"id": "bench2", "kind": "bench", "cx": 17, "cz": 20, "fx": 1, "fz": 0},
+		{"id": "perk_bounce", "kind": "perk", "perk": "bounce", "cx": 44, "cz": 70, "fx": -1, "fz": 0},
+		{"id": "perk_magnet", "kind": "perk", "perk": "magnet", "cx": 13, "cz": 67, "fx": -1, "fz": 0},
+		{"id": "perk_luck", "kind": "perk", "perk": "luck", "cx": 13, "cz": 19, "fx": -1, "fz": 0}
+	],
+	"start_boxes": ["box0", "box1", "box2"],
+	"quest": {
+		"runes": [
+			{"id": "r0", "cx": 4, "cz": 69, "dy": 0.4},
+			{"id": "r1", "cx": 36, "cz": 65, "dy": 0.4},
+			{"id": "r2", "cx": 6, "cz": 54, "dy": 0.4},
+			{"id": "r3", "cx": 29, "cz": 48, "dy": 0.4},
+			{"id": "r4", "cx": 42, "cz": 56, "dy": 0.4},
+			{"id": "r5", "cx": 4, "cz": 41, "dy": 0.4},
+			{"id": "r6", "cx": 18, "cz": 33, "dy": 0.4},
+			{"id": "r7", "cx": 29, "cz": 42, "dy": 0.4},
+			{"id": "r8", "cx": 36, "cz": 34, "dy": 0.4},
+			{"id": "r9", "cx": 5, "cz": 18, "dy": 0.4},
+			{"id": "r10", "cx": 30, "cz": 18, "dy": 0.4},
+			{"id": "r11", "cx": 37, "cz": 26, "dy": 0.4},
+			{"id": "r12", "cx": 5, "cz": 4, "dy": 0.4},
+			{"id": "r13", "cx": 23, "cz": 4, "dy": 0.4},
+			{"id": "r14", "cx": 43, "cz": 12, "dy": 0.4},
+			{"id": "r15", "cx": 5, "cz": 70, "dy": 0.4}
+		],
+		"clues": [
+			{"id": 0, "room": "pier", "cx": 13, "cz": 63, "fx": -1, "fz": 0, "y": 2.2},
+			{"id": 1, "room": "tent", "cx": 42, "cz": 47, "fx": 0, "fz": 1, "y": 2.2},
+			{"id": 2, "room": "casino", "cx": 5, "cz": 17, "fx": 0, "fz": 1, "y": 2.2},
+			{"id": 3, "room": "sump", "cx": 34, "cz": 5, "fx": 1, "fz": 0, "y": -0.19999999999999973}
+		],
+		"ducks": [
+			{"id": "duck0", "cx": 18, "cz": 71, "dy": 0.26},
+			{"id": "duck1", "cx": 44, "cz": 32, "dy": 0.26},
+			{"id": "duck2", "cx": 3, "cz": 28, "dy": 0.26}
+		]
+	},
+	"schools": {"offered": ["fire", "holy", "ice", "lightning", "shield", "toon"], "spots": ["alt_rats", "alt_gale", "alt_tether", "alt_time", "alt_shade", "alt_ice"]},
+	"menu_cam": {"x": 48, "z": 105, "y": 3, "rx": 10, "rz": 8},
+	"hints": {"power": "Find Shock Therapy, north of Spin Cycle.", "runes": "Blip onto the roofs. Feed the drain beneath the wheel.", "dials": "Four dials on the south wall of Late Fees Library. Match the painted signs.", "portal": "Everyone upstairs in Late Fees Library. Check out permanently.", "portalAt": "library balcony, portal", "clueRooms": {"pier": "Honk Pier", "tent": "Flea Circus", "casino": "House Always Dies", "sump": "Soup Cellar"}},
+	"house_rules": {"count": [0, 2]},
+	"variants": [
+		{
+			"id": "power",
+			"name": "The power lever",
+			"options": [
+				{"id": "therapy", "w": 3},
+				{
+					"id": "casino",
+					"w": 1,
+					"say": "The power lever was lost in a card game. Try the casino.",
+					"do": [
+						{"op": "set", "in": "items", "id": "power", "v": {"cx": 13, "cz": 26, "fx": -1, "fz": 0}},
+						{"op": "set", "in": "hints", "v": {"power": "The lever is in the casino. The house always wins."}}
+					]
+				}
+			]
+		},
+		{
+			"id": "first_door",
+			"name": "Front doors",
+			"options": [
+				{"id": "shut", "w": 3},
+				{"id": "pier", "w": 1.5, "say": "The door to the pier is open.", "do": [{"op": "door", "id": "d_pier_ticket", "open": true}]},
+				{"id": "arcade", "w": 1.5, "say": "The door to the arcade is open.", "do": [{"op": "door", "id": "d_ticket_arcade", "open": true}]},
+				{"id": "ride", "w": 1.5, "say": "Half price rides today.", "do": [{"op": "door", "id": "d_ride_ticket", "mul": 0.5}]}
+			]
+		},
+		{
+			"id": "rubble",
+			"name": "Closed for repairs",
+			"options": [
+				{"id": "none", "w": 2},
+				{"id": "west", "w": 1, "say": "The passage from Shock Therapy to the wheel fell down.", "do": [{"op": "door", "id": "d_powerhouse_wheel", "locked": true, "look": "rubble"}]},
+				{"id": "east", "w": 1, "say": "The passage from the wheel to the aquarium fell down.", "do": [{"op": "door", "id": "d_wheel_fish", "locked": true, "look": "rubble"}]},
+				{"id": "casino", "w": 1, "say": "The casino barred the ballroom door.", "do": [{"op": "door", "id": "d_casino_ball", "locked": true, "look": "boards"}]},
+				{"id": "kitchen", "w": 1, "say": "The kitchen door is nailed shut since the inspection.", "do": [{"op": "door", "id": "d_ball_grill", "locked": true, "look": "boards"}]}
+			]
+		},
+		{
+			"id": "pool",
+			"name": "Under the wheel",
+			"options": [
+				{"id": "dry", "w": 2},
+				{
+					"id": "flooded",
+					"w": 1,
+					"say": "The wheel stands in a lake.",
+					"do": [
+						{"op": "add", "to": "waters", "rows": [{"id": "wheel_lake", "x0": 19, "z0": 34, "x1": 28, "z1": 41, "level": 0.3}]}
+					]
+				},
+				{
+					"id": "frozen",
+					"w": 1,
+					"say": "The lake under the wheel is frozen.",
+					"do": [
+						{
+							"op": "add",
+							"to": "surfaces",
+							"rows": [
+								{"kind": "ice", "cx": 20, "cz": 37, "r": 3.2},
+								{"kind": "ice", "cx": 27, "cz": 38, "r": 3.2},
+								{"kind": "ice", "cx": 23, "cz": 41, "r": 2.8}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "ride",
+			"name": "The ride",
+			"options": [
+				{"id": "runs", "w": 2},
+				{
+					"id": "crashed",
+					"w": 1,
+					"say": "The Sick-Go-Round lost some horses.",
+					"do": [
+						{
+							"op": "add",
+							"to": "colliders",
+							"rows": [
+								{"at": [40.5, 0, 100.4], "size": [2.6, 1.0], "yaw": 30, "h": 1.2, "look": "bumper_car"},
+								{"at": [54.5, 0, 109.6], "size": [2.6, 1.0], "yaw": -50, "h": 1.2, "look": "bumper_car"},
+								{"at": [43.0, 0, 111.0], "r": 0.6, "h": 1.0, "look": "barrel"}
+							]
+						},
+						{
+							"op": "add",
+							"to": "decor",
+							"rows": [
+								{"kind": "plank", "at": [42.6, 0, 101.8], "yaw": 70},
+								{"kind": "plank", "at": [52.8, 0, 108.2], "yaw": 10}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "gunwash",
+			"name": "The Gun Wash",
+			"options": [
+				{"id": "boiler", "w": 2},
+				{
+					"id": "fish",
+					"w": 1,
+					"say": "The Gun Wash opened a second branch in the aquarium.",
+					"do": [
+						{"op": "add", "to": "items", "rows": [{"id": "pap_x", "kind": "machine", "cx": 34, "cz": 42, "fx": 1, "fz": 0}]}
+					]
+				},
+				{
+					"id": "clock",
+					"w": 1,
+					"say": "The Gun Wash opened a second branch under the clock.",
+					"do": [
+						{"op": "add", "to": "items", "rows": [{"id": "pap_x", "kind": "machine", "cx": 3, "cz": 12, "fx": 1, "fz": 0}]}
+					]
+				}
+			]
+		},
+		{
+			"id": "altars",
+			"name": "The altars",
+			"options": [
+				{"id": "a", "w": 1},
+				{
+					"id": "b",
+					"w": 1,
+					"do": [
+						{"op": "set", "in": "items", "id": "alt_rats", "v": {"school": "fire"}},
+						{"op": "set", "in": "items", "id": "alt_gale", "v": {"school": "holy"}},
+						{"op": "set", "in": "items", "id": "alt_tether", "v": {"school": "ice"}},
+						{"op": "set", "in": "items", "id": "alt_time", "v": {"school": "lightning"}},
+						{"op": "set", "in": "items", "id": "alt_shade", "v": {"school": "toon"}},
+						{"op": "set", "in": "items", "id": "alt_ice", "v": {"school": "shield"}}
+					]
+				},
+				{
+					"id": "c",
+					"w": 1,
+					"do": [
+						{"op": "set", "in": "items", "id": "alt_rats", "v": {"school": "lightning"}},
+						{"op": "set", "in": "items", "id": "alt_gale", "v": {"school": "shield"}},
+						{"op": "set", "in": "items", "id": "alt_tether", "v": {"school": "toon"}},
+						{"op": "set", "in": "items", "id": "alt_time", "v": {"school": "ice"}},
+						{"op": "set", "in": "items", "id": "alt_shade", "v": {"school": "holy"}},
+						{"op": "set", "in": "items", "id": "alt_ice", "v": {"school": "fire"}}
+					]
+				}
+			]
+		},
+		{
+			"id": "banana",
+			"name": "The Emergency Banana",
+			"options": [
+				{
+					"id": "wheel_nw",
+					"w": 1,
+					"do": [
+						{"op": "add", "to": "items", "rows": [{"id": "banana", "kind": "banana", "cx": 18, "cz": 32, "blip": true}]}
+					]
+				},
+				{
+					"id": "wheel_se",
+					"w": 1,
+					"do": [
+						{"op": "add", "to": "items", "rows": [{"id": "banana", "kind": "banana", "cx": 30, "cz": 43, "blip": true}]}
+					]
+				},
+				{
+					"id": "pier",
+					"w": 1,
+					"do": [
+						{"op": "add", "to": "items", "rows": [{"id": "banana", "kind": "banana", "cx": 4, "cz": 71, "blip": true}]}
+					]
+				}
+			]
+		},
+		{"id": "luggage", "name": "Unattended luggage", "options": [
+			{"id": "arcade", "w": 1},
+			{"id": "laundry", "w": 1, "do": [{"op": "set", "in": "items", "id": "case0", "v": {"cx": 13, "cz": 57, "fx": 0, "fz": -1}}]},
+			{"id": "ride", "w": 1, "do": [{"op": "set", "in": "items", "id": "case0", "v": {"cx": 30, "cz": 47, "fx": -1, "fz": 0}}]}
+		]}
+	]
+}

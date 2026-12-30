@@ -1,0 +1,95 @@
+{
+	// The worked example of docs/MAPS.md: a hall with a bridge over it, two upper rooms, thin walls. Not a real map.
+	"id": "example", "name": "Two Floors", "out": "tests/data/example_map.json",
+	"legend": {"S": "store", "H": "hall", "U": "loft", "b": "bridge", "T": "tower"},
+	"rooms": {
+		"store":  {"name": "Store Room", "theme": "stone", "h": 0, "ceil": 3.7},
+		"hall":   {"name": "Hall",       "theme": "stone", "h": 0, "ceil": 9},
+		"loft":   {"name": "Loft",       "theme": "wood",  "h": 4, "ceil": 4},
+		"bridge": {"name": "Bridge",     "theme": "wood",  "h": 4, "ceil": 5, "edge": "rail", "passage": true},
+		"tower":  {"name": "Tower",      "theme": "wood",  "h": 4, "ceil": 5, "edge": "rail"}
+	},
+	"marks": {
+		"d": {"to": "doors", "id": "d_store", "cost": 750, "label": "Store Room"},
+		"o": {"to": "edges", "kind": "open"},
+		"p": {"to": "edges", "kind": "open"},
+		"/": {"to": "ramps", "dir": "e", "lo": 0, "hi": 4, "stairs": true},
+		"w": {"to": "windows"},
+		"g": {"to": "spawns.ground"},
+		"@": {"to": "spawns.players"},
+		"t": {"to": "props", "kind": "table", "h": 0.9},
+		"B": {"to": "items", "id": "box", "kind": "box"},
+		"P": {"to": "items", "id": "power", "kind": "power", "face": "s"},
+		"M": {"to": "items", "id": "machine", "kind": "machine"},
+		"A": {"to": "items", "id": "altar", "kind": "altar", "school": "ice"},
+		"u": {"to": "items", "id": "tutor", "kind": "tutor"},
+		"n": {"to": "items", "id": "bench", "kind": "bench"},
+		"j": {"to": "items", "id": "perk_jug", "kind": "perk", "perk": "jug"},
+		"W": {"to": "items", "id": "wb_smg", "kind": "wallbuy", "weapon": "smg", "cost": 1200}
+	},
+	"edges": [{"kind": "open", "line": [12, 8, 12, 9], "y": 4}],
+	"colliders": [{"at": [22.0, 0, 11.0], "r": 0.6, "h": 1.2, "look": "barrel"}],
+	"links": [{"kind": "ladder", "from": [3, 0, 14.6], "to": [3, 4, 12.6], "secs": 2.2, "both": true}],
+	"start_boxes": ["box"], "schools": {"offered": ["ice"]},
+	"variants": [
+		{"id": "bridge", "name": "The bridge", "options": [
+			{"id": "whole", "w": 2},
+			{"id": "broken", "w": 1, "say": "The bridge is out.", "do": [
+				{"op": "block", "id": "gap", "look": "gap", "room": "bridge", "x0": 7, "z0": 3, "x1": 8, "z1": 4},
+				{"op": "set", "in": "rooms", "id": "bridge", "v": {"dead_end": true}},
+				{"op": "set", "in": "rooms", "id": "tower", "v": {"dead_end": true}},
+				{"op": "set", "in": "rooms", "id": "loft", "v": {"dead_end": true}}]}
+		]},
+		{"id": "store", "name": "Store Room", "options": [
+			{"id": "shut"}, {"id": "open", "do": [{"op": "door", "id": "d_store", "open": true}]}
+		]}
+	]
+}
+
+=== floor 0
+################
+#SSSSHHHHHHHHHH#
+#SSSSHHHHHHHHHH#
+#SSSSHHHHHHHHHH#
+#SSSSHHHHHHHHHH#
+#SSSSHHHHHHHHHH#
+#SSSSHHHHHHHHHH#
+#SSSSHHHHHHHHHH#
+#SSSSHHHHHHHHHH#
+################
+
+=== marks 0
+################
+#..B........W..#
+#..........@@..#
+#...........t..w
+#M.............#
+#...dd........j#
+#...dd..g......#
+#..............#
+#.n.....////.A.#
+######w#########
+
+=== floor 1
+################
+#UUUU#######TTT#
+#UUUU#######TTT#
+#UUUUbbbbbbbTTT#
+#UUUUbbbbbbbTTT#
+#UUUU#######TTT#
+#UUUU#######TTT#
+#UUUU#######TTT#
+#UUUU#######TTT#
+################
+
+=== marks 1
+################
+#...........P..#
+#...........u..#
+w...oo.....pp..#
+#...oo.....pp..#
+#..............#
+#..............#
+#..............#
+#..............#
+################

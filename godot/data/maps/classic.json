@@ -1,0 +1,444 @@
+{
+	"id": "classic",
+	"name": "Gallows Court",
+	"size": [44, 60],
+	"cast": "town",
+	"loose_ceilings": true,
+	"rooms": {
+		"tavern": {"name": "The Soggy Elbow", "theme": "tavern", "zone": "tavern", "h": 0, "ceil": 5, "sky": false, "rects": [[17, 28, 26, 36]]},
+		"courtyard": {"name": "Gallows Court", "theme": "court", "zone": "court", "h": 0, "ceil": 9, "sky": true, "rects": [[14, 14, 29, 25]]},
+		"works": {"name": "The Gravy Works", "theme": "industrial", "zone": "industrial", "h": 0, "ceil": 8, "sky": false, "rects": [[3, 12, 11, 22]]},
+		"asylum": {"name": "The Waiting Room", "theme": "asylum", "zone": "asylum", "h": 0, "ceil": 5, "sky": false, "rects": [[32, 12, 40, 22]]},
+		"library": {"name": "The Forbidden Library", "theme": "library", "zone": "library", "h": 0, "ceil": 9, "sky": false, "rects": [[15, 2, 28, 11]]},
+		"docks": {"name": "Wet Sock Docks", "theme": "docks", "zone": "docks", "h": 0, "ceil": 7, "sky": true, "rects": [[3, 26, 14, 36]]},
+		"crypt": {"name": "Middle Management Crypt", "theme": "crypt", "zone": "crypt", "h": -2.4, "ceil": 5, "sky": false, "rects": [[29, 26, 40, 36]]},
+		"westhall": {"name": "Draughty Tunnel", "theme": "tunnel", "zone": "tunnel", "h": 0, "ceil": 4, "sky": false, "rects": [[7, 6, 12, 7], [7, 8, 8, 11]], "passage": true},
+		"easthall": {"name": "Servants' Passage", "theme": "tunnel", "zone": "tunnel", "h": 0, "ceil": 4, "sky": false, "rects": [[31, 6, 36, 7], [35, 8, 36, 11]], "passage": true},
+		"void": {"name": "The Overflow", "theme": "void", "zone": "void", "h": 0, "ceil": 30, "sky": true, "rects": [[12, 43, 31, 57]], "oval": {"cx": 21.5, "cz": 50, "rx": 10, "rz": 7.5}, "apart": true},
+		"forge": {"name": "The Boiler Room", "theme": "void", "zone": "void", "h": 0, "ceil": 30, "sky": true, "rects": [[3, 46, 7, 50]], "apart": true}
+	},
+	"joins": [
+		["westhall", "works"],
+		["easthall", "asylum"]
+	],
+	"doors": [
+		{"id": "d_court", "a": "tavern", "b": "courtyard", "x0": 21, "z0": 26, "x1": 22, "z1": 27, "cost": 750, "label": "Gallows Court"},
+		{"id": "d_docks", "a": "tavern", "b": "docks", "x0": 15, "z0": 31, "x1": 16, "z1": 32, "cost": 750, "label": "Wet Sock Docks"},
+		{"id": "d_crypt", "a": "tavern", "b": "crypt", "x0": 27, "z0": 31, "x1": 28, "z1": 32, "cost": 1000, "label": "Middle Management Crypt"},
+		{"id": "d_works", "a": "docks", "b": "works", "x0": 7, "z0": 23, "x1": 8, "z1": 25, "cost": 1000, "label": "The Gravy Works"},
+		{"id": "d_asylum", "a": "crypt", "b": "asylum", "x0": 35, "z0": 23, "x1": 36, "z1": 25, "cost": 1000, "label": "The Waiting Room"},
+		{"id": "d_wc", "a": "works", "b": "courtyard", "x0": 12, "z0": 17, "x1": 13, "z1": 18, "cost": 1250, "label": "The Tradesmen's Gate"},
+		{"id": "d_ac", "a": "asylum", "b": "courtyard", "x0": 30, "z0": 17, "x1": 31, "z1": 18, "cost": 1250, "label": "The Visitors' Gate"},
+		{"id": "d_lib", "a": "courtyard", "b": "library", "x0": 21, "z0": 12, "x1": 22, "z1": 13, "cost": 1500, "label": "Forbidden Library"},
+		{"id": "d_west", "a": "westhall", "b": "library", "x0": 13, "z0": 6, "x1": 14, "z1": 7, "cost": 1000, "label": "Draughty Tunnel"},
+		{"id": "d_east", "a": "easthall", "b": "library", "x0": 29, "z0": 6, "x1": 30, "z1": 7, "cost": 1000, "label": "Servants' Passage"}
+	],
+	"plats": [
+		{"x0": 15, "z0": 2, "x1": 28, "z1": 3, "h": 3.2},
+		{"x0": 3, "z0": 12, "x1": 4, "z1": 22, "h": 2.6},
+		{"x0": 20, "z0": 18, "x1": 23, "z1": 21, "h": 0.5},
+		{"x0": 14, "z0": 14, "x1": 15, "z1": 15, "h": 4.5},
+		{"x0": 28, "z0": 14, "x1": 29, "z1": 15, "h": 4.5},
+		{"x0": 14, "z0": 24, "x1": 15, "z1": 25, "h": 4.5},
+		{"x0": 28, "z0": 24, "x1": 29, "z1": 25, "h": 4.5}
+	],
+	"ramps": [
+		{"x0": 15, "z0": 4, "x1": 16, "z1": 7, "dir": 4, "lo": 0, "hi": 3.2, "stairs": true},
+		{"x0": 27, "z0": 4, "x1": 28, "z1": 7, "dir": 4, "lo": 0, "hi": 3.2, "stairs": true},
+		{"x0": 5, "z0": 21, "x1": 7, "z1": 22, "dir": 2, "lo": 0, "hi": 2.6, "stairs": true},
+		{"x0": 29, "z0": 31, "x1": 31, "z1": 32, "dir": 2, "lo": -2.4, "hi": 0, "stairs": true},
+		{"x0": 35, "z0": 26, "x1": 36, "z1": 28, "dir": 4, "lo": -2.4, "hi": 0, "stairs": true}
+	],
+	"props": [
+		{"x": 19, "z": 31, "h": 0.9, "kind": "table"},
+		{"x": 24, "z": 31, "h": 0.9, "kind": "table"},
+		{"x": 19, "z": 34, "h": 0.9, "kind": "table"},
+		{"x": 24, "z": 34, "h": 0.9, "kind": "table"},
+		{"x": 17, "z": 28, "h": 1.2, "kind": "bar"},
+		{"x": 18, "z": 28, "h": 1.2, "kind": "bar"},
+		{"x": 19, "z": 28, "h": 1.2, "kind": "bar"},
+		{"x": 17, "z": 17, "h": 1.4, "kind": "crate"},
+		{"x": 26, "z": 22, "h": 1.4, "kind": "crate"},
+		{"x": 26, "z": 17, "h": 1, "kind": "coffin"},
+		{"x": 17, "z": 22, "h": 1, "kind": "coffin"},
+		{"x": 7, "z": 15, "h": 2.4, "kind": "vat"},
+		{"x": 9, "z": 15, "h": 2.4, "kind": "vat"},
+		{"x": 7, "z": 18, "h": 2.4, "kind": "vat"},
+		{"x": 9, "z": 19, "h": 2.4, "kind": "vat"},
+		{"x": 34, "z": 14, "h": 0.8, "kind": "bed"},
+		{"x": 38, "z": 14, "h": 0.8, "kind": "bed"},
+		{"x": 34, "z": 20, "h": 0.8, "kind": "bed"},
+		{"x": 38, "z": 20, "h": 0.8, "kind": "bed"},
+		{"x": 36, "z": 17, "h": 1, "kind": "surgery"},
+		{"x": 18, "z": 7, "h": 3, "kind": "bookshelf"},
+		{"x": 20, "z": 7, "h": 3, "kind": "bookshelf"},
+		{"x": 23, "z": 7, "h": 3, "kind": "bookshelf"},
+		{"x": 25, "z": 7, "h": 3, "kind": "bookshelf"},
+		{"x": 18, "z": 9, "h": 3, "kind": "bookshelf"},
+		{"x": 25, "z": 9, "h": 3, "kind": "bookshelf"},
+		{"x": 5, "z": 29, "h": 1.4, "kind": "crate"},
+		{"x": 6, "z": 29, "h": 2.8, "kind": "crate"},
+		{"x": 11, "z": 34, "h": 1.4, "kind": "crate"},
+		{"x": 5, "z": 34, "h": 1, "kind": "boat"},
+		{"x": 11, "z": 29, "h": 1.4, "kind": "barrels"},
+		{"x": 33, "z": 30, "h": 1, "kind": "coffin"},
+		{"x": 37, "z": 31, "h": 1, "kind": "coffin"},
+		{"x": 33, "z": 34, "h": 1, "kind": "coffin"},
+		{"x": 37, "z": 34, "h": 1, "kind": "coffin"}
+	],
+	"pillars": [
+		{"x": 17, "z": 14},
+		{"x": 26, "z": 14},
+		{"x": 17, "z": 25},
+		{"x": 26, "z": 25},
+		{"x": 31, "z": 28},
+		{"x": 39, "z": 28},
+		{"x": 31, "z": 35},
+		{"x": 39, "z": 35},
+		{"x": 21, "z": 5},
+		{"x": 22, "z": 5},
+		{"x": 6, "z": 20},
+		{"x": 10, "z": 13},
+		{"x": 17, "z": 46},
+		{"x": 26, "z": 46},
+		{"x": 17, "z": 54},
+		{"x": 26, "z": 54}
+	],
+	"windows": [
+		{"id": "w1", "x": 16, "z": 29, "dx": 1, "dz": 0, "room": "tavern"},
+		{"id": "w2", "x": 27, "z": 29, "dx": -1, "dz": 0, "room": "tavern"},
+		{"id": "w3", "x": 19, "z": 37, "dx": 0, "dz": -1, "room": "tavern"},
+		{"id": "w4", "x": 24, "z": 37, "dx": 0, "dz": -1, "room": "tavern"},
+		{"id": "w5", "x": 2, "z": 31, "dx": 1, "dz": 0, "room": "docks"},
+		{"id": "w6", "x": 10, "z": 37, "dx": 0, "dz": -1, "room": "docks"},
+		{"id": "w7", "x": 41, "z": 30, "dx": -1, "dz": 0, "room": "crypt"},
+		{"id": "w8", "x": 35, "z": 37, "dx": 0, "dz": -1, "room": "crypt"},
+		{"id": "w9", "x": 9, "z": 11, "dx": 0, "dz": 1, "room": "works"},
+		{"id": "w10", "x": 12, "z": 21, "dx": -1, "dz": 0, "room": "works"},
+		{"id": "w11", "x": 41, "z": 15, "dx": -1, "dz": 0, "room": "asylum"},
+		{"id": "w12", "x": 41, "z": 20, "dx": -1, "dz": 0, "room": "asylum"},
+		{"id": "w13", "x": 29, "z": 10, "dx": -1, "dz": 0, "room": "library"},
+		{"id": "w14", "x": 14, "z": 10, "dx": 1, "dz": 0, "room": "library"}
+	],
+	"spawns": {
+		"players": [
+			[20, 32],
+			[21, 32],
+			[22, 32],
+			[23, 32],
+			[20, 33],
+			[21, 33],
+			[22, 33],
+			[23, 33]
+		],
+		"ground": [
+			{"x": 15, "z": 19, "room": "courtyard"},
+			{"x": 28, "z": 19, "room": "courtyard"},
+			{"x": 19, "z": 24, "room": "courtyard"},
+			{"x": 24, "z": 15, "room": "courtyard"},
+			{"x": 13, "z": 27, "room": "docks"},
+			{"x": 4, "z": 27, "room": "docks"},
+			{"x": 8, "z": 35, "room": "docks"},
+			{"x": 30, "z": 34, "room": "crypt"},
+			{"x": 40, "z": 33, "room": "crypt"},
+			{"x": 21, "z": 9, "room": "library"},
+			{"x": 33, "z": 17, "room": "asylum"},
+			{"x": 39, "z": 17, "room": "asylum"},
+			{"x": 10, "z": 17, "room": "works"},
+			{"x": 14, "z": 50, "room": "void"},
+			{"x": 29, "z": 50, "room": "void"},
+			{"x": 21, "z": 45, "room": "void"},
+			{"x": 21, "z": 56, "room": "void"}
+		],
+		"arena": [
+			[19, 53],
+			[20, 53],
+			[21, 53],
+			[22, 53],
+			[23, 53],
+			[24, 53],
+			[20, 54],
+			[23, 54]
+		],
+		"forge": [
+			[4, 48],
+			[5, 48],
+			[6, 48],
+			[3, 48],
+			[7, 48],
+			[4, 49],
+			[6, 49],
+			[3, 49]
+		],
+		"boss": [21, 47]
+	},
+	"arena": {"room": "void", "z0": 42, "cx": 21.5, "cz": 50, "rx": 10, "rz": 7.5},
+	"items": [
+		{"id": "wb_pistol", "kind": "wallbuy", "cx": 26, "cz": 33, "fx": -1, "fz": 0, "weapon": "pistol", "cost": 250},
+		{"id": "wb_shotgun", "kind": "wallbuy", "cx": 24, "cz": 28, "fx": 0, "fz": 1, "weapon": "shotgun", "cost": 1000},
+		{"id": "wb_smg", "kind": "wallbuy", "cx": 14, "cz": 20, "fx": 1, "fz": 0, "weapon": "smg", "cost": 1200},
+		{"id": "wb_rifle", "kind": "wallbuy", "cx": 29, "cz": 21, "fx": -1, "fz": 0, "weapon": "rifle", "cost": 1200},
+		{"id": "wb_smg2", "kind": "wallbuy", "cx": 12, "cz": 36, "fx": 0, "fz": -1, "weapon": "smg", "cost": 1200},
+		{"id": "wb_ak", "kind": "wallbuy", "cx": 40, "cz": 18, "fx": -1, "fz": 0, "weapon": "ak", "cost": 1800},
+		{"id": "wb_rifle2", "kind": "wallbuy", "cx": 29, "cz": 29, "fx": 1, "fz": 0, "weapon": "rifle", "cost": 1200},
+		{"id": "perk_revive", "kind": "perk", "cx": 17, "cz": 35, "fx": 1, "fz": 0, "perk": "revive"},
+		{"id": "perk_jug", "kind": "perk", "cx": 40, "cz": 28, "fx": -1, "fz": 0, "perk": "jug"},
+		{"id": "perk_speed", "kind": "perk", "cx": 3, "cz": 28, "fx": 1, "fz": 0, "perk": "speed"},
+		{"id": "perk_dtap", "kind": "perk", "cx": 32, "cz": 21, "fx": 1, "fz": 0, "perk": "dtap"},
+		{"id": "perk_stam", "kind": "perk", "cx": 11, "cz": 20, "fx": -1, "fz": 0, "perk": "stam"},
+		{"id": "perk_voidt", "kind": "perk", "cx": 21, "cz": 2, "fx": 0, "fz": 1, "perk": "mana"},
+		{"id": "alt_gale", "kind": "altar", "cx": 14, "cz": 19, "fx": 1, "fz": 0, "school": "lightning"},
+		{"id": "alt_time", "kind": "altar", "cx": 24, "cz": 2, "fx": 0, "fz": 1, "school": "holy"},
+		{"id": "alt_rats", "kind": "altar", "cx": 3, "cz": 35, "fx": 1, "fz": 0, "school": "toon"},
+		{"id": "alt_tether", "kind": "altar", "cx": 33, "cz": 36, "fx": 0, "fz": -1, "school": "shield"},
+		{"id": "alt_shade", "kind": "altar", "cx": 37, "cz": 12, "fx": 0, "fz": 1, "school": "fire"},
+		{"id": "alt_ice", "kind": "altar", "cx": 10, "cz": 22, "fx": 0, "fz": -1, "school": "ice"},
+		{"id": "power", "kind": "power", "cx": 3, "cz": 14, "fx": 1, "fz": 0},
+		{"id": "portal", "kind": "portal", "cx": 18, "cz": 2, "fx": 0, "fz": 1},
+		{"id": "pap", "kind": "machine", "cx": 5, "cz": 46, "fx": 0, "fz": 1},
+		{"id": "exit", "kind": "exit", "cx": 5, "cz": 50, "fx": 0, "fz": -1},
+		{"id": "pap2", "kind": "machine", "cx": 21, "cz": 44, "fx": 0, "fz": 1},
+		{"id": "box0", "kind": "box", "cx": 24, "cz": 14, "fx": 0, "fz": 1},
+		{"id": "box1", "kind": "box", "cx": 39, "cz": 22, "fx": 0, "fz": -1},
+		{"id": "box2", "kind": "box", "cx": 9, "cz": 26, "fx": 0, "fz": 1},
+		{"id": "box3", "kind": "box", "cx": 25, "cz": 11, "fx": 0, "fz": -1},
+		{"id": "box4", "kind": "box", "cx": 38, "cz": 36, "fx": 0, "fz": -1},
+		{"id": "box5", "kind": "box", "cx": 5, "cz": 12, "fx": 0, "fz": 1},
+		{"id": "goose", "kind": "goose", "cx": 14, "cz": 33, "fx": -1, "fz": 0},
+		{"id": "shrine", "kind": "shrine", "cx": 21, "cz": 19, "fx": 0, "fz": 1},
+		{"id": "toilet", "kind": "toilet", "cx": 26, "cz": 36, "fx": -1, "fz": 0},
+		{"id": "case0", "kind": "case", "crate": "stash", "cx": 14, "cz": 36, "fx": 0, "fz": -1},
+		{"id": "dial0", "kind": "dial", "cx": 17, "cz": 11, "fx": 0, "fz": -1, "dial": 0},
+		{"id": "dial1", "kind": "dial", "cx": 20, "cz": 11, "fx": 0, "fz": -1, "dial": 1},
+		{"id": "dial2", "kind": "dial", "cx": 24, "cz": 11, "fx": 0, "fz": -1, "dial": 2},
+		{"id": "dial3", "kind": "dial", "cx": 27, "cz": 11, "fx": 0, "fz": -1, "dial": 3},
+		{"id": "tutor", "kind": "tutor", "cx": 17, "cz": 33, "fx": 1, "fz": 0},
+		{"id": "bench0", "kind": "bench", "cx": 19, "cz": 14, "fx": 0, "fz": 1},
+		{"id": "bench1", "kind": "bench", "cx": 29, "cz": 35, "fx": 1, "fz": 0},
+		{"id": "bench2", "kind": "bench", "cx": 15, "cz": 8, "fx": 1, "fz": 0},
+		{"id": "perk_bounce", "kind": "perk", "perk": "bounce", "cx": 32, "cz": 13, "fx": 1, "fz": 0},
+		{"id": "perk_magnet", "kind": "perk", "perk": "magnet", "cx": 14, "cz": 29, "fx": -1, "fz": 0},
+		{"id": "perk_luck", "kind": "perk", "perk": "luck", "cx": 28, "cz": 9, "fx": -1, "fz": 0}
+	],
+	"start_boxes": ["box0", "box2"],
+	"quest": {
+		"runes": [
+			{"id": "r0", "cx": 14, "cz": 14, "dy": 0.4},
+			{"id": "r1", "cx": 29, "cz": 25, "dy": 0.4},
+			{"id": "r2", "cx": 6, "cz": 29, "dy": 0.4},
+			{"id": "r3", "cx": 4, "cz": 19, "dy": 0.4},
+			{"id": "r4", "cx": 7, "cz": 15, "dy": 0.4},
+			{"id": "r5", "cx": 18, "cz": 7, "dy": 0.4},
+			{"id": "r6", "cx": 40, "cz": 36, "dy": 0.5},
+			{"id": "r7", "cx": 40, "cz": 12, "dy": 0.5},
+			{"id": "r8", "cx": 28, "cz": 14, "dy": 0.4},
+			{"id": "r9", "cx": 9, "cz": 7, "dy": 0.4}
+		],
+		"clues": [
+			{"id": 0, "room": "crypt", "cx": 34, "cz": 36, "y": -0.4, "fx": 0, "fz": -1},
+			{"id": 1, "room": "works", "cx": 11, "cz": 14, "y": 2.2, "fx": -1, "fz": 0},
+			{"id": 2, "room": "asylum", "cx": 34, "cz": 12, "y": 2.2, "fx": 0, "fz": 1},
+			{"id": 3, "room": "docks", "cx": 13, "cz": 36, "y": 2.2, "fx": 0, "fz": -1}
+		],
+		"ducks": [
+			{"id": "duck0", "cx": 19, "cz": 28, "dy": 0.26},
+			{"id": "duck1", "cx": 4, "cz": 12, "dy": 0.26},
+			{"id": "duck2", "cx": 34, "cz": 13, "dy": 0.26}
+		]
+	},
+	"schools": {"offered": ["fire", "holy", "ice", "lightning", "shield", "toon"], "spots": ["alt_gale", "alt_time", "alt_rats", "alt_tether", "alt_shade", "alt_ice"]},
+	"menu_cam": {"x": 44, "z": 40, "y": 4.2, "rx": 9, "rz": 7},
+	"hints": {
+		"power": "The lamps are off. Something in the Gravy Works wants pulling.",
+		"runes": "Somebody left flip-flops on the roofs and behind the walls.",
+		"dials": "Four dials among the books. Four painted signs on four walls. Colours do not lie.",
+		"portal": "The plughole above the books is open. It wants all of you. Pack a towel.",
+		"portalAt": "library balcony, portal",
+		"clueRooms": {"crypt": "Middle Management Crypt", "works": "The Gravy Works", "asylum": "The Waiting Room", "docks": "Wet Sock Docks"}
+	},
+	"house_rules": {"count": [0, 2]},
+	"variants": [
+		{
+			"id": "power",
+			"name": "The power lever",
+			"options": [
+				{"id": "works", "w": 3},
+				{
+					"id": "ward",
+					"w": 2,
+					"say": "The power lever moved to the Waiting Room.",
+					"do": [
+						{"op": "set", "in": "items", "id": "power", "v": {"cx": 32, "cz": 16, "fx": 1, "fz": 0}},
+						{"op": "set", "in": "hints", "v": {"power": "The lamps are off. Something in the Waiting Room wants pulling."}}
+					]
+				}
+			]
+		},
+		{
+			"id": "first_door",
+			"name": "Front doors",
+			"options": [
+				{"id": "shut", "w": 3},
+				{"id": "docks", "w": 1.5, "say": "Somebody left the door to the docks open.", "do": [{"op": "door", "id": "d_docks", "open": true}]},
+				{"id": "court", "w": 1.5, "say": "Somebody left the door to the court open.", "do": [{"op": "door", "id": "d_court", "open": true}]},
+				{"id": "crypt", "w": 1.5, "say": "Management offers half price entry to the crypt.", "do": [{"op": "door", "id": "d_crypt", "mul": 0.5}]}
+			]
+		},
+		{
+			"id": "tunnels",
+			"name": "The tunnels",
+			"options": [
+				{"id": "clear", "w": 2},
+				{
+					"id": "west",
+					"w": 1,
+					"say": "The Draughty Tunnel is bricked up.",
+					"do": [
+						{"op": "door", "id": "d_west", "locked": true, "look": "bricks"},
+						{"op": "block", "id": "bricks_west", "look": "bricks", "room": "westhall", "x0": 9, "z0": 6, "x1": 12, "z1": 7},
+						{"op": "set", "in": "quest.runes", "id": "r9", "v": {"cx": 7, "cz": 8}},
+						{"op": "set", "in": "rooms", "id": "westhall", "v": {"dead_end": true}}
+					]
+				},
+				{
+					"id": "east",
+					"w": 1,
+					"say": "The Servants' Passage is bricked up.",
+					"do": [
+						{"op": "door", "id": "d_east", "locked": true, "look": "bricks"},
+						{"op": "block", "id": "bricks_east", "look": "bricks", "room": "easthall", "x0": 31, "z0": 6, "x1": 34, "z1": 7},
+						{"op": "set", "in": "rooms", "id": "easthall", "v": {"dead_end": true}}
+					]
+				}
+			]
+		},
+		{
+			"id": "yard",
+			"name": "The court",
+			"options": [
+				{"id": "dry", "w": 2},
+				{
+					"id": "flooded",
+					"w": 1,
+					"say": "The court is under water. Shocking.",
+					"do": [
+						{"op": "add", "to": "waters", "rows": [{"id": "yard_pool", "x0": 16, "z0": 16, "x1": 27, "z1": 23, "level": 0.3}]}
+					]
+				},
+				{
+					"id": "frozen",
+					"w": 1,
+					"say": "The court froze over.",
+					"do": [
+						{
+							"op": "add",
+							"to": "surfaces",
+							"rows": [
+								{"kind": "ice", "cx": 18, "cz": 19, "r": 3.2},
+								{"kind": "ice", "cx": 25, "cz": 19, "r": 3.2},
+								{"kind": "ice", "cx": 21, "cz": 23, "r": 2.8}
+							]
+						}
+					]
+				},
+				{
+					"id": "scaffold",
+					"w": 1,
+					"say": "Builders left their stuff in the court.",
+					"do": [
+						{
+							"op": "add",
+							"to": "colliders",
+							"rows": [
+								{"at": [39, 0, 33.2], "size": [3.2, 1.0], "yaw": 25, "h": 1.1, "look": "planks"},
+								{"at": [48.4, 0, 47.6], "r": 0.55, "h": 1.3, "look": "cement_drum"},
+								{"at": [36.6, 0, 42.4], "r": 0.7, "h": 1.0, "look": "cable_reel"}
+							]
+						},
+						{"op": "add", "to": "decor", "rows": [{"kind": "traffic_cone", "at": [41.5, 0, 34.5]}, {"kind": "traffic_cone", "at": [46.6, 0, 46.4]}]}
+					]
+				}
+			]
+		},
+		{
+			"id": "gunwash",
+			"name": "The Gun Wash",
+			"options": [
+				{"id": "boiler", "w": 2},
+				{
+					"id": "docks",
+					"w": 1,
+					"say": "The Gun Wash opened a second branch at the docks.",
+					"do": [
+						{"op": "add", "to": "items", "rows": [{"id": "pap_x", "kind": "machine", "cx": 3, "cz": 33, "fx": 1, "fz": 0}]}
+					]
+				},
+				{
+					"id": "ward",
+					"w": 1,
+					"say": "The Gun Wash opened a second branch in the Waiting Room.",
+					"do": [
+						{"op": "add", "to": "items", "rows": [{"id": "pap_x", "kind": "machine", "cx": 40, "cz": 13, "fx": -1, "fz": 0}]}
+					]
+				}
+			]
+		},
+		{
+			"id": "altars",
+			"name": "The altars",
+			"options": [
+				{"id": "a", "w": 1},
+				{
+					"id": "b",
+					"w": 1,
+					"do": [
+						{"op": "set", "in": "items", "id": "alt_gale", "v": {"school": "fire"}},
+						{"op": "set", "in": "items", "id": "alt_time", "v": {"school": "toon"}},
+						{"op": "set", "in": "items", "id": "alt_rats", "v": {"school": "holy"}},
+						{"op": "set", "in": "items", "id": "alt_tether", "v": {"school": "ice"}},
+						{"op": "set", "in": "items", "id": "alt_shade", "v": {"school": "lightning"}},
+						{"op": "set", "in": "items", "id": "alt_ice", "v": {"school": "shield"}}
+					]
+				},
+				{
+					"id": "c",
+					"w": 1,
+					"do": [
+						{"op": "set", "in": "items", "id": "alt_gale", "v": {"school": "ice"}},
+						{"op": "set", "in": "items", "id": "alt_time", "v": {"school": "shield"}},
+						{"op": "set", "in": "items", "id": "alt_rats", "v": {"school": "lightning"}},
+						{"op": "set", "in": "items", "id": "alt_tether", "v": {"school": "fire"}},
+						{"op": "set", "in": "items", "id": "alt_shade", "v": {"school": "holy"}},
+						{"op": "set", "in": "items", "id": "alt_ice", "v": {"school": "toon"}}
+					]
+				}
+			]
+		},
+		{
+			"id": "banana",
+			"name": "The Emergency Banana",
+			"options": [
+				{
+					"id": "roof_se",
+					"w": 1,
+					"do": [
+						{"op": "add", "to": "items", "rows": [{"id": "banana", "kind": "banana", "cx": 28, "cz": 24, "blip": true}]}
+					]
+				},
+				{
+					"id": "roof_ne",
+					"w": 1,
+					"do": [
+						{"op": "add", "to": "items", "rows": [{"id": "banana", "kind": "banana", "cx": 29, "cz": 15, "blip": true}]}
+					]
+				},
+				{"id": "catwalk", "w": 1, "do": [{"op": "add", "to": "items", "rows": [{"id": "banana", "kind": "banana", "cx": 3, "cz": 17}]}]}
+			]
+		},
+		{"id": "luggage", "name": "Unattended luggage", "options": [
+			{"id": "docks", "w": 1},
+			{"id": "crypt", "w": 1, "do": [{"op": "set", "in": "items", "id": "case0", "v": {"cx": 40, "cz": 26, "fx": -1, "fz": 0}}]},
+			{"id": "works", "w": 1, "do": [{"op": "set", "in": "items", "id": "case0", "v": {"cx": 11, "cz": 12, "fx": 0, "fz": 1}}]}
+		]}
+	]
+}

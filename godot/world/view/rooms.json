@@ -1,0 +1,187 @@
+{
+"_help": "What makes a room its own: map -> room -> fields that replace those of its theme in themes.json (sets are added; bare drops those of the theme; like = same colours as another room). swap: other looks for map furniture. rim: colour of the outline of bodies. Entries of sets: WorldSetPieces._sets. The big one of each room is what players shout.",
+"resort": {
+	"lobby": {"floor": ["terrazzo", "#c8b99c"], "wall": ["damask", "#4c9a8c"], "ceil": ["plaster", "#a8906c"], "light": ["#ffd08a", 2.9, 10.5, 4.6], "accent": "#ffd27a", "fog": ["#20383a", 0.01], "rug": "", "banners": [], "marks": {}, "lamp": "lamp_globe", "swap": {"bar": "reception", "luggage_cart": "luggage"}, "sets": [
+		{"words": "WELCOME", "pos": [42, 4.75, 42.12], "yaw": 0, "height": 1.25, "color": "#fff0c0", "code": 2.62, "side": "#c0853a"},
+		{"words": "SOGGY BOTTOM RESORT", "pos": [43, 6.75, 55.75], "yaw": 180, "height": 0.72, "color": "#ffd890", "code": 2.3, "side": "#8a5a34"},
+		{"part": "keyrack", "pos": [42, 3.05, 55.85], "yaw": 180},
+		{"part": "liftframe", "pos": [30.1, 0, 54], "yaw": 90},
+		{"part": "liftdoor", "pos": [30.1, 0, 54], "yaw": 90, "wall": [15, 26, 1]},
+		{"carpet": [40.6, 38.2, 45.4, 45.8], "color": "#a83840"},
+		{"carpet": [31.2, 49.2, 57.5, 52.4], "color": "#a83840"},
+		{"words": "CHECK-IN 3 PM\nCHECK-OUT 11 AM\nBITING NEVER", "pos": [57.8, 1.9, 51], "yaw": -90, "height": 0.11, "color": "#7a2f34", "board": "boardcream", "pad": 0.13},
+		{"pos": [42, 3, 48.5], "glow": ["#ffd8a0", 3, 8, 0]}]},
+	"mezz": {"like": "lobby", "lamp": "lamp_chandelier", "sets": [
+		{"words": "THIS LIFT LAST INSPECTED\nBY SOMEONE NAMED BRIAN", "pos": [28, 5.9, 49.8], "yaw": 180, "height": 0.11, "color": "#7a2f34", "board": "boardcream", "pad": 0.13}]},
+	"gal_w": {"sets": [
+		{"words": "WATER FROM THE\nPUMP ROOM", "pos": [28.9, 4.02, 9], "yaw": 90, "tilt": -90, "tall": 1.6, "height": 0.3, "color": "#0c3f86"}]},
+	"board": {"no_floor": true, "clutter": [], "litter": [], "marks": {}, "over": [], "wallbits": []},
+	"hall": {"sets": [
+		{"words": "WAVE POOL", "pos": [43, 9.2, 4.35], "yaw": 0, "height": 1.7, "color": "#ff9ad8", "code": 3.6, "side": "#5a3060"},
+		{"pos": [42, 11, 24], "glow": ["#ffd890", 6, 14, 0], "always": true},
+		{"pos": [54, 3, 20], "glow": ["#ffc8a0", 3, 9, 0], "always": true},
+		{"words": "NO RUNNING BY THE POOL\nFAST WALKING ALSO DISCOURAGED", "pos": [37, 1.9, 37.75], "yaw": 180, "height": 0.11, "color": "#7a2f34", "board": "boardcream", "pad": 0.13},
+		{"words": "DEEP END", "pos": [42, -1.57, 10.5], "yaw": 0, "tilt": -90, "tall": 2.4, "height": 0.9, "color": "#e8f4f0"},
+		{"words": "SHOWER FIRST", "pos": [42, 0.02, 35.4], "yaw": 0, "tilt": -90, "tall": 2.4, "height": 0.62, "color": "#e8f4f0"}]},
+	"pump": {"bare": true, "own_pillars": true, "kit": "boiler", "floor": ["plate", "#77706e"], "wall": ["brick", "#b8704c"], "ceil": ["rust", "#6e5048"], "lamp": "lamp_cage", "light": ["#ffb45c", 2.8, 9.5, 3.0], "always": 0.45, "accent": "#ffb04a", "fog": ["#40281c", 0.014], "sets": [
+		{"part": "boiler_red", "pos": [38, -4, 47], "glow": ["#ff9a40", 4, 9, 1.4], "always": true},
+		{"part": "boiler_yellow", "pos": [48, -4, 47], "glow": ["#ff9a40", 4, 9, 1.4], "always": true},
+		{"words": "PUMP ROOM", "pos": [34.5, -1.35, 38.25], "yaw": 0, "height": 0.5, "color": "#ffe08a", "code": 1.25, "side": "#5a3a34", "board": "board"},
+		{"words": "IF IT STOPS HUMMING\nRUN", "pos": [30, -2, 38.2], "yaw": 0, "height": 0.16, "color": "#7a2f34", "board": "boardcream", "pad": 0.13},
+		{"words": "HOT", "pos": [43, -3.98, 46], "yaw": 0, "tilt": -90, "tall": 2.4, "height": 1.1, "color": "#ffd23a"},
+		{"words": "TO THE\nWAVE POOL", "pos": [34.4, -3.98, 47], "yaw": 90, "tilt": -90, "tall": 1.6, "height": 0.34, "color": "#5fc4ff"},
+		{"words": "TO THE SPA", "pos": [44.2, -3.98, 48.2], "yaw": 90, "tilt": -90, "tall": 1.6, "height": 0.34, "color": "#ff9a5c"}]},
+	"spa": {"bare": true, "kit": "library", "floor": ["pooltile", "#c0a890"], "wall": ["pooltile", "#d8a898"], "ceil": ["plaster", "#b89a88"], "lamp": "lamp_lantern", "light": ["#ffcf98", 2.6, 9, 3.1], "always": 0.5, "accent": "#ffd0a0", "fog": ["#4a3434", 0.014], "swap": {"vat": "hottub"}, "marks": {"drain": "drain"}, "rim": "#9fd0ff", "over": [["bunting", 0.0]], "sets": [
+		{"part": "bamboo", "pos": [25.8, 4, 43.2], "yaw": -90},
+		{"part": "bamboo", "pos": [25.8, 4, 45.2], "yaw": -90},
+		{"part": "bamboo", "pos": [7, 4, 38.2]},
+		{"part": "bamboo", "pos": [13.2, 4, 55.8], "yaw": 180},
+		{"part": "bamboo", "pos": [15.2, 4, 55.8], "yaw": 180},
+		{"part": "bamboo", "pos": [23, 4, 55.8], "yaw": 180},
+		{"pos": [16, 7, 41], "glow": ["#ffd070", 4, 8, 0], "always": true},
+		{"words": "SPA QUIET ZONE\nPLEASE GROAN SOFTLY", "pos": [25.7, 6, 46.9], "yaw": -90, "height": 0.11, "color": "#7a2f34", "board": "boardcream", "pad": 0.13},
+		{"words": "STEAM FROM THE\nPUMP ROOM", "pos": [12.4, 4.02, 51], "yaw": 90, "tilt": -90, "tall": 1.6, "height": 0.3, "color": "#c4482a"}]},
+	"arcade": {"bare": true, "sets": [
+		{"words": "TOKEN EFFORT", "pos": [22, 2.75, 55.75], "yaw": 180, "height": 0.44, "color": "#5ff3ff", "code": 3.6, "side": "#2a2050", "board": "board"},
+		{"pos": [22.4, 3.2, 44.5], "glow": ["#ff90a0", 4, 8, 0]},
+		{"words": "CLAW MACHINE OUT OF ORDER\nDO NOT FEED AFTER MIDNIGHT", "pos": [9.7, 1.95, 38.2], "yaw": 0, "height": 0.11, "color": "#7a2f34", "board": "boardcream", "pad": 0.13}]},
+	"river": {"sets": [
+		{"part": "flamingo", "pos": [1.2, 6.6, 22], "yaw": 90, "scale": 1.5, "glow": ["#ffb0d0", 6, 16, 6], "always": true},
+		{"words": "PLEASE DO NOT CLIMB ON\nTHE INFLATABLE FLAMINGO", "pos": [4.25, 2.0, 25], "yaw": 90, "height": 0.13, "color": "#7a2f34", "board": "boardcream", "pad": 0.13}]},
+	"tower1": {"sets": [
+		{"part": "polelamp", "pos": [10.3, 4, 12.3], "glow": ["#ffd08a", 3.2, 10, 3.1], "always": true, "baked": true},
+		{"part": "polelamp", "pos": [19.7, 4, 12.3], "glow": ["#ffd08a", 3.2, 10, 3.1], "always": false, "baked": true}]},
+	"tower2": {"sets": [
+		{"part": "polelamp", "pos": [14.3, 8, 20.3], "glow": ["#ffd08a", 3.2, 10, 3.1], "always": true, "baked": true},
+		{"part": "polelamp", "pos": [10.3, 8, 31.7], "glow": ["#ffd08a", 3.2, 10, 3.1], "always": false, "baked": true},
+		{"part": "polelamp", "pos": [25.7, 8, 28.3], "glow": ["#ffd08a", 3.2, 10, 3.1], "always": true, "baked": true},
+		{"part": "slidearrow", "pos": [19.7, 8, 24.4], "yaw": 180, "glow": ["#ffb070", 4, 10, 3.6], "always": true}]},
+	"catwalk": {"sets": [
+		{"part": "polelamp", "pos": [20.3, 4, 24], "glow": ["#ffd08a", 3.2, 10, 3.1], "always": false},
+		{"part": "polelamp", "pos": [20.3, 4, 33], "glow": ["#ffd08a", 3.2, 10, 3.1], "always": true}]},
+	"sign": {"sets": [
+		{"words": "SOGGY BOTTOM", "pos": [15, 10.2, 42.3], "yaw": 180, "height": 2.3, "color": "#ff4fb0", "code": 3.4, "side": "#3a2048", "glow": ["#ff80c8", 7, 18, 1]}]},
+	"ball": {"floor": ["planks", "#b48c66"], "wall": ["stripes", "#96465a"], "ceil": ["damask", "#6e4054"], "light": ["#ffba84", 2.7, 10, 5.6], "accent": "#ff8aa0", "rug": "#8f3048", "fog": ["#341a2c", 0.01], "swags": true, "sets": [
+		{"part": "heart", "pos": [73, 8.9, 4.3], "glow": ["#ff80a8", 5, 13, 0]},
+		{"words": "JUST MARRIED", "pos": [73, 6.95, 4.35], "yaw": 0, "height": 0.55, "color": "#ffd0dc", "code": 3.5, "side": "#5a2444"},
+		{"part": "swag", "pos": [59, 6.3, 4.15]},
+		{"part": "swag", "pos": [61, 6.3, 4.15]},
+		{"part": "swag", "pos": [63, 6.3, 4.15]},
+		{"part": "swag", "pos": [65, 6.3, 4.15]},
+		{"part": "swag", "pos": [67, 6.3, 4.15]},
+		{"part": "swag", "pos": [69, 6.3, 4.15]},
+		{"part": "swag", "pos": [71, 6.3, 4.15]},
+		{"part": "swag", "pos": [73, 6.3, 4.15]},
+		{"part": "swag", "pos": [75, 6.3, 4.15]},
+		{"part": "swag", "pos": [77, 6.3, 4.15]},
+		{"part": "swag", "pos": [79, 6.3, 4.15]}]},
+	"balcony": {"like": "ball"},
+	"kitchen": {"wall": ["wardtile", "#c4c09c"], "floor": ["checker", "#9ca88c"], "light": ["#fff0c4", 2.5, 9, 3.2], "sets": [
+		{"words": "SOUP OF THE DAY\nYESTERDAY'S", "pos": [66, 2.6, 24.3], "yaw": 0, "height": 0.22, "color": "#fff0d0", "board": "board", "pad": 0.16}]},
+	"buffet": {"wall": ["stripes", "#8c9a56"], "floor": ["checker", "#b0a488"], "light": ["#ffd080", 2.8, 9.5, 4.2], "ceil": ["planks", "#7a6a50"], "accent": "#ffb040", "fog": ["#2c2c18", 0.013], "sets": [
+		{"words": "ALL YOU CAN EAT", "pos": [69.5, 5.5, 55.7], "yaw": 180, "height": 0.95, "color": "#ffce43", "code": 3.65, "side": "#7a3a24"},
+		{"part": "forkknife", "pos": [58.35, 5.2, 45], "yaw": 90}]},
+	"staff": {"wall": ["plaster", "#bca468"], "floor": ["checker", "#a89c78"], "ceil": ["wardtile", "#a09c80"], "light": ["#fff2b4", 2.3, 8.5, 3.2], "accent": "#a0ffd0", "fog": ["#38341c", 0.014], "swap": {"washer": "lockers"}, "sets": [
+		{"part": "punchclock", "pos": [70, 6.2, 31.85], "yaw": 180},
+		{"words": "STAFF ONLY\nUNDEAD GUESTS PLEASE USE\nMAIN CORRIDOR", "pos": [58.25, 6, 32.6], "yaw": 90, "height": 0.11, "color": "#7a2f34", "board": "boardcream", "pad": 0.13}]},
+	"roofstairs": {"like": "staff"},
+	"roof": {"sets": [
+		{"part": "cocktail", "pos": [58.3, 8.1, 26.6], "yaw": 90, "glow": ["#ff9ad8", 4, 10, 2]},
+		{"words": "ROOFTOP BAR", "pos": [58.3, 10.0, 35.2], "yaw": 90, "height": 0.55, "color": "#5ff3ff", "code": 3.6, "side": "#2a2050", "board": "board"}]},
+	"laundry": {"bare": true, "wall": ["pooltile", "#b9b2dc"], "floor": ["checker", "#a29cc4"], "ceil": ["wardtile", "#a8a4c0"], "light": ["#eae6ff", 2.4, 9, 3.1], "accent": "#c8b8ff", "fog": ["#2c2848", 0.014], "sets": [
+		{"part": "bigwasher", "pos": [18, -4, 55.85], "yaw": 180, "glow": ["#8ad8ff", 3, 7, 1.7]},
+		{"part": "washline", "pos": [8, -0.75, 52], "yaw": 90, "scale": 0.8},
+		{"part": "washline", "pos": [12, -0.75, 41], "yaw": 90, "scale": 0.8},
+		{"part": "washline", "pos": [22, -0.75, 51], "yaw": 90, "scale": 0.8}]},
+	"stairs_w": {"like": "laundry"},
+	"stairs_e": {"like": "pump", "own_pillars": false}
+},
+"classic": {
+	"tavern": {"sets": [
+		{"part": "bigtankard", "y": 4.9, "yaw": 20, "glow": ["#ffc070", 3, 8, -2.4], "always": true},
+		{"words": "THE SOGGY ELBOW", "at": "n", "y": 4.32, "height": 0.42, "color": "#ffe0a0", "out": -0.36, "code": 1.1, "side": "#6a4030", "board": "boardwood", "pad": 0.14}]},
+	"courtyard": {"floor": ["cobble", "#9ea6b0"], "light": ["#ffbe74", 3.3, 12.5, 3.0], "sets": [
+		{"y": 5.2, "along": -3.2, "glow": ["#ffc880", 5, 13, 0], "always": true},
+		{"words": "GALLOWS COURT", "at": "s", "y": 5.6, "height": 0.75, "color": "#ffd890", "out": -0.36, "code": 1.2, "side": "#5a4038"},
+		{"words": "MIND THE DROP", "at": "n", "y": 0.02, "height": 0.6, "color": "#d8cba8", "out": -7, "tilt": -90, "tall": 2.4}]},
+	"works": {"wall": ["brick", "#a08058"], "floor": ["plate", "#a08c70"], "light": ["#ffc060", 3.1, 10, 4.2], "sets": [
+		{"part": "gravypipe", "at": "w", "y": 5.6, "out": -0.1, "scale": 1.35, "glow": ["#ffb060", 4, 10, -1]},
+		{"words": "GRAVY WORKS", "at": "n", "y": 6.4, "height": 0.85, "color": "#ffc860", "out": -0.36, "code": 1.35, "side": "#6a4024"},
+		{"words": "SLIPPERY", "at": "s", "y": 0.02, "height": 0.8, "color": "#e0b040", "out": -5, "tilt": -90, "tall": 2.4}]},
+	"asylum": {"wall": ["plaster", "#b4c08c"], "floor": ["wardtile", "#a4aa90"], "sets": [
+		{"part": "punchclock", "at": "n", "y": 3.55, "out": -0.1},
+		{"words": "NOW SERVING\n000013", "at": "s", "y": 3.95, "height": 0.34, "color": "#ffb040", "out": -0.3, "code": 3.5, "board": "board"},
+		{"words": "PLEASE WAIT HERE\nFOREVER", "at": "s", "y": 0.02, "height": 0.5, "color": "#e8f0e0", "out": -6, "tilt": -90, "tall": 2.4}]},
+	"library": {"wall": ["damask", "#6a8a74"], "sets": [
+		{"part": "bigbook", "y": 8.2, "along": -3, "scale": 1.15, "yaw": 15, "tilt": 38, "glow": ["#ffe0a0", 5, 13, -1.4]},
+		{"words": "SHHH", "at": "n", "y": 7.0, "height": 1.2, "color": "#ffd880", "out": -0.36, "code": 1.3, "side": "#5a3a2c", "along": 6}]},
+	"docks": {"sets": [
+		{"part": "anchor", "at": "n", "y": 3.1, "along": 7.2, "out": -0.2, "scale": 0.95},
+		{"words": "WET SOCK DOCKS", "at": "n", "y": 5.6, "height": 0.7, "color": "#e8f4f0", "out": -0.36, "along": -3, "code": 1.15, "side": "#3a5a6a"},
+		{"words": "NO DIVING", "at": "e", "y": 0.02, "height": 0.7, "color": "#e8e0c8", "out": -7, "tilt": -90, "tall": 2.4}]},
+	"crypt": {"wall": ["ashlar", "#949a88"], "floor": ["flagstone", "#a09c90"], "light": ["#ffc070", 3.1, 10, 3.3], "accent": "#b0e070", "sets": [
+		{"part": "orgchart", "at": "s", "along": 6.5, "y": 1.95, "out": -0.12, "glow": ["#ffd890", 2.5, 7, 1.6], "always": true},
+		{"words": "MIDDLE MANAGEMENT", "at": "n", "y": 4.35, "height": 0.36, "color": "#ffe0a0", "out": -0.34, "code": 1.1, "board": "board"}]},
+	"westhall": {"wall": ["brick", "#8094b0"], "floor": ["concrete", "#8c98a8"], "light": ["#cfe2ff", 2.2, 8, 3.0], "always": 0.6, "fog": ["#26344c", 0.02]},
+	"easthall": {"kit": "library", "wall": ["stripes", "#a07858"], "floor": ["planks", "#8f7866"], "ceil": ["plaster", "#8a7a68"], "lamp": "lamp_lantern", "light": ["#ffc27a", 2.3, 8, 3.0], "always": 0.6, "fog": ["#3a2c24", 0.016]}
+},
+"big": {
+	"pier": {"sets": [
+		{"words": "HONK PIER", "at": "n", "y": 6.4, "height": 1.15, "color": "#5ff3ff", "out": -0.36, "code": 3.5, "side": "#20406a"},
+		{"words": "HONK", "at": "s", "y": 0.02, "height": 1.3, "color": "#e8e0c8", "out": -5, "tilt": -90, "tall": 2.4}]},
+	"ticket": {"wall": ["stripes", "#c4ae7c"], "ceil": ["damask", "#8a7a5a"], "floor": ["checker", "#a89a80"], "accent": "#ffd27a", "rug": "#2f6a70", "fog": ["#38301e", 0.01], "sets": [
+		{"part": "bigticket", "pos": [48, 6.95, 133], "glow": ["#ffe0a0", 4, 11, -2.4]},
+		{"words": "NO REFUNDS", "pos": [48, 5.36, 133.1], "height": 0.55, "color": "#a83840"},
+		{"words": "NO REFUNDS", "pos": [48, 5.36, 132.9], "yaw": 180, "height": 0.55, "color": "#a83840"}]},
+	"arcade": {"bare": true, "sets": [
+		{"part": "giantclaw", "y": 7.9, "scale": 1.1, "yaw": 20, "glow": ["#ffd080", 5, 13, -3]},
+		{"words": "CLAW ENFORCEMENT", "at": "n", "y": 6.1, "height": 0.8, "color": "#5ff3ff", "out": -0.36, "code": 3.5, "side": "#2a2050"}]},
+	"laundry": {"bare": true, "wall": ["pooltile", "#b9b2dc"], "floor": ["checker", "#a29cc4"], "ceil": ["wardtile", "#a8a4c0"], "light": ["#eae6ff", 2.5, 9.5, 4.2], "accent": "#c8b8ff", "fog": ["#2c2848", 0.014], "sets": [
+		{"part": "bigwasher", "at": "s", "along": -7.2, "y": 0.6, "out": -0.12, "scale": 1.5, "glow": ["#8ad8ff", 4, 10, 2.6]},
+		{"words": "SPIN CYCLE", "at": "n", "y": 5.4, "height": 0.75, "color": "#c8f0ff", "out": -0.36, "code": 3.5, "side": "#3a3868"},
+		{"part": "washline", "y": 5.6, "along": -6, "yaw": 90},
+		{"part": "washline", "y": 5.9, "along": 2.5, "yaw": 90},
+		{"words": "WET", "at": "s", "y": 0.02, "height": 1.3, "color": "#f0ecff", "out": -8, "tilt": -90, "tall": 2.4}]},
+	"ride": {"sets": [
+		{"words": "KEEP ARMS ATTACHED", "at": "s", "y": 0.02, "height": 0.6, "color": "#f0dcb0", "out": -3.6, "tilt": -90, "tall": 2.4},
+		{"words": "SICK-GO-ROUND", "at": "n", "y": 7.0, "height": 0.9, "color": "#ffce43", "out": -0.36, "code": 3.5, "side": "#7a2a2c"}]},
+	"tent": {"bare": true, "wall": ["canvas", "#c8a048"], "ceil": ["canvas", "#a8643c"], "floor": ["planks", "#b89c78"], "light": ["#ffd090", 2.7, 10, 5.0], "accent": "#ffb0e0", "rug": "#4a5a9a", "fog": ["#3c2c1c", 0.012], "sets": [
+		{"part": "unicycle", "y": 9.4, "scale": 1.35, "yaw": 25, "glow": ["#ffe0a0", 5, 13, -3]},
+		{"words": "FLEA CIRCUS", "at": "n", "y": 6.6, "height": 1.0, "color": "#ffe08a", "out": -0.36, "code": 2.5, "side": "#6a3a7a"},
+		{"part": "rod", "pos": [79, 9.35, 105], "size": [2, 22, 2], "roll": 90}]},
+	"powerhouse": {"sets": [
+		{"words": "SHOCK THERAPY", "at": "n", "y": 6.6, "height": 0.85, "color": "#b8ffd8", "out": -0.36, "code": 3.5, "side": "#1c4c44"},
+		{"words": "STAND CLEAR", "at": "s", "y": 0.02, "height": 0.7, "color": "#e8d048", "out": -6, "tilt": -90, "tall": 2.4}]},
+	"wheel": {"wall": ["brick", "#b08690"], "floor": ["cobble", "#a89ca0"], "light": ["#ffb8c0", 2.9, 10.5, 4.4], "fog": ["#3a2638", 0.012], "bare": true, "sets": [
+		{"part": "bigwheel", "at": "n", "out": -1.6, "y": 7.2, "scale": 1.0, "spin": 0.12, "axis": "z", "glow": ["#ff9ac0", 5, 15, -2]},
+		{"words": "WHEEL OF REGRET", "at": "s", "y": 6.2, "height": 0.9, "color": "#ff8ab8", "out": -0.36, "code": 3.5, "side": "#5a2444"},
+		{"words": "NO REGRETS", "at": "n", "y": 0.02, "height": 0.8, "color": "#f0dce0", "out": -7, "tilt": -90, "tall": 2.4}]},
+	"fish": {"sets": [
+		{"words": "UNLICENSED AQUARIUM", "at": "n", "y": 4.7, "height": 0.75, "color": "#9ff6ee", "out": -0.36, "code": 3.5, "side": "#184a5c"},
+		{"words": "DO NOT TAP THE FLOOR", "at": "s", "y": 0.02, "height": 0.55, "color": "#e8fff8", "out": -6, "tilt": -90, "tall": 2.4}]},
+	"casino": {"sets": [
+		{"words": "HOUSE ALWAYS DIES", "at": "n", "y": 5.9, "height": 0.8, "color": "#ffde60", "out": -0.36, "code": 3.5, "side": "#1c4a38"}]},
+	"ball": {"bare": true, "wall": ["stripes", "#54649c"], "ceil": ["damask", "#3c4470"], "floor": ["terrazzo", "#9a9cb8"], "rug": "#3a4a8a", "light": ["#ffd8b0", 2.8, 10.5, 5.6], "accent": "#ffc0e0", "fog": ["#1c2244", 0.01], "rim": "#ffc890", "sets": [
+		{"part": "discoball", "y": 6.6, "scale": 1.3, "rope": true, "spin": 0.5, "glow": ["#e8e4ff", 7, 19, -1]},
+		{"words": "LAST DANCE", "at": "n", "y": 7.2, "height": 1.0, "color": "#ffb0e0", "out": -0.36, "code": 3.5, "side": "#2c3468"}]},
+	"grill": {"sets": [
+		{"part": "forkknife", "at": "w", "y": 4.6, "out": -0.3},
+		{"words": "BBQ", "at": "n", "y": 5.2, "height": 1.7, "color": "#ff9a3a", "out": -0.36, "code": 3.4, "side": "#5a2a1c"},
+		{"words": "INSPECTOR WAS HERE", "at": "s", "y": 0.02, "height": 0.5, "color": "#f0e4c8", "out": -6, "tilt": -90, "tall": 2.4}]},
+	"clock": {"bare": true, "wall": ["ashlar", "#7a8894"], "floor": ["flagstone", "#868a88"], "light": ["#ffdc9c", 2.3, 10.5, 4.4], "accent": "#ffe0a0", "fog": ["#28303c", 0.013], "sets": [
+		{"part": "punchclock", "at": "n", "y": 7.6, "out": -0.15, "scale": 2.1, "glow": ["#ffe8b0", 6, 17, 0], "always": true},
+		{"words": "RUNNING LATE", "at": "n", "y": 4.35, "height": 0.6, "color": "#ffe0a0", "out": -0.36, "code": 1.2, "side": "#4a4a58"},
+		{"words": "TICK", "at": "s", "y": 0.02, "height": 1.4, "color": "#d8d8c8", "out": -6, "tilt": -90, "tall": 2.4, "along": 5},
+		{"words": "TOCK", "at": "s", "y": 0.02, "height": 1.4, "color": "#d8d8c8", "out": -6, "tilt": -90, "tall": 2.4, "along": -5}]},
+	"archive": {"wall": ["damask", "#7e8c6c"], "rug": "#6a3a3c", "light": ["#ffc880", 2.8, 10.5, 5.0], "sets": [
+		{"words": "LATE FEES", "at": "n", "y": 7.6, "height": 1.0, "color": "#ffd880", "out": -0.36, "code": 2.3, "side": "#5a3a2c"},
+		{"words": "YOU OWE US", "at": "s", "y": 0.02, "height": 0.6, "color": "#d8c8a0", "out": -3, "tilt": -90, "tall": 2.4}]},
+	"sump": {"sets": [
+		{"words": "SOUP", "at": "n", "y": 7.2, "height": 1.5, "color": "#c8ff70", "out": -0.36, "code": 2.4, "side": "#2c4a2c"},
+		{"words": "IT IS NOT SOUP", "at": "s", "y": 0.02, "height": 0.5, "color": "#d8e8b0", "out": -9, "tilt": -90, "tall": 2.4}]}
+},
+"any": {
+	"void": {"floor": ["concrete", "#4c5a60"], "wall": ["concrete", "#46565e"], "ceil": ["concrete", "#39484e"], "light": ["#ffc48a", 2.0, 10, 5], "fog": ["#3a2a20", 0.02], "rim": "#ffc070", "sets": [
+]}
+}
+}

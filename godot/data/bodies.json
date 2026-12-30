@@ -1,0 +1,17 @@
+{
+"_note": "Solid bodies of the things you press F on, metres, measured from assets/models/props. w = width, front and back = from the middle of the model, h = height for shots and looks (nobody can stand on top). A kind that is not listed has no body: wall boards, dials, the portal, toilets and chairs. swap = only solid while something stands there (the claw machine moves).",
+"machine": {"w": 1.96, "front": 1.05, "back": 0.55, "h": 2.5},
+"pap":     {"w": 1.96, "front": 1.05, "back": 0.55, "h": 2.5},
+"box":     {"w": 1.8,  "front": 0.65, "back": 0.45, "h": 2.5, "swap": true},
+"perk":    {"w": 1.4,  "front": 0.45, "back": 0.45, "h": 2.5},
+"altar":   {"w": 1.8,  "front": 0.5,  "back": 0.45, "h": 2.3},
+"tutor":   {"w": 1.6,  "front": 0.5,  "back": 0.45, "h": 2.1},
+"bench":   {"w": 1.96, "front": 0.45, "back": 0.45, "h": 2.4},
+"power":   {"w": 1.3,  "front": 0.5,  "back": 0.35, "h": 2.4},
+"case":    {"w": 1.5,  "front": 0.36, "back": 0.36, "h": 0.5},
+"shrine":  {"w": 1.96, "front": 0.8,  "back": 0.8,  "h": 1.25},
+"slots":   {"w": 1.2,  "front": 0.7,  "back": 0.4,  "h": 2.35},
+"goose":   {"w": 1.1,  "front": 0.55, "back": 0.5,  "h": 0.9},
+"surge":   {"w": 0.86, "front": 0.39, "back": 0.24, "h": 1.9, "shots_only": true},
+"pump":    {"w": 1.1,  "front": 0.3,  "back": 0.3,  "h": 1.9}
+}

@@ -1,0 +1,6 @@
+{
+	"stream": {"rate": 13.5, "burst": 5, "eye": 1.45, "width": 0.45, "behind": 0.3, "event_every": 0.14, "points_rate": 5, "points_burst": 3},
+	"burn": {"tick": 0.5, "told": 1.5, "share": 0.15, "brute_share": 0.05, "heavy": 0.6, "pap_mult": 2.5},
+	"spread": {"r": 3.6, "dy": 2, "n": 3, "gens": 3},
+	"ground": {"r": 0.9, "ttl": 3, "rest": 0.5, "drift": 0.9, "gap": 0.3, "lay_every": 1.0, "touch_every": 0.25}
+}

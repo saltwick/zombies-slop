@@ -1,0 +1,26 @@
+{
+	"about": {"desc": "THE ROTFATHER: three health bars, one per stage. Lists are per stage 1, 2, 3. Damage is multiplied by the round's zombie damage."},
+	"stages": 3,
+	"speed": [2.7, 5.6, 3.4], "rage_speed": 5.0, "dark": [0.25, 0.88, 0.55],
+	"hearts": [2, 3, 4], "hearts_at": [0.55, 1.0, 0.5], "heart_hp": 0.045, "hearts_big_team": 5, "heart_ring": 0.74,
+	"cooldown": [2.8, 1.7, 1.9], "rage_at": 0.28, "rage_cooldown": 0.6,
+	"pool": [
+		["wave", "wave", "throw", "circles", "scream"],
+		["charge", "charge", "charge", "scream", "wave", "throw"],
+		["sweep", "sweep", "pull", "rain", "wave", "charge", "throw"]
+	],
+	"soak": {"fair": 32, "over": 0.12, "stunned": 1.5},
+	"rise": 4, "intro": 4.5, "first": 6.5, "change": 6, "die": 5,
+	"adds": {"first": 9, "every": [3.0, 2.4, 3.0], "min": 0.7, "per_player": 0.25, "hp": 0.45, "cap": 6, "cap_player": 2, "cap_stage": 2,
+		"mix": [{"runner": 0.5, "walker": 0.5}, {"brute": 0.1, "runner": 0.9}, {"hound": 0.45, "spitter": 0.15, "runner": 0.4}]},
+	"ammo_every": 45,
+	"wave": {"v": 11, "r": 24, "dmg": 45, "wait": 0.9, "gap": 0.85, "jump": 0.3},
+	"swipe": {"near": 5.4, "reach": 5.6, "wait": [0.7, 0.45, 0.7], "busy": [1.0, 0.7, 1.0], "again": [1.7, 1.1, 1.7], "dmg": [80, 55, 80]},
+	"circles": {"r": 3.4, "wait": 1.2, "dmg": 60, "second": 0.8},
+	"throw": {"wait": 0.8, "gap": 0.4, "dmg": 28, "r": 2.2, "walker_hp": 0.4, "cap": 12, "cap_player": 3},
+	"scream": {"wait": 0.9, "drain": 40, "runners": 3, "hp": 0.35},
+	"charge": {"wait": 0.85, "wait_rage": 0.6, "v": 18, "v_rage": 21, "more": [1, 2, 1], "past": 9, "most": 34, "dmg": 90, "reach": 2.9, "wall_stun": 2.2},
+	"sweep": {"wait": 1.3, "dur": 6, "dur_rage": 7, "n": 3, "n_rage": 4, "w": 0.65, "w_rage": 0.85, "len": 24, "dmg": 48, "wide": 0.55, "again": 0.7, "jump": 0.5},
+	"pull": {"wait": 1.1, "dur": 3.4, "r": 22, "bite": 5, "dmg": 32, "heal": 0.006, "again": 0.4},
+	"rain": {"wait": 0.5, "gap": 0.22, "n": 8, "per_player": 2, "rage": 6, "r": 3, "fall": 1.15, "dmg": 55}
+}

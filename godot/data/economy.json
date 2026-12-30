@@ -1,0 +1,43 @@
+{
+	"points": {
+		"start": 500, "hit": 10, "kill": 60, "head": 100, "melee": 130, "power": 60, "board": 10, "revive": 200, "dummy": 200,
+		"chair": 20, "duck": 100, "ducks_all": 2000, "rune": 250, "llama": 1000, "nuke": 400, "carpenter": 200, "toilet": 250,
+		"late_base": 500, "late_per_round": 400, "late_max": 9000
+	},
+	"use": {"reach": 4.2, "height": 3.2, "cooldown": 0.15},
+	"board": {"max": 6, "per_round_cap": 400, "cooldown": 0.5, "reach": 4.2},
+	"ammo": {"refill": 0.5, "packed": 2500},
+	"perk_slots": 5,
+	"spell_slots": 2,
+	"altar_cost": 2500,
+	"machine": {"cost": 5000, "reroll": 10000},
+	"shrine_wake": 10000,
+	"box": {
+		"cost": 950, "sale_cost": 10, "roll_time": 4, "take_time": 10, "move_time": 5,
+		"safe_uses": 4, "move_step": 0.25, "luck_bonus": 0.5,
+		"tier_max": "unreal",
+		"tier_bonus": [
+			{"from": 1, "plus": [0.08, 0.02, 0.0]},
+			{"from": 6, "plus": [0.16, 0.05, 0.01]},
+			{"from": 11, "plus": [0.24, 0.10, 0.03]},
+			{"from": 16, "plus": [0.30, 0.14, 0.06]},
+			{"from": 21, "plus": [0.32, 0.20, 0.10]},
+			{"from": 26, "plus": [0.32, 0.24, 0.16]}
+		]
+	},
+	"drops": {
+		"life": 26, "life_banana": 120, "reach": 1.7, "height": 2.2,
+		"chance": 0.03, "chance_brute": 0.25, "per_round": 4,
+		"banana_from": ["llama"]
+	},
+	"crates": {"strip": 48, "win": 42, "wait": 25},
+	"offers": {"gift_time": 60, "follow": 12},
+	"goose": {"cost": 500, "bribes": 3},
+	"bar": {"turn": 1.8, "most": 2, "gulp": 1.4},
+	"chair": {"leave_dist": 1.6, "grace": 0.8},
+	"toilet": {
+		"cooldown": 25,
+		"odds": {"points": 0.2, "drop": 0.1, "firesale": 0.1, "tenant": 0.1},
+		"drops": ["maxammo", "double", "zoomies", "insta"]
+	}
+}

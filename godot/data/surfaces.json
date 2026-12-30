@@ -1,0 +1,317 @@
+{
+	"ice": {
+		"name": "Ice",
+		"desc": "Zombies on it are slow. Players on it are fast.",
+		"icon": "surface_ice",
+		"element": "ice",
+		"r": 1.5,
+		"ttl": 10,
+		"every": 0.5,
+		"per_player": 20,
+		"avoid": 0,
+		"zombies": {
+			"statuses": [
+				[
+					"chilled",
+					0.8,
+					0.6
+				]
+			]
+		},
+		"players": {
+			"speed": 1.35,
+			"grip": 0.25
+		}
+	},
+	"water": {
+		"name": "Water",
+		"desc": "Makes zombies wet.",
+		"icon": "surface_water",
+		"element": "water",
+		"r": 1.5,
+		"ttl": 14,
+		"every": 0.5,
+		"per_player": 16,
+		"avoid": 0,
+		"zombies": {
+			"statuses": [
+				[
+					"wet",
+					4,
+					1
+				]
+			]
+		},
+		"players": {}
+	},
+	"live_water": {
+		"name": "Live Water",
+		"desc": "Stuns and hurts all zombies in it.",
+		"icon": "surface_live_water",
+		"element": "shock",
+		"r": 1.5,
+		"ttl": 5,
+		"every": 0.5,
+		"per_player": 10,
+		"avoid": 0,
+		"zombies": {
+			"dps": 110,
+			"tags": [
+				"shock",
+				"surface"
+			],
+			"how": "power",
+			"statuses": [
+				[
+					"shocked",
+					0.45,
+					1
+				],
+				[
+					"wet",
+					3,
+					1
+				]
+			]
+		},
+		"players": {}
+	},
+	"fire": {
+		"name": "Fire",
+		"desc": "Burns. Zombies walk around it when they can.",
+		"icon": "surface_fire",
+		"element": "fire",
+		"r": 1.5,
+		"ttl": 8,
+		"every": 0.5,
+		"per_player": 26,
+		"avoid": 12,
+		"zombies": {
+			"dps": 66,
+			"tags": [
+				"fire",
+				"surface"
+			],
+			"how": "burn",
+			"statuses": [
+				[
+					"burning",
+					3,
+					44
+				]
+			]
+		},
+		"players": {}
+	},
+	"holy": {
+		"name": "Holy Ground",
+		"desc": "Heals friends, burns the dead.",
+		"icon": "surface_holy",
+		"element": "holy",
+		"r": 4.5,
+		"ttl": 8,
+		"every": 0.5,
+		"per_player": 3,
+		"avoid": 0,
+		"zombies": {
+			"dps": 55,
+			"tags": [
+				"holy",
+				"surface"
+			],
+			"how": "burn",
+			"statuses": [
+				[
+					"marked",
+					2,
+					1
+				]
+			]
+		},
+		"players": {
+			"heal": 12
+		}
+	},
+	"holy_fire": {
+		"name": "Holy Fire",
+		"desc": "Heals friends, burns the dead a lot more.",
+		"icon": "surface_holy_fire",
+		"element": "holy",
+		"r": 4.5,
+		"ttl": 8,
+		"every": 0.5,
+		"per_player": 3,
+		"avoid": 12,
+		"zombies": {
+			"dps": 138,
+			"tags": [
+				"holy",
+				"fire",
+				"surface"
+			],
+			"how": "burn",
+			"statuses": [
+				[
+					"burning",
+					3,
+					44
+				],
+				[
+					"marked",
+					2,
+					1
+				]
+			]
+		},
+		"players": {
+			"heal": 16
+		}
+	},
+	"hole": {
+		"name": "Pocket Hole",
+		"desc": "Small zombies fall in and rain out of the sky three seconds later.",
+		"icon": "surface_hole",
+		"element": "toon",
+		"r": 1.7,
+		"ttl": 7,
+		"every": 0.1,
+		"per_player": 2,
+		"avoid": 0,
+		"zombies": {
+			"swallow": {
+				"seconds": 3,
+				"most": 24,
+				"heavy_stuck": 1.6,
+				"height": 9,
+				"fall_damage": 330,
+				"tags": [
+					"toon",
+					"surface"
+				],
+				"statuses": [
+					[
+						"flattened",
+						3,
+						1
+					]
+				]
+			}
+		},
+		"players": {}
+	},
+	"steam": {
+		"name": "Steam",
+		"desc": "Zombies in it see nothing.",
+		"icon": "surface_steam",
+		"element": "",
+		"r": 2.2,
+		"ttl": 4,
+		"every": 0.5,
+		"per_player": 10,
+		"avoid": 0,
+		"zombies": {
+			"statuses": [
+				[
+					"blinded",
+					1.2,
+					1
+				]
+			]
+		},
+		"players": {}
+	},
+	"gas": {
+		"name": "Gas",
+		"desc": "Zombies in it are slow. Any fire blows it up.",
+		"icon": "surface_gas",
+		"element": "",
+		"r": 3,
+		"ttl": 6,
+		"every": 0.5,
+		"per_player": 4,
+		"avoid": 0,
+		"zombies": {
+			"statuses": [
+				[
+					"chilled",
+					1,
+					0.6
+				]
+			]
+		},
+		"players": {}
+	},
+	"bubble": {
+		"name": "Bubble",
+		"desc": "A dome. Zombies slide off, friends shoot out.",
+		"icon": "surface_bubble",
+		"element": "",
+		"r": 3.2,
+		"ttl": 6,
+		"every": 0.25,
+		"per_player": 1,
+		"avoid": 0,
+		"zombies": {
+			"repel": 6
+		},
+		"players": {}
+	},
+	"tesla_dome": {
+		"name": "Tesla Dome",
+		"desc": "A bubble that shocks whatever touches it.",
+		"icon": "surface_tesla_dome",
+		"element": "shock",
+		"r": 3.2,
+		"ttl": 6,
+		"every": 0.5,
+		"per_player": 1,
+		"avoid": 0,
+		"zombies": {
+			"repel": 6,
+			"rim": 1.4,
+			"dps": 140,
+			"tags": [
+				"shock",
+				"surface"
+			],
+			"how": "power",
+			"statuses": [
+				[
+					"shocked",
+					0.3,
+					1
+				]
+			]
+		},
+		"players": {}
+	},
+	"flame_dome": {
+		"name": "Flaming Dome",
+		"desc": "A bubble on fire. Friends stay cool.",
+		"icon": "surface_flame_dome",
+		"element": "fire",
+		"r": 3.2,
+		"ttl": 6,
+		"every": 0.5,
+		"per_player": 1,
+		"avoid": 6,
+		"zombies": {
+			"repel": 6,
+			"rim": 1.4,
+			"dps": 110,
+			"tags": [
+				"fire",
+				"surface"
+			],
+			"how": "burn",
+			"statuses": [
+				[
+					"burning",
+					3,
+					44
+				]
+			]
+		},
+		"players": {}
+	}
+}

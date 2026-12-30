@@ -1,0 +1,8 @@
+{
+	"flight": {"r": 0.28, "half": 0.1, "hold": 0.045, "seek": 17, "recent": 1.1, "cone": 0.72, "sky_up": 3, "door_top": 3.65, "ret_min": 0.16, "ret_max": 1.1, "course_step": 0.6, "max_loops": 200},
+	"base": {"speed": 32, "hits": 6, "walls": 4, "time": 3.5, "ret": 46},
+	"pap": {"speed": 44, "hits": 8, "walls": 14, "time": 8, "ret": 62},
+	"damage": {"per_round": 0.1, "brute": 0.6, "heavy": 0.5, "boss_cap": 1.25, "knock": 4, "knock_time": 0.2, "stun": 0.25},
+	"block": {"cut": 0.7, "cone": 0.2, "slow": 0.62},
+	"arm": {"eye": 1.5, "hand": 1.25, "reach": 2.4, "catch_window": 0.3}
+}

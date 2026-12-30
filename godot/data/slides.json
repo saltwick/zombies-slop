@@ -1,0 +1,26 @@
+{
+	"about": {"desc": "Water slides. Metres, seconds, metres per second. Where they stand and how they turn: `slides` of the map file, see docs/MAPS.md."},
+	"ride": {
+		"start": 8.5, "min": 5.0, "max": 16.5,
+		"pull": 21.0, "drag": 0.0088,
+		"swing": 0.36, "swing_max": 50.0, "wall_max": 66.0, "swing_rate": 5.5, "steer": 26.0,
+		"eye": 0.92, "roll": 0.42, "roll_low": 0.08, "fov": 11.0, "rumble": 0.05,
+		"out": 1.12, "out_up": 3.4,
+		"up_grip": 7.0, "up_max": 7.5, "spit": 8.0, "spit_wait": 1.5, "slip": 7.0
+	},
+	"waxed": {"start": 9.5, "pull": 2.0, "drag": 0.72, "max": 21.0},
+	"bowling": {"reach": 1.5, "k": 0.18, "shove": 9.0, "stun": 0.9, "mouth": 2.4, "again": 2.0},
+	"zombies": {
+		"down": 10.5, "down_spread": 0.14, "up": 3.4, "up_share": 0.7, "up_min": 2.5, "up_max": 4.8,
+		"gap": 0.3, "gap_down": 0.16, "wide": 38.0, "hop": 0.45,
+		"rethink": 1.0, "give_up": 6.0,
+		"bite": 1.35, "bite_speed": 6.5, "bite_every": 1.1,
+		"heap": 0.55, "heap_out": 2.4
+	},
+	"look": {
+		"section": 2.0, "sides": 28, "flange": 0.1, "bolts": 12, "film": 40.0, "hear": 24,
+		"colors": ["#ffb81f", "#ffb81f", "clear", "#f0452f", "#f0452f", "clear", "#12a5b5", "#12a5b5", "clear"],
+		"lights": ["#ffd76a", "#ff8a5c", "#6ff0ff"],
+		"entry": ["#fff3d6", "#f0452f"], "mast": "#f5f1e6", "plate": "#ffb81f"
+	}
+}

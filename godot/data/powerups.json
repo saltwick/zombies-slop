@@ -1,0 +1,84 @@
+{
+	"maxammo": {
+		"name": "FULL POCKETS",
+		"desc": "Everybody: all guns full.",
+		"icon": "powerup_maxammo",
+		"color": "#55ff88",
+		"dur": 0,
+		"in_bag": true,
+		"effects": []
+	},
+	"insta": {
+		"name": "ONE BONK",
+		"desc": "Everything dies at the first hit.",
+		"icon": "powerup_insta",
+		"color": "#ff5555",
+		"dur": 30,
+		"in_bag": true,
+		"effects": []
+	},
+	"double": {
+		"name": "OVERTIME PAY",
+		"desc": "All points count twice.",
+		"icon": "powerup_double",
+		"color": "#ffcc44",
+		"dur": 30,
+		"in_bag": true,
+		"effects": []
+	},
+	"nuke": {
+		"name": "EVERYBODY OUT",
+		"desc": "Clears the area. 400 points each.",
+		"icon": "powerup_nuke",
+		"color": "#ffaa33",
+		"dur": 0,
+		"in_bag": true,
+		"effects": []
+	},
+	"carpenter": {
+		"name": "FREE DIY",
+		"desc": "All windows repaired. 200 points each.",
+		"icon": "powerup_carpenter",
+		"color": "#88bbff",
+		"dur": 0,
+		"in_bag": true,
+		"effects": []
+	},
+	"zoomies": {
+		"name": "FREE REFILLS",
+		"desc": "Spells and Blip cost no mana.",
+		"icon": "powerup_zoomies",
+		"color": "#bb77ff",
+		"dur": 20,
+		"in_bag": true,
+		"effects": []
+	},
+	"firesale": {
+		"name": "CLEARANCE",
+		"desc": "Claw Machines everywhere, 10 points each.",
+		"icon": "powerup_firesale",
+		"color": "#ff9d3d",
+		"dur": 30,
+		"in_bag": true,
+		"effects": []
+	},
+	"crate": {
+		"name": "SOGGY PARCEL",
+		"desc": "750 points for whoever picks it up.",
+		"icon": "powerup_crate",
+		"color": "#c04aff",
+		"dur": 0,
+		"in_bag": false,
+		"effects": [],
+		"points": 750
+	},
+	"gum": {
+		"name": "NOODLE ARMS",
+		"desc": "Only for you: 30 seconds of pool-noodle arms and 40% less damage taken.",
+		"icon": "powerup_gum",
+		"color": "#9be04a",
+		"dur": 0,
+		"in_bag": false,
+		"effects": []
+	}
+}

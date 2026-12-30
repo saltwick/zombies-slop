@@ -1,0 +1,55 @@
+{
+	"machine": {
+		"damage": 2.5,
+		"mag": 1.5,
+		"reserve": 1.5,
+		"reserve_per_tier": 0.1
+	},
+	"grenade": {
+		"dmg": 400,
+		"radius": 5,
+		"fuse": 1.1,
+		"start": 2,
+		"perRound": 2,
+		"max": 4,
+		"speed": 19,
+		"round_growth": 0.12,
+		"tags": [
+			"explosive",
+			"grenade"
+		]
+	},
+	"blast": {
+		"edge_loss": 0.6,
+		"knock": 5,
+		"chain_range": 9,
+		"chain_damage": 0.7,
+		"self_share": 0.7,
+		"self_damage": 12
+	},
+	"abilities": {
+		"round_growth": 0.08
+	},
+	"rounds": {
+		"first_wait": 4,
+		"intermission": 8,
+		"hound_pace": 0.7,
+		"dummy_part": 0.6
+	},
+	"toss": {
+		"round_growth": 0.1
+	},
+	"stab": {
+		"dmg": 2.5,
+		"cooldown": 2.4
+	},
+	"melee": {
+		"knock": 5,
+		"knock_time": 0.25,
+		"stun": 0.35,
+		"most": 3,
+		"arc": 0.52,
+		"boss": 0.006,
+		"speed_with_knife": 1.08
+	}
+}

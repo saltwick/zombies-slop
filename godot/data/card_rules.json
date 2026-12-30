@@ -1,0 +1,16 @@
+{
+	"order": ["bunny", "debt", "mat", "clamp", "nurse", "bill", "moth", "kettle", "gary", "rent", "monitor", "fusion"],
+	"deck": {"draw": 0.8, "hand": 3, "hand2": 4, "max_hand": 5, "max_hand2": 6, "break": 0.55, "floor_time": 120, "odds": 200, "boss_limit": 0.45, "stack": 6, "boost": 2, "good": ["moth", "kettle", "gary", "bill", "debt", "nurse", "fusion"], "weak": ["mat", "bunny", "clamp", "monitor"], "rpm_slack": 1.35, "burst": 2, "brute_share": 1, "brute_k_max": 6, "boss_k_mult": 6},
+	"limit": {"moths": 4, "kettles": 4, "garys": 3, "pals": 6, "bunnies": 70, "mats": 40},
+	"blast": {"knock": 5, "knock_time": 0.25},
+	"bunny": {"aim": 14, "spawn": 0.8, "fan": 0.3, "look": 0.15, "look_step": 0.07, "life_step": 0.1, "speed": 8.5, "idle_speed": 6, "idle_for": 0.8, "seek": 16, "retarget": 0.3, "touch": 0.7, "stuck": 0.5, "clear_r": 0.25},
+	"mat": {"near": 0.8, "dy": 1.4},
+	"clamp": {"dy": 3.5, "big": 0.6, "brute": 0.5},
+	"sum": {"first": 0.9, "idle": 0.25},
+	"moth": {"tags": ["card", "explosive", "shock"]},
+	"kettle": {"flight": 0.4, "drop": 0.4, "splash_up": 0.3},
+	"bill": {"touch_r": 1.0},
+	"gary": {"retry": 0.3, "delay": 0.7, "pap_pow": 1.4, "width": 0.13, "slack": 1, "up": 4, "down": 7},
+	"rent": {"retry": 0.5, "min_dist": 2.5, "reach": 11, "back": 1.6, "linger": 1.6, "pin_extra": 1.8, "per_tick": 9, "brute_pow": 0.9},
+	"pal": {"rise": 0.9, "look": 0.4, "seek": 18, "speed": 5.4, "stand": 2.5, "reach": 0.8, "lost": 40, "bite": 0.6, "bite_pap": 0.45, "report": 0.15, "radius": 0.45, "height": 1.8}
+}

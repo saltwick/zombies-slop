@@ -1,0 +1,6 @@
+.godot/
+.shots/
+.builds/
+*.blend1
+__pycache__/
+.feedback/

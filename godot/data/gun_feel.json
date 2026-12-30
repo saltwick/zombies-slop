@@ -1,0 +1,77 @@
+{
+	"_note": "How guns sit, kick and move in first person. Metres and degrees, seconds. A gun takes its class and overrides single fields. Saved changes show at once in the dev panel.",
+	"_fields": {
+		"sprint_spread": "hip spread times this while sprinting with a gun that has sprint_fire. Other guns do not mind",
+		"hip": "grip position from the eye", "hip_rot": "pitch, yaw, roll at the hip", "eye": "distance of the rear sight from the eye when aiming", "aim_drop": "how far below the point of aim the sight stays, for guns with something tall on top. Shows a dot", "view_fov": "field of view of the gun alone",
+		"sprint": "offset while sprinting", "sprint_rot": "turn while sprinting", "kick": "push back per shot", "rise": "muzzle up per shot", "side": "largest random turn sideways", "roll": "largest random roll",
+		"hz": "how fast it springs back", "damp": "1 = no wobble", "cam": "camera kick, times the recoil of the weapon table", "shake": "camera shake factor", "fov": "field of view punch",
+		"flash": "size of the muzzle star, 0 = none", "flash_color": "", "light": "strength of the flash light", "shell": "brass, hull or none", "eject": "shot = at once, cycle = when the action is worked, reload = all of them on reload",
+		"weight": "1 = rifle. Heavier lags more when you turn", "equip": "seconds to bring it up", "fire": "parts that snap back on every shot: seconds", "parts": "how far a part moves or turns at 1", "anims": "which animation of gun_anims.json",
+		"lock": "slide stays back on an empty magazine", "left": "pose of the left hand", "climb": "how much a held trigger lifts the gun"
+	},
+	"sprint_spread": 0.5,
+	"classes": {
+		"base": {
+			"hip": [0.135, -0.205, -0.36], "hip_rot": [0.5, 2.0, 0.0], "eye": 0.30, "aim_drop": 0.0, "view_fov": 54.0, "sprint": [-0.05, -0.05, 0.03], "sprint_rot": [-14.0, 34.0, 16.0],
+			"kick": 0.03, "rise": 2.2, "side": 0.7, "roll": 1.2, "hz": 5.0, "damp": 0.62, "climb": 0.35, "cam": 1.0, "shake": 1.0, "fov": 0.0, "flash": 0.17, "flash_color": "#ffb45a", "light": 1.0,
+			"shell": "brass", "eject": "shot", "weight": 1.0, "equip": 0.34, "fire": {}, "parts": {"slide": {"move": [0, 0, 0.045]}, "bolt": {"move": [0, 0, 0.07], "turn": [0, 0, 55]}, "pump": {"move": [0, 0, 0.085]}, "trigger": {"turn": [-18, 0, 0]}},
+			"anims": {"reload": "reload_mag", "inspect": "inspect_long"}, "lock": false, "left": "support"
+		},
+		"pistol": {
+			"hip": [0.125, -0.215, -0.40], "hip_rot": [1.0, 2.5, 0.0], "eye": 0.36, "sprint": [-0.03, -0.02, 0.05], "sprint_rot": [22.0, 12.0, 8.0], "kick": 0.028, "rise": 5.0, "side": 0.9, "roll": 1.6, "hz": 6.2, "damp": 0.55,
+			"flash": 0.13, "weight": 0.6, "equip": 0.26, "fire": {"slide": 0.12}, "anims": {"reload": "reload_pistol", "inspect": "inspect_short"}, "lock": true
+		},
+		"revolver": {
+			"hip": [0.125, -0.215, -0.42], "hip_rot": [1.0, 2.5, 0.0], "eye": 0.40, "sprint": [-0.03, -0.02, 0.05], "sprint_rot": [22.0, 12.0, 8.0], "kick": 0.05, "rise": 11.0, "side": 1.5, "roll": 3.0, "hz": 3.6, "damp": 0.6, "fov": 1.2,
+			"flash": 0.2, "shell": "brass", "eject": "reload", "weight": 0.8, "equip": 0.3, "parts": {"cylinder": {"move": [-0.065, -0.012, 0.0]}, "hammer": {"turn": [-38, 0, 0]}, "trigger": {"turn": [-18, 0, 0]}}, "anims": {"reload": "reload_revolver", "inspect": "inspect_short"}
+		},
+		"smg": {"kick": 0.018, "rise": 1.1, "side": 0.55, "roll": 0.9, "hz": 7.5, "damp": 0.6, "flash": 0.14, "weight": 0.8, "equip": 0.3, "fire": {"bolt": 0.07}},
+		"rifle": {"fire": {"bolt": 0.09}},
+		"bullpup": {"hip": [0.135, -0.205, -0.32], "kick": 0.018, "rise": 1.0, "side": 0.5, "roll": 0.8, "hz": 7.5, "weight": 0.85, "fire": {"bolt": 0.07}},
+		"shotgun": {"kick": 0.075, "rise": 7.5, "side": 1.6, "roll": 2.6, "hz": 3.4, "damp": 0.62, "fov": 1.6, "flash": 0.26, "light": 1.7, "shell": "hull", "eject": "cycle", "weight": 1.1, "anims": {"reload": "reload_shells", "cycle": "cycle_pump", "inspect": "inspect_long"}},
+		"break": {"hip": [0.125, -0.205, -0.36], "kick": 0.095, "rise": 12.0, "side": 2.2, "roll": 4.0, "hz": 3.0, "damp": 0.6, "fov": 2.4, "flash": 0.32, "light": 2.0, "shell": "hull", "eject": "reload", "weight": 0.9, "parts": {"barrel": {"turn": [-42, 0, 0]}, "trigger": {"turn": [-18, 0, 0]}}, "anims": {"reload": "reload_break", "inspect": "inspect_short"}},
+		"lmg": {"hip": [0.15, -0.225, -0.34], "kick": 0.022, "rise": 1.0, "side": 0.8, "roll": 1.3, "hz": 5.5, "damp": 0.55, "climb": 0.5, "flash": 0.22, "light": 1.3, "weight": 1.5, "equip": 0.5, "fire": {"bolt": 0.08}, "anims": {"reload": "reload_belt", "inspect": "inspect_long"}},
+		"sniper": {"hip": [0.165, -0.235, -0.43], "eye": 0.30, "kick": 0.11, "rise": 8.0, "side": 1.2, "roll": 2.6, "hz": 2.7, "damp": 0.66, "fov": 3.0, "flash": 0.3, "light": 2.0, "eject": "cycle", "weight": 1.4, "equip": 0.45, "anims": {"reload": "reload_sniper", "cycle": "cycle_bolt", "inspect": "inspect_long"}},
+		"minigun": {"hip": [0.17, -0.27, -0.32], "hip_rot": [1.0, 3.0, 0.0], "kick": 0.010, "rise": 0.35, "side": 0.5, "roll": 0.9, "hz": 9.0, "damp": 0.5, "climb": 0.3, "flash": 0.24, "light": 1.4, "weight": 1.8, "equip": 0.55, "sprint_rot": [-10.0, 22.0, 10.0], "anims": {"reload": "reload_belt", "inspect": "inspect_long"}},
+		"crossbow": {"kick": 0.035, "rise": 2.4, "side": 0.6, "roll": 1.4, "hz": 4.6, "flash": 0.0, "light": 0.0, "shell": "none", "anims": {"reload": "reload_crossbow", "inspect": "inspect_long"}},
+		"launcher": {"hip": [0.205, -0.285, -0.47], "kick": 0.07, "rise": 5.5, "side": 1.2, "roll": 2.2, "hz": 3.2, "fov": 1.8, "flash": 0.26, "light": 1.6, "shell": "none", "weight": 1.5, "equip": 0.45, "anims": {"reload": "reload_heavy", "inspect": "inspect_long"}},
+		"wonder": {"hip": [0.215, -0.29, -0.5], "view_fov": 58.0, "kick": 0.05, "rise": 4.5, "side": 1.0, "roll": 1.8, "hz": 3.6, "fov": 1.2, "flash": 0.24, "light": 1.6, "shell": "none", "weight": 1.2, "equip": 0.4, "anims": {"reload": "reload_wonder", "inspect": "inspect_long"}},
+		"dual": {"hip": [0.0, -0.215, -0.42], "hip_rot": [1.0, 0.0, 0.0], "eye": 0.40, "sprint": [0.0, -0.03, 0.05], "sprint_rot": [24.0, 0.0, 0.0], "kick": 0.024, "rise": 4.2, "side": 0.8, "roll": 1.4, "hz": 6.5, "damp": 0.55, "flash": 0.13, "weight": 0.7, "equip": 0.3, "fire": {}, "left": "grip", "anims": {"reload": "reload_dual", "inspect": "inspect_dual"}},
+		"blade": {"hip": [0.15, -0.12, -0.40], "hip_rot": [6.0, 6.0, -4.0], "sprint_rot": [10.0, 14.0, 6.0], "kick": 0.0, "rise": 0.0, "side": 0.0, "roll": 0.0, "flash": 0.0, "light": 0.0, "shell": "none", "weight": 0.7, "equip": 0.3, "left": "none", "anims": {"inspect": "inspect_short"}},
+		"cards": {"hip": [-0.177, -0.153, -0.64], "hip_rot": [-15.0, 9.0, -4.0], "view_fov": 54, "kick": 0.0, "rise": 0.8, "side": 0.4, "roll": 0.8, "flash": 0.0, "light": 0.0, "shell": "none", "weight": 0.5, "equip": 0.3, "anims": {"reload": "reload_wonder", "inspect": "inspect_short"}},
+		"shield": {"hip": [0.22, -0.24, -0.42], "hip_rot": [0.0, 0.0, 0.0], "kick": 0.0, "rise": 0.0, "side": 0.0, "roll": 0.0, "flash": 0.0, "light": 0.0, "shell": "none", "weight": 1.3, "left": "none", "anims": {"inspect": "inspect_short"}},
+		"flame": {"hip": [0.16, -0.235, -0.36], "kick": 0.004, "rise": 0.2, "side": 0.2, "roll": 0.3, "hz": 9.0, "flash": 0.0, "light": 0.0, "shell": "none", "weight": 1.2, "equip": 0.4, "anims": {"reload": "reload_wonder", "inspect": "inspect_long"}}
+	},
+	"guns": {
+		"pistol": {"class": "pistol", "kick": 0.022, "rise": 3.6},
+		"golden": {"class": "pistol", "kick": 0.055, "rise": 10.0, "side": 1.2, "roll": 2.4, "hz": 3.6, "fov": 1.6, "flash": 0.26, "flash_color": "#ffd34a", "light": 2.0, "eject": "reload", "lock": false, "anims": {"reload": "reload_golden", "inspect": "inspect_short"}},
+		"deagle": {"class": "pistol", "kick": 0.05, "rise": 9.5, "side": 1.6, "roll": 2.8, "hz": 4.2, "damp": 0.55, "fov": 1.0, "flash": 0.2, "light": 1.5, "weight": 0.85, "fire": {"slide": 0.16}},
+		"bigiron": {"class": "revolver"},
+		"dualies": {"class": "dual"},
+		"smg": {"class": "smg"},
+		"p90": {"class": "bullpup", "anims": {"reload": "reload_top", "inspect": "inspect_long"}},
+		"famas": {"class": "bullpup", "kick": 0.022, "rise": 1.3, "anims": {"reload": "reload_bullpup", "inspect": "inspect_long"}},
+		"yeet": {"class": "smg", "kick": 0.02, "rise": 1.5, "side": 0.9, "roll": 1.6, "damp": 0.45, "weight": 0.5, "flash_color": "#7ff0ff", "anims": {"reload": "reload_toss", "inspect": "inspect_long"}},
+		"rifle": {"class": "rifle", "kick": 0.042, "rise": 3.6, "side": 0.6, "roll": 1.4, "hz": 4.6, "fov": 0.5},
+		"ak": {"class": "rifle", "kick": 0.028, "rise": 1.9, "side": 0.9, "roll": 1.5, "hz": 6.0, "damp": 0.52},
+		"m60": {"class": "lmg"},
+		"minigun": {"class": "minigun", "aim_drop": 0.015},
+		"shotgun": {"class": "shotgun"},
+		"inlaws": {"class": "break"},
+		"awp": {"class": "sniper"},
+		"crossbow": {"class": "crossbow"},
+		"raygun": {"class": "pistol", "hip": [0.19, -0.27, -0.52], "kick": 0.03, "rise": 4.5, "side": 0.7, "hz": 4.6, "flash": 0.18, "flash_color": "#4dff7a", "light": 1.6, "shell": "none", "lock": false, "fire": {}, "anims": {"reload": "reload_wonder", "inspect": "inspect_short"}},
+		"goose": {"class": "launcher", "aim_drop": 0.02, "flash_color": "#fff3d6"},
+		"seeker": {"class": "launcher", "aim_drop": 0.045, "kick": 0.055, "rise": 3.5},
+		"voidstaff": {"class": "wonder", "aim_drop": 0.015, "flash_color": "#c56bff", "kick": 0.06, "rise": 6.0},
+		"gust": {"class": "wonder", "flash_color": "#b7f53a", "kick": 0.085, "rise": 8.0, "fov": 2.4},
+		"freezer": {"class": "wonder", "flash_color": "#8ff4ff"},
+		"hole": {"class": "wonder", "aim_drop": 0.02, "flash_color": "#9b4dff", "kick": 0.07, "rise": 6.5, "hz": 2.8},
+		"bees": {"class": "wonder", "aim_drop": 0.035, "flash_color": "#ffc23a"},
+		"shrink": {"class": "wonder", "aim_drop": 0.02, "flash_color": "#ff5fae"},
+		"violet": {"class": "flame", "aim_drop": 0.045},
+		"blade": {"class": "blade"},
+		"cards": {"class": "cards"},
+		"shield": {"class": "shield"}
+	}
+}

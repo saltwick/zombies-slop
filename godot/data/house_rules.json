@@ -1,0 +1,18 @@
+{
+	"power_on": {"name": "Somebody Paid The Bill", "desc": "The power is already on.", "icon": "power", "w": 2, "not": ["blackout"],
+		"flags": {"power_on": true}},
+	"fog": {"name": "Pea Soup", "desc": "Thick fog. They cannot see you either. That is a lie, they can.", "icon": "fog", "w": 2, "not": ["blackout"],
+		"flags": {"fog": 0.055}, "do": [{"op": "set", "in": "fog", "v": {"density": 0.055, "color": "#8b93a8"}}]},
+	"double_boxes": {"name": "Buy One, Get One Claw", "desc": "Twice as many Claw Machines, and they stay put longer.", "icon": "box", "w": 2,
+		"flags": {"boxes_mul": 2.0, "box_move_mul": 0.5}},
+	"low_gravity": {"name": "Moon Night", "desc": "Everything is 40% lighter. Except your problems.", "icon": "moon", "w": 1.5,
+		"flags": {"gravity_mul": 0.6}, "effects": [{"stat": "gravity", "mul": 0.6}]},
+	"inflation": {"name": "Inflation", "desc": "Prices up by half, pay up by half. Cheap things get dearer first.", "icon": "coins", "w": 1.5, "not": ["sale_day"],
+		"flags": {"price_mul": 1.5, "income_mul": 1.5}},
+	"dog_day": {"name": "Bring Your Dog To Work", "desc": "Twice the dogs. Dogs pay extra.", "icon": "hound", "w": 1.5,
+		"flags": {"hounds_mul": 2.0, "hound_pay_mul": 1.5}},
+	"blackout": {"name": "Blackout", "desc": "Most lamps are out. Kills pay 25% more for your bravery.", "icon": "lamp", "w": 1, "not": ["power_on", "fog"],
+		"flags": {"blackout": true, "light_mul": 0.25, "income_mul": 1.25}, "do": [{"op": "set", "in": "sky", "v": {"moon": 1.6}}]},
+	"sale_day": {"name": "Everything Must Go", "desc": "All prices down 30%. Zombies pay 15% less.", "icon": "tag", "w": 1.5, "not": ["inflation"],
+		"flags": {"price_mul": 0.7, "income_mul": 0.85}}
+}

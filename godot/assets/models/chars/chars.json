@@ -1,0 +1,4430 @@
+{
+ "boss1": {
+  "tris": {
+   "near": 19229,
+   "lod1": 4993,
+   "lod2": 1607
+  },
+  "visible_near": 19229,
+  "groups": {},
+  "contact": {
+   "swipe": 0.7,
+   "stomp": 1.2,
+   "throw": 0.8,
+   "scream": 0.9,
+   "crawl_swipe": 0.45,
+   "crawl_scream": 0.9,
+   "rain": 0.5
+  },
+  "swap": {
+   "stage2": 2.7,
+   "stage3": 3.4
+  },
+  "clips": {
+   "idle": {
+    "secs": 3.0,
+    "loop": true,
+    "metres": 0.0
+   },
+   "walk": {
+    "secs": 1.3333,
+    "loop": true,
+    "metres": 3.6
+   },
+   "swipe": {
+    "secs": 1.4,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stomp": {
+    "secs": 2.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "throw": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "scream": {
+    "secs": 2.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stun": {
+    "secs": 1.8,
+    "loop": true,
+    "metres": 0.0
+   },
+   "crawl_idle": {
+    "secs": 1.8,
+    "loop": true,
+    "metres": 0.0
+   },
+   "crawl": {
+    "secs": 1.0,
+    "loop": true,
+    "metres": 5.6
+   },
+   "crawl_charge": {
+    "secs": 0.6,
+    "loop": true,
+    "metres": 10.8
+   },
+   "charge_wind": {
+    "secs": 0.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "crawl_swipe": {
+    "secs": 1.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "crawl_scream": {
+    "secs": 2.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "slamwall": {
+    "secs": 2.2,
+    "loop": false,
+    "metres": 0.0
+   },
+   "idle3": {
+    "secs": 2.4,
+    "loop": true,
+    "metres": 0.0
+   },
+   "walk3": {
+    "secs": 1.1,
+    "loop": true,
+    "metres": 3.74
+   },
+   "pull": {
+    "secs": 1.0,
+    "loop": true,
+    "metres": 0.0
+   },
+   "sweep": {
+    "secs": 0.8,
+    "loop": true,
+    "metres": 0.0
+   },
+   "rain": {
+    "secs": 1.6,
+    "loop": false,
+    "metres": 0.0
+   },
+   "rage": {
+    "secs": 1.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "hit": {
+    "secs": 0.4,
+    "loop": false,
+    "metres": 0.0
+   },
+   "rise": {
+    "secs": 4.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stage2": {
+    "secs": 6.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stage3": {
+    "secs": 6.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "die": {
+    "secs": 5.0,
+    "loop": false,
+    "metres": 0.0
+   }
+  }
+ },
+ "boss2": {
+  "tris": {
+   "near": 17425,
+   "lod1": 4514,
+   "lod2": 1067
+  },
+  "visible_near": 17425,
+  "groups": {},
+  "contact": {
+   "swipe": 0.7,
+   "stomp": 1.2,
+   "throw": 0.8,
+   "scream": 0.9,
+   "crawl_swipe": 0.45,
+   "crawl_scream": 0.9,
+   "rain": 0.5
+  },
+  "swap": {
+   "stage2": 2.7,
+   "stage3": 3.4
+  },
+  "clips": {
+   "idle": {
+    "secs": 3.0,
+    "loop": true,
+    "metres": 0.0
+   },
+   "walk": {
+    "secs": 1.3333,
+    "loop": true,
+    "metres": 3.6
+   },
+   "swipe": {
+    "secs": 1.4,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stomp": {
+    "secs": 2.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "throw": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "scream": {
+    "secs": 2.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stun": {
+    "secs": 1.8,
+    "loop": true,
+    "metres": 0.0
+   },
+   "crawl_idle": {
+    "secs": 1.8,
+    "loop": true,
+    "metres": 0.0
+   },
+   "crawl": {
+    "secs": 1.0,
+    "loop": true,
+    "metres": 5.6
+   },
+   "crawl_charge": {
+    "secs": 0.6,
+    "loop": true,
+    "metres": 10.8
+   },
+   "charge_wind": {
+    "secs": 0.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "crawl_swipe": {
+    "secs": 1.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "crawl_scream": {
+    "secs": 2.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "slamwall": {
+    "secs": 2.2,
+    "loop": false,
+    "metres": 0.0
+   },
+   "idle3": {
+    "secs": 2.4,
+    "loop": true,
+    "metres": 0.0
+   },
+   "walk3": {
+    "secs": 1.1,
+    "loop": true,
+    "metres": 3.74
+   },
+   "pull": {
+    "secs": 1.0,
+    "loop": true,
+    "metres": 0.0
+   },
+   "sweep": {
+    "secs": 0.8,
+    "loop": true,
+    "metres": 0.0
+   },
+   "rain": {
+    "secs": 1.6,
+    "loop": false,
+    "metres": 0.0
+   },
+   "rage": {
+    "secs": 1.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "hit": {
+    "secs": 0.4,
+    "loop": false,
+    "metres": 0.0
+   },
+   "rise": {
+    "secs": 4.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stage2": {
+    "secs": 6.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stage3": {
+    "secs": 6.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "die": {
+    "secs": 5.0,
+    "loop": false,
+    "metres": 0.0
+   }
+  }
+ },
+ "boss3": {
+  "tris": {
+   "near": 21387,
+   "lod1": 5890,
+   "lod2": 1769
+  },
+  "visible_near": 21387,
+  "groups": {},
+  "contact": {
+   "swipe": 0.7,
+   "stomp": 1.2,
+   "throw": 0.8,
+   "scream": 0.9,
+   "crawl_swipe": 0.45,
+   "crawl_scream": 0.9,
+   "rain": 0.5
+  },
+  "swap": {
+   "stage2": 2.7,
+   "stage3": 3.4
+  },
+  "clips": {
+   "idle": {
+    "secs": 3.0,
+    "loop": true,
+    "metres": 0.0
+   },
+   "walk": {
+    "secs": 1.3333,
+    "loop": true,
+    "metres": 3.6
+   },
+   "swipe": {
+    "secs": 1.4,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stomp": {
+    "secs": 2.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "throw": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "scream": {
+    "secs": 2.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stun": {
+    "secs": 1.8,
+    "loop": true,
+    "metres": 0.0
+   },
+   "crawl_idle": {
+    "secs": 1.8,
+    "loop": true,
+    "metres": 0.0
+   },
+   "crawl": {
+    "secs": 1.0,
+    "loop": true,
+    "metres": 5.6
+   },
+   "crawl_charge": {
+    "secs": 0.6,
+    "loop": true,
+    "metres": 10.8
+   },
+   "charge_wind": {
+    "secs": 0.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "crawl_swipe": {
+    "secs": 1.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "crawl_scream": {
+    "secs": 2.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "slamwall": {
+    "secs": 2.2,
+    "loop": false,
+    "metres": 0.0
+   },
+   "idle3": {
+    "secs": 2.4,
+    "loop": true,
+    "metres": 0.0
+   },
+   "walk3": {
+    "secs": 1.1,
+    "loop": true,
+    "metres": 3.74
+   },
+   "pull": {
+    "secs": 1.0,
+    "loop": true,
+    "metres": 0.0
+   },
+   "sweep": {
+    "secs": 0.8,
+    "loop": true,
+    "metres": 0.0
+   },
+   "rain": {
+    "secs": 1.6,
+    "loop": false,
+    "metres": 0.0
+   },
+   "rage": {
+    "secs": 1.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "hit": {
+    "secs": 0.4,
+    "loop": false,
+    "metres": 0.0
+   },
+   "rise": {
+    "secs": 4.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stage2": {
+    "secs": 6.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stage3": {
+    "secs": 6.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "die": {
+    "secs": 5.0,
+    "loop": false,
+    "metres": 0.0
+   }
+  }
+ },
+ "bunny": {
+  "tris": {
+   "near": 2194,
+   "lod1": 858,
+   "lod2": 172
+  },
+  "visible_near": 2194,
+  "groups": {},
+  "contact": {},
+  "clips": {
+   "idle": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0
+   },
+   "hop": {
+    "secs": 0.5,
+    "loop": true,
+    "metres": 0.8
+   },
+   "boom": {
+    "secs": 0.9,
+    "loop": false,
+    "metres": 0
+   }
+  }
+ },
+ "decoy": {
+  "tris": {
+   "near": 2672,
+   "lod1": 1384,
+   "lod2": 776
+  },
+  "visible_near": 2672,
+  "groups": {},
+  "contact": {},
+  "clips": {
+   "idle": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0
+   },
+   "pop": {
+    "secs": 0.5,
+    "loop": false,
+    "metres": 0
+   },
+   "walk": {
+    "secs": 0.7,
+    "loop": true,
+    "metres": 0.7
+   },
+   "hit": {
+    "secs": 0.5,
+    "loop": false,
+    "metres": 0
+   },
+   "death": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0
+   }
+  },
+  "variants": [
+   {
+    "name": "colour0",
+    "mask": 0,
+    "a": "ffb03a"
+   },
+   {
+    "name": "colour1",
+    "mask": 0,
+    "a": "5ac8ff"
+   },
+   {
+    "name": "colour2",
+    "mask": 0,
+    "a": "8cff6a"
+   },
+   {
+    "name": "colour3",
+    "mask": 0,
+    "a": "ff6ad5"
+   }
+  ]
+ },
+ "duck": {
+  "tris": {
+   "near": 1482,
+   "lod1": 426,
+   "lod2": 140
+  },
+  "visible_near": 1482,
+  "groups": {},
+  "contact": {},
+  "clips": {
+   "idle": {
+    "secs": 2.0,
+    "loop": true,
+    "metres": 0
+   },
+   "walk": {
+    "secs": 0.5,
+    "loop": true,
+    "metres": 0.3
+   },
+   "squeak": {
+    "secs": 0.5,
+    "loop": false,
+    "metres": 0
+   },
+   "hop": {
+    "secs": 0.7,
+    "loop": false,
+    "metres": 0
+   },
+   "flat": {
+    "secs": 1.0,
+    "loop": true,
+    "metres": 0
+   }
+  }
+ },
+ "gary": {
+  "tris": {
+   "near": 5690,
+   "lod1": 1420,
+   "lod2": 605
+  },
+  "visible_near": 5690,
+  "groups": {},
+  "contact": {},
+  "clips": {
+   "idle": {
+    "secs": 3.0,
+    "loop": true,
+    "metres": 0
+   },
+   "swim": {
+    "secs": 1.8,
+    "loop": true,
+    "metres": 6.0
+   },
+   "spray": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0
+   },
+   "wave": {
+    "secs": 2.0,
+    "loop": false,
+    "metres": 0
+   }
+  }
+ },
+ "goose": {
+  "tris": {
+   "near": 3198,
+   "lod1": 754,
+   "lod2": 260
+  },
+  "visible_near": 3198,
+  "groups": {},
+  "contact": {
+   "attack": 0.32
+  },
+  "clips": {
+   "idle": {
+    "secs": 2.4,
+    "loop": true,
+    "metres": 0
+   },
+   "walk": {
+    "secs": 0.6,
+    "loop": true,
+    "metres": 0.42
+   },
+   "run": {
+    "secs": 0.36,
+    "loop": true,
+    "metres": 0.75
+   },
+   "attack": {
+    "secs": 0.7,
+    "loop": false,
+    "metres": 0
+   },
+   "honk": {
+    "secs": 0.9,
+    "loop": false,
+    "metres": 0
+   },
+   "flap": {
+    "secs": 0.4,
+    "loop": true,
+    "metres": 0
+   },
+   "death": {
+    "secs": 1.2,
+    "loop": false,
+    "metres": 0
+   }
+  }
+ },
+ "heart": {
+  "tris": {
+   "near": 4377,
+   "lod1": 1447,
+   "lod2": 296
+  },
+  "visible_near": 4377,
+  "groups": {},
+  "clips": {
+   "idle": {
+    "secs": 1.0,
+    "loop": true,
+    "metres": 0.0
+   },
+   "pump": {
+    "secs": 0.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "hit": {
+    "secs": 0.35,
+    "loop": false,
+    "metres": 0.0
+   },
+   "spawn": {
+    "secs": 1.2,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death": {
+    "secs": 1.2,
+    "loop": false,
+    "metres": 0.0
+   }
+  }
+ },
+ "hound": {
+  "tris": {
+   "near": 6074,
+   "lod1": 1806,
+   "lod2": 588
+  },
+  "visible_near": 5312,
+  "groups": {
+   "1": 252,
+   "2": 152,
+   "3": 194,
+   "4": 164
+  },
+  "clips": {
+   "idle": {
+    "secs": 2.0,
+    "loop": true,
+    "metres": 0.0
+   },
+   "walk": {
+    "secs": 0.6333,
+    "loop": true,
+    "metres": 0.85
+   },
+   "walk2": {
+    "secs": 0.7333,
+    "loop": true,
+    "metres": 0.7
+   },
+   "run": {
+    "secs": 0.4,
+    "loop": true,
+    "metres": 2.5
+   },
+   "run2": {
+    "secs": 0.4333,
+    "loop": true,
+    "metres": 2.3
+   },
+   "burn_run": {
+    "secs": 0.3667,
+    "loop": true,
+    "metres": 2.3
+   },
+   "attack": {
+    "secs": 0.6333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "attack2": {
+    "secs": 0.6667,
+    "loop": false,
+    "metres": 0.0
+   },
+   "hit": {
+    "secs": 0.3667,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death": {
+    "secs": 1.2,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death2": {
+    "secs": 1.1,
+    "loop": false,
+    "metres": 0.0
+   },
+   "climb": {
+    "secs": 0.5,
+    "loop": true,
+    "metres": 0.8
+   },
+   "vault": {
+    "secs": 0.6333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stun": {
+    "secs": 1.5,
+    "loop": true,
+    "metres": 0.0
+   },
+   "trip": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "fall": {
+    "secs": 0.5,
+    "loop": true,
+    "metres": 0.0
+   },
+   "flat": {
+    "secs": 1.2,
+    "loop": true,
+    "metres": 0.0
+   },
+   "think": {
+    "secs": 2.4,
+    "loop": false,
+    "metres": 0.0
+   },
+   "wave": {
+    "secs": 1.6,
+    "loop": false,
+    "metres": 0.0
+   },
+   "spit": {
+    "secs": 0.9,
+    "loop": false,
+    "metres": 0.0
+   }
+  },
+  "variants": [
+   {
+    "name": "pink",
+    "mask": 20,
+    "a": "ff8fc4",
+    "b": "c8323c",
+    "skin": "e0a3a0"
+   },
+   {
+    "name": "mint",
+    "mask": 10,
+    "a": "6fe0b0",
+    "b": "6a3fb0",
+    "skin": "c9a0b8"
+   },
+   {
+    "name": "lemon",
+    "mask": 18,
+    "a": "ffd84a",
+    "b": "2f6fd0",
+    "skin": "d99a86"
+   },
+   {
+    "name": "lilac",
+    "mask": 12,
+    "a": "b48aff",
+    "b": "d23a4a",
+    "skin": "a8b0c8"
+   },
+   {
+    "name": "peach",
+    "mask": 12,
+    "a": "ffa66b",
+    "b": "1f9a8c",
+    "skin": "d9b0a0"
+   },
+   {
+    "name": "white",
+    "mask": 10,
+    "a": "e8dfd0",
+    "b": "c8323c",
+    "skin": "b89ab0"
+   },
+   {
+    "name": "blue",
+    "mask": 20,
+    "a": "6ab8ff",
+    "b": "e8a02a",
+    "skin": "e0a3a0"
+   }
+  ]
+ },
+ "hound_pier": {
+  "tris": {
+   "near": 6108,
+   "lod1": 1748,
+   "lod2": 605
+  },
+  "visible_near": 5364,
+  "groups": {
+   "1": 254,
+   "2": 128,
+   "3": 290,
+   "4": 72
+  },
+  "clips": {
+   "idle": {
+    "secs": 2.0,
+    "loop": true,
+    "metres": 0.0
+   },
+   "walk": {
+    "secs": 0.6333,
+    "loop": true,
+    "metres": 0.85
+   },
+   "walk2": {
+    "secs": 0.7333,
+    "loop": true,
+    "metres": 0.7
+   },
+   "run": {
+    "secs": 0.4,
+    "loop": true,
+    "metres": 2.5
+   },
+   "run2": {
+    "secs": 0.4333,
+    "loop": true,
+    "metres": 2.3
+   },
+   "burn_run": {
+    "secs": 0.3667,
+    "loop": true,
+    "metres": 2.3
+   },
+   "attack": {
+    "secs": 0.6333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "attack2": {
+    "secs": 0.6667,
+    "loop": false,
+    "metres": 0.0
+   },
+   "hit": {
+    "secs": 0.3667,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death": {
+    "secs": 1.2,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death2": {
+    "secs": 1.1,
+    "loop": false,
+    "metres": 0.0
+   },
+   "climb": {
+    "secs": 0.5,
+    "loop": true,
+    "metres": 0.8
+   },
+   "vault": {
+    "secs": 0.6333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stun": {
+    "secs": 1.5,
+    "loop": true,
+    "metres": 0.0
+   },
+   "trip": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "fall": {
+    "secs": 0.5,
+    "loop": true,
+    "metres": 0.0
+   },
+   "flat": {
+    "secs": 1.2,
+    "loop": true,
+    "metres": 0.0
+   },
+   "think": {
+    "secs": 2.4,
+    "loop": false,
+    "metres": 0.0
+   },
+   "wave": {
+    "secs": 1.6,
+    "loop": false,
+    "metres": 0.0
+   },
+   "spit": {
+    "secs": 0.9,
+    "loop": false,
+    "metres": 0.0
+   }
+  },
+  "variants": [
+   {
+    "name": "white",
+    "mask": 2,
+    "a": "f0ead8",
+    "b": "3a62b8",
+    "skin": "d8a8a0"
+   },
+   {
+    "name": "black",
+    "mask": 6,
+    "a": "8088a0",
+    "b": "3a62b8",
+    "skin": "a08a98"
+   },
+   {
+    "name": "brown",
+    "mask": 8,
+    "a": "9a6a4a",
+    "b": "c8323c",
+    "skin": "c89a8c"
+   },
+   {
+    "name": "salt",
+    "mask": 20,
+    "a": "c8d0d8",
+    "b": "2f3f70",
+    "skin": "b8a0a8"
+   },
+   {
+    "name": "wet",
+    "mask": 10,
+    "a": "6f8a98",
+    "b": "3a62b8",
+    "skin": "a8a0a8"
+   },
+   {
+    "name": "ginger",
+    "mask": 16,
+    "a": "d88a4a",
+    "b": "2f7a78",
+    "skin": "d8a090"
+   },
+   {
+    "name": "cream",
+    "mask": 12,
+    "a": "e8d0a0",
+    "b": "c8323c",
+    "skin": "d8a8a0"
+   }
+  ]
+ },
+ "hound_town": {
+  "tris": {
+   "near": 6327,
+   "lod1": 1764,
+   "lod2": 596
+  },
+  "visible_near": 5811,
+  "groups": {
+   "1": 166,
+   "2": 192,
+   "3": 84,
+   "4": 74
+  },
+  "clips": {
+   "idle": {
+    "secs": 2.0,
+    "loop": true,
+    "metres": 0.0
+   },
+   "walk": {
+    "secs": 0.6333,
+    "loop": true,
+    "metres": 0.85
+   },
+   "walk2": {
+    "secs": 0.7333,
+    "loop": true,
+    "metres": 0.7
+   },
+   "run": {
+    "secs": 0.4,
+    "loop": true,
+    "metres": 2.5
+   },
+   "run2": {
+    "secs": 0.4333,
+    "loop": true,
+    "metres": 2.3
+   },
+   "burn_run": {
+    "secs": 0.3667,
+    "loop": true,
+    "metres": 2.3
+   },
+   "attack": {
+    "secs": 0.6333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "attack2": {
+    "secs": 0.6667,
+    "loop": false,
+    "metres": 0.0
+   },
+   "hit": {
+    "secs": 0.3667,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death": {
+    "secs": 1.2,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death2": {
+    "secs": 1.1,
+    "loop": false,
+    "metres": 0.0
+   },
+   "climb": {
+    "secs": 0.5,
+    "loop": true,
+    "metres": 0.8
+   },
+   "vault": {
+    "secs": 0.6333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stun": {
+    "secs": 1.5,
+    "loop": true,
+    "metres": 0.0
+   },
+   "trip": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "fall": {
+    "secs": 0.5,
+    "loop": true,
+    "metres": 0.0
+   },
+   "flat": {
+    "secs": 1.2,
+    "loop": true,
+    "metres": 0.0
+   },
+   "think": {
+    "secs": 2.4,
+    "loop": false,
+    "metres": 0.0
+   },
+   "wave": {
+    "secs": 1.6,
+    "loop": false,
+    "metres": 0.0
+   },
+   "spit": {
+    "secs": 0.9,
+    "loop": false,
+    "metres": 0.0
+   }
+  },
+  "variants": [
+   {
+    "name": "tan",
+    "mask": 0,
+    "a": "b8743c",
+    "b": "5a3424",
+    "skin": "c98a7a"
+   },
+   {
+    "name": "liver",
+    "mask": 2,
+    "a": "8a4a34",
+    "b": "3f5f8a",
+    "skin": "b87a72"
+   },
+   {
+    "name": "grey",
+    "mask": 4,
+    "a": "8a8494",
+    "b": "a83238",
+    "skin": "a88a90"
+   },
+   {
+    "name": "red",
+    "mask": 8,
+    "a": "c0582c",
+    "b": "5a3424",
+    "skin": "c98a7a"
+   },
+   {
+    "name": "mud",
+    "mask": 20,
+    "a": "6a5a48",
+    "b": "2f7a5a",
+    "skin": "a8867a"
+   },
+   {
+    "name": "sand",
+    "mask": 18,
+    "a": "d0a468",
+    "b": "7a2f3a",
+    "skin": "cf9a88"
+   },
+   {
+    "name": "black",
+    "mask": 16,
+    "a": "76708a",
+    "b": "8a5a2c",
+    "skin": "9a7f88"
+   }
+  ]
+ },
+ "kettle": {
+  "tris": {
+   "near": 4358,
+   "lod1": 1314,
+   "lod2": 516
+  },
+  "visible_near": 4358,
+  "groups": {},
+  "contact": {
+   "spit": 0.5
+  },
+  "clips": {
+   "idle": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0
+   },
+   "fly": {
+    "secs": 0.7,
+    "loop": true,
+    "metres": 3.5
+   },
+   "spit": {
+    "secs": 1.2,
+    "loop": false,
+    "metres": 0
+   }
+  }
+ },
+ "landlord": {
+  "tris": {
+   "near": 5338,
+   "lod1": 2114,
+   "lod2": 632
+  },
+  "visible_near": 5338,
+  "groups": {},
+  "contact": {
+   "slam": 0.83
+  },
+  "clips": {
+   "idle": {
+    "secs": 2.4,
+    "loop": true,
+    "metres": 0
+   },
+   "walk": {
+    "secs": 1.4,
+    "loop": true,
+    "metres": 3.2
+   },
+   "slam": {
+    "secs": 1.6,
+    "loop": false,
+    "metres": 0
+   },
+   "rise": {
+    "secs": 2.0,
+    "loop": false,
+    "metres": 0
+   }
+  }
+ },
+ "llama": {
+  "tris": {
+   "near": 17671,
+   "lod1": 4973,
+   "lod2": 1794
+  },
+  "visible_near": 17671,
+  "groups": {},
+  "clips": {
+   "idle": {
+    "secs": 2.0,
+    "loop": true,
+    "metres": 0.0
+   },
+   "walk": {
+    "secs": 1.0667,
+    "loop": true,
+    "metres": 2.1
+   },
+   "walk2": {
+    "secs": 1.2,
+    "loop": true,
+    "metres": 1.7
+   },
+   "run": {
+    "secs": 0.6333,
+    "loop": true,
+    "metres": 4.4
+   },
+   "run2": {
+    "secs": 0.6667,
+    "loop": true,
+    "metres": 4.4
+   },
+   "burn_run": {
+    "secs": 0.6,
+    "loop": true,
+    "metres": 4.4
+   },
+   "attack": {
+    "secs": 1.1,
+    "loop": false,
+    "metres": 0.0
+   },
+   "attack2": {
+    "secs": 1.1,
+    "loop": false,
+    "metres": 0.0
+   },
+   "hit": {
+    "secs": 0.4667,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death": {
+    "secs": 1.7,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death2": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "climb": {
+    "secs": 0.5,
+    "loop": true,
+    "metres": 0.8
+   },
+   "vault": {
+    "secs": 0.6333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stun": {
+    "secs": 1.5,
+    "loop": true,
+    "metres": 0.0
+   },
+   "trip": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "fall": {
+    "secs": 0.5,
+    "loop": true,
+    "metres": 0.0
+   },
+   "flat": {
+    "secs": 1.2,
+    "loop": true,
+    "metres": 0.0
+   },
+   "spit": {
+    "secs": 1.3,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stomp": {
+    "secs": 1.3,
+    "loop": false,
+    "metres": 0.0
+   },
+   "charge_wind": {
+    "secs": 0.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "charge": {
+    "secs": 0.5333,
+    "loop": true,
+    "metres": 4.84
+   },
+   "sugar_rush": {
+    "secs": 1.2,
+    "loop": false,
+    "metres": 0.0
+   },
+   "spawn": {
+    "secs": 2.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "burst": {
+    "secs": 1.1,
+    "loop": false,
+    "metres": 0.0
+   }
+  }
+ },
+ "mothilda": {
+  "tris": {
+   "near": 4386,
+   "lod1": 1341,
+   "lod2": 461
+  },
+  "visible_near": 4386,
+  "groups": {},
+  "contact": {},
+  "clips": {
+   "idle": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0
+   },
+   "fly": {
+    "secs": 0.8,
+    "loop": true,
+    "metres": 3.0
+   },
+   "cast": {
+    "secs": 1.2,
+    "loop": false,
+    "metres": 0
+   }
+  }
+ },
+ "player": {
+  "tris": {
+   "near": 9280,
+   "lod1": 2792,
+   "lod2": 962
+  },
+  "visible_near": 9280,
+  "groups": {},
+  "variants": [
+   {
+    "name": "colour0",
+    "mask": 0,
+    "a": "ffb03a"
+   },
+   {
+    "name": "colour1",
+    "mask": 0,
+    "a": "5ac8ff"
+   },
+   {
+    "name": "colour2",
+    "mask": 0,
+    "a": "8cff6a"
+   },
+   {
+    "name": "colour3",
+    "mask": 0,
+    "a": "ff6ad5"
+   }
+  ],
+  "clips": {
+   "idle": {
+    "secs": 2.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "aim_idle": {
+    "secs": 2.0,
+    "loop": true,
+    "metres": 0.0
+   },
+   "walk": {
+    "secs": 0.7333,
+    "loop": true,
+    "metres": 1.613
+   },
+   "run": {
+    "secs": 0.5333,
+    "loop": true,
+    "metres": 3.2
+   },
+   "strafe_l": {
+    "secs": 0.6,
+    "loop": true,
+    "metres": 1.3
+   },
+   "strafe_r": {
+    "secs": 0.6,
+    "loop": true,
+    "metres": 1.3
+   },
+   "back": {
+    "secs": 0.7,
+    "loop": true,
+    "metres": 1.25
+   },
+   "jump": {
+    "secs": 0.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "fall": {
+    "secs": 0.7,
+    "loop": true,
+    "metres": 0.0
+   },
+   "slide": {
+    "secs": 0.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "fire": {
+    "secs": 0.2333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "reload": {
+    "secs": 2.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "throw": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "melee": {
+    "secs": 0.5333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "cast": {
+    "secs": 0.9,
+    "loop": false,
+    "metres": 0.0
+   },
+   "downed_idle": {
+    "secs": 2.0,
+    "loop": true,
+    "metres": 0.0
+   },
+   "downed_crawl": {
+    "secs": 1.1,
+    "loop": true,
+    "metres": 0.75
+   },
+   "revive": {
+    "secs": 0.6333,
+    "loop": true,
+    "metres": 0.0
+   },
+   "sit": {
+    "secs": 2.4,
+    "loop": true,
+    "metres": 0.0
+   },
+   "dance1": {
+    "secs": 1.0,
+    "loop": true,
+    "metres": 0.0
+   },
+   "dance2": {
+    "secs": 1.2,
+    "loop": true,
+    "metres": 0.0
+   },
+   "wave": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "point": {
+    "secs": 1.3,
+    "loop": false,
+    "metres": 0.0
+   },
+   "honk": {
+    "secs": 1.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death": {
+    "secs": 1.3,
+    "loop": false,
+    "metres": 0.0
+   },
+   "victory": {
+    "secs": 0.9,
+    "loop": true,
+    "metres": 0.0
+   }
+  }
+ },
+ "zombie_brute": {
+  "tris": {
+   "near": 12282,
+   "lod1": 3599,
+   "lod2": 1254
+  },
+  "visible_near": 6861,
+  "groups": {
+   "13": 611,
+   "14": 49,
+   "1": 662,
+   "2": 730,
+   "3": 948,
+   "5": 360,
+   "4": 324,
+   "7": 678,
+   "6": 188,
+   "8": 366,
+   "9": 505
+  },
+  "clips": {
+   "idle": {
+    "secs": 2.4,
+    "loop": true,
+    "metres": 0.0
+   },
+   "walk": {
+    "secs": 1.1333,
+    "loop": true,
+    "metres": 1.75
+   },
+   "walk2": {
+    "secs": 1.3,
+    "loop": true,
+    "metres": 1.6
+   },
+   "run": {
+    "secs": 0.8,
+    "loop": true,
+    "metres": 2.9
+   },
+   "run2": {
+    "secs": 0.7667,
+    "loop": true,
+    "metres": 2.8
+   },
+   "burn_run": {
+    "secs": 0.5333,
+    "loop": true,
+    "metres": 2.52
+   },
+   "attack": {
+    "secs": 1.1,
+    "loop": false,
+    "metres": 0.0
+   },
+   "attack2": {
+    "secs": 1.1333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "hit": {
+    "secs": 0.4333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death": {
+    "secs": 1.1333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death2": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "climb": {
+    "secs": 0.9,
+    "loop": true,
+    "metres": 0.8
+   },
+   "vault": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stun": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "trip": {
+    "secs": 2.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "fall": {
+    "secs": 0.8,
+    "loop": true,
+    "metres": 0.0
+   },
+   "flat": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "think": {
+    "secs": 2.6,
+    "loop": false,
+    "metres": 0.0
+   },
+   "wave": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "spit": {
+    "secs": 1.0,
+    "loop": false,
+    "metres": 0.0
+   }
+  },
+  "variants": [
+   {
+    "name": "porter",
+    "mask": 8450,
+    "a": "b82f3c",
+    "b": "33304c"
+   },
+   {
+    "name": "porter",
+    "mask": 8258,
+    "a": "2f6f8f",
+    "b": "2a2c48",
+    "skin": "a3b38a"
+   },
+   {
+    "name": "porter",
+    "mask": 16914,
+    "a": "7a3f98",
+    "b": "33304c",
+    "skin": "b8a0a8"
+   },
+   {
+    "name": "head cook",
+    "mask": 8212,
+    "a": "f3ecdc",
+    "b": "4a4a60"
+   },
+   {
+    "name": "head cook",
+    "mask": 8228,
+    "a": "e6ecf0",
+    "b": "3a4a68",
+    "skin": "9ab8a0"
+   },
+   {
+    "name": "head cook",
+    "mask": 16452,
+    "a": "f3ecdc",
+    "b": "5a4450",
+    "skin": "9aa8c8"
+   },
+   {
+    "name": "upkeep",
+    "mask": 8328,
+    "a": "3f7a8a",
+    "b": "3f4a68"
+   },
+   {
+    "name": "upkeep",
+    "mask": 8232,
+    "a": "e08a2a",
+    "b": "3f4a78",
+    "skin": "a3b38a"
+   }
+  ]
+ },
+ "zombie_brute_pier": {
+  "tris": {
+   "near": 11909,
+   "lod1": 3662,
+   "lod2": 1263
+  },
+  "visible_near": 6971,
+  "groups": {
+   "13": 651,
+   "14": 49,
+   "1": 1168,
+   "2": 1038,
+   "3": 792,
+   "4": 369,
+   "5": 366,
+   "6": 505
+  },
+  "clips": {
+   "idle": {
+    "secs": 2.4,
+    "loop": true,
+    "metres": 0.0
+   },
+   "walk": {
+    "secs": 1.1333,
+    "loop": true,
+    "metres": 1.75
+   },
+   "walk2": {
+    "secs": 1.3,
+    "loop": true,
+    "metres": 1.6
+   },
+   "run": {
+    "secs": 0.8,
+    "loop": true,
+    "metres": 2.9
+   },
+   "run2": {
+    "secs": 0.7667,
+    "loop": true,
+    "metres": 2.8
+   },
+   "burn_run": {
+    "secs": 0.5333,
+    "loop": true,
+    "metres": 2.52
+   },
+   "attack": {
+    "secs": 1.1,
+    "loop": false,
+    "metres": 0.0
+   },
+   "attack2": {
+    "secs": 1.1333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "hit": {
+    "secs": 0.4333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death": {
+    "secs": 1.1333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death2": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "climb": {
+    "secs": 0.9,
+    "loop": true,
+    "metres": 0.8
+   },
+   "vault": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stun": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "trip": {
+    "secs": 2.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "fall": {
+    "secs": 0.8,
+    "loop": true,
+    "metres": 0.0
+   },
+   "flat": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "think": {
+    "secs": 2.6,
+    "loop": false,
+    "metres": 0.0
+   },
+   "wave": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "spit": {
+    "secs": 1.0,
+    "loop": false,
+    "metres": 0.0
+   }
+  },
+  "variants": [
+   {
+    "name": "strongman",
+    "mask": 8226,
+    "a": "f0a63a",
+    "b": "8a2f3a"
+   },
+   {
+    "name": "strongman",
+    "mask": 8194,
+    "a": "e8b8c8",
+    "b": "3a4a8a",
+    "skin": "a3b38a"
+   },
+   {
+    "name": "strongman",
+    "mask": 16402,
+    "a": "c8d0a0",
+    "b": "5a3a6a",
+    "skin": "b8a0a8"
+   },
+   {
+    "name": "diver",
+    "mask": 8196,
+    "a": "e8e0cc",
+    "b": "3f5a78"
+   },
+   {
+    "name": "diver",
+    "mask": 16388,
+    "a": "c8d8e0",
+    "b": "4a4a58",
+    "skin": "9ab8a0"
+   },
+   {
+    "name": "docker",
+    "mask": 8232,
+    "a": "f3ead6",
+    "b": "2f3f70",
+    "skin": "9aa8c8"
+   },
+   {
+    "name": "docker",
+    "mask": 16392,
+    "a": "d8c0a0",
+    "b": "3f4a4a"
+   },
+   {
+    "name": "docker",
+    "mask": 8264,
+    "a": "c8e0ee",
+    "b": "4a3a4a",
+    "skin": "a3b38a"
+   }
+  ]
+ },
+ "zombie_brute_town": {
+  "tris": {
+   "near": 12285,
+   "lod1": 3570,
+   "lod2": 1217
+  },
+  "visible_near": 6897,
+  "groups": {
+   "13": 611,
+   "14": 49,
+   "1": 892,
+   "2": 1095,
+   "3": 998,
+   "4": 596,
+   "5": 320,
+   "6": 342,
+   "7": 485
+  },
+  "clips": {
+   "idle": {
+    "secs": 2.4,
+    "loop": true,
+    "metres": 0.0
+   },
+   "walk": {
+    "secs": 1.1333,
+    "loop": true,
+    "metres": 1.75
+   },
+   "walk2": {
+    "secs": 1.3,
+    "loop": true,
+    "metres": 1.6
+   },
+   "run": {
+    "secs": 0.8,
+    "loop": true,
+    "metres": 2.9
+   },
+   "run2": {
+    "secs": 0.7667,
+    "loop": true,
+    "metres": 2.8
+   },
+   "burn_run": {
+    "secs": 0.5333,
+    "loop": true,
+    "metres": 2.52
+   },
+   "attack": {
+    "secs": 1.1,
+    "loop": false,
+    "metres": 0.0
+   },
+   "attack2": {
+    "secs": 1.1333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "hit": {
+    "secs": 0.4333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death": {
+    "secs": 1.1333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death2": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "climb": {
+    "secs": 0.9,
+    "loop": true,
+    "metres": 0.8
+   },
+   "vault": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stun": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "trip": {
+    "secs": 2.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "fall": {
+    "secs": 0.8,
+    "loop": true,
+    "metres": 0.0
+   },
+   "flat": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "think": {
+    "secs": 2.6,
+    "loop": false,
+    "metres": 0.0
+   },
+   "wave": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "spit": {
+    "secs": 1.0,
+    "loop": false,
+    "metres": 0.0
+   }
+  },
+  "variants": [
+   {
+    "name": "blacksmith",
+    "mask": 8194,
+    "a": "b8a88a",
+    "b": "4a4048"
+   },
+   {
+    "name": "blacksmith",
+    "mask": 16386,
+    "a": "7a8a9a",
+    "b": "3f3a48",
+    "skin": "b8a0a8"
+   },
+   {
+    "name": "butcher",
+    "mask": 8260,
+    "a": "efe4d0",
+    "b": "3f4a68",
+    "skin": "a3b38a"
+   },
+   {
+    "name": "butcher",
+    "mask": 16388,
+    "a": "d8b0a0",
+    "b": "4a3a48"
+   },
+   {
+    "name": "headsman",
+    "mask": 8200,
+    "a": "5a5468",
+    "b": "38344a",
+    "skin": "9ab8a0"
+   },
+   {
+    "name": "headsman",
+    "mask": 16392,
+    "a": "6a4a4a",
+    "b": "33303f"
+   },
+   {
+    "name": "cooper",
+    "mask": 8240,
+    "a": "c8b48a",
+    "b": "5a4438"
+   },
+   {
+    "name": "cooper",
+    "mask": 8336,
+    "a": "8a9a7a",
+    "b": "4a4058",
+    "skin": "9aa8c8"
+   }
+  ]
+ },
+ "zombie_dummy": {
+  "tris": {
+   "near": 10552,
+   "lod1": 3235,
+   "lod2": 1299
+  },
+  "visible_near": 6205,
+  "groups": {
+   "13": 537,
+   "14": 49,
+   "1": 348,
+   "2": 318,
+   "3": 272,
+   "8": 154,
+   "9": 272,
+   "4": 324,
+   "5": 192,
+   "6": 324,
+   "7": 678,
+   "10": 372,
+   "11": 507
+  },
+  "clips": {
+   "idle": {
+    "secs": 2.4,
+    "loop": true,
+    "metres": 0.0
+   },
+   "walk": {
+    "secs": 0.9333,
+    "loop": true,
+    "metres": 1.2
+   },
+   "walk2": {
+    "secs": 1.1,
+    "loop": true,
+    "metres": 1.05
+   },
+   "run": {
+    "secs": 0.6,
+    "loop": true,
+    "metres": 2.35
+   },
+   "run2": {
+    "secs": 0.5667,
+    "loop": true,
+    "metres": 2.2
+   },
+   "burn_run": {
+    "secs": 0.5333,
+    "loop": true,
+    "metres": 1.98
+   },
+   "attack": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "attack2": {
+    "secs": 0.8667,
+    "loop": false,
+    "metres": 0.0
+   },
+   "hit": {
+    "secs": 0.4333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death": {
+    "secs": 1.1333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death2": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "climb": {
+    "secs": 0.9,
+    "loop": true,
+    "metres": 0.8
+   },
+   "vault": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stun": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "trip": {
+    "secs": 2.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "fall": {
+    "secs": 0.8,
+    "loop": true,
+    "metres": 0.0
+   },
+   "flat": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "think": {
+    "secs": 2.6,
+    "loop": false,
+    "metres": 0.0
+   },
+   "wave": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "spit": {
+    "secs": 1.0,
+    "loop": false,
+    "metres": 0.0
+   }
+  },
+  "variants": [
+   {
+    "name": "trainee",
+    "mask": 10290,
+    "a": "c8323c",
+    "b": "33304c"
+   },
+   {
+    "name": "trainee",
+    "mask": 10308,
+    "a": "2f6f8f",
+    "b": "2a3048"
+   },
+   {
+    "name": "trainee",
+    "mask": 9256,
+    "a": "c8323c",
+    "b": "4a4058"
+   },
+   {
+    "name": "trainee",
+    "mask": 10626,
+    "a": "7a3f98",
+    "b": "33304c"
+   },
+   {
+    "name": "trainee",
+    "mask": 9764,
+    "a": "3f8f6a",
+    "b": "2f3a44"
+   },
+   {
+    "name": "trainee",
+    "mask": 10000,
+    "a": "d8843a",
+    "b": "3a3350"
+   }
+  ]
+ },
+ "zombie_dummy_pier": {
+  "tris": {
+   "near": 8305,
+   "lod1": 2577,
+   "lod2": 942
+  },
+  "visible_near": 4984,
+  "groups": {
+   "13": 200,
+   "14": 49,
+   "1": 896,
+   "3": 220,
+   "2": 724,
+   "4": 216,
+   "5": 132,
+   "6": 372,
+   "7": 512
+  },
+  "clips": {
+   "idle": {
+    "secs": 2.4,
+    "loop": true,
+    "metres": 0.0
+   },
+   "walk": {
+    "secs": 0.9333,
+    "loop": true,
+    "metres": 1.2
+   },
+   "walk2": {
+    "secs": 1.1,
+    "loop": true,
+    "metres": 1.05
+   },
+   "run": {
+    "secs": 0.6,
+    "loop": true,
+    "metres": 2.35
+   },
+   "run2": {
+    "secs": 0.5667,
+    "loop": true,
+    "metres": 2.2
+   },
+   "burn_run": {
+    "secs": 0.5333,
+    "loop": true,
+    "metres": 1.98
+   },
+   "attack": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "attack2": {
+    "secs": 0.8667,
+    "loop": false,
+    "metres": 0.0
+   },
+   "hit": {
+    "secs": 0.4333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death": {
+    "secs": 1.1333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death2": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "climb": {
+    "secs": 0.9,
+    "loop": true,
+    "metres": 0.8
+   },
+   "vault": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stun": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "trip": {
+    "secs": 2.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "fall": {
+    "secs": 0.8,
+    "loop": true,
+    "metres": 0.0
+   },
+   "flat": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "think": {
+    "secs": 2.6,
+    "loop": false,
+    "metres": 0.0
+   },
+   "wave": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "spit": {
+    "secs": 1.0,
+    "loop": false,
+    "metres": 0.0
+   }
+  },
+  "variants": [
+   {
+    "name": "sharky",
+    "mask": 8218,
+    "a": "5f8fb4",
+    "b": "5f8fb4"
+   },
+   {
+    "name": "sharky",
+    "mask": 8234,
+    "a": "8a93a8",
+    "b": "8a93a8"
+   },
+   {
+    "name": "soft ice",
+    "mask": 8228,
+    "a": "e8b26a",
+    "b": "e8b26a"
+   },
+   {
+    "name": "soft ice",
+    "mask": 16404,
+    "a": "d99a58",
+    "b": "d99a58"
+   },
+   {
+    "name": "off duty",
+    "mask": 8344,
+    "a": "5f8fb4",
+    "b": "5f8fb4"
+   },
+   {
+    "name": "off duty",
+    "mask": 8296,
+    "a": "6fae9a",
+    "b": "6fae9a"
+   }
+  ]
+ },
+ "zombie_dummy_town": {
+  "tris": {
+   "near": 9518,
+   "lod1": 2958,
+   "lod2": 1184
+  },
+  "visible_near": 5805,
+  "groups": {
+   "13": 537,
+   "14": 49,
+   "1": 644,
+   "5": 384,
+   "2": 192,
+   "3": 320,
+   "4": 116,
+   "6": 272,
+   "7": 320,
+   "8": 372,
+   "9": 507
+  },
+  "clips": {
+   "idle": {
+    "secs": 2.4,
+    "loop": true,
+    "metres": 0.0
+   },
+   "walk": {
+    "secs": 0.9333,
+    "loop": true,
+    "metres": 1.2
+   },
+   "walk2": {
+    "secs": 1.1,
+    "loop": true,
+    "metres": 1.05
+   },
+   "run": {
+    "secs": 0.6,
+    "loop": true,
+    "metres": 2.35
+   },
+   "run2": {
+    "secs": 0.5667,
+    "loop": true,
+    "metres": 2.2
+   },
+   "burn_run": {
+    "secs": 0.5333,
+    "loop": true,
+    "metres": 1.98
+   },
+   "attack": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "attack2": {
+    "secs": 0.8667,
+    "loop": false,
+    "metres": 0.0
+   },
+   "hit": {
+    "secs": 0.4333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death": {
+    "secs": 1.1333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death2": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "climb": {
+    "secs": 0.9,
+    "loop": true,
+    "metres": 0.8
+   },
+   "vault": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stun": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "trip": {
+    "secs": 2.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "fall": {
+    "secs": 0.8,
+    "loop": true,
+    "metres": 0.0
+   },
+   "flat": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "think": {
+    "secs": 2.6,
+    "loop": false,
+    "metres": 0.0
+   },
+   "wave": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "spit": {
+    "secs": 1.0,
+    "loop": false,
+    "metres": 0.0
+   }
+  },
+  "variants": [
+   {
+    "name": "jester",
+    "mask": 8226,
+    "a": "d23c3c",
+    "b": "3f8f5a"
+   },
+   {
+    "name": "jester",
+    "mask": 8290,
+    "a": "5a4ab0",
+    "b": "e0a02c"
+   },
+   {
+    "name": "stocks",
+    "mask": 8460,
+    "a": "3f7f9a",
+    "b": "c8503a"
+   },
+   {
+    "name": "stocks",
+    "mask": 8708,
+    "a": "b8703a",
+    "b": "4a5fa0"
+   },
+   {
+    "name": "dunce",
+    "mask": 8752,
+    "a": "8a4a98",
+    "b": "4fa06a"
+   },
+   {
+    "name": "dunce",
+    "mask": 8468,
+    "a": "c8a03a",
+    "b": "a83a4a"
+   },
+   {
+    "name": "jester",
+    "mask": 8864,
+    "a": "3f9a70",
+    "b": "c83f5a"
+   }
+  ]
+ },
+ "zombie_runner": {
+  "tris": {
+   "near": 11763,
+   "lod1": 3562,
+   "lod2": 1207
+  },
+  "visible_near": 6001,
+  "groups": {
+   "13": 461,
+   "14": 85,
+   "1": 672,
+   "2": 612,
+   "3": 765,
+   "4": 258,
+   "5": 324,
+   "6": 678,
+   "7": 176,
+   "8": 792,
+   "9": 324,
+   "10": 110,
+   "11": 505
+  },
+  "clips": {
+   "idle": {
+    "secs": 2.4,
+    "loop": true,
+    "metres": 0.0
+   },
+   "walk": {
+    "secs": 0.8,
+    "loop": true,
+    "metres": 1.3
+   },
+   "walk2": {
+    "secs": 0.9,
+    "loop": true,
+    "metres": 1.15
+   },
+   "run": {
+    "secs": 0.5667,
+    "loop": true,
+    "metres": 2.75
+   },
+   "run2": {
+    "secs": 0.5333,
+    "loop": true,
+    "metres": 2.75
+   },
+   "burn_run": {
+    "secs": 0.5333,
+    "loop": true,
+    "metres": 2.475
+   },
+   "attack": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "attack2": {
+    "secs": 0.8667,
+    "loop": false,
+    "metres": 0.0
+   },
+   "hit": {
+    "secs": 0.4333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death": {
+    "secs": 1.1333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death2": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "climb": {
+    "secs": 0.9,
+    "loop": true,
+    "metres": 0.8
+   },
+   "vault": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stun": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "trip": {
+    "secs": 2.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "fall": {
+    "secs": 0.8,
+    "loop": true,
+    "metres": 0.0
+   },
+   "flat": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "think": {
+    "secs": 2.6,
+    "loop": false,
+    "metres": 0.0
+   },
+   "wave": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "spit": {
+    "secs": 1.0,
+    "loop": false,
+    "metres": 0.0
+   }
+  },
+  "variants": [
+   {
+    "name": "lifeguard",
+    "mask": 10258,
+    "a": "ffd23f",
+    "b": "d8402f"
+   },
+   {
+    "name": "lifeguard",
+    "mask": 9346,
+    "a": "ffd23f",
+    "b": "d8402f",
+    "skin": "c8687e"
+   },
+   {
+    "name": "lifeguard",
+    "mask": 17458,
+    "a": "ffd23f",
+    "b": "c43a30",
+    "skin": "d9708c"
+   },
+   {
+    "name": "lifeguard",
+    "mask": 9282,
+    "a": "ffd23f",
+    "b": "d8402f",
+    "skin": "e89080"
+   },
+   {
+    "name": "lifeguard",
+    "mask": 10754,
+    "a": "ffb03a",
+    "b": "d8402f",
+    "skin": "e6806a"
+   },
+   {
+    "name": "attendant",
+    "mask": 9476,
+    "a": "35b0a8",
+    "b": "f0ead8"
+   },
+   {
+    "name": "attendant",
+    "mask": 10260,
+    "a": "f4efe2",
+    "b": "2f8fa0",
+    "skin": "c8687e"
+   },
+   {
+    "name": "attendant",
+    "mask": 9732,
+    "a": "35b0a8",
+    "b": "2f5f8a",
+    "skin": "d9708c"
+   },
+   {
+    "name": "attendant",
+    "mask": 16452,
+    "a": "f4efe2",
+    "b": "35a098",
+    "skin": "e89080"
+   },
+   {
+    "name": "attendant",
+    "mask": 9348,
+    "a": "5a8fe0",
+    "b": "f0ead8",
+    "skin": "e6806a"
+   },
+   {
+    "name": "room service",
+    "mask": 8328,
+    "a": "fbf5ea",
+    "b": "2f2a42"
+   },
+   {
+    "name": "room service",
+    "mask": 8232,
+    "a": "fbf5ea",
+    "b": "4a2a48",
+    "skin": "c8687e"
+   },
+   {
+    "name": "room service",
+    "mask": 10504,
+    "a": "e8eef4",
+    "b": "2f2a42",
+    "skin": "d9708c"
+   },
+   {
+    "name": "room service",
+    "mask": 16392,
+    "a": "fbf5ea",
+    "b": "2f2a42",
+    "skin": "e89080"
+   }
+  ]
+ },
+ "zombie_runner_pier": {
+  "tris": {
+   "near": 9716,
+   "lod1": 3079,
+   "lod2": 1145
+  },
+  "visible_near": 5831,
+  "groups": {
+   "13": 471,
+   "14": 49,
+   "8": 236,
+   "9": 340,
+   "10": 410,
+   "11": 344,
+   "12": 68,
+   "7": 148,
+   "1": 233,
+   "2": 144,
+   "3": 222,
+   "4": 228,
+   "15": 370,
+   "5": 110,
+   "6": 512
+  },
+  "clips": {
+   "idle": {
+    "secs": 2.4,
+    "loop": true,
+    "metres": 0.0
+   },
+   "walk": {
+    "secs": 0.8,
+    "loop": true,
+    "metres": 1.3
+   },
+   "walk2": {
+    "secs": 0.9,
+    "loop": true,
+    "metres": 1.15
+   },
+   "run": {
+    "secs": 0.5667,
+    "loop": true,
+    "metres": 2.75
+   },
+   "run2": {
+    "secs": 0.5333,
+    "loop": true,
+    "metres": 2.75
+   },
+   "burn_run": {
+    "secs": 0.5333,
+    "loop": true,
+    "metres": 2.475
+   },
+   "attack": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "attack2": {
+    "secs": 0.8667,
+    "loop": false,
+    "metres": 0.0
+   },
+   "hit": {
+    "secs": 0.4333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death": {
+    "secs": 1.1333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death2": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "climb": {
+    "secs": 0.9,
+    "loop": true,
+    "metres": 0.8
+   },
+   "vault": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stun": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "trip": {
+    "secs": 2.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "fall": {
+    "secs": 0.8,
+    "loop": true,
+    "metres": 0.0
+   },
+   "flat": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "think": {
+    "secs": 2.6,
+    "loop": false,
+    "metres": 0.0
+   },
+   "wave": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "spit": {
+    "secs": 1.0,
+    "loop": false,
+    "metres": 0.0
+   }
+  },
+  "variants": [
+   {
+    "name": "sailor",
+    "mask": 8450,
+    "a": "fbf5e6",
+    "b": "3f5a9a"
+   },
+   {
+    "name": "sailor",
+    "mask": 16642,
+    "a": "c8e0ee",
+    "b": "2f3f70",
+    "skin": "c8687e"
+   },
+   {
+    "name": "sailor",
+    "mask": 8450,
+    "a": "fbf5e6",
+    "b": "e8e0cc",
+    "skin": "d9708c"
+   },
+   {
+    "name": "entertainer",
+    "mask": 8900,
+    "a": "ff9ac0",
+    "b": "3fb0a8",
+    "skin": "e89080"
+   },
+   {
+    "name": "entertainer",
+    "mask": 8896,
+    "a": "9ae06a",
+    "b": "8a4ac0",
+    "skin": "e6806a"
+   },
+   {
+    "name": "entertainer",
+    "mask": 17092,
+    "a": "7fd0ff",
+    "b": "e8642c"
+   },
+   {
+    "name": "entertainer",
+    "mask": 41664,
+    "a": "ffd23f",
+    "b": "d23c5a",
+    "skin": "c8687e"
+   },
+   {
+    "name": "tickets",
+    "mask": 13320,
+    "a": "fbf0dc",
+    "b": "4a3a4a",
+    "skin": "d9708c"
+   },
+   {
+    "name": "tickets",
+    "mask": 13320,
+    "a": "d8e8d0",
+    "b": "3a3f58",
+    "skin": "e89080"
+   },
+   {
+    "name": "tickets",
+    "mask": 21536,
+    "a": "fbf0dc",
+    "b": "5a4a38",
+    "skin": "e6806a"
+   },
+   {
+    "name": "fishmonger",
+    "mask": 10256,
+    "a": "8fc0d8",
+    "b": "3a5a5a"
+   },
+   {
+    "name": "fishmonger",
+    "mask": 18448,
+    "a": "e8b0a0",
+    "b": "4a4a58",
+    "skin": "c8687e"
+   },
+   {
+    "name": "fishmonger",
+    "mask": 10272,
+    "a": "8fc0d8",
+    "b": "3a5a5a",
+    "skin": "d9708c"
+   }
+  ]
+ },
+ "zombie_runner_town": {
+  "tris": {
+   "near": 11139,
+   "lod1": 3339,
+   "lod2": 1232
+  },
+  "visible_near": 6775,
+  "groups": {
+   "13": 553,
+   "14": 49,
+   "8": 248,
+   "9": 344,
+   "10": 278,
+   "11": 344,
+   "12": 112,
+   "7": 272,
+   "1": 334,
+   "2": 400,
+   "3": 259,
+   "4": 236,
+   "15": 320,
+   "5": 110,
+   "6": 505
+  },
+  "clips": {
+   "idle": {
+    "secs": 2.4,
+    "loop": true,
+    "metres": 0.0
+   },
+   "walk": {
+    "secs": 0.8,
+    "loop": true,
+    "metres": 1.3
+   },
+   "walk2": {
+    "secs": 0.9,
+    "loop": true,
+    "metres": 1.15
+   },
+   "run": {
+    "secs": 0.5667,
+    "loop": true,
+    "metres": 2.75
+   },
+   "run2": {
+    "secs": 0.5333,
+    "loop": true,
+    "metres": 2.75
+   },
+   "burn_run": {
+    "secs": 0.5333,
+    "loop": true,
+    "metres": 2.475
+   },
+   "attack": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "attack2": {
+    "secs": 0.8667,
+    "loop": false,
+    "metres": 0.0
+   },
+   "hit": {
+    "secs": 0.4333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death": {
+    "secs": 1.1333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death2": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "climb": {
+    "secs": 0.9,
+    "loop": true,
+    "metres": 0.8
+   },
+   "vault": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stun": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "trip": {
+    "secs": 2.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "fall": {
+    "secs": 0.8,
+    "loop": true,
+    "metres": 0.0
+   },
+   "flat": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "think": {
+    "secs": 2.6,
+    "loop": false,
+    "metres": 0.0
+   },
+   "wave": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "spit": {
+    "secs": 1.0,
+    "loop": false,
+    "metres": 0.0
+   }
+  },
+  "variants": [
+   {
+    "name": "postie",
+    "mask": 8450,
+    "a": "3a6ea8",
+    "b": "4a4458"
+   },
+   {
+    "name": "postie",
+    "mask": 16706,
+    "a": "2f8a7a",
+    "b": "3d3a55",
+    "skin": "c8687e"
+   },
+   {
+    "name": "postie",
+    "mask": 12576,
+    "a": "3a6ea8",
+    "b": "6a5a4a",
+    "skin": "d9708c"
+   },
+   {
+    "name": "bandsman",
+    "mask": 8708,
+    "a": "d23c3c",
+    "b": "2f3350",
+    "skin": "e89080"
+   },
+   {
+    "name": "bandsman",
+    "mask": 16900,
+    "a": "3f8f5a",
+    "b": "2f3350",
+    "skin": "e6806a"
+   },
+   {
+    "name": "bandsman",
+    "mask": 8768,
+    "a": "d23c3c",
+    "b": "2f3350"
+   },
+   {
+    "name": "bandsman",
+    "mask": 41504,
+    "a": "e0852c",
+    "b": "2f3350",
+    "skin": "c8687e"
+   },
+   {
+    "name": "clerk",
+    "mask": 13448,
+    "a": "7a6048",
+    "b": "4a3f52",
+    "skin": "d9708c"
+   },
+   {
+    "name": "clerk",
+    "mask": 13320,
+    "a": "5a5f78",
+    "b": "3a3548",
+    "skin": "e89080"
+   },
+   {
+    "name": "clerk",
+    "mask": 21664,
+    "a": "8a4a6a",
+    "b": "4a3f52",
+    "skin": "e6806a"
+   },
+   {
+    "name": "washer",
+    "mask": 10256,
+    "a": "9a5ab0",
+    "b": "5a4a68"
+   },
+   {
+    "name": "washer",
+    "mask": 10320,
+    "a": "3f9aa0",
+    "b": "5a4a68",
+    "skin": "c8687e"
+   },
+   {
+    "name": "washer",
+    "mask": 18448,
+    "a": "c8803a",
+    "b": "4a4458",
+    "skin": "d9708c"
+   }
+  ]
+ },
+ "zombie_spitter": {
+  "tris": {
+   "near": 11004,
+   "lod1": 3385,
+   "lod2": 1231
+  },
+  "visible_near": 6617,
+  "groups": {
+   "13": 461,
+   "14": 89,
+   "1": 412,
+   "2": 968,
+   "3": 132,
+   "7": 260,
+   "8": 370,
+   "4": 324,
+   "5": 324,
+   "6": 176,
+   "9": 366,
+   "10": 505
+  },
+  "clips": {
+   "idle": {
+    "secs": 2.4,
+    "loop": true,
+    "metres": 0.0
+   },
+   "walk": {
+    "secs": 0.9,
+    "loop": true,
+    "metres": 1.05
+   },
+   "walk2": {
+    "secs": 1.0667,
+    "loop": true,
+    "metres": 0.95
+   },
+   "run": {
+    "secs": 0.6,
+    "loop": true,
+    "metres": 2.0
+   },
+   "run2": {
+    "secs": 0.5667,
+    "loop": true,
+    "metres": 1.9
+   },
+   "burn_run": {
+    "secs": 0.5333,
+    "loop": true,
+    "metres": 1.71
+   },
+   "attack": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "attack2": {
+    "secs": 0.8667,
+    "loop": false,
+    "metres": 0.0
+   },
+   "hit": {
+    "secs": 0.4333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death": {
+    "secs": 1.1333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death2": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "climb": {
+    "secs": 0.9,
+    "loop": true,
+    "metres": 0.8
+   },
+   "vault": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stun": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "trip": {
+    "secs": 2.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "fall": {
+    "secs": 0.8,
+    "loop": true,
+    "metres": 0.0
+   },
+   "flat": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "think": {
+    "secs": 2.6,
+    "loop": false,
+    "metres": 0.0
+   },
+   "wave": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "spit": {
+    "secs": 1.0,
+    "loop": false,
+    "metres": 0.0
+   }
+  },
+  "variants": [
+   {
+    "name": "pool chemist",
+    "mask": 8458,
+    "a": "f2efe4",
+    "b": "2f7f9a"
+   },
+   {
+    "name": "pool chemist",
+    "mask": 8338,
+    "a": "f2efe4",
+    "b": "3a4f7a",
+    "skin": "c8c84a"
+   },
+   {
+    "name": "pool chemist",
+    "mask": 17154,
+    "a": "cfe4e8",
+    "b": "2f6f7a"
+   },
+   {
+    "name": "spa therapist",
+    "mask": 8196,
+    "a": "f4ece4",
+    "b": "7ab8b0",
+    "skin": "c0d070"
+   },
+   {
+    "name": "spa therapist",
+    "mask": 8260,
+    "a": "f4ece4",
+    "b": "8a7ab8"
+   },
+   {
+    "name": "spa therapist",
+    "mask": 8228,
+    "a": "f4ece4",
+    "b": "5a9aa0",
+    "skin": "9ac85a"
+   },
+   {
+    "name": "pool chemist",
+    "mask": 9544,
+    "a": "ffd23f",
+    "b": "2f7f9a",
+    "skin": "a8c840"
+   }
+  ]
+ },
+ "zombie_spitter_pier": {
+  "tris": {
+   "near": 10132,
+   "lod1": 3350,
+   "lod2": 1205
+  },
+  "visible_near": 6791,
+  "groups": {
+   "13": 461,
+   "14": 89,
+   "1": 778,
+   "2": 424,
+   "7": 96,
+   "3": 254,
+   "4": 368,
+   "5": 366,
+   "6": 505
+  },
+  "clips": {
+   "idle": {
+    "secs": 2.4,
+    "loop": true,
+    "metres": 0.0
+   },
+   "walk": {
+    "secs": 0.9,
+    "loop": true,
+    "metres": 1.05
+   },
+   "walk2": {
+    "secs": 1.0667,
+    "loop": true,
+    "metres": 0.95
+   },
+   "run": {
+    "secs": 0.6,
+    "loop": true,
+    "metres": 2.0
+   },
+   "run2": {
+    "secs": 0.5667,
+    "loop": true,
+    "metres": 1.9
+   },
+   "burn_run": {
+    "secs": 0.5333,
+    "loop": true,
+    "metres": 1.71
+   },
+   "attack": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "attack2": {
+    "secs": 0.8667,
+    "loop": false,
+    "metres": 0.0
+   },
+   "hit": {
+    "secs": 0.4333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death": {
+    "secs": 1.1333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death2": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "climb": {
+    "secs": 0.9,
+    "loop": true,
+    "metres": 0.8
+   },
+   "vault": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stun": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "trip": {
+    "secs": 2.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "fall": {
+    "secs": 0.8,
+    "loop": true,
+    "metres": 0.0
+   },
+   "flat": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "think": {
+    "secs": 2.6,
+    "loop": false,
+    "metres": 0.0
+   },
+   "wave": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "spit": {
+    "secs": 1.0,
+    "loop": false,
+    "metres": 0.0
+   }
+  },
+  "variants": [
+   {
+    "name": "fish stall",
+    "mask": 8194,
+    "a": "6fa8c0",
+    "b": "d8a42a"
+   },
+   {
+    "name": "fish stall",
+    "mask": 16394,
+    "a": "f3ead6",
+    "b": "3a6a78",
+    "skin": "c8c84a"
+   },
+   {
+    "name": "lemonade",
+    "mask": 8356,
+    "a": "fff3dc",
+    "b": "3f5a9a",
+    "skin": "9ac85a"
+   },
+   {
+    "name": "lemonade",
+    "mask": 8324,
+    "a": "ffd8e0",
+    "b": "8a3f58"
+   },
+   {
+    "name": "fish stall",
+    "mask": 8232,
+    "a": "9fc8d0",
+    "b": "d8a42a",
+    "skin": "c0d070"
+   },
+   {
+    "name": "ice cream",
+    "mask": 16468,
+    "a": "e8f4e8",
+    "b": "4a8a80",
+    "skin": "a8c840"
+   },
+   {
+    "name": "fish stall",
+    "mask": 8216,
+    "a": "e8b0a0",
+    "b": "3a5a6a"
+   }
+  ]
+ },
+ "zombie_spitter_town": {
+  "tris": {
+   "near": 11085,
+   "lod1": 3386,
+   "lod2": 1230
+  },
+  "visible_near": 6657,
+  "groups": {
+   "13": 461,
+   "14": 89,
+   "1": 1129,
+   "2": 642,
+   "3": 644,
+   "4": 272,
+   "5": 320,
+   "6": 366,
+   "7": 505
+  },
+  "clips": {
+   "idle": {
+    "secs": 2.4,
+    "loop": true,
+    "metres": 0.0
+   },
+   "walk": {
+    "secs": 0.9,
+    "loop": true,
+    "metres": 1.05
+   },
+   "walk2": {
+    "secs": 1.0667,
+    "loop": true,
+    "metres": 0.95
+   },
+   "run": {
+    "secs": 0.6,
+    "loop": true,
+    "metres": 2.0
+   },
+   "run2": {
+    "secs": 0.5667,
+    "loop": true,
+    "metres": 1.9
+   },
+   "burn_run": {
+    "secs": 0.5333,
+    "loop": true,
+    "metres": 1.71
+   },
+   "attack": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "attack2": {
+    "secs": 0.8667,
+    "loop": false,
+    "metres": 0.0
+   },
+   "hit": {
+    "secs": 0.4333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death": {
+    "secs": 1.1333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death2": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "climb": {
+    "secs": 0.9,
+    "loop": true,
+    "metres": 0.8
+   },
+   "vault": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stun": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "trip": {
+    "secs": 2.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "fall": {
+    "secs": 0.8,
+    "loop": true,
+    "metres": 0.0
+   },
+   "flat": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "think": {
+    "secs": 2.6,
+    "loop": false,
+    "metres": 0.0
+   },
+   "wave": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "spit": {
+    "secs": 1.0,
+    "loop": false,
+    "metres": 0.0
+   }
+  },
+  "variants": [
+   {
+    "name": "apothecary",
+    "mask": 8210,
+    "a": "4a3f6a",
+    "b": "3a3a4a"
+   },
+   {
+    "name": "apothecary",
+    "mask": 16450,
+    "a": "6a3f4a",
+    "b": "3f3a44",
+    "skin": "c8c84a"
+   },
+   {
+    "name": "apothecary",
+    "mask": 8322,
+    "a": "3f5f58",
+    "b": "3a3548",
+    "skin": "9ac85a"
+   },
+   {
+    "name": "plague doctor",
+    "mask": 8196,
+    "a": "2f2c3a",
+    "b": "3a3444"
+   },
+   {
+    "name": "plague doctor",
+    "mask": 8212,
+    "a": "3a3444",
+    "b": "4a3f38",
+    "skin": "c0d070"
+   },
+   {
+    "name": "tinker",
+    "mask": 8200,
+    "a": "c8a86a",
+    "b": "5a4a3a"
+   },
+   {
+    "name": "tinker",
+    "mask": 16536,
+    "a": "9a7a8a",
+    "b": "4a4a58",
+    "skin": "a8c840"
+   },
+   {
+    "name": "tinker",
+    "mask": 8288,
+    "a": "d8c8a0",
+    "b": "5a4a58",
+    "skin": "c8c84a"
+   }
+  ]
+ },
+ "zombie_walker": {
+  "tris": {
+   "near": 12194,
+   "lod1": 3508,
+   "lod2": 1236
+  },
+  "visible_near": 5320,
+  "groups": {
+   "13": 557,
+   "14": 49,
+   "1": 1038,
+   "2": 748,
+   "3": 692,
+   "4": 968,
+   "5": 425,
+   "6": 324,
+   "7": 678,
+   "8": 192,
+   "9": 324,
+   "10": 372,
+   "11": 507
+  },
+  "clips": {
+   "idle": {
+    "secs": 2.4,
+    "loop": true,
+    "metres": 0.0
+   },
+   "walk": {
+    "secs": 0.9333,
+    "loop": true,
+    "metres": 1.15
+   },
+   "walk2": {
+    "secs": 1.1,
+    "loop": true,
+    "metres": 1.0
+   },
+   "run": {
+    "secs": 0.6,
+    "loop": true,
+    "metres": 2.35
+   },
+   "run2": {
+    "secs": 0.5667,
+    "loop": true,
+    "metres": 2.2
+   },
+   "burn_run": {
+    "secs": 0.5333,
+    "loop": true,
+    "metres": 1.98
+   },
+   "attack": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "attack2": {
+    "secs": 0.8667,
+    "loop": false,
+    "metres": 0.0
+   },
+   "hit": {
+    "secs": 0.4333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death": {
+    "secs": 1.1333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death2": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "climb": {
+    "secs": 0.9,
+    "loop": true,
+    "metres": 0.8
+   },
+   "vault": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stun": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "trip": {
+    "secs": 2.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "fall": {
+    "secs": 0.8,
+    "loop": true,
+    "metres": 0.0
+   },
+   "flat": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "think": {
+    "secs": 2.6,
+    "loop": false,
+    "metres": 0.0
+   },
+   "wave": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "spit": {
+    "secs": 1.0,
+    "loop": false,
+    "metres": 0.0
+   }
+  },
+  "variants": [
+   {
+    "name": "bellhop",
+    "mask": 9282,
+    "a": "c8323c",
+    "b": "3b3350"
+   },
+   {
+    "name": "chef",
+    "mask": 8708,
+    "a": "f3ecdc",
+    "b": "4d5a78"
+   },
+   {
+    "name": "housekeeping",
+    "mask": 10376,
+    "a": "3f8f9a",
+    "b": "3a3f58"
+   },
+   {
+    "name": "receptionist",
+    "mask": 9744,
+    "a": "2f4f9a",
+    "b": "2f3350"
+   },
+   {
+    "name": "waiter",
+    "mask": 9504,
+    "a": "f6f1e6",
+    "b": "2c2a3a"
+   },
+   {
+    "name": "bellhop",
+    "mask": 8322,
+    "a": "2f6f8f",
+    "b": "2e2a48",
+    "skin": "a8bf9a"
+   },
+   {
+    "name": "chef",
+    "mask": 9476,
+    "a": "dfe8ee",
+    "b": "3b3350",
+    "skin": "c0b98e"
+   },
+   {
+    "name": "housekeeping",
+    "mask": 10248,
+    "a": "8a62a8",
+    "b": "3a3350",
+    "skin": "b9c98a"
+   },
+   {
+    "name": "receptionist",
+    "mask": 10256,
+    "a": "9a3a58",
+    "b": "3a3044",
+    "skin": "a4c480"
+   },
+   {
+    "name": "waiter",
+    "mask": 8352,
+    "a": "f6f1e6",
+    "b": "3a2c3c",
+    "skin": "b9b784"
+   },
+   {
+    "name": "bellhop",
+    "mask": 10498,
+    "a": "7a3f98",
+    "b": "3b3350",
+    "skin": "9ab88a"
+   },
+   {
+    "name": "chef",
+    "mask": 16452,
+    "a": "f3ecdc",
+    "b": "5a4a58",
+    "skin": "93b6a0"
+   },
+   {
+    "name": "housekeeping",
+    "mask": 16456,
+    "a": "3f8f9a",
+    "b": "4a4a68",
+    "skin": "8fbfa6"
+   },
+   {
+    "name": "receptionist",
+    "mask": 8272,
+    "a": "2f7a68",
+    "b": "2a3444",
+    "skin": "c3c792"
+   },
+   {
+    "name": "waiter",
+    "mask": 18976,
+    "a": "e8ecf2",
+    "b": "2c2a3a",
+    "skin": "9ab88a"
+   },
+   {
+    "name": "bellhop",
+    "mask": 17410,
+    "a": "c8323c",
+    "b": "2e2a48",
+    "skin": "c3c792"
+   }
+  ]
+ },
+ "zombie_walker_pier": {
+  "tris": {
+   "near": 10018,
+   "lod1": 3127,
+   "lod2": 1173
+  },
+  "visible_near": 5818,
+  "groups": {
+   "13": 473,
+   "14": 49,
+   "8": 236,
+   "9": 356,
+   "10": 442,
+   "11": 344,
+   "12": 68,
+   "7": 148,
+   "1": 232,
+   "2": 146,
+   "3": 224,
+   "4": 228,
+   "15": 370,
+   "5": 372,
+   "6": 512
+  },
+  "clips": {
+   "idle": {
+    "secs": 2.4,
+    "loop": true,
+    "metres": 0.0
+   },
+   "walk": {
+    "secs": 0.9333,
+    "loop": true,
+    "metres": 1.15
+   },
+   "walk2": {
+    "secs": 1.1,
+    "loop": true,
+    "metres": 1.0
+   },
+   "run": {
+    "secs": 0.6,
+    "loop": true,
+    "metres": 2.35
+   },
+   "run2": {
+    "secs": 0.5667,
+    "loop": true,
+    "metres": 2.2
+   },
+   "burn_run": {
+    "secs": 0.5333,
+    "loop": true,
+    "metres": 1.98
+   },
+   "attack": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "attack2": {
+    "secs": 0.8667,
+    "loop": false,
+    "metres": 0.0
+   },
+   "hit": {
+    "secs": 0.4333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death": {
+    "secs": 1.1333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death2": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "climb": {
+    "secs": 0.9,
+    "loop": true,
+    "metres": 0.8
+   },
+   "vault": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stun": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "trip": {
+    "secs": 2.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "fall": {
+    "secs": 0.8,
+    "loop": true,
+    "metres": 0.0
+   },
+   "flat": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "think": {
+    "secs": 2.6,
+    "loop": false,
+    "metres": 0.0
+   },
+   "wave": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "spit": {
+    "secs": 1.0,
+    "loop": false,
+    "metres": 0.0
+   }
+  },
+  "variants": [
+   {
+    "name": "sailor",
+    "mask": 8482,
+    "a": "fbf5e6",
+    "b": "3f5a9a"
+   },
+   {
+    "name": "sailor",
+    "mask": 16642,
+    "a": "c8e0ee",
+    "b": "2f3f70",
+    "skin": "b9c98a"
+   },
+   {
+    "name": "sailor",
+    "mask": 8450,
+    "a": "fbf5e6",
+    "b": "e8e0cc",
+    "skin": "8fbfa6"
+   },
+   {
+    "name": "entertainer",
+    "mask": 8900,
+    "a": "ff9ac0",
+    "b": "3fb0a8"
+   },
+   {
+    "name": "entertainer",
+    "mask": 8896,
+    "a": "9ae06a",
+    "b": "8a4ac0",
+    "skin": "e6d8c0"
+   },
+   {
+    "name": "entertainer",
+    "mask": 17092,
+    "a": "7fd0ff",
+    "b": "e8642c",
+    "skin": "c3c792"
+   },
+   {
+    "name": "entertainer",
+    "mask": 41664,
+    "a": "ffd23f",
+    "b": "d23c5a",
+    "skin": "a4c480"
+   },
+   {
+    "name": "tickets",
+    "mask": 13352,
+    "a": "fbf0dc",
+    "b": "4a3a4a"
+   },
+   {
+    "name": "tickets",
+    "mask": 13320,
+    "a": "d8e8d0",
+    "b": "3a3f58",
+    "skin": "9ab88a"
+   },
+   {
+    "name": "tickets",
+    "mask": 21536,
+    "a": "fbf0dc",
+    "b": "5a4a38",
+    "skin": "c0b98e"
+   },
+   {
+    "name": "fishmonger",
+    "mask": 10256,
+    "a": "8fc0d8",
+    "b": "3a5a5a",
+    "skin": "a8bf9a"
+   },
+   {
+    "name": "fishmonger",
+    "mask": 18448,
+    "a": "e8b0a0",
+    "b": "4a4a58"
+   },
+   {
+    "name": "fishmonger",
+    "mask": 10272,
+    "a": "8fc0d8",
+    "b": "3a5a5a",
+    "skin": "93b6a0"
+   }
+  ]
+ },
+ "zombie_walker_town": {
+  "tris": {
+   "near": 11374,
+   "lod1": 3455,
+   "lod2": 1258
+  },
+  "visible_near": 6708,
+  "groups": {
+   "13": 557,
+   "14": 49,
+   "8": 248,
+   "9": 344,
+   "10": 310,
+   "11": 344,
+   "12": 112,
+   "7": 272,
+   "1": 334,
+   "2": 400,
+   "3": 261,
+   "4": 236,
+   "15": 320,
+   "5": 372,
+   "6": 507
+  },
+  "clips": {
+   "idle": {
+    "secs": 2.4,
+    "loop": true,
+    "metres": 0.0
+   },
+   "walk": {
+    "secs": 0.9333,
+    "loop": true,
+    "metres": 1.15
+   },
+   "walk2": {
+    "secs": 1.1,
+    "loop": true,
+    "metres": 1.0
+   },
+   "run": {
+    "secs": 0.6,
+    "loop": true,
+    "metres": 2.35
+   },
+   "run2": {
+    "secs": 0.5667,
+    "loop": true,
+    "metres": 2.2
+   },
+   "burn_run": {
+    "secs": 0.5333,
+    "loop": true,
+    "metres": 1.98
+   },
+   "attack": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "attack2": {
+    "secs": 0.8667,
+    "loop": false,
+    "metres": 0.0
+   },
+   "hit": {
+    "secs": 0.4333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death": {
+    "secs": 1.1333,
+    "loop": false,
+    "metres": 0.0
+   },
+   "death2": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "climb": {
+    "secs": 0.9,
+    "loop": true,
+    "metres": 0.8
+   },
+   "vault": {
+    "secs": 0.8,
+    "loop": false,
+    "metres": 0.0
+   },
+   "stun": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "trip": {
+    "secs": 2.0,
+    "loop": false,
+    "metres": 0.0
+   },
+   "fall": {
+    "secs": 0.8,
+    "loop": true,
+    "metres": 0.0
+   },
+   "flat": {
+    "secs": 1.6,
+    "loop": true,
+    "metres": 0.0
+   },
+   "think": {
+    "secs": 2.6,
+    "loop": false,
+    "metres": 0.0
+   },
+   "wave": {
+    "secs": 1.5,
+    "loop": false,
+    "metres": 0.0
+   },
+   "spit": {
+    "secs": 1.0,
+    "loop": false,
+    "metres": 0.0
+   }
+  },
+  "variants": [
+   {
+    "name": "postie",
+    "mask": 8482,
+    "a": "3a6ea8",
+    "b": "4a4458"
+   },
+   {
+    "name": "postie",
+    "mask": 16706,
+    "a": "2f8a7a",
+    "b": "3d3a55",
+    "skin": "b9c98a"
+   },
+   {
+    "name": "postie",
+    "mask": 12576,
+    "a": "3a6ea8",
+    "b": "6a5a4a",
+    "skin": "8fbfa6"
+   },
+   {
+    "name": "bandsman",
+    "mask": 8740,
+    "a": "d23c3c",
+    "b": "2f3350"
+   },
+   {
+    "name": "bandsman",
+    "mask": 16900,
+    "a": "3f8f5a",
+    "b": "2f3350",
+    "skin": "c3c792"
+   },
+   {
+    "name": "bandsman",
+    "mask": 8768,
+    "a": "d23c3c",
+    "b": "2f3350",
+    "skin": "a4c480"
+   },
+   {
+    "name": "bandsman",
+    "mask": 41504,
+    "a": "e0852c",
+    "b": "2f3350",
+    "skin": "93b6a0"
+   },
+   {
+    "name": "clerk",
+    "mask": 13480,
+    "a": "7a6048",
+    "b": "4a3f52"
+   },
+   {
+    "name": "clerk",
+    "mask": 13320,
+    "a": "5a5f78",
+    "b": "3a3548",
+    "skin": "b9b784"
+   },
+   {
+    "name": "clerk",
+    "mask": 21664,
+    "a": "8a4a6a",
+    "b": "4a3f52",
+    "skin": "9ab88a"
+   },
+   {
+    "name": "washer",
+    "mask": 10256,
+    "a": "9a5ab0",
+    "b": "5a4a68",
+    "skin": "a8bf9a"
+   },
+   {
+    "name": "washer",
+    "mask": 10320,
+    "a": "3f9aa0",
+    "b": "5a4a68"
+   },
+   {
+    "name": "washer",
+    "mask": 18448,
+    "a": "c8803a",
+    "b": "4a4458",
+    "skin": "c0b98e"
+   }
+  ]
+ }
+}

@@ -1,0 +1,205 @@
+{
+	"burning": {
+		"bit": 0,
+		"name": "Burning",
+		"desc": "Loses health every half second.",
+		"icon": "status_burning",
+		"max": 10,
+		"stack": "strongest",
+		"big": {
+			"time": 1
+		},
+		"dot": {
+			"every": 0.5,
+			"tags": [
+				"fire",
+				"dot"
+			],
+			"how": "burn"
+		}
+	},
+	"chilled": {
+		"bit": 1,
+		"name": "Chilled",
+		"desc": "Slows movement. Stronger chills slow more.",
+		"icon": "status_chilled",
+		"max": 8,
+		"stack": "strongest",
+		"big": {
+			"time": 1,
+			"slow": 0.6
+		},
+		"slow": 0.35
+	},
+	"frozen": {
+		"bit": 2,
+		"name": "Frozen",
+		"desc": "Stands still. Any hit shatters it.",
+		"icon": "status_frozen",
+		"max": 6,
+		"stack": "refresh",
+		"big": {
+			"becomes": "chilled",
+			"time": 1
+		},
+		"holds": true,
+		"kill_on_hit": true,
+		"removes": [
+			"wet"
+		]
+	},
+	"wet": {
+		"bit": 3,
+		"name": "Wet",
+		"desc": "A little slow, conducts lightning.",
+		"icon": "status_wet",
+		"max": 10,
+		"stack": "refresh",
+		"big": {
+			"time": 1
+		},
+		"slow": 0.85,
+		"taken": {
+			"shock": 1.5
+		}
+	},
+	"shocked": {
+		"bit": 4,
+		"name": "Shocked",
+		"desc": "Twitches on the spot.",
+		"icon": "status_shocked",
+		"max": 2.5,
+		"stack": "refresh",
+		"big": {
+			"time": 0
+		},
+		"holds": true
+	},
+	"marked": {
+		"bit": 5,
+		"name": "Marked",
+		"desc": "Takes more damage, twice as much from holy things.",
+		"icon": "status_marked",
+		"max": 15,
+		"stack": "refresh",
+		"big": {
+			"time": 1
+		},
+		"taken": {
+			"*": 1.15,
+			"holy": 2
+		},
+		"by_power": true
+	},
+	"flattened": {
+		"bit": 6,
+		"name": "Flattened",
+		"desc": "Paper thin: wafts slowly, takes half again as much damage.",
+		"icon": "status_flattened",
+		"max": 8,
+		"stack": "refresh",
+		"big": {
+			"time": 0.4,
+			"slow": 0.7
+		},
+		"slow": 0.4,
+		"taken": {
+			"*": 1.5
+		}
+	},
+	"tiny": {
+		"bit": 7,
+		"name": "Tiny",
+		"desc": "Small, harmless, runs in circles. Any hit pops it.",
+		"icon": "status_tiny",
+		"max": 10,
+		"stack": "refresh",
+		"big": {
+			"time": 0
+		},
+		"kill_on_hit": true,
+		"tiny": true,
+		"scale": 0.3,
+		"immune_heavy": true
+	},
+	"pinned": {
+		"bit": 8,
+		"name": "Pinned",
+		"desc": "Cannot move at all.",
+		"icon": "status_pinned",
+		"max": 8,
+		"stack": "refresh",
+		"big": {
+			"time": 0.35
+		},
+		"holds": true
+	},
+	"blinded": {
+		"bit": 9,
+		"name": "Blinded",
+		"desc": "Sees nobody and wanders about.",
+		"icon": "status_blinded",
+		"max": 6,
+		"stack": "refresh",
+		"big": {
+			"time": 0
+		},
+		"blind": true
+	},
+	"iced": {
+		"bit": 11,
+		"name": "Frozen Solid",
+		"desc": "A block of ice: stands still and takes half again as much damage.",
+		"icon": "status_frozen",
+		"max": 6,
+		"stack": "refresh",
+		"big": {
+			"becomes": "chilled",
+			"time": 1
+		},
+		"holds": true,
+		"taken": {
+			"*": 1.5
+		}
+	},
+	"dancing": {
+		"bit": 12,
+		"name": "Dancing",
+		"desc": "Cannot help it. Hurts nobody until the music stops.",
+		"icon": "status_shocked",
+		"max": 5,
+		"stack": "refresh",
+		"big": {
+			"time": 0
+		},
+		"holds": true
+	},
+	"pulled": {
+		"bit": 13,
+		"name": "Pulled",
+		"desc": "On its way into a hole.",
+		"icon": "status_pinned",
+		"max": 1,
+		"stack": "refresh",
+		"big": {
+			"time": 0
+		},
+		"holds": true
+	},
+	"tripped": {
+		"bit": 10,
+		"name": "Tripped",
+		"desc": "Lies on its face and takes half again as much damage.",
+		"icon": "status_tripped",
+		"max": 2.5,
+		"stack": "refresh",
+		"big": {
+			"time": 0
+		},
+		"holds": true,
+		"taken": {
+			"*": 1.5
+		},
+		"immune_heavy": true
+	}
+}

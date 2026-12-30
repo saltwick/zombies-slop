@@ -1,0 +1,71 @@
+{
+	"id": "example",
+	"name": "Two Floors",
+	"rooms": {
+		"store": {"name": "Store Room", "theme": "stone", "h": 0, "ceil": 3.7, "rects": [[1, 1, 4, 8]]},
+		"hall": {"name": "Hall", "theme": "stone", "h": 0, "ceil": 9, "rects": [[5, 1, 14, 8]]},
+		"loft": {"name": "Loft", "theme": "wood", "h": 4, "ceil": 4, "rects": [[1, 1, 4, 8]]},
+		"bridge": {"name": "Bridge", "theme": "wood", "h": 4, "ceil": 5, "edge": "rail", "passage": true, "rects": [[5, 3, 11, 4]]},
+		"tower": {"name": "Tower", "theme": "wood", "h": 4, "ceil": 5, "edge": "rail", "rects": [[12, 1, 14, 8]]}
+	},
+	"edges": [
+		{"kind": "open", "line": [12, 8, 12, 9], "y": 4},
+		{"y": 4, "kind": "open", "line": [5, 3, 5, 5]},
+		{"y": 4, "kind": "open", "line": [12, 3, 12, 5]}
+	],
+	"colliders": [
+		{"at": [22.0, 0, 11.0], "r": 0.6, "h": 1.2, "look": "barrel"}
+	],
+	"links": [
+		{"kind": "ladder", "from": [3, 0, 14.6], "to": [3, 4, 12.6], "secs": 2.2, "both": true}
+	],
+	"start_boxes": ["box"],
+	"schools": {"offered": ["ice"]},
+	"variants": [
+		{
+			"id": "bridge",
+			"name": "The bridge",
+			"options": [
+				{"id": "whole", "w": 2},
+				{
+					"id": "broken",
+					"w": 1,
+					"say": "The bridge is out.",
+					"do": [
+						{"op": "block", "id": "gap", "look": "gap", "room": "bridge", "x0": 7, "z0": 3, "x1": 8, "z1": 4},
+						{"op": "set", "in": "rooms", "id": "bridge", "v": {"dead_end": true}},
+						{"op": "set", "in": "rooms", "id": "tower", "v": {"dead_end": true}},
+						{"op": "set", "in": "rooms", "id": "loft", "v": {"dead_end": true}}
+					]
+				}
+			]
+		},
+		{"id": "store", "name": "Store Room", "options": [{"id": "shut"}, {"id": "open", "do": [{"op": "door", "id": "d_store", "open": true}]}]}
+	],
+	"size": [16, 10],
+	"items": [
+		{"id": "box", "kind": "box", "room": "store", "cx": 3, "cz": 1, "fx": 0, "fz": 1},
+		{"id": "wb_smg", "kind": "wallbuy", "weapon": "smg", "cost": 1200, "room": "hall", "cx": 12, "cz": 1, "fx": 0, "fz": 1},
+		{"id": "machine", "kind": "machine", "room": "store", "cx": 1, "cz": 4, "fx": 1, "fz": 0},
+		{"id": "perk_jug", "kind": "perk", "perk": "jug", "room": "hall", "cx": 14, "cz": 5, "fx": -1, "fz": 0},
+		{"id": "bench", "kind": "bench", "room": "store", "cx": 2, "cz": 8, "fx": 0, "fz": -1},
+		{"id": "altar", "kind": "altar", "school": "ice", "room": "hall", "cx": 13, "cz": 8, "fx": 0, "fz": -1},
+		{"id": "power", "kind": "power", "room": "tower", "cx": 12, "cz": 1, "fx": 0, "fz": 1},
+		{"id": "tutor", "kind": "tutor", "room": "tower", "cx": 12, "cz": 2, "fx": 1, "fz": 0}
+	],
+	"spawns": {"players": [[11, 2, 0], [12, 2, 0]], "ground": [{"room": "hall", "x": 8, "z": 6}]},
+	"props": [
+		{"kind": "table", "h": 0.9, "room": "hall", "x": 12, "z": 3}
+	],
+	"windows": [
+		{"id": "w1", "x": 15, "z": 3, "dx": -1, "dz": 0, "room": "hall", "y": 0},
+		{"id": "w2", "x": 6, "z": 9, "dx": 0, "dz": -1, "room": "hall", "y": 0},
+		{"id": "w3", "x": 0, "z": 3, "dx": 1, "dz": 0, "room": "loft", "y": 4}
+	],
+	"doors": [
+		{"y": 0, "a": "hall", "b": "store", "id": "d_store", "cost": 750, "label": "Store Room", "line": [5, 5, 5, 7]}
+	],
+	"ramps": [
+		{"room": "hall", "x0": 8, "z0": 8, "x1": 11, "z1": 8, "dir": 1, "lo": 0, "hi": 4, "stairs": true}
+	]
+}

@@ -1,0 +1,22 @@
+{
+	"_note": "The slot machines. A pull gives nothing. Expected value per pull and how it is worked out: docs/CONTENT.md, section on slot machines. Seconds and metres.",
+	"cost": 5,
+	"chance": 0.002,
+	"symbols": ["towel", "crab", "flipflop", "ice", "duck", "sun"],
+	"near_miss": 0.35,
+	"stops": [1.1, 1.75, 2.5],
+	"near_wait": 0.9,
+	"sad": 0.9,
+	"jackpot": {
+		"wait": 1.6,
+		"every": 0.45,
+		"loot": {"points": 14, "powerup": 4, "gun": 4},
+		"points": {"25": 4, "50": 3, "100": 2, "250": 1},
+		"powerups": {"maxammo": 3, "insta": 3, "double": 3, "zoomies": 2, "firesale": 2, "nuke": 1, "crate": 1},
+		"most_on_floor": 40,
+		"near": 1.6, "far": 5.5, "side": 75, "walk": 14, "apart": 0.75,
+		"mouth": [0, 0.62, 0.7],
+		"fly": 0.85,
+		"rest": 180
+	}
+}

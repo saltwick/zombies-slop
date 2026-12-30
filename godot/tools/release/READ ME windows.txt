@@ -1,0 +1,3 @@
+Unpack the whole folder first, then start DeadSilly.exe.
+If Windows shows a blue warning: More info, then Run anyway. The game is not signed.
+To play together: Join, then paste the address the host sends you.

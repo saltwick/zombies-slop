@@ -1,0 +1,3352 @@
+{
+  "trayOpen": {
+    "name": "Card tray opening",
+    "when": "You equip the card tray.",
+    "used": true
+  },
+  "trayPage": {
+    "name": "Page collected",
+    "when": "A page goes into the tray.",
+    "used": true
+  },
+  "trayBreak": {
+    "name": "Tray breaking",
+    "when": "You run out of cards and lose the tray.",
+    "used": true
+  },
+  "cardMonitor": {
+    "name": "Hall Monitor card",
+    "when": "You play the Hall Monitor card.",
+    "used": true
+  },
+  "cardFusion": {
+    "name": "Two For One card",
+    "when": "You play the Two For One card.",
+    "used": true
+  },
+  "ak": {
+    "name": "AK shot",
+    "when": "A player fires the AK, called Tea Break in the game.",
+    "used": true
+  },
+  "altar": {
+    "name": "Spell learned",
+    "when": "A player learns a spell at an altar.",
+    "used": true
+  },
+  "amb_arcade": {
+    "name": "Arcade ambience",
+    "when": "You enter Token Effort.",
+    "used": true
+  },
+  "amb_archive": {
+    "name": "Archive ambience",
+    "when": "You enter Late Fees Library.",
+    "used": true
+  },
+  "amb_asylum": {
+    "name": "Asylum ambience",
+    "when": "You enter The Waiting Room.",
+    "used": true
+  },
+  "amb_ball": {
+    "name": "Ball ambience",
+    "when": "You enter The Ballroom.",
+    "used": true
+  },
+  "amb_boiler": {
+    "name": "Boiler ambience",
+    "when": "No room uses this background sound.",
+    "used": false
+  },
+  "amb_casino": {
+    "name": "Casino ambience",
+    "when": "You enter House Always Dies.",
+    "used": true
+  },
+  "amb_clock": {
+    "name": "Clock ambience",
+    "when": "You enter Doomsday Clock.",
+    "used": true
+  },
+  "amb_court": {
+    "name": "Court ambience",
+    "when": "You enter Gallows Court.",
+    "used": true
+  },
+  "amb_crypt": {
+    "name": "Crypt ambience",
+    "when": "You enter Middle Management Crypt.",
+    "used": true
+  },
+  "amb_docks": {
+    "name": "Docks ambience",
+    "when": "You enter Wet Sock Docks.",
+    "used": true
+  },
+  "amb_fish": {
+    "name": "Fish ambience",
+    "when": "You enter Unlicensed Aquarium.",
+    "used": true
+  },
+  "amb_grill": {
+    "name": "Grill ambience",
+    "when": "You enter Health Inspector BBQ.",
+    "used": true
+  },
+  "amb_hotel": {
+    "name": "Hotel ambience",
+    "when": "No room uses this background sound.",
+    "used": false
+  },
+  "amb_industrial": {
+    "name": "Industrial ambience",
+    "when": "You enter The Gravy Works.",
+    "used": true
+  },
+  "amb_laundry": {
+    "name": "Laundry ambience",
+    "when": "You enter Spin Cycle.",
+    "used": true
+  },
+  "amb_library": {
+    "name": "Library ambience",
+    "when": "You enter The Forbidden Library.",
+    "used": true
+  },
+  "amb_pier": {
+    "name": "Pier ambience",
+    "when": "You enter Honk Pier.",
+    "used": true
+  },
+  "amb_pool": {
+    "name": "Pool ambience",
+    "when": "You enter The Wave Pool.",
+    "used": true
+  },
+  "amb_powerhouse": {
+    "name": "Powerhouse ambience",
+    "when": "You enter Shock Therapy.",
+    "used": true
+  },
+  "amb_resort": {
+    "name": "Resort ambience",
+    "when": "You enter a room without its own background sound.",
+    "used": true
+  },
+  "amb_ride": {
+    "name": "Ride ambience",
+    "when": "You enter Sick-Go-Round.",
+    "used": true
+  },
+  "amb_river": {
+    "name": "River ambience",
+    "when": "You enter The Lazy River.",
+    "used": true
+  },
+  "amb_slides": {
+    "name": "Slides ambience",
+    "when": "No room uses this background sound.",
+    "used": false
+  },
+  "amb_sump": {
+    "name": "Sump ambience",
+    "when": "You enter Soup Cellar.",
+    "used": true
+  },
+  "amb_tavern": {
+    "name": "Tavern ambience",
+    "when": "You enter The Soggy Elbow.",
+    "used": true
+  },
+  "amb_tent": {
+    "name": "Tent ambience",
+    "when": "You enter Flea Circus.",
+    "used": true
+  },
+  "amb_ticket": {
+    "name": "Ticket ambience",
+    "when": "You enter No Refunds.",
+    "used": true
+  },
+  "amb_tunnel": {
+    "name": "Tunnel ambience",
+    "when": "You enter Draughty Tunnel.",
+    "used": true
+  },
+  "amb_void": {
+    "name": "Void ambience",
+    "when": "You enter The Overflow.",
+    "used": true
+  },
+  "amb_wheel": {
+    "name": "Wheel ambience",
+    "when": "You enter Wheel of Regret.",
+    "used": true
+  },
+  "anvil": {
+    "name": "Anvil",
+    "when": "This unused key shares a recording with Anvil cast.",
+    "used": false
+  },
+  "anvil_cast": {
+    "name": "Anvil cast",
+    "when": "A player casts Anvil.",
+    "used": true
+  },
+  "anvil_end": {
+    "name": "Anvil end",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "anvil_impact": {
+    "name": "Anvil impact",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "anvil_loop": {
+    "name": "Anvil loop",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "attack": {
+    "name": "Zombie strike",
+    "when": "A nearby enemy finishes winding up an attack.",
+    "used": true
+  },
+  "attack_windup": {
+    "name": "Attack windup",
+    "when": "This unused key shares a recording with Attack warning.",
+    "used": false
+  },
+  "awp": {
+    "name": "AWP shot",
+    "when": "A player fires The Apology.",
+    "used": true
+  },
+  "back": {
+    "name": "Back",
+    "when": "This unused key shares a recording with Back button.",
+    "used": false
+  },
+  "bar_end": {
+    "name": "Drink expired",
+    "when": "A drink wears off.",
+    "used": true
+  },
+  "bar_gulp": {
+    "name": "Drink swallowed",
+    "when": "A player takes a drink.",
+    "used": true
+  },
+  "bar_turn": {
+    "name": "Bar rotating",
+    "when": "The bar turns to the next drink.",
+    "used": true
+  },
+  "bees": {
+    "name": "Bee gun shot",
+    "when": "A player fires The B Gun.",
+    "used": true
+  },
+  "beeswarm": {
+    "name": "Swarm buzzing",
+    "when": "A swarm from the B Gun flies past.",
+    "used": true
+  },
+  "bench": {
+    "name": "Workbench",
+    "when": "You open the Tinker Bench.",
+    "used": true
+  },
+  "bigiron": {
+    "name": "Revolver shot",
+    "when": "A player fires The Mild West.",
+    "used": true
+  },
+  "blade": {
+    "name": "Blade swing",
+    "when": "You swing Sleeve Surprise.",
+    "used": true
+  },
+  "bladeAir": {
+    "name": "Blade air",
+    "when": "This unused key shares a recording with Blade swing.",
+    "used": false
+  },
+  "blink": {
+    "name": "Blink",
+    "when": "This unused key shares a recording with Blip departure.",
+    "used": false
+  },
+  "blip": {
+    "name": "Blip departure",
+    "when": "A player disappears into a teleport.",
+    "used": true
+  },
+  "blip_land": {
+    "name": "Blip arrival",
+    "when": "A player reappears after a teleport.",
+    "used": true
+  },
+  "board": {
+    "name": "Board repaired",
+    "when": "A window gets another board.",
+    "used": true
+  },
+  "board_boing": {
+    "name": "Diving board spring",
+    "when": "The diving board launches someone.",
+    "used": true
+  },
+  "board_load": {
+    "name": "Diving board bending",
+    "when": "Weight presses down on the diving board.",
+    "used": true
+  },
+  "boiler_run": {
+    "name": "Boiler running",
+    "when": "The boiler is running nearby.",
+    "used": true
+  },
+  "boiler_start": {
+    "name": "Boiler starting",
+    "when": "A player starts the boiler.",
+    "used": true
+  },
+  "boom": {
+    "name": "Explosion",
+    "when": "An explosive or a summoned bunny goes off.",
+    "used": true
+  },
+  "box": {
+    "name": "Box",
+    "when": "This unused key shares a recording with Weapon roll.",
+    "used": false
+  },
+  "box_idle": {
+    "name": "Idle Claw Machine",
+    "when": "You stand near a free Claw Machine.",
+    "used": true
+  },
+  "box_leave": {
+    "name": "Machine moving",
+    "when": "The Claw Machine moves to a new spot.",
+    "used": true
+  },
+  "box_ready": {
+    "name": "Weapon ready",
+    "when": "The Claw Machine offers a weapon.",
+    "used": true
+  },
+  "box_roll": {
+    "name": "Weapon roll",
+    "when": "The Claw Machine starts choosing a weapon.",
+    "used": true
+  },
+  "boxing_glove": {
+    "name": "Boxing glove",
+    "when": "This unused key shares a recording with Boxing Glove cast.",
+    "used": false
+  },
+  "boxing_glove_cast": {
+    "name": "Boxing Glove cast",
+    "when": "A player casts Boxing Glove.",
+    "used": true
+  },
+  "boxing_glove_end": {
+    "name": "Boxing glove end",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "boxing_glove_impact": {
+    "name": "Boxing Glove impact",
+    "when": "Boxing Glove hits its target.",
+    "used": true
+  },
+  "boxing_glove_loop": {
+    "name": "Boxing glove loop",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "break": {
+    "name": "Wood breaking",
+    "when": "An enemy tears off a board or someone breaks a hidden duck.",
+    "used": true
+  },
+  "brute_step": {
+    "name": "Heavy footstep",
+    "when": "A brute walks nearby.",
+    "used": true
+  },
+  "bubble": {
+    "name": "Bubble",
+    "when": "This unused key shares a recording with Bubble Shield cast.",
+    "used": false
+  },
+  "bubble_cast": {
+    "name": "Bubble Shield cast",
+    "when": "A player casts Bubble Shield.",
+    "used": true
+  },
+  "bubble_end": {
+    "name": "Bubble end",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "bubble_impact": {
+    "name": "Bubble Shield impact",
+    "when": "Bubble Shield hits its target.",
+    "used": true
+  },
+  "bubble_loop": {
+    "name": "Bubble area (shared)",
+    "when": "You stand near a patch of Bubble.",
+    "used": true
+  },
+  "buy": {
+    "name": "Purchase",
+    "when": "You buy something in the shop.",
+    "used": true
+  },
+  "cardBill": {
+    "name": "Unpaid Power Bill card",
+    "when": "You play the Unpaid Power Bill card.",
+    "used": true
+  },
+  "cardBunny": {
+    "name": "Dust Bunnies card",
+    "when": "You play the Dust Bunnies card.",
+    "used": true
+  },
+  "cardClamp": {
+    "name": "Parking Enforcement card",
+    "when": "You play the Parking Enforcement card.",
+    "used": true
+  },
+  "cardDebt": {
+    "name": "Overdraft card",
+    "when": "You play the Overdraft card.",
+    "used": true
+  },
+  "cardDraw": {
+    "name": "Card dealt",
+    "when": "You cycle your hand or see a glow-up dealt.",
+    "used": true
+  },
+  "cardGary": {
+    "name": "Gary, Sky Manatee card",
+    "when": "You play the Gary, Sky Manatee card.",
+    "used": true
+  },
+  "cardHeal": {
+    "name": "Second Opinion card (shared)",
+    "when": "You play the Second Opinion card.",
+    "used": true
+  },
+  "cardKettle": {
+    "name": "Kettle Wyrm card",
+    "when": "You play the Kettle Wyrm card.",
+    "used": true
+  },
+  "cardMat": {
+    "name": "Welcome Mat card",
+    "when": "You play the Welcome Mat card.",
+    "used": true
+  },
+  "cardMoth": {
+    "name": "Lamp Lady Mothilda card",
+    "when": "You play the Lamp Lady Mothilda card.",
+    "used": true
+  },
+  "cardNurse": {
+    "name": "Second Opinion card",
+    "when": "You play the Second Opinion card.",
+    "used": true
+  },
+  "cardRent": {
+    "name": "The Landlord card",
+    "when": "You play the The Landlord card.",
+    "used": true
+  },
+  "cardRentHit": {
+    "name": "Landlord strike",
+    "when": "The Landlord strikes after the last page.",
+    "used": true
+  },
+  "cardShuffle": {
+    "name": "Cards shuffled",
+    "when": "The deck refills or you reroll glow-ups.",
+    "used": true
+  },
+  "cardSpit": {
+    "name": "Kettle spit",
+    "when": "A summoned kettle spits at a target.",
+    "used": true
+  },
+  "cardZap": {
+    "name": "Electric card hit",
+    "when": "The moth or a power bill shocks a target.",
+    "used": true
+  },
+  "cards": {
+    "name": "Card dealt (shared)",
+    "when": "You cycle your hand or see a glow-up dealt.",
+    "used": true
+  },
+  "chain_lightning": {
+    "name": "Chain lightning",
+    "when": "This unused key shares a recording with Chain Lightning cast.",
+    "used": false
+  },
+  "chain_lightning_cast": {
+    "name": "Chain Lightning cast",
+    "when": "A player casts Chain Lightning.",
+    "used": true
+  },
+  "chain_lightning_end": {
+    "name": "Chain Lightning end",
+    "when": "Chain Lightning ends.",
+    "used": true
+  },
+  "chain_lightning_impact": {
+    "name": "Chain Lightning impact",
+    "when": "Chain Lightning hits its target.",
+    "used": true
+  },
+  "chain_lightning_loop": {
+    "name": "Chain Lightning loop",
+    "when": "Chain Lightning stays active nearby.",
+    "used": true
+  },
+  "chain_reaction": {
+    "name": "Chain reaction",
+    "when": "This unused key shares a recording with Combustion cast.",
+    "used": false
+  },
+  "chain_reaction_cast": {
+    "name": "Chain reaction cast",
+    "when": "This unused key shares a recording with Combustion cast.",
+    "used": false
+  },
+  "chain_reaction_end": {
+    "name": "Chain reaction end",
+    "when": "This unused key shares a recording with Combustion end.",
+    "used": false
+  },
+  "chain_reaction_impact": {
+    "name": "Chain reaction impact",
+    "when": "This unused key shares a recording with Combustion impact.",
+    "used": false
+  },
+  "chain_reaction_loop": {
+    "name": "Chain reaction loop",
+    "when": "This unused key shares a recording with Combustion loop.",
+    "used": false
+  },
+  "charge": {
+    "name": "Llama charge",
+    "when": "The llama lines up a charge.",
+    "used": true
+  },
+  "chatter": {
+    "name": "Chatter",
+    "when": "This unused key shares a recording with Chat message.",
+    "used": false
+  },
+  "click": {
+    "name": "Click",
+    "when": "This unused key shares a recording with Menu selection.",
+    "used": false
+  },
+  "combustion": {
+    "name": "Combustion",
+    "when": "This unused key shares a recording with Combustion cast.",
+    "used": false
+  },
+  "combustion_cast": {
+    "name": "Combustion cast",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "combustion_end": {
+    "name": "Combustion end",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "combustion_impact": {
+    "name": "Combustion impact",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "combustion_loop": {
+    "name": "Combustion loop",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "countdown": {
+    "name": "Lobby countdown",
+    "when": "The lobby counts down to the start.",
+    "used": true
+  },
+  "crank_turn": {
+    "name": "Wheel turning",
+    "when": "Someone turns a pump wheel.",
+    "used": true
+  },
+  "crateGold": {
+    "name": "Crate gold",
+    "when": "This unused key shares a recording with Bananas crate.",
+    "used": false
+  },
+  "crateOpen": {
+    "name": "Crate opening",
+    "when": "A player opens a luggage crate.",
+    "used": true
+  },
+  "crateTick": {
+    "name": "Crate roll",
+    "when": "An item passes the marker on the crate reel.",
+    "used": true
+  },
+  "crateWin": {
+    "name": "Crate win",
+    "when": "This unused key shares a recording with Rare crate.",
+    "used": false
+  },
+  "crate_bananas": {
+    "name": "Bananas crate",
+    "when": "Your crate opens to reveal a Bananas weapon.",
+    "used": true
+  },
+  "crate_common": {
+    "name": "Common crate",
+    "when": "Your crate opens to reveal a Common weapon.",
+    "used": true
+  },
+  "crate_epic": {
+    "name": "Epic crate",
+    "when": "Your crate opens to reveal a Epic weapon.",
+    "used": true
+  },
+  "crate_rare": {
+    "name": "Rare crate",
+    "when": "Your crate opens to reveal a Rare weapon.",
+    "used": true
+  },
+  "crate_tick": {
+    "name": "Crate tick",
+    "when": "This unused key shares a recording with Crate roll.",
+    "used": false
+  },
+  "crate_uncommon": {
+    "name": "Uncommon crate",
+    "when": "Your crate opens to reveal a Uncommon weapon.",
+    "used": true
+  },
+  "crate_unreal": {
+    "name": "Unreal crate",
+    "when": "Your crate opens to reveal a Unreal weapon.",
+    "used": true
+  },
+  "crossbow": {
+    "name": "Crossbow shot",
+    "when": "A player fires Toothpick Cannon.",
+    "used": true
+  },
+  "dance": {
+    "name": "Dance",
+    "when": "A player uses the dance emote.",
+    "used": true
+  },
+  "deagle": {
+    "name": "Heavy pistol shot",
+    "when": "A player fires The Overcompensator.",
+    "used": true
+  },
+  "death": {
+    "name": "Zombie death",
+    "when": "A zombie dies without freezing or being stomped.",
+    "used": true
+  },
+  "deny": {
+    "name": "Action refused",
+    "when": "A menu choice or an interaction fails.",
+    "used": true
+  },
+  "door": {
+    "name": "Door opened",
+    "when": "A player unlocks a door.",
+    "used": true
+  },
+  "down": {
+    "name": "Player down",
+    "when": "A player falls and needs reviving.",
+    "used": true
+  },
+  "downed": {
+    "name": "Downed",
+    "when": "This unused key shares a recording with Player down.",
+    "used": false
+  },
+  "dualies": {
+    "name": "Twin pistols shot",
+    "when": "A player fires Dual Regrets.",
+    "used": true
+  },
+  "duck": {
+    "name": "Duck",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "dummy": {
+    "name": "Dummy speaking",
+    "when": "The training dummy speaks.",
+    "used": true
+  },
+  "empty": {
+    "name": "Empty trigger",
+    "when": "You try to fire without ammo or load another rocket.",
+    "used": true
+  },
+  "equip": {
+    "name": "Weapon in hand",
+    "when": "You switch weapons, start reloading or take gear from a crate.",
+    "used": true
+  },
+  "famas": {
+    "name": "Burst rifle shot",
+    "when": "A player fires Le Baguette.",
+    "used": true
+  },
+  "fire_capstone_cast": {
+    "name": "Fire capstone cast",
+    "when": "This unused key shares a recording with Combustion cast.",
+    "used": false
+  },
+  "fire_capstone_end": {
+    "name": "Fire capstone end",
+    "when": "This unused key shares a recording with Combustion end.",
+    "used": false
+  },
+  "fire_capstone_impact": {
+    "name": "Fire capstone impact",
+    "when": "This unused key shares a recording with Combustion impact.",
+    "used": false
+  },
+  "fire_capstone_loop": {
+    "name": "Fire capstone loop",
+    "when": "This unused key shares a recording with Combustion loop.",
+    "used": false
+  },
+  "fire_wall": {
+    "name": "Fire wall",
+    "when": "This unused key shares a recording with Fire Wall cast (shared).",
+    "used": false
+  },
+  "fire_wall_cast": {
+    "name": "Fire Wall cast (shared)",
+    "when": "A player casts Fire Wall.",
+    "used": true
+  },
+  "fire_wall_end": {
+    "name": "Fire Wall end (shared)",
+    "when": "Fire Wall ends.",
+    "used": true
+  },
+  "fire_wall_impact": {
+    "name": "Fire Wall impact (shared)",
+    "when": "Fire Wall hits its target.",
+    "used": true
+  },
+  "fire_wall_loop": {
+    "name": "Fire Wall loop (shared)",
+    "when": "Fire Wall stays active nearby.",
+    "used": true
+  },
+  "fireball": {
+    "name": "Fireball",
+    "when": "This unused key shares a recording with Fireball cast.",
+    "used": false
+  },
+  "fireball_cast": {
+    "name": "Fireball cast",
+    "when": "A player casts Fireball.",
+    "used": true
+  },
+  "fireball_end": {
+    "name": "Fireball end",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "fireball_impact": {
+    "name": "Fireball impact",
+    "when": "Fireball hits its target.",
+    "used": true
+  },
+  "fireball_loop": {
+    "name": "Fireball loop",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "firewall": {
+    "name": "Firewall",
+    "when": "This unused key shares a recording with Fire Wall cast (shared).",
+    "used": false
+  },
+  "firewall_cast": {
+    "name": "Fire Wall cast",
+    "when": "A player casts Fire Wall.",
+    "used": true
+  },
+  "firewall_end": {
+    "name": "Fire Wall end",
+    "when": "Fire Wall ends.",
+    "used": true
+  },
+  "firewall_impact": {
+    "name": "Fire Wall impact",
+    "when": "Fire Wall hits its target.",
+    "used": true
+  },
+  "firewall_loop": {
+    "name": "Fire Wall loop",
+    "when": "Fire Wall stays active nearby.",
+    "used": true
+  },
+  "flame": {
+    "name": "Flame hit",
+    "when": "A jet of flame reaches an enemy.",
+    "used": true
+  },
+  "flame_loop": {
+    "name": "Flame jet",
+    "when": "A player keeps the flamethrower firing.",
+    "used": true
+  },
+  "flesh": {
+    "name": "Flesh",
+    "when": "This unused key shares a recording with Body hit.",
+    "used": false
+  },
+  "freeze": {
+    "name": "Freeze",
+    "when": "This unused key shares a recording with Freeze cast.",
+    "used": false
+  },
+  "freeze_cast": {
+    "name": "Freeze cast",
+    "when": "You cast Ice Patch.",
+    "used": true
+  },
+  "freeze_end": {
+    "name": "Freeze end",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "freeze_impact": {
+    "name": "Giant Snowball impact (shared)",
+    "when": "Giant Snowball hits its target.",
+    "used": true
+  },
+  "freeze_loop": {
+    "name": "Giant Snowball loop (shared)",
+    "when": "Giant Snowball stays active nearby.",
+    "used": true
+  },
+  "freezer": {
+    "name": "Freeze ray shot",
+    "when": "A player fires Ice Cold Take.",
+    "used": true
+  },
+  "frost_shot": {
+    "name": "Frost shot",
+    "when": "This unused key shares a recording with Ice Patch cast.",
+    "used": false
+  },
+  "frost_shot_cast": {
+    "name": "Ice Patch cast",
+    "when": "A player casts Ice Patch.",
+    "used": true
+  },
+  "frost_shot_end": {
+    "name": "Frost shot end",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "frost_shot_impact": {
+    "name": "Ice Patch impact",
+    "when": "Ice Patch hits its target.",
+    "used": true
+  },
+  "frost_shot_loop": {
+    "name": "Frost shot loop",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "gale": {
+    "name": "Gale",
+    "when": "This unused key shares a recording with Thunderclap impact.",
+    "used": false
+  },
+  "game_over": {
+    "name": "Game over",
+    "when": "This unused key shares a recording with Game over.",
+    "used": false
+  },
+  "get_up_all": {
+    "name": "Get up all",
+    "when": "This unused key shares a recording with Mass revive cast.",
+    "used": false
+  },
+  "get_up_all_cast": {
+    "name": "Get up all cast",
+    "when": "This unused key shares a recording with Mass revive cast.",
+    "used": false
+  },
+  "get_up_all_end": {
+    "name": "Get up all end",
+    "when": "This unused key shares a recording with Mass revive end.",
+    "used": false
+  },
+  "get_up_all_impact": {
+    "name": "Get up all impact",
+    "when": "This unused key shares a recording with Mass revive impact.",
+    "used": false
+  },
+  "get_up_all_loop": {
+    "name": "Get up all loop",
+    "when": "This unused key shares a recording with Mass revive loop.",
+    "used": false
+  },
+  "glow_mild": {
+    "name": "Mild glow-up",
+    "when": "The game offers a mild set of glow-ups.",
+    "used": true
+  },
+  "glow_spicy": {
+    "name": "Spicy glow-up",
+    "when": "The game offers a spicy set of glow-ups.",
+    "used": true
+  },
+  "glow_unhinged": {
+    "name": "Unhinged glow-up",
+    "when": "The game offers an unhinged set of glow-ups.",
+    "used": true
+  },
+  "golden": {
+    "name": "Golden gun shot",
+    "when": "A player fires Participation Trophy.",
+    "used": true
+  },
+  "goose": {
+    "name": "Goose launcher shot",
+    "when": "A player fires The Goose Launcher.",
+    "used": true
+  },
+  "groan": {
+    "name": "Groan",
+    "when": "This unused key shares a recording with Shambler groan.",
+    "used": false
+  },
+  "groan_boss": {
+    "name": "Groan boss",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "groan_brute": {
+    "name": "Big Lad groan",
+    "when": "The nearest enemy is Big Lad.",
+    "used": true
+  },
+  "groan_dummy": {
+    "name": "The Idiot groan",
+    "when": "The nearest enemy is The Idiot.",
+    "used": true
+  },
+  "groan_heart": {
+    "name": "Groan heart",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "groan_hound": {
+    "name": "Bad Dog groan",
+    "when": "The nearest enemy is Bad Dog.",
+    "used": true
+  },
+  "groan_llama": {
+    "name": "SUGAR CRASH groan",
+    "when": "The nearest enemy is SUGAR CRASH.",
+    "used": true
+  },
+  "groan_runner": {
+    "name": "Jogger groan",
+    "when": "The nearest enemy is Jogger.",
+    "used": true
+  },
+  "groan_spitter": {
+    "name": "Gobber groan",
+    "when": "The nearest enemy is Gobber.",
+    "used": true
+  },
+  "groan_walker": {
+    "name": "Shambler groan",
+    "when": "The nearest enemy is Shambler.",
+    "used": true
+  },
+  "grunt": {
+    "name": "Chat message",
+    "when": "A player sends a chat message.",
+    "used": true
+  },
+  "guardian_angel": {
+    "name": "Guardian angel",
+    "when": "This unused key shares a recording with Guardian Angel cast.",
+    "used": false
+  },
+  "guardian_angel_cast": {
+    "name": "Guardian Angel cast",
+    "when": "A player casts Guardian Angel.",
+    "used": true
+  },
+  "guardian_angel_end": {
+    "name": "Guardian Angel end",
+    "when": "Guardian Angel ends.",
+    "used": true
+  },
+  "guardian_angel_impact": {
+    "name": "Guardian Angel impact",
+    "when": "Guardian Angel hits its target.",
+    "used": true
+  },
+  "guardian_angel_loop": {
+    "name": "Guardian angel loop",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "gumBoing": {
+    "name": "Rubber bounce",
+    "when": "An elastic arm or a spring trap bounces back.",
+    "used": true
+  },
+  "gumEat": {
+    "name": "Chewing gum",
+    "when": "You chew gum to get Noodle Arms.",
+    "used": true
+  },
+  "gumPunch": {
+    "name": "Rubber punch",
+    "when": "Your stretched fist hits a target.",
+    "used": true
+  },
+  "gumSnap": {
+    "name": "Rubber snap",
+    "when": "Your arms snap back after a swing.",
+    "used": true
+  },
+  "gumStretch": {
+    "name": "Rubber stretch",
+    "when": "Your arms stretch out for an attack.",
+    "used": true
+  },
+  "gumWind": {
+    "name": "Rubber windup",
+    "when": "You wind up a heavy rubber punch.",
+    "used": true
+  },
+  "gun_belt": {
+    "name": "Belt",
+    "when": "A belt feeds into the gun.",
+    "used": true
+  },
+  "gun_bolt_back": {
+    "name": "Bolt back",
+    "when": "A bolt slides back.",
+    "used": true
+  },
+  "gun_bolt_home": {
+    "name": "Bolt home",
+    "when": "A bolt snaps forward.",
+    "used": true
+  },
+  "gun_bolt_up": {
+    "name": "Bolt up",
+    "when": "The sniper bolt lifts.",
+    "used": true
+  },
+  "gun_break_open": {
+    "name": "Break open",
+    "when": "A break-action shotgun opens.",
+    "used": true
+  },
+  "gun_break_shut": {
+    "name": "Break shut",
+    "when": "A break-action shotgun snaps shut.",
+    "used": true
+  },
+  "gun_cylinder_open": {
+    "name": "Cylinder open",
+    "when": "A revolver cylinder swings out.",
+    "used": true
+  },
+  "gun_cylinder_shut": {
+    "name": "Cylinder shut",
+    "when": "A revolver cylinder clicks shut.",
+    "used": true
+  },
+  "gun_dump": {
+    "name": "Gun dump",
+    "when": "The gun ejects shells without calling this sound.",
+    "used": false
+  },
+  "gun_eject": {
+    "name": "Gun eject",
+    "when": "The gun ejects shells without calling this sound.",
+    "used": false
+  },
+  "gun_lid": {
+    "name": "Lid",
+    "when": "The ammunition cover closes.",
+    "used": true
+  },
+  "gun_mag_in": {
+    "name": "Magazine in",
+    "when": "A fresh magazine clicks into place.",
+    "used": true
+  },
+  "gun_mag_out": {
+    "name": "Magazine out",
+    "when": "A magazine comes out.",
+    "used": true
+  },
+  "gun_power_up": {
+    "name": "Power up",
+    "when": "A weapon powers up during a reload.",
+    "used": true
+  },
+  "gun_print": {
+    "name": "Print",
+    "when": "A replacement gun appears during a reload.",
+    "used": true
+  },
+  "gun_pump_back": {
+    "name": "Pump back",
+    "when": "The shotgun pump slides back.",
+    "used": true
+  },
+  "gun_pump_home": {
+    "name": "Pump home",
+    "when": "The shotgun pump slides forward.",
+    "used": true
+  },
+  "gun_rattle": {
+    "name": "Rattle",
+    "when": "You turn a gun over to inspect it.",
+    "used": true
+  },
+  "gun_shell_in": {
+    "name": "Shell in",
+    "when": "A fresh round goes in.",
+    "used": true
+  },
+  "gun_slide_back": {
+    "name": "Slide back",
+    "when": "A pistol slide pulls back.",
+    "used": true
+  },
+  "gun_slide_home": {
+    "name": "Slide home",
+    "when": "A pistol slide springs forward.",
+    "used": true
+  },
+  "gunbreak": {
+    "name": "Broken gun",
+    "when": "The golden gun breaks after a shot.",
+    "used": true
+  },
+  "gust": {
+    "name": "Air cannon shot",
+    "when": "A player fires The Fart Cannon.",
+    "used": true
+  },
+  "halo": {
+    "name": "Halo",
+    "when": "This unused key shares a recording with Healing Halo cast.",
+    "used": false
+  },
+  "halo_cast": {
+    "name": "Healing Halo cast",
+    "when": "A player casts Healing Halo.",
+    "used": true
+  },
+  "halo_end": {
+    "name": "Halo end",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "halo_impact": {
+    "name": "Healing Halo impact",
+    "when": "Healing Halo hits its target.",
+    "used": true
+  },
+  "halo_loop": {
+    "name": "Halo loop",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "hamster": {
+    "name": "Hamster",
+    "when": "This unused key shares a recording with Hamster cast (shared).",
+    "used": false
+  },
+  "hamster_ball": {
+    "name": "Hamster ball",
+    "when": "This unused key shares a recording with Hamster cast (shared).",
+    "used": false
+  },
+  "hamster_ball_cast": {
+    "name": "Hamster cast (shared)",
+    "when": "You start rolling inside a shield.",
+    "used": true
+  },
+  "hamster_ball_end": {
+    "name": "Hamster end (shared)",
+    "when": "You stop rolling inside a shield.",
+    "used": true
+  },
+  "hamster_ball_impact": {
+    "name": "Hamster impact (shared)",
+    "when": "Your rolling shield hits an obstacle.",
+    "used": true
+  },
+  "hamster_ball_loop": {
+    "name": "Hamster loop (shared)",
+    "when": "You roll inside a shield.",
+    "used": true
+  },
+  "hamster_cast": {
+    "name": "Hamster cast",
+    "when": "You start rolling inside a shield.",
+    "used": true
+  },
+  "hamster_end": {
+    "name": "Hamster end",
+    "when": "You stop rolling inside a shield.",
+    "used": true
+  },
+  "hamster_impact": {
+    "name": "Hamster impact",
+    "when": "Your rolling shield hits an obstacle.",
+    "used": true
+  },
+  "hamster_loop": {
+    "name": "Hamster loop",
+    "when": "You roll inside a shield.",
+    "used": true
+  },
+  "headshot": {
+    "name": "Head hit",
+    "when": "You land a headshot or a heavy stab.",
+    "used": true
+  },
+  "heart": {
+    "name": "Heart",
+    "when": "This unused key shares a recording with Groan heart.",
+    "used": false
+  },
+  "heartbeat": {
+    "name": "Low health",
+    "when": "You are down or have less than 26 health.",
+    "used": true
+  },
+  "heavy_drop": {
+    "name": "Heavy drop",
+    "when": "This unused key shares a recording with Heavy drop cast.",
+    "used": false
+  },
+  "heavy_drop_cast": {
+    "name": "Heavy drop cast",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "heavy_drop_end": {
+    "name": "Heavy drop end",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "heavy_drop_impact": {
+    "name": "Heavy things impact (shared)",
+    "when": "A heavy cartoon object lands.",
+    "used": true
+  },
+  "heavy_drop_loop": {
+    "name": "Heavy drop loop",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "heavy_things": {
+    "name": "Heavy things",
+    "when": "This unused key shares a recording with Heavy drop cast.",
+    "used": false
+  },
+  "heavy_things_cast": {
+    "name": "Heavy things cast",
+    "when": "This unused key shares a recording with Heavy drop cast.",
+    "used": false
+  },
+  "heavy_things_end": {
+    "name": "Heavy things end",
+    "when": "This unused key shares a recording with Heavy drop end.",
+    "used": false
+  },
+  "heavy_things_impact": {
+    "name": "Heavy things impact",
+    "when": "A heavy cartoon object lands.",
+    "used": true
+  },
+  "heavy_things_loop": {
+    "name": "Heavy things loop",
+    "when": "This unused key shares a recording with Heavy drop loop.",
+    "used": false
+  },
+  "hit": {
+    "name": "Body hit",
+    "when": "You land a body shot or a light knife hit.",
+    "used": true
+  },
+  "hole": {
+    "name": "Hole launcher shot",
+    "when": "A player fires Hole in a Can.",
+    "used": true
+  },
+  "holy_capstone_cast": {
+    "name": "Holy capstone cast",
+    "when": "This unused key shares a recording with Mass revive cast.",
+    "used": false
+  },
+  "holy_capstone_end": {
+    "name": "Holy capstone end",
+    "when": "This unused key shares a recording with Mass revive end.",
+    "used": false
+  },
+  "holy_capstone_impact": {
+    "name": "Holy capstone impact",
+    "when": "This unused key shares a recording with Mass revive impact.",
+    "used": false
+  },
+  "holy_capstone_loop": {
+    "name": "Holy capstone loop",
+    "when": "This unused key shares a recording with Mass revive loop.",
+    "used": false
+  },
+  "honk": {
+    "name": "Goose honk",
+    "when": "A player honks, bribes the goose or fires a goose.",
+    "used": true
+  },
+  "hound": {
+    "name": "Hound",
+    "when": "This unused key shares a recording with Bad Dog groan.",
+    "used": false
+  },
+  "hound_round": {
+    "name": "Hound round",
+    "when": "A hound round begins.",
+    "used": true
+  },
+  "hound_windup": {
+    "name": "Hound warning",
+    "when": "A hound prepares to attack.",
+    "used": true
+  },
+  "hover": {
+    "name": "Hover",
+    "when": "This unused key shares a recording with Menu focus.",
+    "used": false
+  },
+  "hum": {
+    "name": "Hum",
+    "when": "This unused key shares a recording with Idle Claw Machine.",
+    "used": false
+  },
+  "hurt": {
+    "name": "Player hit",
+    "when": "You take damage.",
+    "used": true
+  },
+  "ice": {
+    "name": "Ice ride start",
+    "when": "Someone starts an ice ride.",
+    "used": true
+  },
+  "iceCrack": {
+    "name": "Breaking ice",
+    "when": "A frozen zombie shatters or an ice ride ends.",
+    "used": true
+  },
+  "ice_capstone_cast": {
+    "name": "Ice capstone cast",
+    "when": "This unused key shares a recording with Ice Slide cast.",
+    "used": false
+  },
+  "ice_capstone_end": {
+    "name": "Ice capstone end",
+    "when": "This unused key shares a recording with Thin ice end (shared).",
+    "used": false
+  },
+  "ice_capstone_impact": {
+    "name": "Ice capstone impact",
+    "when": "This unused key shares a recording with Slip n slay impact.",
+    "used": false
+  },
+  "ice_capstone_loop": {
+    "name": "Ice capstone loop",
+    "when": "This unused key shares a recording with Thin ice loop (shared).",
+    "used": false
+  },
+  "ice_lance": {
+    "name": "Ice lance",
+    "when": "This unused key shares a recording with Ice Lance cast.",
+    "used": false
+  },
+  "ice_lance_cast": {
+    "name": "Ice Lance cast",
+    "when": "A player casts Ice Lance.",
+    "used": true
+  },
+  "ice_lance_end": {
+    "name": "Ice lance end",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "ice_lance_impact": {
+    "name": "Ice Lance impact",
+    "when": "Ice Lance hits its target.",
+    "used": true
+  },
+  "ice_lance_loop": {
+    "name": "Ice lance loop",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "ice_slide_on": {
+    "name": "Skating start",
+    "when": "Your ice slide starts moving.",
+    "used": true
+  },
+  "ice_wall_break": {
+    "name": "Ice block breaking",
+    "when": "A section of the ice wall breaks.",
+    "used": true
+  },
+  "ice_wall_crack": {
+    "name": "Ice wall cracking",
+    "when": "A hit cracks a block in the ice wall.",
+    "used": true
+  },
+  "ice_wall_fall": {
+    "name": "Ice wall falling",
+    "when": "An ice wall collapses.",
+    "used": true
+  },
+  "ice_wall_melt": {
+    "name": "Ice wall melting",
+    "when": "A block of ice melts away.",
+    "used": true
+  },
+  "ice_wall_rise": {
+    "name": "Ice wall rising",
+    "when": "A new ice block rises out of the ground.",
+    "used": true
+  },
+  "inlaws": {
+    "name": "Double-barrel shotgun shot",
+    "when": "A player fires The In-Laws.",
+    "used": true
+  },
+  "jump": {
+    "name": "Jump",
+    "when": "You jump or jump again in midair.",
+    "used": true
+  },
+  "kill": {
+    "name": "Kill confirmed",
+    "when": "You kill a zombie.",
+    "used": true
+  },
+  "kill_confirm": {
+    "name": "Kill confirm",
+    "when": "This unused key shares a recording with Kill confirmed.",
+    "used": false
+  },
+  "knifeDraw": {
+    "name": "Knife draw",
+    "when": "You draw a knife and the mixer selects its blade sound.",
+    "used": true
+  },
+  "knifeFlick": {
+    "name": "Knife flick",
+    "when": "You flick the blade while inspecting or putting it away.",
+    "used": true
+  },
+  "knifeSpin": {
+    "name": "Knife spin",
+    "when": "You spin the blade during an inspection.",
+    "used": true
+  },
+  "knifeStab": {
+    "name": "Heavy stab",
+    "when": "You make a heavy knife attack.",
+    "used": true
+  },
+  "knife_bowie": {
+    "name": "Sharpish Knife draw",
+    "when": "You draw Sharpish Knife.",
+    "used": true
+  },
+  "knife_butterfly": {
+    "name": "Social Butterfly draw",
+    "when": "You draw Social Butterfly.",
+    "used": true
+  },
+  "knife_falchion": {
+    "name": "Wide Berth draw",
+    "when": "You draw Wide Berth.",
+    "used": true
+  },
+  "knife_flip": {
+    "name": "Letter Opener draw",
+    "when": "You draw Letter Opener.",
+    "used": true
+  },
+  "knife_gold": {
+    "name": "Golden Toenail draw",
+    "when": "You draw Golden Toenail.",
+    "used": true
+  },
+  "knife_gut": {
+    "name": "Tin Opener draw",
+    "when": "You draw Tin Opener.",
+    "used": true
+  },
+  "knife_huntsman": {
+    "name": "Kitchen Accident draw",
+    "when": "You draw Kitchen Accident.",
+    "used": true
+  },
+  "knife_karambit": {
+    "name": "Small Claws Court draw",
+    "when": "You draw Small Claws Court.",
+    "used": true
+  },
+  "knife_m9": {
+    "name": "Right of Way draw",
+    "when": "You draw Right of Way.",
+    "used": true
+  },
+  "land": {
+    "name": "Landing",
+    "when": "You land after a fast fall.",
+    "used": true
+  },
+  "lightning_capstone_cast": {
+    "name": "Lightning capstone cast",
+    "when": "This unused key shares a recording with Storm cast.",
+    "used": false
+  },
+  "lightning_capstone_end": {
+    "name": "Lightning capstone end",
+    "when": "This unused key shares a recording with Storm end.",
+    "used": false
+  },
+  "lightning_capstone_impact": {
+    "name": "Lightning capstone impact",
+    "when": "This unused key shares a recording with Storm impact.",
+    "used": false
+  },
+  "lightning_capstone_loop": {
+    "name": "Lightning capstone loop",
+    "when": "This unused key shares a recording with Storm loop.",
+    "used": false
+  },
+  "lightning_sprint": {
+    "name": "Lightning sprint",
+    "when": "This unused key shares a recording with Lightning Sprint cast.",
+    "used": false
+  },
+  "lightning_sprint_cast": {
+    "name": "Lightning Sprint cast",
+    "when": "A player casts Lightning Sprint.",
+    "used": true
+  },
+  "lightning_sprint_end": {
+    "name": "Lightning Sprint end",
+    "when": "Lightning Sprint ends.",
+    "used": true
+  },
+  "lightning_sprint_impact": {
+    "name": "Lightning sprint impact",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "lightning_sprint_loop": {
+    "name": "Lightning Sprint loop",
+    "when": "Lightning Sprint stays active nearby.",
+    "used": true
+  },
+  "llamaDeath": {
+    "name": "Llama death",
+    "when": "The llama dies.",
+    "used": true
+  },
+  "llamaSpawn": {
+    "name": "Llama arrival",
+    "when": "The llama enters the map.",
+    "used": true
+  },
+  "load": {
+    "name": "Load",
+    "when": "This unused key shares a recording with Reload start.",
+    "used": false
+  },
+  "lock": {
+    "name": "Rocket lock",
+    "when": "The rocket launcher locks onto a target.",
+    "used": true
+  },
+  "m60": {
+    "name": "M60 shot",
+    "when": "A player fires Sixty Percent Off.",
+    "used": true
+  },
+  "machine": {
+    "name": "Machine",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "machine_in": {
+    "name": "Machine in",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "machine_out": {
+    "name": "Machine out",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "machine_work": {
+    "name": "Machine work",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "mass_revive": {
+    "name": "Mass revive",
+    "when": "This unused key shares a recording with Mass revive cast.",
+    "used": false
+  },
+  "mass_revive_cast": {
+    "name": "Mass revive cast",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "mass_revive_end": {
+    "name": "Mass revive end",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "mass_revive_impact": {
+    "name": "Mass revive impact",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "mass_revive_loop": {
+    "name": "Mass revive loop",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "melee": {
+    "name": "Knife swing",
+    "when": "You swing a knife or hear a teammate slash.",
+    "used": true
+  },
+  "mini_nuke": {
+    "name": "Mini nuke",
+    "when": "This unused key shares a recording with Fire Blast cast.",
+    "used": false
+  },
+  "mini_nuke_cast": {
+    "name": "Fire Blast cast",
+    "when": "A player casts Fire Blast.",
+    "used": true
+  },
+  "mini_nuke_end": {
+    "name": "Fire Blast end",
+    "when": "Fire Blast ends.",
+    "used": true
+  },
+  "mini_nuke_impact": {
+    "name": "Fire Blast impact",
+    "when": "Fire Blast hits its target.",
+    "used": true
+  },
+  "mini_nuke_loop": {
+    "name": "Fire Blast loop",
+    "when": "Fire Blast stays active nearby.",
+    "used": true
+  },
+  "minigun": {
+    "name": "Minigun shot",
+    "when": "A player fires Leaf Blower.",
+    "used": true
+  },
+  "monster": {
+    "name": "Five quick kills",
+    "when": "You kill five enemies in four seconds.",
+    "used": true
+  },
+  "music_boss1": {
+    "name": "Boss stage 1 music",
+    "when": "The first boss stage begins.",
+    "used": true
+  },
+  "music_boss2": {
+    "name": "Boss stage 2 music",
+    "when": "The second boss stage begins.",
+    "used": true
+  },
+  "music_boss3": {
+    "name": "Boss stage 3 music",
+    "when": "The final boss stage begins.",
+    "used": true
+  },
+  "music_calm": {
+    "name": "Calm music",
+    "when": "The team gets a break between rounds.",
+    "used": true
+  },
+  "music_combat1": {
+    "name": "Combat layer 1 music",
+    "when": "A regular combat round is underway.",
+    "used": true
+  },
+  "music_combat2": {
+    "name": "Combat layer 2 music",
+    "when": "More enemies gather nearby.",
+    "used": true
+  },
+  "music_combat3": {
+    "name": "Combat layer 3 music",
+    "when": "A large crowd closes in.",
+    "used": true
+  },
+  "music_duck": {
+    "name": "Duck music",
+    "when": "Someone breaks the third hidden duck.",
+    "used": true
+  },
+  "music_hound": {
+    "name": "Hound music",
+    "when": "A hound round is underway.",
+    "used": true
+  },
+  "music_llama": {
+    "name": "Llama music",
+    "when": "The llama is in play.",
+    "used": true
+  },
+  "music_menu": {
+    "name": "Menu music",
+    "when": "The menu or lobby is open.",
+    "used": true
+  },
+  "nade_bounce": {
+    "name": "Grenade bounce",
+    "when": "A grenade bounces off the ground.",
+    "used": true
+  },
+  "over": {
+    "name": "Game over",
+    "when": "The run ends in defeat.",
+    "used": true
+  },
+  "p90": {
+    "name": "P90 shot",
+    "when": "A player fires Bug Sprayer.",
+    "used": true
+  },
+  "pack": {
+    "name": "Pack",
+    "when": "This unused key shares a recording with Machine.",
+    "used": false
+  },
+  "perk": {
+    "name": "Perk",
+    "when": "This unused key shares a recording with Big Lunch purchase.",
+    "used": false
+  },
+  "perk_bounce": {
+    "name": "Spring Soup purchase",
+    "when": "You buy Spring Soup at a snack stall.",
+    "used": true
+  },
+  "perk_dtap": {
+    "name": "Second Helpings purchase",
+    "when": "You buy Second Helpings at a snack stall.",
+    "used": true
+  },
+  "perk_jug": {
+    "name": "Big Lunch purchase",
+    "when": "You buy Big Lunch at a snack stall.",
+    "used": true
+  },
+  "perk_luck": {
+    "name": "Lucky Dip purchase",
+    "when": "You buy Lucky Dip at a snack stall.",
+    "used": true
+  },
+  "perk_magnet": {
+    "name": "Clingy Cola purchase",
+    "when": "You buy Clingy Cola at a snack stall.",
+    "used": true
+  },
+  "perk_mana": {
+    "name": "Brain Fizz purchase",
+    "when": "You buy Brain Fizz at a snack stall.",
+    "used": true
+  },
+  "perk_revive": {
+    "name": "Up You Get purchase",
+    "when": "You buy Up You Get at a snack stall.",
+    "used": true
+  },
+  "perk_speed": {
+    "name": "Jitter Juice purchase",
+    "when": "You buy Jitter Juice at a snack stall.",
+    "used": true
+  },
+  "perk_stam": {
+    "name": "Zoomie Juice purchase",
+    "when": "You buy Zoomie Juice at a snack stall.",
+    "used": true
+  },
+  "pin": {
+    "name": "Grenade pin",
+    "when": "You pull the pin before throwing a grenade.",
+    "used": true
+  },
+  "pistol": {
+    "name": "Pistol shot",
+    "when": "A player fires Tetanus.",
+    "used": true
+  },
+  "pocket_hole": {
+    "name": "Pocket hole",
+    "when": "This unused key shares a recording with Pocket Hole cast.",
+    "used": false
+  },
+  "pocket_hole_cast": {
+    "name": "Pocket Hole cast",
+    "when": "A player casts Pocket Hole.",
+    "used": true
+  },
+  "pocket_hole_end": {
+    "name": "Pocket Hole end",
+    "when": "Pocket Hole ends.",
+    "used": true
+  },
+  "pocket_hole_impact": {
+    "name": "Pocket Hole impact",
+    "when": "Pocket Hole hits its target.",
+    "used": true
+  },
+  "pocket_hole_loop": {
+    "name": "Pocket hole loop",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "points": {
+    "name": "Points gained",
+    "when": "Your points balance increases.",
+    "used": true
+  },
+  "points_tick": {
+    "name": "Points tick",
+    "when": "This unused key shares a recording with Points gained.",
+    "used": false
+  },
+  "power_on": {
+    "name": "Power on",
+    "when": "This unused key shares a recording with Power restored.",
+    "used": false
+  },
+  "poweron": {
+    "name": "Power restored",
+    "when": "Someone turns on the power.",
+    "used": true
+  },
+  "powerup": {
+    "name": "Powerup",
+    "when": "This unused key shares a recording with FULL POCKETS pickup.",
+    "used": false
+  },
+  "powerup_carpenter": {
+    "name": "FREE DIY pickup",
+    "when": "A player picks up FREE DIY.",
+    "used": true
+  },
+  "powerup_crate": {
+    "name": "SOGGY PARCEL pickup",
+    "when": "A player picks up SOGGY PARCEL.",
+    "used": true
+  },
+  "powerup_double": {
+    "name": "OVERTIME PAY pickup",
+    "when": "A player picks up OVERTIME PAY.",
+    "used": true
+  },
+  "powerup_firesale": {
+    "name": "CLEARANCE pickup",
+    "when": "A player picks up CLEARANCE.",
+    "used": true
+  },
+  "powerup_gum": {
+    "name": "NOODLE ARMS pickup",
+    "when": "A player picks up NOODLE ARMS.",
+    "used": true
+  },
+  "powerup_insta": {
+    "name": "ONE BONK pickup",
+    "when": "A player picks up ONE BONK.",
+    "used": true
+  },
+  "powerup_maxammo": {
+    "name": "FULL POCKETS pickup",
+    "when": "A player picks up FULL POCKETS.",
+    "used": true
+  },
+  "powerup_nuke": {
+    "name": "EVERYBODY OUT pickup",
+    "when": "A player picks up EVERYBODY OUT.",
+    "used": true
+  },
+  "powerup_zoomies": {
+    "name": "FREE REFILLS pickup",
+    "when": "A player picks up FREE REFILLS.",
+    "used": true
+  },
+  "pump_blue_run": {
+    "name": "Blue pump running",
+    "when": "The blue pump is running nearby.",
+    "used": true
+  },
+  "pump_start": {
+    "name": "Pump starting",
+    "when": "A player starts the blue pump.",
+    "used": true
+  },
+  "quest": {
+    "name": "Quest",
+    "when": "This unused key shares a recording with Quest done.",
+    "used": false
+  },
+  "quest_done": {
+    "name": "Quest done",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "rats": {
+    "name": "Rats",
+    "when": "This unused key shares a recording with Swarm buzzing.",
+    "used": false
+  },
+  "raygun": {
+    "name": "Ray gun shot",
+    "when": "A player fires The Reheater.",
+    "used": true
+  },
+  "react_big_freeze": {
+    "name": "Big Freeze",
+    "when": "Ice meets water and triggers Big Freeze.",
+    "used": true
+  },
+  "react_fanned_flames": {
+    "name": "Fanned Flames",
+    "when": "Wind meets fire and triggers Fanned Flames.",
+    "used": true
+  },
+  "react_fire_on_holy": {
+    "name": "Holy Fire",
+    "when": "Holy meets fire and triggers Holy Fire.",
+    "used": true
+  },
+  "react_flaming_dome": {
+    "name": "Flaming Dome",
+    "when": "Fire meets bubble and triggers Flaming Dome.",
+    "used": true
+  },
+  "react_freeze_live": {
+    "name": "Big Freeze",
+    "when": "Ice meets live water and triggers Big Freeze.",
+    "used": true
+  },
+  "react_gas_bang": {
+    "name": "Gas Leak",
+    "when": "Fire meets gas and triggers Gas Leak.",
+    "used": true
+  },
+  "react_hole_geyser": {
+    "name": "Fire Geyser",
+    "when": "Fire meets hole and triggers Fire Geyser.",
+    "used": true
+  },
+  "react_holy_fire": {
+    "name": "Holy Fire",
+    "when": "Fire meets holy and triggers Holy Fire.",
+    "used": true
+  },
+  "react_ice_on_fire": {
+    "name": "Steam Bath",
+    "when": "Ice meets fire and triggers Steam Bath.",
+    "used": true
+  },
+  "react_live_water": {
+    "name": "Live Water",
+    "when": "Shock meets water and triggers Live Water.",
+    "used": true
+  },
+  "react_overcharge": {
+    "name": "Overcharge",
+    "when": "Shock meets wet and triggers Overcharge.",
+    "used": true
+  },
+  "react_paper_planes": {
+    "name": "Paper Planes",
+    "when": "Wind meets flattened and triggers Paper Planes.",
+    "used": true
+  },
+  "react_shatter": {
+    "name": "Hot And Cold",
+    "when": "Burning meets frozen and triggers Hot And Cold.",
+    "used": true
+  },
+  "react_shatter_cold": {
+    "name": "Hot And Cold",
+    "when": "Frozen meets burning and triggers Hot And Cold.",
+    "used": true
+  },
+  "react_speed_ball": {
+    "name": "Zamboni",
+    "when": "Ice meets ball and triggers Zamboni.",
+    "used": true
+  },
+  "react_steam_bath": {
+    "name": "Steam Bath",
+    "when": "Fire meets ice and triggers Steam Bath.",
+    "used": true
+  },
+  "react_tesla_dome": {
+    "name": "Tesla Dome",
+    "when": "Shock meets bubble and triggers Tesla Dome.",
+    "used": true
+  },
+  "react_water_on_ice": {
+    "name": "Big Freeze",
+    "when": "Water meets ice and triggers Big Freeze.",
+    "used": true
+  },
+  "ready": {
+    "name": "Ready",
+    "when": "This unused key shares a recording with Confirmation.",
+    "used": false
+  },
+  "reload": {
+    "name": "Reload start",
+    "when": "You begin a reload and the mixer switches to the equip sound.",
+    "used": true
+  },
+  "reload_bolt_handgun": {
+    "name": "Handgun · action",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_bolt_launcher": {
+    "name": "Launcher · action",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_bolt_lmg": {
+    "name": "Machine gun · action",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_bolt_melee": {
+    "name": "Melee · action",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_bolt_rifle": {
+    "name": "Rifle · action",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_bolt_shotgun": {
+    "name": "Shotgun · action",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_bolt_smg": {
+    "name": "Submachine gun · action",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_bolt_sniper": {
+    "name": "Sniper · action",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_bolt_special": {
+    "name": "Special · action",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_bolt_wonder": {
+    "name": "Wonder · action",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_handgun_bolt": {
+    "name": "Handgun · action",
+    "when": "The action cycles during a handgun reload.",
+    "used": true
+  },
+  "reload_handgun_in": {
+    "name": "Handgun · load",
+    "when": "Fresh ammunition goes in during a handgun reload.",
+    "used": true
+  },
+  "reload_handgun_out": {
+    "name": "Handgun · unload",
+    "when": "The empty magazine or shells come out during a handgun reload.",
+    "used": true
+  },
+  "reload_heavy_bolt": {
+    "name": "Heavy · action",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_heavy_in": {
+    "name": "Heavy · load",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_heavy_out": {
+    "name": "Heavy · unload",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_in_handgun": {
+    "name": "Handgun · load",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_in_launcher": {
+    "name": "Launcher · load",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_in_lmg": {
+    "name": "Machine gun · load",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_in_melee": {
+    "name": "Melee · load",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_in_rifle": {
+    "name": "Rifle · load",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_in_shotgun": {
+    "name": "Shotgun · load",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_in_smg": {
+    "name": "Submachine gun · load",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_in_sniper": {
+    "name": "Sniper · load",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_in_special": {
+    "name": "Special · load",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_in_wonder": {
+    "name": "Wonder · load",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_launcher_bolt": {
+    "name": "Launcher · action",
+    "when": "The action cycles during a launcher reload.",
+    "used": true
+  },
+  "reload_launcher_in": {
+    "name": "Launcher · load",
+    "when": "Fresh ammunition goes in during a launcher reload.",
+    "used": true
+  },
+  "reload_launcher_out": {
+    "name": "Launcher · unload",
+    "when": "You unload a launcher.",
+    "used": true
+  },
+  "reload_lmg_bolt": {
+    "name": "Machine gun · action",
+    "when": "The action cycles during a machine gun reload.",
+    "used": true
+  },
+  "reload_lmg_in": {
+    "name": "Machine gun · load",
+    "when": "Fresh ammunition goes in during a machine gun reload.",
+    "used": true
+  },
+  "reload_lmg_out": {
+    "name": "Machine gun · unload",
+    "when": "The empty magazine or shells come out during a machine gun reload.",
+    "used": true
+  },
+  "reload_melee_bolt": {
+    "name": "Melee · action",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_melee_in": {
+    "name": "Melee · load",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_melee_out": {
+    "name": "Melee · unload",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_out_handgun": {
+    "name": "Handgun · unload",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_out_launcher": {
+    "name": "Launcher · unload",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_out_lmg": {
+    "name": "Machine gun · unload",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_out_melee": {
+    "name": "Melee · unload",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_out_rifle": {
+    "name": "Rifle · unload",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_out_shotgun": {
+    "name": "Shotgun · unload",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_out_smg": {
+    "name": "Submachine gun · unload",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_out_sniper": {
+    "name": "Sniper · unload",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_out_special": {
+    "name": "Special · unload",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_out_wonder": {
+    "name": "Wonder · unload",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_pistol_bolt": {
+    "name": "Pistol · action",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_pistol_in": {
+    "name": "Pistol · load",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_pistol_out": {
+    "name": "Pistol · unload",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_rifle_bolt": {
+    "name": "Rifle · action",
+    "when": "The action cycles during a rifle reload.",
+    "used": true
+  },
+  "reload_rifle_in": {
+    "name": "Rifle · load",
+    "when": "Fresh ammunition goes in during a rifle reload.",
+    "used": true
+  },
+  "reload_rifle_out": {
+    "name": "Rifle · unload",
+    "when": "The empty magazine or shells come out during a rifle reload.",
+    "used": true
+  },
+  "reload_shotgun_bolt": {
+    "name": "Shotgun · action",
+    "when": "The action cycles during a shotgun reload.",
+    "used": true
+  },
+  "reload_shotgun_in": {
+    "name": "Shotgun · load",
+    "when": "Fresh ammunition goes in during a shotgun reload.",
+    "used": true
+  },
+  "reload_shotgun_out": {
+    "name": "Shotgun · unload",
+    "when": "You open a break-action shotgun to reload.",
+    "used": true
+  },
+  "reload_smg_bolt": {
+    "name": "Submachine gun · action",
+    "when": "The action cycles during a submachine gun reload.",
+    "used": true
+  },
+  "reload_smg_in": {
+    "name": "Submachine gun · load",
+    "when": "Fresh ammunition goes in during a submachine gun reload.",
+    "used": true
+  },
+  "reload_smg_out": {
+    "name": "Submachine gun · unload",
+    "when": "The empty magazine or shells come out during a submachine gun reload.",
+    "used": true
+  },
+  "reload_sniper_bolt": {
+    "name": "Sniper rifle · action",
+    "when": "The action cycles during a sniper rifle reload.",
+    "used": true
+  },
+  "reload_sniper_in": {
+    "name": "Sniper rifle · load",
+    "when": "Fresh ammunition goes in during a sniper rifle reload.",
+    "used": true
+  },
+  "reload_sniper_out": {
+    "name": "Sniper rifle · unload",
+    "when": "The empty magazine or shells come out during a sniper rifle reload.",
+    "used": true
+  },
+  "reload_special_bolt": {
+    "name": "Special · action",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_special_in": {
+    "name": "Special weapon · load",
+    "when": "Fresh ammunition goes in during a special weapon reload.",
+    "used": true
+  },
+  "reload_special_out": {
+    "name": "Special weapon · unload",
+    "when": "The empty magazine or shells come out during a special weapon reload.",
+    "used": true
+  },
+  "reload_wonder_bolt": {
+    "name": "Wonder · action",
+    "when": "No reload animation selects this key.",
+    "used": false
+  },
+  "reload_wonder_in": {
+    "name": "Wonder weapon · load",
+    "when": "Fresh ammunition goes in during a wonder weapon reload.",
+    "used": true
+  },
+  "reload_wonder_out": {
+    "name": "Wonder weapon · unload",
+    "when": "The empty magazine or shells come out during a wonder weapon reload.",
+    "used": true
+  },
+  "return_to_sender": {
+    "name": "Return to sender",
+    "when": "This unused key shares a recording with Return to Sender cast.",
+    "used": false
+  },
+  "return_to_sender_cast": {
+    "name": "Return to Sender cast",
+    "when": "A player casts Return to Sender.",
+    "used": true
+  },
+  "return_to_sender_end": {
+    "name": "Return to sender end",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "return_to_sender_impact": {
+    "name": "Return to Sender impact",
+    "when": "Return to Sender hits its target.",
+    "used": true
+  },
+  "return_to_sender_loop": {
+    "name": "Return to Sender loop",
+    "when": "Return to Sender stays active nearby.",
+    "used": true
+  },
+  "revive": {
+    "name": "Revival",
+    "when": "A player gets back up.",
+    "used": true
+  },
+  "rifle": {
+    "name": "Rifle shot",
+    "when": "A player fires Jobsworth Carbine.",
+    "used": true
+  },
+  "river_flow": {
+    "name": "River current",
+    "when": "You approach the lazy river.",
+    "used": true
+  },
+  "roar": {
+    "name": "Roar",
+    "when": "This unused key shares a recording with Groan boss.",
+    "used": false
+  },
+  "rotBreath": {
+    "name": "Boss breathing",
+    "when": "The boss is the closest enemy.",
+    "used": true
+  },
+  "rotCharge": {
+    "name": "Beam charging",
+    "when": "The boss prepares a sweeping beam.",
+    "used": true
+  },
+  "rotCrack": {
+    "name": "Boss cracking",
+    "when": "The boss starts changing form.",
+    "used": true
+  },
+  "rotDie": {
+    "name": "Boss death",
+    "when": "The boss dies.",
+    "used": true
+  },
+  "rotGrowl": {
+    "name": "Boss growl",
+    "when": "The boss prepares a stomp.",
+    "used": true
+  },
+  "rotHeart": {
+    "name": "Boss heartbeat",
+    "when": "You stand near one of the boss’s hearts.",
+    "used": true
+  },
+  "rotHearts": {
+    "name": "Hearts appear",
+    "when": "The boss calls up protective hearts.",
+    "used": true
+  },
+  "rotHum": {
+    "name": "Beam hum",
+    "when": "The boss sweeps a beam across the arena.",
+    "used": true
+  },
+  "rotInhale": {
+    "name": "Boss inhaling",
+    "when": "The boss draws players closer.",
+    "used": true
+  },
+  "rotMaw": {
+    "name": "Mouth opening",
+    "when": "The boss opens its mouth before pulling players in.",
+    "used": true
+  },
+  "rotPaw": {
+    "name": "Boss paw step",
+    "when": "The boss walks during the second stage.",
+    "used": true
+  },
+  "rotPaws": {
+    "name": "Charge windup",
+    "when": "The boss gets ready to charge.",
+    "used": true
+  },
+  "rotRage": {
+    "name": "Boss rage",
+    "when": "The boss enrages or changes stage.",
+    "used": true
+  },
+  "rotRain": {
+    "name": "Rain warning",
+    "when": "The boss starts a rain attack.",
+    "used": true
+  },
+  "rotRing": {
+    "name": "Shockwave",
+    "when": "A shockwave spreads from the boss.",
+    "used": true
+  },
+  "rotRise": {
+    "name": "Boss arrival",
+    "when": "The boss rises at the start of the fight.",
+    "used": true
+  },
+  "rotRush": {
+    "name": "Boss rush",
+    "when": "The boss charges across the arena.",
+    "used": true
+  },
+  "rotScream": {
+    "name": "Boss scream",
+    "when": "The boss screams or finishes changing form.",
+    "used": true
+  },
+  "rotShield": {
+    "name": "Shield broken",
+    "when": "The boss loses its protection.",
+    "used": true
+  },
+  "rotStep": {
+    "name": "Boss footstep",
+    "when": "The boss walks or stomps.",
+    "used": true
+  },
+  "rotSwipe": {
+    "name": "Boss swipe",
+    "when": "The boss swipes or releases a throw.",
+    "used": true
+  },
+  "rotTear": {
+    "name": "Boss transformation",
+    "when": "The boss tears free of its old form.",
+    "used": true
+  },
+  "rotThrow": {
+    "name": "Boss throw",
+    "when": "The boss winds up to throw.",
+    "used": true
+  },
+  "rotWall": {
+    "name": "Wall crash",
+    "when": "The boss charges into a wall.",
+    "used": true
+  },
+  "rotWarn": {
+    "name": "Boss warning",
+    "when": "The boss prepares a shockwave, charge or pull.",
+    "used": true
+  },
+  "rotWind": {
+    "name": "Breath before a scream",
+    "when": "The boss draws breath before screaming.",
+    "used": true
+  },
+  "round": {
+    "name": "Round start",
+    "when": "A regular round begins.",
+    "used": true
+  },
+  "round_end": {
+    "name": "Round end",
+    "when": "This unused key shares a recording with Round end.",
+    "used": false
+  },
+  "round_start": {
+    "name": "Round start",
+    "when": "This unused key shares a recording with Round start.",
+    "used": false
+  },
+  "roundend": {
+    "name": "Round end",
+    "when": "A round ends.",
+    "used": true
+  },
+  "rune": {
+    "name": "Lost flip-flop",
+    "when": "A player picks up a lost flip-flop.",
+    "used": true
+  },
+  "rush_bump": {
+    "name": "Spark hit",
+    "when": "A moving spark or a player using Rush hits something.",
+    "used": true
+  },
+  "rush_cast": {
+    "name": "Rush cast",
+    "when": "A player casts Rush.",
+    "used": true
+  },
+  "rush_impact": {
+    "name": "Rush arrival",
+    "when": "A lightning dash reaches its target.",
+    "used": true
+  },
+  "scream": {
+    "name": "Runner behind you",
+    "when": "The closest enemy is a runner behind you.",
+    "used": true
+  },
+  "seeker": {
+    "name": "Homing rocket shot",
+    "when": "A player fires Clingy Rockets.",
+    "used": true
+  },
+  "shade": {
+    "name": "Shade",
+    "when": "This unused key shares a recording with Low health.",
+    "used": false
+  },
+  "shield": {
+    "name": "Lid throw (shared)",
+    "when": "A player throws the bin lid.",
+    "used": true
+  },
+  "shieldBlock": {
+    "name": "Lid block",
+    "when": "The bin lid blocks an attack.",
+    "used": true
+  },
+  "shieldCatch": {
+    "name": "Lid catch",
+    "when": "The thrown lid returns to its owner.",
+    "used": true
+  },
+  "shieldPing": {
+    "name": "Lid bounce",
+    "when": "The lid strikes a surface or bounces off a target.",
+    "used": true
+  },
+  "shieldThrow": {
+    "name": "Lid throw",
+    "when": "A player throws the bin lid.",
+    "used": true
+  },
+  "shield_capstone_cast": {
+    "name": "Shield capstone cast",
+    "when": "This unused key shares a recording with Hamster cast (shared).",
+    "used": false
+  },
+  "shield_capstone_end": {
+    "name": "Shield capstone end",
+    "when": "This unused key shares a recording with Hamster end (shared).",
+    "used": false
+  },
+  "shield_capstone_impact": {
+    "name": "Shield capstone impact",
+    "when": "This unused key shares a recording with Hamster impact (shared).",
+    "used": false
+  },
+  "shield_capstone_loop": {
+    "name": "Shield capstone loop",
+    "when": "This unused key shares a recording with Hamster loop (shared).",
+    "used": false
+  },
+  "shotgun": {
+    "name": "Shotgun shot",
+    "when": "A player fires Grandpa's Argument.",
+    "used": true
+  },
+  "shove_it": {
+    "name": "Shove it",
+    "when": "This unused key shares a recording with Shield Charge cast.",
+    "used": false
+  },
+  "shove_it_cast": {
+    "name": "Shield Charge cast",
+    "when": "A player casts Shield Charge.",
+    "used": true
+  },
+  "shove_it_end": {
+    "name": "Shove it end",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "shove_it_impact": {
+    "name": "Shield Charge impact",
+    "when": "Shield Charge hits its target.",
+    "used": true
+  },
+  "shove_it_loop": {
+    "name": "Shield Charge loop",
+    "when": "Shield Charge stays active nearby.",
+    "used": true
+  },
+  "shrink": {
+    "name": "Shrink ray shot",
+    "when": "A player fires Ego Deflator.",
+    "used": true
+  },
+  "skate": {
+    "name": "Skate",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "slam": {
+    "name": "Ground slam",
+    "when": "A heavy attack hits the ground.",
+    "used": true
+  },
+  "slap_floor": {
+    "name": "Hard landing",
+    "when": "A diving board jump ends on solid ground.",
+    "used": true
+  },
+  "slide": {
+    "name": "Ground slide",
+    "when": "You slide along the ground.",
+    "used": true
+  },
+  "slide_in": {
+    "name": "Slide entrance",
+    "when": "You enter a water slide.",
+    "used": true
+  },
+  "slide_rush": {
+    "name": "Slide ride",
+    "when": "You travel down a water slide.",
+    "used": true
+  },
+  "slide_water": {
+    "name": "Water on the slide",
+    "when": "Water flows along a nearby slide.",
+    "used": true
+  },
+  "slip_n_slay": {
+    "name": "Slip n slay",
+    "when": "This unused key shares a recording with Ice Slide cast.",
+    "used": false
+  },
+  "slip_n_slay_cast": {
+    "name": "Ice Slide cast",
+    "when": "A player casts Ice Slide.",
+    "used": true
+  },
+  "slip_n_slay_end": {
+    "name": "Thin ice end (shared)",
+    "when": "An ice ride ends.",
+    "used": true
+  },
+  "slip_n_slay_impact": {
+    "name": "Slip n slay impact",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "slip_n_slay_loop": {
+    "name": "Thin ice loop (shared)",
+    "when": "A player rides an ice slide.",
+    "used": true
+  },
+  "slot_end": {
+    "name": "Jackpot ends",
+    "when": "The slot machine finishes paying out.",
+    "used": true
+  },
+  "slot_jackpot": {
+    "name": "Jackpot",
+    "when": "The slot machine lands a jackpot.",
+    "used": true
+  },
+  "slot_near": {
+    "name": "Near miss",
+    "when": "The slot reels pause on a near win.",
+    "used": true
+  },
+  "slot_pull": {
+    "name": "Lever pull",
+    "when": "Someone pulls a slot lever or switches a machine.",
+    "used": true
+  },
+  "slot_sad": {
+    "name": "Losing spin",
+    "when": "The reels stop without a win.",
+    "used": true
+  },
+  "slot_siren": {
+    "name": "Jackpot siren",
+    "when": "The machine pays out a jackpot.",
+    "used": true
+  },
+  "slot_spin": {
+    "name": "Reels turning",
+    "when": "The slot machine spins.",
+    "used": true
+  },
+  "slot_spit": {
+    "name": "Prize drop",
+    "when": "The slot machine throws out a prize.",
+    "used": true
+  },
+  "slot_stop": {
+    "name": "Reel stop",
+    "when": "One reel stops turning.",
+    "used": true
+  },
+  "smg": {
+    "name": "Submachine gun shot",
+    "when": "A player fires Burp Gun.",
+    "used": true
+  },
+  "smite": {
+    "name": "Smite",
+    "when": "This unused key shares a recording with Holy Beam cast.",
+    "used": false
+  },
+  "smite_cast": {
+    "name": "Holy Beam cast",
+    "when": "A player casts Holy Beam.",
+    "used": true
+  },
+  "smite_end": {
+    "name": "Smite end",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "smite_impact": {
+    "name": "Holy Beam impact",
+    "when": "Holy Beam hits its target.",
+    "used": true
+  },
+  "smite_loop": {
+    "name": "Smite loop",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "snowball": {
+    "name": "Snowball",
+    "when": "This unused key shares a recording with Freeze cast.",
+    "used": false
+  },
+  "snowball_cast": {
+    "name": "Giant Snowball cast",
+    "when": "A player casts Giant Snowball.",
+    "used": true
+  },
+  "snowball_end": {
+    "name": "Snowball end",
+    "when": "This unused key shares a recording with Freeze end.",
+    "used": false
+  },
+  "snowball_impact": {
+    "name": "Giant Snowball impact",
+    "when": "Giant Snowball hits its target.",
+    "used": true
+  },
+  "snowball_loop": {
+    "name": "Giant Snowball loop",
+    "when": "Giant Snowball stays active nearby.",
+    "used": true
+  },
+  "spawn": {
+    "name": "Zombie arrival",
+    "when": "A zombie spawns nearby.",
+    "used": true
+  },
+  "spawn_dirt": {
+    "name": "Spawn dirt",
+    "when": "This unused key shares a recording with Zombie arrival.",
+    "used": false
+  },
+  "spit": {
+    "name": "Spit attack",
+    "when": "A spitter or the llama fires at a player.",
+    "used": true
+  },
+  "splash_big": {
+    "name": "Large splash",
+    "when": "A wave hits or someone lands hard in water.",
+    "used": true
+  },
+  "splash_small": {
+    "name": "Small splash",
+    "when": "Someone lands lightly in water.",
+    "used": true
+  },
+  "squeak": {
+    "name": "Tiny zombie",
+    "when": "A zombie shrinks or gets stepped on.",
+    "used": true
+  },
+  "start": {
+    "name": "Start",
+    "when": "This unused key shares a recording with Ui start.",
+    "used": false
+  },
+  "steam_blow": {
+    "name": "Steam burst",
+    "when": "The steam room fills with steam.",
+    "used": true
+  },
+  "steam_warn": {
+    "name": "Steam warning",
+    "when": "The steam room is about to go off.",
+    "used": true
+  },
+  "step": {
+    "name": "Footstep",
+    "when": "A step selects the sound of the ground underfoot.",
+    "used": true
+  },
+  "step/carpet": {
+    "name": "Step carpet",
+    "when": "Footsteps use a different key for this surface.",
+    "used": false
+  },
+  "step/ice": {
+    "name": "Step ice",
+    "when": "Footsteps use a different key for this surface.",
+    "used": false
+  },
+  "step/metal": {
+    "name": "Step metal",
+    "when": "Footsteps use a different key for this surface.",
+    "used": false
+  },
+  "step/stone": {
+    "name": "Step stone",
+    "when": "Footsteps use a different key for this surface.",
+    "used": false
+  },
+  "step/tile": {
+    "name": "Step tile",
+    "when": "Footsteps use a different key for this surface.",
+    "used": false
+  },
+  "step/water": {
+    "name": "Step water",
+    "when": "Footsteps use a different key for this surface.",
+    "used": false
+  },
+  "step/wood": {
+    "name": "Step wood",
+    "when": "Footsteps use a different key for this surface.",
+    "used": false
+  },
+  "step_carpet": {
+    "name": "Carpet footsteps",
+    "when": "You walk or run on carpet.",
+    "used": true
+  },
+  "step_ice": {
+    "name": "Ice footsteps",
+    "when": "You walk or run on ice.",
+    "used": true
+  },
+  "step_metal": {
+    "name": "Metal footsteps",
+    "when": "You walk or run on metal.",
+    "used": true
+  },
+  "step_stone": {
+    "name": "Stone footsteps",
+    "when": "You walk or run on stone.",
+    "used": true
+  },
+  "step_tile": {
+    "name": "Tile footsteps",
+    "when": "You walk or run on tile.",
+    "used": true
+  },
+  "step_water": {
+    "name": "Water footsteps",
+    "when": "You walk or run on water.",
+    "used": true
+  },
+  "step_wood": {
+    "name": "Wood footsteps",
+    "when": "You walk or run on wood.",
+    "used": true
+  },
+  "stomp": {
+    "name": "Llama stomp",
+    "when": "The llama raises a foot to stomp.",
+    "used": true
+  },
+  "storm": {
+    "name": "Storm",
+    "when": "This unused key shares a recording with Storm cast.",
+    "used": false
+  },
+  "storm_cast": {
+    "name": "Storm cast",
+    "when": "A storm cloud forms.",
+    "used": true
+  },
+  "storm_end": {
+    "name": "Storm end",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "storm_impact": {
+    "name": "Storm impact",
+    "when": "A storm bolt hits.",
+    "used": true
+  },
+  "storm_loop": {
+    "name": "Storm loop",
+    "when": "A storm cloud hangs overhead.",
+    "used": true
+  },
+  "surface_bubble": {
+    "name": "Bubble area",
+    "when": "You stand near a patch of Bubble.",
+    "used": true
+  },
+  "surface_fire": {
+    "name": "Fire area",
+    "when": "You stand near a patch of Fire.",
+    "used": true
+  },
+  "surface_flame_dome": {
+    "name": "Flaming Dome area",
+    "when": "You stand near a patch of Flaming Dome.",
+    "used": true
+  },
+  "surface_gas": {
+    "name": "Gas area",
+    "when": "You stand near a patch of Gas.",
+    "used": true
+  },
+  "surface_hole": {
+    "name": "Pocket Hole area",
+    "when": "You stand near a patch of Pocket Hole.",
+    "used": true
+  },
+  "surface_holy": {
+    "name": "Holy Ground area",
+    "when": "You stand near a patch of Holy Ground.",
+    "used": true
+  },
+  "surface_holy_fire": {
+    "name": "Holy Fire area",
+    "when": "You stand near a patch of Holy Fire.",
+    "used": true
+  },
+  "surface_ice": {
+    "name": "Ice area",
+    "when": "You stand near a patch of Ice.",
+    "used": true
+  },
+  "surface_live_water": {
+    "name": "Live Water area",
+    "when": "You stand near a patch of Live Water.",
+    "used": true
+  },
+  "surface_steam": {
+    "name": "Steam area",
+    "when": "You stand near a patch of Steam.",
+    "used": true
+  },
+  "surface_tesla_dome": {
+    "name": "Tesla Dome area",
+    "when": "You stand near a patch of Tesla Dome.",
+    "used": true
+  },
+  "surface_water": {
+    "name": "Water area",
+    "when": "You stand near a patch of Water.",
+    "used": true
+  },
+  "tether": {
+    "name": "Tether",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "thin_ice": {
+    "name": "Thin ice",
+    "when": "This unused key shares a recording with Ice Slide cast.",
+    "used": false
+  },
+  "thin_ice_cast": {
+    "name": "Thin ice cast",
+    "when": "You start an ice slide.",
+    "used": true
+  },
+  "thin_ice_end": {
+    "name": "Thin ice end",
+    "when": "An ice ride ends.",
+    "used": true
+  },
+  "thin_ice_impact": {
+    "name": "Thin ice impact",
+    "when": "This unused key shares a recording with Slip n slay impact.",
+    "used": false
+  },
+  "thin_ice_loop": {
+    "name": "Thin ice loop",
+    "when": "A player rides an ice slide.",
+    "used": true
+  },
+  "throw": {
+    "name": "Grenade throw",
+    "when": "A player throws a grenade.",
+    "used": true
+  },
+  "thunderclap": {
+    "name": "Thunderclap",
+    "when": "This unused key shares a recording with Thunderclap cast.",
+    "used": false
+  },
+  "thunderclap_cast": {
+    "name": "Thunderclap cast",
+    "when": "A player casts Thunderclap.",
+    "used": true
+  },
+  "thunderclap_end": {
+    "name": "Thunderclap end",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "thunderclap_impact": {
+    "name": "Thunderclap impact",
+    "when": "Thunderclap hits its target.",
+    "used": true
+  },
+  "thunderclap_loop": {
+    "name": "Thunderclap loop",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "tier": {
+    "name": "Tier",
+    "when": "This unused key shares a recording with Tier raised.",
+    "used": false
+  },
+  "tier_up": {
+    "name": "Tier raised",
+    "when": "You raise a weapon tier or collect a banana.",
+    "used": true
+  },
+  "time": {
+    "name": "Time",
+    "when": "This unused key shares a recording with Pocket Hole cast.",
+    "used": false
+  },
+  "toilet": {
+    "name": "Toilet flush",
+    "when": "A player flushes the toilet.",
+    "used": true
+  },
+  "toon_bonk": {
+    "name": "Cartoon hit",
+    "when": "A cartoon weapon lands a hit.",
+    "used": true
+  },
+  "toon_capstone_cast": {
+    "name": "Toon capstone cast",
+    "when": "This unused key shares a recording with Heavy drop cast.",
+    "used": false
+  },
+  "toon_capstone_end": {
+    "name": "Toon capstone end",
+    "when": "This unused key shares a recording with Heavy drop end.",
+    "used": false
+  },
+  "toon_capstone_impact": {
+    "name": "Toon capstone impact",
+    "when": "This unused key shares a recording with Heavy things impact (shared).",
+    "used": false
+  },
+  "toon_capstone_loop": {
+    "name": "Toon capstone loop",
+    "when": "This unused key shares a recording with Heavy drop loop.",
+    "used": false
+  },
+  "toon_clang": {
+    "name": "Anvil impact",
+    "when": "An anvil hits the ground.",
+    "used": true
+  },
+  "toon_fall": {
+    "name": "Falling object",
+    "when": "A heavy object drops from above.",
+    "used": true
+  },
+  "toon_fizzle": {
+    "name": "Cartoon miss",
+    "when": "A cartoon attack fizzles out.",
+    "used": true
+  },
+  "toon_key": {
+    "name": "Piano key",
+    "when": "A key rings out after the piano lands.",
+    "used": true
+  },
+  "toon_piano": {
+    "name": "Piano crash",
+    "when": "A falling piano hits the ground.",
+    "used": true
+  },
+  "toon_swing": {
+    "name": "Cartoon swing",
+    "when": "A cartoon weapon swings through the air.",
+    "used": true
+  },
+  "toon_trouble_cast": {
+    "name": "Toon Trouble cast",
+    "when": "A player casts Toon Trouble.",
+    "used": true
+  },
+  "ui_back": {
+    "name": "Back button",
+    "when": "You leave a menu or close the shop.",
+    "used": true
+  },
+  "ui_click": {
+    "name": "Menu selection",
+    "when": "You press a button or select a wheel item.",
+    "used": true
+  },
+  "ui_hover": {
+    "name": "Menu focus",
+    "when": "You move over a button or a wheel choice.",
+    "used": true
+  },
+  "ui_ready": {
+    "name": "Confirmation",
+    "when": "You confirm a key, copy an invite or pick a glow-up.",
+    "used": true
+  },
+  "ui_start": {
+    "name": "Menu start",
+    "when": "The game does not use this sound key.",
+    "used": false
+  },
+  "violet": {
+    "name": "Flamethrower shot",
+    "when": "A player fires Violet Behaviour.",
+    "used": true
+  },
+  "voidstaff": {
+    "name": "Void staff shot",
+    "when": "A player fires The Royal Plunger.",
+    "used": true
+  },
+  "vortex_loop": {
+    "name": "Vortex pulling",
+    "when": "A vortex keeps pulling targets in.",
+    "used": true
+  },
+  "vortex_open": {
+    "name": "Vortex opening",
+    "when": "A vortex opens above a pocket hole.",
+    "used": true
+  },
+  "ward_block": {
+    "name": "Ward block",
+    "when": "A ward catches an incoming attack.",
+    "used": true
+  },
+  "ward_burst": {
+    "name": "Ward breaking",
+    "when": "The shield bursts under pressure.",
+    "used": true
+  },
+  "ward_cast": {
+    "name": "Ward cast",
+    "when": "A player casts Ward.",
+    "used": true
+  },
+  "ward_end": {
+    "name": "Ward lowered",
+    "when": "A player puts the ward away.",
+    "used": true
+  },
+  "ward_loop": {
+    "name": "Ward held",
+    "when": "A player keeps a ward raised.",
+    "used": true
+  },
+  "ward_strain": {
+    "name": "Ward under strain",
+    "when": "A raised ward strains as it absorbs hits.",
+    "used": true
+  },
+  "ward_throw": {
+    "name": "Ward throw",
+    "when": "A player releases the ward as a projectile.",
+    "used": true
+  },
+  "wave_alarm": {
+    "name": "Wave warning",
+    "when": "The wave is about to start.",
+    "used": true
+  },
+  "wave_drain": {
+    "name": "Wave draining",
+    "when": "The wave drains away.",
+    "used": true
+  },
+  "wave_roar": {
+    "name": "Wave breaking",
+    "when": "The wave rolls across the pool.",
+    "used": true
+  },
+  "wave_under": {
+    "name": "Under the wave",
+    "when": "The wave pushes you underwater.",
+    "used": true
+  },
+  "win": {
+    "name": "Victory",
+    "when": "The team defeats the boss.",
+    "used": true
+  },
+  "window_tear": {
+    "name": "Window tear",
+    "when": "This unused key shares a recording with Wood breaking.",
+    "used": false
+  },
+  "windup": {
+    "name": "Attack warning",
+    "when": "An enemy prepares a strike or a ground slam.",
+    "used": true
+  },
+  "yeet": {
+    "name": "Disposable gun shot",
+    "when": "A player fires Disposable Dave.",
+    "used": true
+  },
+  "yeetThrow": {
+    "name": "Gun toss",
+    "when": "You throw away an empty Disposable Dave.",
+    "used": true
+  },
+  "zombie_death": {
+    "name": "Zombie death",
+    "when": "This unused key shares a recording with Zombie death.",
+    "used": false
+  },
+  "zombie_windup": {
+    "name": "Zombie windup",
+    "when": "This unused key shares a recording with Attack warning.",
+    "used": false
+  }
+}

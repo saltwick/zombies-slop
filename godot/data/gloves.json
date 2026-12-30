@@ -1,0 +1,116 @@
+{
+	"plain": {
+		"name": "Work Gloves",
+		"desc": "No bonus. Standard issue.",
+		"icon": "glove_plain",
+		"rarity": "grey",
+		"effects": []
+	},
+	"wraps": {
+		"name": "Hand Wraps",
+		"desc": "Knife hits 25% harder.",
+		"icon": "glove_wraps",
+		"rarity": "blue",
+		"effects": [
+			{
+				"stat": "damage",
+				"tag": "knife",
+				"mul": 1.25
+			}
+		],
+		"off": true
+	},
+	"driver": {
+		"name": "Dad's Driving Gloves",
+		"desc": "Reload 12% faster.",
+		"icon": "glove_driver",
+		"rarity": "blue",
+		"effects": [
+			{
+				"stat": "reload_time",
+				"mul": 0.88
+			}
+		],
+		"off": true
+	},
+	"moto": {
+		"name": "Moped Mitts",
+		"desc": "Move 5% faster.",
+		"icon": "glove_moto",
+		"rarity": "blue",
+		"effects": [
+			{
+				"stat": "move_speed",
+				"mul": 1.05
+			}
+		],
+		"off": true
+	},
+	"specialist": {
+		"name": "Know-It-All Gloves",
+		"desc": "Headshots do {0.mul~}% more damage.",
+		"icon": "glove_specialist",
+		"rarity": "purple",
+		"effects": [
+			{
+				"stat": "head_mult",
+				"mul": 1.3
+			}
+		]
+	},
+	"bloodhound": {
+		"name": "Leech Mittens",
+		"desc": "Every kill heals {0.n} health, whatever did it.",
+		"icon": "glove_bloodhound",
+		"rarity": "purple",
+		"effects": [
+			{
+				"hook": "kill",
+				"do": "heal",
+				"n": 7
+			}
+		]
+	},
+	"sport": {
+		"name": "Aerobics Mitts",
+		"desc": "Move {0.mul~}% faster.",
+		"icon": "glove_sport",
+		"rarity": "pink",
+		"effects": [
+			{
+				"stat": "move_speed",
+				"mul": 1.12
+			}
+		]
+	},
+	"hydra": {
+		"name": "Angry Oven Mitts",
+		"desc": "Knife 60% harder, kills heal 25.",
+		"icon": "glove_hydra",
+		"rarity": "pink",
+		"effects": [
+			{
+				"stat": "damage",
+				"tag": "knife",
+				"mul": 1.6
+			},
+			{
+				"stat": "knife_heal",
+				"add": 25
+			}
+		],
+		"off": true
+	},
+	"midas": {
+		"name": "Midas Mitts",
+		"desc": "Kills pay {0.mul~}% more points.",
+		"icon": "glove_midas",
+		"rarity": "gold",
+		"effects": [
+			{
+				"stat": "kill_points",
+				"mul": 1.3
+			}
+		]
+	}
+}

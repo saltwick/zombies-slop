@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dead Silly explorer</title>
+<meta name="description" content="Interactive guide to Dead Silly, a co-op zombie survival game. Pan and zoom real top-down maps with pins for guns, perks and altars, look at screenshots, and browse every weapon, spell, glow-up, perk, enemy, gadget and difficulty curve.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#map">Dead Silly</a>
+  <label class="find"><span class="sr">Search everything</span><input id="q" type="search" placeholder="Search the guide" autocomplete="off"></label>
+</header>
+<nav id="tabs" aria-label="Sections"></nav>
+<main id="view"></main>
+<div id="hits" hidden></div>
+<dialog id="sheet" aria-label="Details"><button id="shut" aria-label="Close">Close</button><div id="body"></div></dialog>
+<aside id="review" hidden>
+  <button id="point" aria-pressed="false">Comment here</button>
+  <a href="#comments" id="inbox">Comments</a>
+  <button id="send" hidden></button>
+</aside>
+<dialog id="editor" aria-label="Comment">
+  <h2>Comment</h2><p id="subject"></p>
+  <textarea rows="4" maxlength="5000" aria-label="Comment" placeholder="Write a comment"></textarea>
+  <p id="saved" role="status"></p>
+  <div class="chips"><button id="finish">Done</button><button id="remove">Delete draft</button></div>
+</dialog>
+<script src="data.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

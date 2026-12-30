@@ -1,0 +1,68 @@
+{
+	"common": {
+		"name": "Common",
+		"desc": "Damage 1 times a common gun.",
+		"icon": "tier_common",
+		"color": "#b9c1c9",
+		"damage": 1,
+		"mod_slots": 4,
+		"price": 0,
+		"price_factor": 0.7,
+		"golden_bananas": 0
+	},
+	"uncommon": {
+		"name": "Uncommon",
+		"desc": "Damage 1.4 times a common gun.",
+		"icon": "tier_uncommon",
+		"color": "#5fd35f",
+		"damage": 1.4,
+		"mod_slots": 3,
+		"price": 1500,
+		"price_factor": 0.85,
+		"golden_bananas": 0
+	},
+	"rare": {
+		"name": "Rare",
+		"desc": "Damage 2 times a common gun.",
+		"icon": "tier_rare",
+		"color": "#4b8bff",
+		"damage": 2,
+		"mod_slots": 2,
+		"price": 3000,
+		"price_factor": 1,
+		"golden_bananas": 0
+	},
+	"epic": {
+		"name": "Epic",
+		"desc": "Damage 3 times a common gun.",
+		"icon": "tier_epic",
+		"color": "#a35cff",
+		"damage": 3,
+		"mod_slots": 1,
+		"price": 6000,
+		"price_factor": 1.2,
+		"golden_bananas": 0
+	},
+	"unreal": {
+		"name": "Unreal",
+		"desc": "Damage 4.5 times a common gun.",
+		"icon": "tier_unreal",
+		"color": "#ff6a2b",
+		"damage": 4.5,
+		"mod_slots": 1,
+		"price": 12000,
+		"price_factor": 1.4,
+		"golden_bananas": 0
+	},
+	"bananas": {
+		"name": "Bananas",
+		"desc": "Damage 7 times a common gun.",
+		"icon": "tier_bananas",
+		"color": "#ffe135",
+		"damage": 7,
+		"mod_slots": 1,
+		"price": 12000,
+		"price_factor": 1.4,
+		"golden_bananas": 1
+	}
+}

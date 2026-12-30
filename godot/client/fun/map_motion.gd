@@ -1,0 +1,92 @@
+class_name MapMotion
+extends RefCounted
+## What the map itself does to my legs: springboards throw them, currents carry them, a surge washes them along. Mover calls step() in every substep
+## and jump() before an ordinary jump. No nodes, so tests can run it. Numbers: data/attractions.json.
+
+signal loaded(board: Springboards.Board, share: float)                    # the board starts to bend
+signal thrown(board: Springboards.Board, share: float, level: int)
+
+var boards: Array[Springboards.Board] = []
+var flow: WaterFlow
+var wash := Vector2.ZERO              # m/s a surge drags me along with, set by client/fun/surge_view.gd
+var level: int = 0                    # jumps in rhythm so far
+var fresh: bool = false               # the jump key was pressed again, not just held
+
+var _c: Dictionary
+var _w: Dictionary
+var _on: Springboards.Board = null
+var _load: float = -1.0
+var _share: float = 0.0
+var _down: float = 99.0               # seconds since these feet came back down on a board
+var _was_up: bool = false
+var _v := Vector2.ZERO                # current as felt right now
+
+static func of(grid: MapGrid) -> MapMotion:
+	var m := MapMotion.new()
+	m.boards = Springboards.read(grid)
+	m.flow = WaterFlow.read(grid)
+	m._c = Data.row("attractions", "springboard")
+	m._w = Data.row("attractions", "current")
+	return m
+
+func busy() -> bool:
+	return _load >= 0.0
+
+func step(m: Mover, dt: float) -> void:
+	if not boards.is_empty():
+		_board(m, dt)
+	_carry(m, dt)
+
+func _board(m: Mover, dt: float) -> void:
+	_down += dt
+	if m.on_ground and _was_up:
+		_down = 0.0
+	_was_up = not m.on_ground
+	if _load < 0.0:
+		return
+	_load += dt
+	if m.down or not m.can:
+		_load = -1.0
+	elif _load >= float(_c["load"]) or not m.on_ground: # over the edge while it still bends: it throws anyway
+		_throw(m)
+
+## True: the board takes over, no ordinary jump.
+func jump(m: Mover) -> bool:
+	if _load >= 0.0:
+		return true
+	for b: Springboards.Board in boards:
+		var k: float = b.along(m.pos)
+		if k < float(_c["from"]):
+			continue
+		level = mini(level + 1, int(_c["levels"])) if fresh and _on == b and _down < float(_c["rhythm"]) else 0
+		_on = b
+		_share = clampf(inverse_lerp(float(_c["from"]), float(_c["full"]), k), 0.0, 1.0)
+		_load = 0.0
+		loaded.emit(b, _share)
+		return true
+	return false
+
+func _throw(m: Mover) -> void:
+	_load = -1.0
+	var base: float = m.jump_speed()
+	var usual: float = float(m._b["jump"])
+	var up: float = (float(_c["up"]) + level * float(_c["grow"])) * base / usual
+	var h: float = m.flat_speed()
+	if h > float(_c["push_from"]):
+		var want: float = maxf(h, minf(h + float(_c["push"]) * _share, float(_c["push_max"])))
+		m.vel.x *= want / h
+		m.vel.z *= want / h
+	m.spring(minf(lerpf(base, up, _share), maxf(base, float(_c["top"]))))
+	thrown.emit(_on, _share, level)
+
+func _carry(m: Mover, dt: float) -> void:
+	var want := wash
+	if not flow.empty() and m.on_ground and not m.down and float(m.surface.get("grip", 1.0)) > 0.9:
+		want += flow.push(m.grid.node_at(m.pos), m.pos)
+	if want == Vector2.ZERO and _v == Vector2.ZERO:
+		return
+	_v += (want - _v) * minf(1.0, float(_w["ease"]) * dt)
+	if _v.length_squared() < 0.0004:
+		_v = want
+	if _v != Vector2.ZERO:
+		m.move_flat(_v.x * dt, _v.y * dt)

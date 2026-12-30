@@ -1,0 +1,28 @@
+{
+	"toys.gum_eat": [
+		"Tastes terrible. You are rubber now.",
+		"Tastes terrible. Like a balloon somebody else chewed.",
+		"Tastes terrible. Your bones have left the chat.",
+		"Tastes terrible. Best before 1887."
+	],
+	"toys.gum_again": "Seconds? Tastes even worse. More rubber.",
+	"toys.pow": ["POW", "BONK", "BAP", "BOING", "WHAM", "SPLAT"],
+	"toys.clang": ["CLANG", "BONG", "DONK"],
+	"toys.kind_small": "Small",
+	"toys.kind_big": "Big",
+	"toys.kind_trick": "Trick",
+	"toys.kind_trap": "Trap",
+	"toys.kind_page": "Page",
+	"toys.deck": "Banned",
+	"toys.need_big": "Needs two small creatures",
+	"toys.need_fusion": "Needs two creatures",
+	"toys.wait": "Refills next round",
+	"toys.under": "Returned to the deck",
+	"toys.spent": "No creatures left to trade",
+	"toys.count": "Copies",
+	"toys.name": "Card",
+	"toys.gary_test": "Deal Gary and two small creatures",
+	"toys.stack": "Stack 5 of these next",
+	"toys.test": "Deal a test hand",
+	"toys.refill": "Refill with Heart of the Cards"
+}

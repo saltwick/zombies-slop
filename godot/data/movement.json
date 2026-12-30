@@ -1,0 +1,13 @@
+{
+	"_note": "How a player moves. Metres and seconds. The browser game's numbers unless marked new.",
+	"body": {"radius": 0.4, "height": 1.8, "eye": 1.65, "step_up": 0.6, "walk": 5.2, "sprint": 8.0, "jump": 6.4, "gravity": 18.0, "crawl": 1.3, "back": 0.85, "aim": 0.65, "max_fall": 60.0},
+	"accel": {"ground": 75.0, "stop": 60.0, "air": 24.0, "air_idle": 3.0, "air_turn": 26.0},
+	"jump": {"buffer": 0.13, "coyote": 0.12},
+	"hop": {"window": 0.14, "add": 0.55, "max": 1.55, "top": 14.5},
+	"slide": {"min": 5.9, "push": 3.4, "drag": 5.2, "end": 4.4, "time": 1.3, "cd": 0.9, "eye": 0.82, "hop": 1.6, "max": 14.0, "up": 1.1, "steer": 11.0},
+	"push": {"min": 6.5, "max": 13.0, "up": 14.0, "flat": 17.0},
+	"mantle": {"reach": 0.4, "top": 1.1, "rise": 3.6},
+	"surfaces": {"ice": {"speed": 1.3, "grip": 0.22}},
+	"glide": {"fall": 2.2},
+	"camera": {"bob_side": 0.022, "bob_up": 0.034, "bob_rate": 1.35, "sprint_fov": 8.0, "slide_fov": 11.0, "ads_fov": 0.28, "chair_eye": 1.15, "down_eye": 0.55, "dance_dist": 3.2, "spectate_dist": 3.4}
+}

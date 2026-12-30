@@ -1,0 +1,12 @@
+{
+	"about": {"desc": "The main quest's defaults. A map file overrides any of these in its `quest` block (same key names), so a new map can tell its own story with the same steps."},
+	"title": "quest_title",
+	"piece": {"name": "lost flip-flop", "many": "lost flip-flops", "model": "flipflop", "count": 5, "points": 250, "reach": 4.2, "high": 3.5},
+	"shrine": {"name": "The Big Drain", "reach": 14, "souls": 20, "souls_per_player": 5},
+	"symbols": ["eye", "duck", "crown", "rat", "hand", "moon"],
+	"dials": 4,
+	"texts": {"1": "quest_step_1", "2": "quest_step_2", "3": "quest_step_3", "4": "quest_step_4", "5": "quest_step_5", "6": "quest_step_6"},
+	"trip": {"secs": 40, "cooldown": 60, "cooldown_win": 30, "safe": 1.5},
+	"win": {"points": 5000, "gift": "violet", "gift_secs": 90, "stay": 8, "inter": 16, "safe": 12},
+	"arena_name": "the Basement"
+}

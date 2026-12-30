@@ -1,0 +1,422 @@
+[
+ {
+  "ref": "copy:cards.fusion.desc",
+  "before": "Joins two creatures for twice as long.",
+  "after": "Combines two of your creatures into one, for twice as long.",
+  "why": "Clarifies it combines two of your own creatures into one."
+ },
+ {
+  "ref": "copy:difficulty.normal.desc",
+  "before": "The original game up to round 12, then it keeps up with what you can buy.",
+  "after": "Standard pace. Starts steady, then ramps up to match your gear.",
+  "why": "Removes dev-only reference to 'The original game'."
+ },
+ {
+  "ref": "copy:glowups.big_game.desc",
+  "before": "Kill {quest.need} elites. Reward: +{0.mul~}% damage to elites, and each elite you kill hands you a random free mod or 1000 points.",
+  "after": "Kill {quest.need} elites. Reward: +{0.mul~}% damage to elites, and each elite you kill hands you a random free mod or {1.n} points.",
+  "why": "Pulls 1000 points from {1.n} placeholder instead of hard-typing it."
+ },
+ {
+  "ref": "copy:glowups.big_game.name",
+  "before": "Big Game Haunter",
+  "after": "VIP Removal",
+  "why": "Fits hotel voice better than ghost pun."
+ },
+ {
+  "ref": "copy:glowups.fireball_nuke.name",
+  "before": "Mini Nuke",
+  "after": "Little Sun",
+  "why": "Replaces Fallout item name 'Mini Nuke' with 'Little Sun' per IP audit."
+ },
+ {
+  "ref": "copy:glowups.high_ground.name",
+  "before": "High Ground, Low Morals",
+  "after": "Balcony Rates",
+  "why": "Replaces Star Wars meme reference with hotel voice matching its mezzanine flavour."
+ },
+ {
+  "ref": "copy:glowups.point_out.flavor",
+  "before": "Helpful gestures toward whichever guest started the trouble.",
+  "after": "Helpful gestures towards whichever guest started the trouble.",
+  "why": "British spelling ('towards' instead of 'toward')."
+ },
+ {
+  "ref": "copy:glowups.second_stomach.desc",
+  "before": "{0.add} more snack slots, and {grant.perks} random snack for free.",
+  "after": "{0.add} more perk slots, and {grant.perks} random perk for free.",
+  "why": "One word for one thing: 'perk slots' and 'perk' instead of 'snack'."
+ },
+ {
+  "ref": "copy:glowups.sharp_objects.flavor",
+  "before": "The resort cutlery was never meant to be honed this far.",
+  "after": "Sharpened well past what any pocket knife needs.",
+  "why": "Factual fix: knives are no longer resort cutlery."
+ },
+ {
+  "ref": "copy:glowups.show_off.desc",
+  "before": "Each kill with the back scratcher, bin lid, deck or flamethrower makes your spells ready {0.secs} s sooner.",
+  "after": "Each kill with Sleeve Surprise, Bin Lid of Justice, Banned Deck or Violet Behaviour makes your spells ready {0.secs} s sooner.",
+  "why": "Uses actual weapon names instead of 'the back scratcher'."
+ },
+ {
+  "ref": "copy:glowups.soft_spot.desc",
+  "before": "Toon damage +{0.mul~}%, doubled against flat zombies.",
+  "after": "Toon damage +{0.mul~}%, and another +{1.mul~}% against flat zombies.",
+  "why": "Clarifies that +25% stacks with another +20% (not 2x total) and pulls both numbers from data."
+ },
+ {
+  "ref": "copy:glowups.weird_flex.desc",
+  "before": "Kills with the back scratcher, bin lid, deck or flamethrower pay {0.n} more points and give {2.n} mana.",
+  "after": "Kills with Sleeve Surprise, Bin Lid of Justice, Banned Deck or Violet Behaviour pay {0.n} more points and give {2.n} mana.",
+  "why": "Uses actual weapon names instead of 'the back scratcher'."
+ },
+ {
+  "ref": "copy:mods.jogger.short",
+  "before": "Run faster, aim while sprinting",
+  "after": "Run faster, tighter sprint spread",
+  "why": "Factual fix: sprint_fire halves spread while sprinting; you can already shoot while sprinting."
+ },
+ {
+  "ref": "copy:perks.bounce.desc",
+  "before": "Your own explosions and falls never hurt you, and you jump 44% higher. Landing from over {3.fell} m slams everything around you, harder and wider the higher you were.",
+  "after": "Your own explosions and falls never hurt you, and you jump much higher. Landing from over {3.fell} m slams everything around you, harder and wider the higher you were.",
+  "why": "Removes hand-typed percentage warning while keeping the effect clear and true."
+ },
+ {
+  "ref": "copy:perks.luck.base",
+  "before": "Better claw machine tiers, a second mod for free now and then, 1 glow-up reroll per offer.",
+  "after": "Better Claw Machine tiers, a second mod for free now and then, 1 glow-up reroll per offer.",
+  "why": "Consistent capitalisation of 'Claw Machine'."
+ },
+ {
+  "ref": "copy:perks.mana.base",
+  "before": "Mana comes back twice as fast, abilities hit 40% harder.",
+  "after": "Mana comes back twice as fast, spells hit 40% harder.",
+  "why": "One word for one thing: 'spells' instead of 'abilities'."
+ },
+ {
+  "ref": "copy:perks.mana.desc",
+  "before": "Mana comes back {0.mul}x as fast and abilities do {1.mul~}% more damage. {2.need} kills with one cast give back {2.refund%}% of its mana.",
+  "after": "Mana comes back {0.mul}x as fast and spells do {1.mul~}% more damage. {2.need} kills with one cast give back {2.refund%}% of its mana.",
+  "why": "One word for one thing: 'spells' instead of 'abilities'."
+ },
+ {
+  "ref": "copy:powerups.gum.desc",
+  "before": "Only for you: 30 seconds of stretchy arms.",
+  "after": "Only for you: 30 seconds of pool-noodle arms and 40% less damage taken.",
+  "why": "Matches pool noodles and states the actual 40% damage reduction."
+ },
+ {
+  "ref": "copy:powerups.gum.name",
+  "before": "ELASTIC PICKLE",
+  "after": "NOODLE ARMS",
+  "why": "Matches weapon name ('Noodle Arms') and pool-noodle flavour."
+ },
+ {
+  "ref": "copy:powerups.zoomies.desc",
+  "before": "Abilities cost nothing.",
+  "after": "Spells and Blip cost no mana.",
+  "why": "Factual fix: only mana is free (cooldowns remain), and uses 'Spells and Blip'."
+ },
+ {
+  "ref": "copy:schools.fire.ups.backdraft.flavor",
+  "before": "Recycling the soot straight back into fresh bad ideas.",
+  "after": "Recycling the soot straight back into fresh spells.",
+  "why": "Removes 'bad ideas' for spells per Sam's feedback."
+ },
+ {
+  "ref": "copy:schools.ice.ups.full_stop.desc",
+  "before": "Frost Shot on a zombie that is already chilled freezes it for {0.secs} s. Any hit breaks a frozen zombie.",
+  "after": "Ice Patch on a zombie that is already chilled freezes it for {0.secs} s. Any hit breaks a frozen zombie.",
+  "why": "Uses current spell name 'Ice Patch' instead of old name 'Frost Shot'."
+ },
+ {
+  "ref": "copy:spells.pocket_hole.desc",
+  "before": "Zombies that step on it fall in and rain from the sky {delay} s later for {k%}% of a zombie's health. Big Lads only get a leg stuck. Cast again within {link} s to place the exit. Friends jump in and pop out there.",
+  "after": "Up to {most} small zombies fall in and rain from the sky {delay} s later for {k%}% of a zombie's health. Big Lads only get a leg stuck. Cast again within {link} s to place the exit. Friends jump in and pop out there.",
+  "why": "Includes the 24-zombie cap via {most} placeholder."
+ },
+ {
+  "ref": "copy:spells.smite.flavor",
+  "before": "Printed on headed paper from somewhere very high up.",
+  "after": "Signed, sealed, and delivered straight through the ceiling.",
+  "why": "Replaces repeated 'Printed on headed paper from...' joke already used by Second Opinion."
+ },
+ {
+  "ref": "copy:statuses.burning.desc",
+  "before": "Loses health every half second. Power = damage per second.",
+  "after": "Loses health every half second.",
+  "why": "Removes internal data-field jargon ('Power =')."
+ },
+ {
+  "ref": "copy:statuses.chilled.desc",
+  "before": "Slow. More power, more slow.",
+  "after": "Slows movement. Stronger chills slow more.",
+  "why": "Removes internal data-field jargon ('power')."
+ },
+ {
+  "ref": "copy:strings.announcer_offer_mild.5",
+  "before": "A tidy trio of mild perks has been left by the reception bell.",
+  "after": "A tidy trio of mild glow-ups has been left by the reception bell.",
+  "why": "Factual fix: these offers are glow-ups, not perks."
+ },
+ {
+  "ref": "copy:strings.awards.most_melee.desc",
+  "before": "Settled the most arguments with kitchen cutlery at arm's length.",
+  "after": "Settled the most arguments at arm's length with a blade.",
+  "why": "Factual fix: knives are now real blades across all maps, not resort cutlery."
+ },
+ {
+  "ref": "copy:strings.down_friend.13",
+  "before": "{name} is down. Their pistol is doing its best.",
+  "after": "{name} is down. Still firing from the floor.",
+  "why": "Factual fix: downed players may not carry a pistol under the any-three-guns rule."
+ },
+ {
+  "ref": "copy:strings.down_text",
+  "before": "Your pistol still works. A friend can pick you up.",
+  "after": "You can still shoot. A friend can pick you up.",
+  "why": "Factual fix: players can carry any three guns with no forced pistol."
+ },
+ {
+  "ref": "copy:strings.dummy_say.13",
+  "before": "Is breakfast still on.",
+  "after": "Is breakfast still on?",
+  "why": "Adds question mark to match earlier questions in the same list."
+ },
+ {
+  "ref": "copy:strings.dummy_say.14",
+  "before": "Which way is the shallow end.",
+  "after": "Which way is the shallow end?",
+  "why": "Adds question mark to match earlier questions in the same list."
+ },
+ {
+  "ref": "copy:strings.dummy_say.16",
+  "before": "Excuse me, is this door a wall.",
+  "after": "I pressed all the lift buttons. For luck.",
+  "why": "Replaces duplicate of 'Is this door a wall?'."
+ },
+ {
+  "ref": "copy:strings.dummy_say.18",
+  "before": "My flip-flop is winning the argument.",
+  "after": "My wristband says all-inclusive.",
+  "why": "Replaces near-duplicate of 'My shoe is winning.'."
+ },
+ {
+  "ref": "copy:strings.dummy_say.20",
+  "before": "Hello, yes, I am a paying guest.",
+  "after": "Has anyone seen my other sock?",
+  "why": "Replaces near-duplicate of 'Hello yes I am human'."
+ },
+ {
+  "ref": "copy:strings.dummy_say.21",
+  "before": "Could someone validate my parking.",
+  "after": "Could someone validate my parking?",
+  "why": "Adds question mark to match earlier questions in the same list."
+ },
+ {
+  "ref": "copy:strings.ev_jackpot_sub",
+  "before": "{name} broke a slot machine. Form a queue",
+  "after": "{name} broke a slot machine. Form a queue.",
+  "why": "Adds missing full stop to match other multi-sentence banners."
+ },
+ {
+  "ref": "copy:strings.how_to_play.4.body",
+  "before": "Everyone starts with Blip on Q: hold to aim your spot, let go to pop there in a puff of confetti. Altars sell two spells each and you carry two, from any school: look at the one you want, press F once, keep running. Cast them with E and Z. With both hands full, E or Z at the altar says which one makes room. Hold X for the wheel with everything you can hold, tap X for the gun you had before. Mix elements with friends: fire on ice makes steam, shock on water makes live water. The tutor makes Blip better; spells grow through glow-ups.",
+  "after": "Everyone starts with Blip on Q: hold to aim your spot, let go to pop there in a puff of confetti. Altars sell two spells each and you carry two, from any school: look at the one you want, press F once, keep running. Cast them with E and Z. With both slots full, press E or Z at the altar to replace that spell. Hold X for the wheel with everything you can hold, tap X for the gun you had before. Mix elements with friends: fire on ice makes steam, shock on water makes live water. The tutor makes Blip better; spells grow through glow-ups.",
+  "why": "Clearer in-fight wording for replacing a full spell slot at an altar."
+ },
+ {
+  "ref": "copy:strings.how_to_play.5.body",
+  "before": "A Tinker Bench has four things to look at: ammo, the next tier, and two random mods for the gun in your hands. One press on F buys one. Reaching Bananas tier also needs an Emergency Banana. Between rounds, hold F at a bench for the full page. The Gun Wash costs 5,000 points once per gun for 2.5x damage and 50% more ammo. The Banned Deck gives you a fourth card in hand. The deck still has 40 cards. Guns at Epic or higher wake their unique signature; lower guns gain a random element until they reach Epic.",
+  "after": "A Tinker Bench has four things to look at: ammo, the next tier, and two random mods for the gun in your hands. One press on F buys one. Reaching Bananas tier also needs an Emergency Banana. Between rounds, hold F at a bench for the full page. The Gun Wash costs 5,000 points once per gun for 2.5x damage and 50% more ammo. Washing the Banned Deck adds a fourth card to your hand (up to six with Overdraft), still from 40 cards. Guns at Epic or higher wake their unique signature; lower guns gain a random element until they reach Epic.",
+  "why": "Clarifies that washing Banned Deck adds the fourth card in hand (six with Overdraft)."
+ },
+ {
+  "ref": "copy:strings.how_to_play.6.body",
+  "before": "After every fifth round, the whole team rolls a Mild, Spicy, or Unhinged glow-up offer and picks one of three cards. Some boost stats or passives, some upgrade guns or the spells you carry, and quests unlock new verbs once you hit their goal. Press Tab whenever you want to inspect your build and quest progress. Between rounds, F on that screen opens the planner.",
+  "after": "After every fifth round, the whole team rolls a Mild, Spicy, or Unhinged glow-up offer and picks one of three cards. Some boost stats or passives, some upgrade guns or the spells you carry, and quests unlock new moves or bonuses once you hit their goal. Press Tab whenever you want to inspect your build and quest progress. Between rounds, F on that screen opens the planner.",
+  "why": "Replaces dev jargon ('verbs') with plain player wording."
+ },
+ {
+  "ref": "copy:strings.how_to_play.7.body",
+  "before": "Downed teammates can still fire their pistol for 45 seconds. Hold interact beside them to pull them up and earn 200 points. If someone bleeds out, they return at the start of the next round. Share puddles and fire walls for reaction bonuses, and try not to abandon anyone on the wrong side of the lazy river.",
+  "after": "Downed teammates can still shoot for 45 seconds. Hold interact beside them to pull them up and earn 200 points. If someone bleeds out, they return at the start of the next round. Share puddles and fire walls for reaction bonuses, and try not to abandon anyone on the wrong side of the lazy river.",
+  "why": "Factual fix: downed players may not carry a pistol under the any-three-guns rule."
+ },
+ {
+  "ref": "copy:strings.loading_tip.0",
+  "before": "Common guns hold four mod slots and cost 30% less to raise at the Tinker Bench. A pampered starter pistol can rival a boxed epic.",
+  "after": "Common guns hold four mod slots and cost 30% less to raise at the Tinker Bench. A pampered starter pistol can rival a Claw Machine epic.",
+  "why": "Uses 'Claw Machine' instead of pre-audit 'boxed'."
+ },
+ {
+  "ref": "copy:strings.loading_tip.20",
+  "before": "Cast Pocket Hole a second time within five seconds to place the exit. Friends can jump in and use it as a lift.",
+  "after": "Pocket Hole swallows up to 24 small zombies. Cast again within five seconds to place the exit, or jump in with friends as a lift.",
+  "why": "States the updated 24-zombie Pocket Hole cap."
+ },
+ {
+  "ref": "copy:strings.prompt_case",
+  "before": "Open the {name}",
+  "after": "Open {name}",
+  "why": "Removes awkward 'the' before Unattended Luggage."
+ },
+ {
+  "ref": "copy:strings.prompt_case_better",
+  "before": "Take the {name}: yours becomes {tier}, ammo full",
+  "after": "Take {name}: yours becomes {tier}, ammo full",
+  "why": "Drops hard-coded 'the' to prevent double 'the' with weapon names."
+ },
+ {
+  "ref": "copy:strings.prompt_case_spare",
+  "before": "Take the {name}: full ammo and {n} points",
+  "after": "Take {name}: full ammo and {n} points",
+  "why": "Drops hard-coded 'the' to prevent double 'the' with weapon names."
+ },
+ {
+  "ref": "copy:strings.prompt_case_wear",
+  "before": "Take the {name}, leave the {drop}",
+  "after": "Take {name}, leave {drop}",
+  "why": "Drops hard-coded 'the' so item names read cleanly."
+ },
+ {
+  "ref": "copy:strings.prompt_deck_owned",
+  "before": "You already have a deck",
+  "after": "You already carry a Banned Deck",
+  "why": "Names Banned Deck explicitly for clarity."
+ },
+ {
+  "ref": "copy:strings.prompt_gun_ammo",
+  "before": "Take the {name}: ammo full",
+  "after": "Take {name}: ammo full",
+  "why": "Drops hard-coded 'the' to prevent 'Take the The Reheater'."
+ },
+ {
+  "ref": "copy:strings.prompt_pump_boiler",
+  "before": "Light the sauna boiler",
+  "after": "Start the steam boiler",
+  "why": "Matches the STEAM BOILER sign and Pump Room wording (steam, not sauna)."
+ },
+ {
+  "ref": "copy:strings.prompt_pump_boiler_work",
+  "before": "Lighting the sauna boiler",
+  "after": "Starting the steam boiler",
+  "why": "Matches the STEAM BOILER sign and Pump Room wording."
+ },
+ {
+  "ref": "copy:strings.quest_step_5",
+  "before": "SOMETHING UNDER THE FLOOR IS AWAKE",
+  "after": "Something under the floor is awake.",
+  "why": "Matches sentence case of the other five quest steps."
+ },
+ {
+  "ref": "copy:strings.resort_rooms.wave_pool.line",
+  "before": "Knee-deep neon water, broken wave paddles, and excellent news for anyone carrying lightning.",
+  "after": "Knee-deep neon water, a giant wave button, and excellent news for anyone carrying lightning.",
+  "why": "Factual fix: the Wave Pool now has a working wave button."
+ },
+ {
+  "ref": "copy:strings.resort_signs.35",
+  "before": "SAUNA OUT OF SERVICE. TRY THE BOILER ROOM INSTEAD.",
+  "after": "STEAM ROOM VALVE OUTSIDE THE GLASS. DO NOT LOCK FRIENDS IN.",
+  "why": "Factual fix: the Spa now has a working steam room."
+ },
+ {
+  "ref": "copy:strings.set_upscaler_desc",
+  "before": "How a smaller render scale is enlarged. Linear is soft, FSR1 is crisp and cheap, FSR2 looks best and can smear a little in motion.",
+  "after": "How a smaller render scale is enlarged. Simple is soft, FSR 1 is crisp and cheap, FSR 2 looks best and can smear a little in motion.",
+  "why": "Matches exact option labels ('Simple', 'FSR 1', 'FSR 2')."
+ },
+ {
+  "ref": "copy:strings.set_window_mode_desc",
+  "before": "Windowed leaves room for the desktop. Borderless fills the screen and lets you switch away quickly. Fullscreen can be a little faster.",
+  "after": "Fullscreen is the fastest. A borderless window also fills the screen and lets you switch to other programs quickly. Alt+Enter switches between fullscreen and windowed.",
+  "why": "The settings were rebuilt: Alt+Enter, and what each mode does."
+ },
+ {
+  "ref": "copy:strings.spells.house_call",
+  "before": "House call!",
+  "after": "House call",
+  "why": "Drops stray exclamation mark outside a shout."
+ },
+ {
+  "ref": "copy:strings.spells.saved",
+  "before": "Saved!",
+  "after": "Saved",
+  "why": "Drops stray exclamation mark outside a shout."
+ },
+ {
+  "ref": "copy:strings.spells.up_you_get",
+  "before": "Up you get!",
+  "after": "Up you get",
+  "why": "Drops stray exclamation mark outside a shout."
+ },
+ {
+  "ref": "copy:strings.spot_no_power",
+  "before": "No power. The big lever is somewhere in this house.",
+  "after": "No power. The big lever is somewhere on this map.",
+  "why": "'On this map' fits the town square, pier, and resort better than 'in this house'."
+ },
+ {
+  "ref": "copy:strings.wheel_empty_gun",
+  "before": "No second gun yet. They hang on walls and come out of the case.",
+  "after": "Empty gun slot. Find guns on walls, in the Claw Machine, or in Unattended Luggage.",
+  "why": "Factual fix: players carry up to three guns now; names Claw Machine and Unattended Luggage."
+ },
+ {
+  "ref": "copy:weapons.cards.flavor",
+  "before": "Forty cards from the lost property box.",
+  "after": "Confiscated at school, rediscovered in lost property.",
+  "why": "Connects the school-banned deck theme with the hotel voice."
+ },
+ {
+  "ref": "copy:weapons.golden.desc",
+  "before": "One shot, one kill. It breaks some day.",
+  "after": "One shot, one kill. Breaks eventually.",
+  "why": "Cleaner British phrasing ('eventually' instead of 'some day')."
+ },
+ {
+  "ref": "copy:weapons.inlaws.pap_name",
+  "before": "Thanksgiving Dinner",
+  "after": "Sunday Roast",
+  "why": "British equivalent ('Sunday Roast') instead of US holiday 'Thanksgiving Dinner'."
+ },
+ {
+  "ref": "copy:strings.set_window_mode",
+  "before": "Window",
+  "after": "Display mode",
+  "why": "The display settings were rebuilt, with the words other games use."
+ },
+ {
+  "ref": "copy:strings.set_size",
+  "before": "Window size",
+  "after": "Resolution",
+  "why": "The display settings were rebuilt, with the words other games use."
+ },
+ {
+  "ref": "copy:strings.opt_windowed",
+  "before": "Window",
+  "after": "Windowed",
+  "why": "The display settings were rebuilt, with the words other games use."
+ },
+ {
+  "ref": "copy:strings.opt_borderless",
+  "before": "Borderless",
+  "after": "Borderless window",
+  "why": "The display settings were rebuilt, with the words other games use."
+ },
+ {
+  "ref": "copy:strings.opt_fullscreen",
+  "before": "Full screen",
+  "after": "Fullscreen",
+  "why": "The display settings were rebuilt, with the words other games use."
+ },
+ {
+  "ref": "copy:strings.set_size_desc",
+  "before": "How large the window is. Bigger is sharper and costs more. Only counts in windowed mode.",
+  "after": "How large the window is. Larger is sharper but slower.",
+  "why": "The display settings were rebuilt, with the words other games use."
+ }
+]

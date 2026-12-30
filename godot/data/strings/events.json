@@ -1,0 +1,27 @@
+{
+	"dummy_say": [
+		"Have you heard of geode maxxing?",
+		"Which way is the party?",
+		"I had a plan. It left.",
+		"Brains? I also want one.",
+		"Is this door a wall?",
+		"I am sneaking.",
+		"Left is the other right.",
+		"Do walls bite?",
+		"I forgot how to groan.",
+		"Hello yes I am human",
+		"My shoe is winning.",
+		"Ow. Who put the floor there?",
+		"I came here on purpose."
+	],
+	"llama_dead": "It burst! +{n} and free sweets",
+	"llama_rage": "It is FURIOUS",
+	"quest_title": "Unblock the drain",
+	"quest_step_1": "Something gurgles under the floor. Find {n} {many}.",
+	"quest_step_2": "{shrine} is hungry. Kill things next to it.",
+	"quest_step_3": "Four dials. Four painted signs on the walls. Match them.",
+	"quest_step_4": "The way down is SCREAMING. Bring everyone.",
+	"quest_step_5": "Something under the floor is awake.",
+	"quest_step_6": "The Rotfather is compost. The shift continues.",
+	"quest_placed": "{many} returned: {n}/{max}"
+}

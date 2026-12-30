@@ -1,0 +1,377 @@
+{
+	"steam_bath": {
+		"when": "surface",
+		"a": "fire",
+		"b": "ice",
+		"name": "Steam Bath",
+		"desc": "Ice melts to water and a cloud of steam. Zombies in it wander off blind.",
+		"icon": "react_steam_bath",
+		"bonus": 50,
+		"morph": "water",
+		"grow": 1.15,
+		"ttl": 12,
+		"result": [
+			{
+				"kind": "steam",
+				"grow": 1.3,
+				"ttl": 4.5
+			}
+		],
+		"burst": {
+			"r": 1.2,
+			"statuses": [
+				[
+					"blinded",
+					3,
+					1
+				],
+				[
+					"wet",
+					5,
+					1
+				]
+			]
+		}
+	},
+	"ice_on_fire": {
+		"when": "surface",
+		"a": "ice",
+		"b": "fire",
+		"name": "Steam Bath",
+		"desc": "New ice on a fire is water before you can say brr.",
+		"icon": "react_steam_bath",
+		"bonus": 50,
+		"newcomer": true,
+		"touch": false,
+		"morph": "water",
+		"ttl": 12,
+		"result": [
+			{
+				"kind": "steam",
+				"grow": 1.3,
+				"ttl": 4.5
+			}
+		],
+		"burst": {
+			"r": 1.2,
+			"statuses": [
+				[
+					"blinded",
+					3,
+					1
+				],
+				[
+					"wet",
+					5,
+					1
+				]
+			]
+		}
+	},
+	"live_water": {
+		"when": "surface",
+		"a": "shock",
+		"b": "water",
+		"name": "Live Water",
+		"desc": "Lightning in the water stuns and hurts all in it.",
+		"icon": "react_live_water",
+		"bonus": 50,
+		"morph": "live_water",
+		"ttl": 5,
+		"burst": {
+			"r": 1,
+			"dmg": 165,
+			"tags": [
+				"shock"
+			],
+			"statuses": [
+				[
+					"shocked",
+					1.2,
+					1
+				]
+			]
+		},
+		"conduct": true
+	},
+	"big_freeze": {
+		"when": "surface",
+		"a": "ice",
+		"b": "water",
+		"name": "Big Freeze",
+		"desc": "The water becomes one large sheet of ice.",
+		"icon": "react_big_freeze",
+		"bonus": 50,
+		"morph": "ice",
+		"grow": 1.6,
+		"ttl": 14,
+		"burst": {
+			"r": 1,
+			"statuses": [
+				[
+					"chilled",
+					3,
+					1
+				]
+			]
+		}
+	},
+	"water_on_ice": {
+		"when": "surface",
+		"a": "water",
+		"b": "ice",
+		"name": "Big Freeze",
+		"desc": "Water on ice freezes at once.",
+		"icon": "react_water_on_ice",
+		"bonus": 50,
+		"morph": "ice",
+		"grow": 1.5,
+		"ttl": 14,
+		"consumes": true
+	},
+	"freeze_live": {
+		"when": "surface",
+		"a": "ice",
+		"b": "live_water",
+		"name": "Big Freeze",
+		"desc": "Even water with lightning in it freezes.",
+		"icon": "react_big_freeze",
+		"bonus": 50,
+		"morph": "ice",
+		"ttl": 14,
+		"burst": {
+			"r": 1,
+			"statuses": [
+				[
+					"chilled",
+					3,
+					1
+				]
+			]
+		}
+	},
+	"fanned_flames": {
+		"when": "surface",
+		"a": "wind",
+		"b": "fire",
+		"name": "Fanned Flames",
+		"desc": "The blast spreads the fire outward.",
+		"icon": "react_fanned_flames",
+		"bonus": 50,
+		"ttl": 5,
+		"spread": {
+			"n": 6,
+			"dist": 2.6,
+			"grow": 0.9,
+			"most": 10
+		},
+		"burst": {
+			"r": 1.8,
+			"dmg": 110,
+			"tags": [
+				"fire"
+			],
+			"statuses": [
+				[
+					"burning",
+					4,
+					44
+				]
+			]
+		}
+	},
+	"holy_fire": {
+		"when": "surface",
+		"a": "fire",
+		"b": "holy",
+		"name": "Holy Fire",
+		"desc": "Hurts more, heals more.",
+		"icon": "react_holy_fire",
+		"bonus": 50,
+		"morph": "holy_fire",
+		"ttl": 8,
+		"burst": {
+			"r": 1,
+			"dmg": 140,
+			"tags": [
+				"holy",
+				"fire"
+			]
+		},
+		"keeps": true
+	},
+	"fire_on_holy": {
+		"when": "surface",
+		"a": "holy",
+		"b": "fire",
+		"name": "Holy Fire",
+		"desc": "Hurts more, heals more.",
+		"icon": "react_fire_on_holy",
+		"bonus": 50,
+		"morph": "holy_fire",
+		"ttl": 8,
+		"keeps": true,
+		"newcomer": true
+	},
+	"hole_geyser": {
+		"when": "surface",
+		"a": "fire",
+		"b": "hole",
+		"name": "Fire Geyser",
+		"desc": "What goes in as fire comes out as a geyser.",
+		"icon": "react_hole_geyser",
+		"bonus": 50,
+		"cooldown": 1.5,
+		"at": "exit",
+		"burst": {
+			"r": 3.5,
+			"fixed": true,
+			"dmg": 550,
+			"tags": [
+				"fire",
+				"explosive"
+			],
+			"knock": 9,
+			"statuses": [
+				[
+					"burning",
+					4,
+					44
+				]
+			]
+		}
+	},
+	"gas_bang": {
+		"when": "surface",
+		"a": "fire",
+		"b": "gas",
+		"name": "Gas Leak",
+		"desc": "Fire in the gas: a very large bang.",
+		"icon": "react_gas_bang",
+		"bonus": 50,
+		"ends": true,
+		"burst": {
+			"r": 1.3,
+			"dmg": 440,
+			"tags": [
+				"fire",
+				"explosive"
+			],
+			"knock": 8,
+			"statuses": [
+				[
+					"burning",
+					4,
+					44
+				]
+			]
+		}
+	},
+	"tesla_dome": {
+		"when": "surface",
+		"a": "shock",
+		"b": "bubble",
+		"name": "Tesla Dome",
+		"desc": "The bubble is charged.",
+		"icon": "react_tesla_dome",
+		"bonus": 50,
+		"morph": "tesla_dome",
+		"keeps": true
+	},
+	"flaming_dome": {
+		"when": "surface",
+		"a": "fire",
+		"b": "bubble",
+		"name": "Flaming Dome",
+		"desc": "The bubble is on fire, on purpose.",
+		"icon": "react_flaming_dome",
+		"bonus": 50,
+		"morph": "flame_dome",
+		"keeps": true
+	},
+	"speed_ball": {
+		"when": "entity",
+		"a": "ice",
+		"b": "ball",
+		"name": "Zamboni",
+		"desc": "The hamster ball rolls twice as fast.",
+		"icon": "react_speed_ball",
+		"bonus": 50
+	},
+	"shatter": {
+		"when": "status",
+		"a": "burning",
+		"b": "frozen",
+		"name": "Hot And Cold",
+		"desc": "Fire on a frozen zombie: it bursts into shards.",
+		"icon": "react_shatter",
+		"bonus": 30,
+		"kills": true,
+		"burst": {
+			"r": 3.5,
+			"fixed": true,
+			"dmg": 275,
+			"tags": [
+				"ice"
+			],
+			"knock": 4,
+			"statuses": [
+				[
+					"chilled",
+					2,
+					0.8
+				]
+			]
+		}
+	},
+	"shatter_cold": {
+		"when": "status",
+		"a": "frozen",
+		"b": "burning",
+		"name": "Hot And Cold",
+		"desc": "Ice on a burning zombie: it bursts into shards.",
+		"icon": "react_shatter_cold",
+		"bonus": 30,
+		"kills": true,
+		"burst": {
+			"r": 3.5,
+			"fixed": true,
+			"dmg": 275,
+			"tags": [
+				"ice"
+			],
+			"knock": 4,
+			"statuses": [
+				[
+					"chilled",
+					2,
+					0.8
+				]
+			]
+		}
+	},
+	"paper_planes": {
+		"when": "hit",
+		"a": "wind",
+		"b": "flattened",
+		"name": "Paper Planes",
+		"desc": "Flat zombies fly and hit others.",
+		"icon": "react_paper_planes",
+		"bonus": 30,
+		"do": "paper_plane",
+		"k": 0.5
+	},
+	"overcharge": {
+		"when": "hit",
+		"a": "shock",
+		"b": "wet",
+		"name": "Overcharge",
+		"desc": "Lightning jumps from a wet zombie to three more.",
+		"icon": "react_overcharge",
+		"bonus": 10,
+		"do": "chain",
+		"n": 3,
+		"r": 7,
+		"power": 0.6
+	}
+}

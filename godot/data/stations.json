@@ -1,0 +1,14 @@
+{
+"_note": "Altar, tutor and bench: things standing in the world that you look at and buy with one press (docs/DESIGN.md, No menus while they are coming). Metres, seconds, degrees.",
+"reach": 3.8, "host_reach": 5.4, "height": 3.2,
+"sticky": 0.3, "side": 82,
+"early": 0.25, "late": 0.2, "key_after": 0.25, "key_room": 3.0,
+"hold": 0.35,
+"far": 13, "names": 5.5,
+"_places": "gap = between the middles of two neighbours, out = in front of the item, up = height of the middle, size = of one tile",
+"altar": {"gap": 0.66, "out": 0.72, "up": 1.6, "size": 0.52},
+"tutor": {"gap": 0.66, "out": 0.72, "up": 1.6, "size": 0.52},
+"bench": {"gap": 0.6, "out": 0.7, "up": 1.6, "size": 0.48},
+"_zoom": "A sign shrinks when I stand right in front of it and grows a little from afar: full = metres where it has its own size, least and most = limits of the factor.",
+"zoom": {"full": 2.6, "least": 0.42, "most": 1.25}
+}

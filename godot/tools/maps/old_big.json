@@ -1,0 +1,81 @@
+{
+	"#": "What the browser game did not have. convert_old.py adds this to the converted map. Rows are appended, tables merged.",
+	"dropped": ["case0", "case1", "chair"],
+	"items": [
+		{"id": "case0", "kind": "case", "crate": "stash", "cx": 34, "cz": 61, "fx": 0, "fz": 1},
+		{"id": "tutor", "kind": "tutor", "cx": 17, "cz": 68, "fx": 1, "fz": 0},
+		{"id": "bench0", "kind": "bench", "cx": 19, "cz": 57, "fx": 0, "fz": -1},
+		{"id": "bench1", "kind": "bench", "cx": 13, "cz": 38, "fx": -1, "fz": 0},
+		{"id": "bench2", "kind": "bench", "cx": 17, "cz": 20, "fx": 1, "fz": 0},
+		{"id": "perk_bounce", "kind": "perk", "perk": "bounce", "cx": 44, "cz": 70, "fx": -1, "fz": 0},
+		{"id": "perk_magnet", "kind": "perk", "perk": "magnet", "cx": 13, "cz": 67, "fx": -1, "fz": 0},
+		{"id": "perk_luck", "kind": "perk", "perk": "luck", "cx": 13, "cz": 19, "fx": -1, "fz": 0}
+	],
+	"house_rules": {"count": [0, 2]},
+	"variants": [
+		{"id": "power", "name": "The power lever", "options": [
+			{"id": "therapy", "w": 3},
+			{"id": "casino", "w": 1, "say": "The power lever was lost in a card game. Try the casino.", "do": [
+				{"op": "set", "in": "items", "id": "power", "v": {"cx": 13, "cz": 26, "fx": -1, "fz": 0}},
+				{"op": "set", "in": "hints", "v": {"power": "The lever is in the casino. The house always wins."}}]}
+		]},
+		{"id": "first_door", "name": "Front doors", "options": [
+			{"id": "shut", "w": 3},
+			{"id": "pier", "w": 1.5, "say": "The door to the pier is open.", "do": [{"op": "door", "id": "d_pier_ticket", "open": true}]},
+			{"id": "arcade", "w": 1.5, "say": "The door to the arcade is open.", "do": [{"op": "door", "id": "d_ticket_arcade", "open": true}]},
+			{"id": "ride", "w": 1.5, "say": "Half price rides today.", "do": [{"op": "door", "id": "d_ride_ticket", "mul": 0.5}]}
+		]},
+		{"id": "rubble", "name": "Closed for repairs", "options": [
+			{"id": "none", "w": 2},
+			{"id": "west", "w": 1, "say": "The passage from Shock Therapy to the wheel fell down.", "do": [{"op": "door", "id": "d_powerhouse_wheel", "locked": true, "look": "rubble"}]},
+			{"id": "east", "w": 1, "say": "The passage from the wheel to the aquarium fell down.", "do": [{"op": "door", "id": "d_wheel_fish", "locked": true, "look": "rubble"}]},
+			{"id": "casino", "w": 1, "say": "The casino barred the ballroom door.", "do": [{"op": "door", "id": "d_casino_ball", "locked": true, "look": "boards"}]},
+			{"id": "kitchen", "w": 1, "say": "The kitchen door is nailed shut since the inspection.", "do": [{"op": "door", "id": "d_ball_grill", "locked": true, "look": "boards"}]}
+		]},
+		{"id": "pool", "name": "Under the wheel", "options": [
+			{"id": "dry", "w": 2},
+			{"id": "flooded", "w": 1, "say": "The wheel stands in a lake.", "do": [
+				{"op": "add", "to": "waters", "rows": [{"id": "wheel_lake", "x0": 19, "z0": 34, "x1": 28, "z1": 41, "level": 0.3}]}]},
+			{"id": "frozen", "w": 1, "say": "The lake under the wheel is frozen.", "do": [
+				{"op": "add", "to": "surfaces", "rows": [
+					{"kind": "ice", "cx": 20, "cz": 37, "r": 3.2}, {"kind": "ice", "cx": 27, "cz": 38, "r": 3.2}, {"kind": "ice", "cx": 23, "cz": 41, "r": 2.8}]}]}
+		]},
+		{"id": "ride", "name": "The ride", "options": [
+			{"id": "runs", "w": 2},
+			{"id": "crashed", "w": 1, "say": "The Sick-Go-Round lost some horses.", "do": [
+				{"op": "add", "to": "colliders", "rows": [
+					{"at": [40.5, 0, 100.4], "size": [2.6, 1.0], "yaw": 30, "h": 1.2, "look": "carousel_horse"},
+					{"at": [54.5, 0, 109.6], "size": [2.6, 1.0], "yaw": -50, "h": 1.2, "look": "carousel_horse"},
+					{"at": [43.0, 0, 111.0], "r": 0.6, "h": 1.0, "look": "barrel"}]},
+				{"op": "add", "to": "decor", "rows": [{"kind": "plank", "at": [42.6, 0, 101.8], "yaw": 70}, {"kind": "plank", "at": [52.8, 0, 108.2], "yaw": 10}]}]}
+		]},
+		{"id": "gunwash", "name": "The Gun Wash", "options": [
+			{"id": "boiler", "w": 2},
+			{"id": "fish", "w": 1, "say": "The Gun Wash opened a second branch in the aquarium.", "do": [
+				{"op": "add", "to": "items", "rows": [{"id": "pap_x", "kind": "machine", "cx": 34, "cz": 42, "fx": 1, "fz": 0}]}]},
+			{"id": "clock", "w": 1, "say": "The Gun Wash opened a second branch under the clock.", "do": [
+				{"op": "add", "to": "items", "rows": [{"id": "pap_x", "kind": "machine", "cx": 3, "cz": 12, "fx": 1, "fz": 0}]}]}
+		]},
+		{"id": "altars", "name": "The altars", "options": [
+			{"id": "a", "w": 1},
+			{"id": "b", "w": 1, "do": [
+				{"op": "set", "in": "items", "id": "alt_rats", "v": {"school": "fire"}}, {"op": "set", "in": "items", "id": "alt_gale", "v": {"school": "holy"}},
+				{"op": "set", "in": "items", "id": "alt_tether", "v": {"school": "ice"}}, {"op": "set", "in": "items", "id": "alt_time", "v": {"school": "lightning"}},
+				{"op": "set", "in": "items", "id": "alt_shade", "v": {"school": "toon"}}, {"op": "set", "in": "items", "id": "alt_ice", "v": {"school": "shield"}}]},
+			{"id": "c", "w": 1, "do": [
+				{"op": "set", "in": "items", "id": "alt_rats", "v": {"school": "lightning"}}, {"op": "set", "in": "items", "id": "alt_gale", "v": {"school": "shield"}},
+				{"op": "set", "in": "items", "id": "alt_tether", "v": {"school": "toon"}}, {"op": "set", "in": "items", "id": "alt_time", "v": {"school": "ice"}},
+				{"op": "set", "in": "items", "id": "alt_shade", "v": {"school": "holy"}}, {"op": "set", "in": "items", "id": "alt_ice", "v": {"school": "fire"}}]}
+		]},
+		{"id": "banana", "name": "The Golden Spanner", "options": [
+			{"id": "wheel_nw", "w": 1, "do": [{"op": "add", "to": "items", "rows": [{"id": "banana", "kind": "banana", "cx": 18, "cz": 32, "blip": true}]}]},
+			{"id": "wheel_se", "w": 1, "do": [{"op": "add", "to": "items", "rows": [{"id": "banana", "kind": "banana", "cx": 30, "cz": 43, "blip": true}]}]},
+			{"id": "pier", "w": 1, "do": [{"op": "add", "to": "items", "rows": [{"id": "banana", "kind": "banana", "cx": 4, "cz": 71, "blip": true}]}]}
+		]},
+		{"id": "luggage", "name": "Unattended luggage", "options": [
+			{"id": "arcade", "w": 1},
+			{"id": "laundry", "w": 1, "do": [{"op": "set", "in": "items", "id": "case0", "v": {"cx": 13, "cz": 57, "fx": 0, "fz": -1}}]},
+			{"id": "ride", "w": 1, "do": [{"op": "set", "in": "items", "id": "case0", "v": {"cx": 30, "cz": 47, "fx": -1, "fz": 0}}]}
+		]}
+	]
+}

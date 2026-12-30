@@ -1,0 +1,1134 @@
+{
+	"max_hp": {
+		"unit": "hp",
+		"desc": "Health when not hurt.",
+		"used_by": [
+			"sim"
+		],
+		"base": 100,
+		"cap": {
+			"min": 40,
+			"max": 500
+		}
+	},
+	"regen": {
+		"unit": "hp/s",
+		"desc": "Health per second once regeneration starts.",
+		"used_by": [
+			"sim"
+		],
+		"base": 40
+	},
+	"regen_delay": {
+		"unit": "s",
+		"desc": "Time without damage before regeneration starts.",
+		"used_by": [
+			"sim"
+		],
+		"base": 4
+	},
+	"damage_taken": {
+		"unit": "x",
+		"desc": "Damage the player takes. Tags: zombie, self (own explosions), fall, spit, boss.",
+		"used_by": [
+			"sim"
+		],
+		"base": "amount",
+		"tags": [
+			"self",
+			"fall",
+			"zombie",
+			"spit",
+			"boss"
+		],
+		"cap": {
+			"min_x": 0.25,
+			"zero": true
+		}
+	},
+	"bleedout": {
+		"unit": "s",
+		"desc": "How long you lie on the floor before you are dead.",
+		"used_by": [
+			"sim"
+		],
+		"base": 45,
+		"cap": {
+			"max": 90
+		}
+	},
+	"revive_speed": {
+		"unit": "x",
+		"desc": "How fast you revive others.",
+		"used_by": [
+			"sim"
+		],
+		"base": 1,
+		"cap": {
+			"max": 4
+		}
+	},
+	"self_revive": {
+		"unit": "switch",
+		"desc": "Playing alone, you get up by yourself once; the perk is used up.",
+		"used_by": [
+			"sim"
+		],
+		"base": 0
+	},
+	"damage": {
+		"unit": "x",
+		"desc": "Damage of a hit. Tags of the hit: gun bullet explosive melee knife blade ability fire ice shock holy toon stomp grenade, weapon classes handgun smg shotgun rifle lmg sniper launcher wonder special, dot surface reaction.",
+		"used_by": [
+			"sim"
+		],
+		"base": "hit",
+		"tags": [
+			"hit tags"
+		],
+		"cap": {
+			"min_x": 0.25,
+			"max_x": 8
+		}
+	},
+	"head_mult": {
+		"unit": "x",
+		"desc": "Headshot factor.",
+		"used_by": [
+			"sim"
+		],
+		"base": "gun's",
+		"tags": [
+			"hit tags"
+		],
+		"cap": {
+			"max": 12
+		}
+	},
+	"pierce": {
+		"unit": "zombies",
+		"desc": "How many zombies a bullet goes through.",
+		"used_by": [
+			"sim",
+			"client"
+		],
+		"base": "gun's (1)",
+		"tags": [
+			"gun tags"
+		],
+		"cap": {
+			"max": 24
+		}
+	},
+	"fire_rate": {
+		"unit": "x",
+		"desc": "Shots per second.",
+		"used_by": [
+			"sim",
+			"client"
+		],
+		"base": "rpm",
+		"tags": [
+			"gun tags"
+		],
+		"cap": {
+			"max_x": 2.5
+		}
+	},
+	"knockback": {
+		"unit": "x",
+		"desc": "Push of every hit that pushes.",
+		"used_by": [
+			"sim"
+		],
+		"base": 1,
+		"tags": [
+			"hit tags"
+		],
+		"cap": {
+			"max_x": 3
+		}
+	},
+	"bullet_knock": {
+		"unit": "m/s",
+		"desc": "Push of ordinary bullets, 0 without effects.",
+		"used_by": [
+			"sim"
+		],
+		"base": 0,
+		"tags": [
+			"gun tags"
+		],
+		"cap": {
+			"max": 12
+		}
+	},
+	"blast_radius": {
+		"unit": "x",
+		"desc": "Size of explosions.",
+		"used_by": [
+			"sim"
+		],
+		"base": 1,
+		"tags": [
+			"hit tags"
+		],
+		"cap": {
+			"max_x": 1.8
+		}
+	},
+	"wear": {
+		"unit": "x",
+		"desc": "Chance that a fragile gun breaks.",
+		"used_by": [
+			"sim"
+		],
+		"base": 1
+	},
+	"melee_rate": {
+		"unit": "x",
+		"desc": "Knife swings per second.",
+		"used_by": [
+			"sim",
+			"client"
+		],
+		"base": 1
+	},
+	"melee_range": {
+		"unit": "m",
+		"desc": "Reach of the knife.",
+		"used_by": [
+			"sim",
+			"client"
+		],
+		"base": "knife's",
+		"cap": {
+			"max": 4
+		}
+	},
+	"knife_heal": {
+		"unit": "hp",
+		"desc": "Health for each knife kill.",
+		"used_by": [
+			"sim",
+			"client"
+		],
+		"base": 0
+	},
+	"kill_points": {
+		"unit": "x",
+		"desc": "Points for a kill.",
+		"used_by": [
+			"sim"
+		],
+		"base": "points",
+		"tags": [
+			"hit tags"
+		],
+		"cap": {
+			"max_x": 5
+		}
+	},
+	"price": {
+		"unit": "x",
+		"desc": "What everything costs.",
+		"used_by": [
+			"sim",
+			"client"
+		],
+		"base": 1,
+		"tags": [
+			"door",
+			"gun",
+			"perk",
+			"box",
+			"altar",
+			"bench",
+			"wash",
+			"crate"
+		],
+		"cap": {
+			"min": 0.5,
+			"zero": true
+		}
+	},
+	"weapon_slots": {
+		"unit": "slots",
+		"desc": "Guns you can carry.",
+		"used_by": [
+			"sim",
+			"client"
+		],
+		"base": 3,
+		"cap": {
+			"max": 4
+		}
+	},
+	"luck": {
+		"unit": "x",
+		"desc": "Better tiers from the Claw Machine, more mods to choose from, better glow-up odds.",
+		"used_by": [
+			"sim"
+		],
+		"base": 0,
+		"cap": {
+			"max": 3
+		}
+	},
+	"glow_rerolls": {
+		"unit": "n",
+		"desc": "Rerolls per glow-up offer.",
+		"used_by": [
+			"sim"
+		],
+		"base": 0,
+		"cap": {
+			"max": 3
+		}
+	},
+	"pickup_radius": {
+		"unit": "m",
+		"desc": "Distance at which drops are picked up.",
+		"used_by": [
+			"sim"
+		],
+		"base": 1.7,
+		"cap": {
+			"max": 8
+		}
+	},
+	"drop_life": {
+		"unit": "x",
+		"desc": "How long drops stay.",
+		"used_by": [
+			"sim"
+		],
+		"base": 1,
+		"cap": {
+			"max": 3
+		}
+	},
+	"status_time": {
+		"unit": "x",
+		"desc": "How long statuses you cause last. Tag = status id.",
+		"used_by": [
+			"sim"
+		],
+		"base": 1,
+		"tags": [
+			"status id"
+		]
+	},
+	"surface_time": {
+		"unit": "x",
+		"desc": "How long your ground patches last. Tag = kind.",
+		"used_by": [
+			"sim"
+		],
+		"base": 1,
+		"tags": [
+			"kind"
+		],
+		"cap": {
+			"max": 3
+		}
+	},
+	"move_speed": {
+		"unit": "x",
+		"desc": "Walking and sprinting.",
+		"used_by": [
+			"client"
+		],
+		"base": "m/s",
+		"cap": {
+			"max_x": 1.8
+		}
+	},
+	"weapon_slow": {
+		"unit": "x",
+		"desc": "How much of a heavy gun's slowness you feel. 0 = none.",
+		"used_by": [
+			"client"
+		],
+		"base": 1
+	},
+	"jump_speed": {
+		"unit": "x",
+		"desc": "Jump speed, height grows with the square.",
+		"used_by": [
+			"client"
+		],
+		"base": 6.4,
+		"cap": {
+			"max": 10
+		}
+	},
+	"gravity": {
+		"unit": "x",
+		"desc": "Pull towards the floor.",
+		"used_by": [
+			"client"
+		],
+		"base": 18,
+		"cap": {
+			"min_x": 0.4
+		}
+	},
+	"reload_time": {
+		"unit": "x",
+		"desc": "Time of a reload.",
+		"used_by": [
+			"client"
+		],
+		"base": "s",
+		"tags": [
+			"gun tags"
+		],
+		"cap": {
+			"min_x": 0.25
+		}
+	},
+	"spread": {
+		"unit": "x",
+		"desc": "Inaccuracy from the hip.",
+		"used_by": [
+			"client"
+		],
+		"base": "gun's",
+		"tags": [
+			"gun tags"
+		]
+	},
+	"recoil": {
+		"unit": "x",
+		"desc": "Kick of the gun.",
+		"used_by": [
+			"client"
+		],
+		"base": "gun's",
+		"tags": [
+			"gun tags"
+		]
+	},
+	"mag_size": {
+		"unit": "x",
+		"desc": "Bullets in a magazine.",
+		"used_by": [
+			"client"
+		],
+		"base": "gun's",
+		"tags": [
+			"gun tags"
+		],
+		"cap": {
+			"max_x": 3
+		}
+	},
+	"bullet_size": {
+		"unit": "m",
+		"desc": "Extra width of bullets.",
+		"used_by": [
+			"client"
+		],
+		"base": 0,
+		"tags": [
+			"gun tags"
+		],
+		"cap": {
+			"max": 0.5
+		}
+	},
+	"homing": {
+		"unit": "degrees",
+		"desc": "How far shots bend towards a zombie.",
+		"used_by": [
+			"client"
+		],
+		"base": 0,
+		"tags": [
+			"gun tags"
+		],
+		"cap": {
+			"max": 12
+		}
+	},
+	"sprint_fire": {
+		"unit": "switch",
+		"desc": "Steadier hip shots while sprinting (gun_feel.json sprint_spread).",
+		"used_by": [
+			"client"
+		],
+		"base": 0,
+		"tags": [
+			"gun tags"
+		]
+	},
+	"tag_fire": {
+		"unit": "switch",
+		"desc": "Hits of this gun count as fire.",
+		"used_by": [
+			"sim"
+		],
+		"base": 0,
+		"tags": [
+			"gun tags"
+		]
+	},
+	"mana_regen": {
+		"unit": "mana/s",
+		"desc": "Mana per second.",
+		"used_by": [
+			"client"
+		],
+		"base": 7,
+		"cap": {
+			"max": 24
+		}
+	},
+	"mana_cost": {
+		"unit": "x",
+		"desc": "Cost of abilities.",
+		"used_by": [
+			"client"
+		],
+		"base": "spell's",
+		"tags": [
+			"blip"
+		],
+		"cap": {
+			"min_x": 0.4
+		}
+	},
+	"grenades": {
+		"unit": "n",
+		"desc": "Extra grenades at every round start and in the pouch.",
+		"used_by": [
+			"sim",
+			"client"
+		],
+		"base": 0,
+		"cap": {
+			"max": 3
+		}
+	},
+	"reserve": {
+		"unit": "x",
+		"desc": "Ammo carried outside the magazine.",
+		"used_by": [
+			"client"
+		],
+		"base": "gun's",
+		"tags": [
+			"gun tags"
+		],
+		"cap": {
+			"max_x": 3
+		}
+	},
+	"knife_floor": {
+		"unit": "share",
+		"desc": "A knife hit does at least this share of a walker's health this round, before bonuses.",
+		"used_by": [
+			"sim"
+		],
+		"base": 0,
+		"cap": {
+			"max": 1
+		}
+	},
+	"extra_jumps": {
+		"unit": "n",
+		"desc": "Jumps in mid air.",
+		"used_by": [
+			"client"
+		],
+		"base": 0,
+		"cap": {
+			"max": 3
+		}
+	},
+	"ability_charges": {
+		"unit": "n",
+		"desc": "Spare casts that cost no mana. Tag = spell or blip.",
+		"used_by": [
+			"client"
+		],
+		"base": 0,
+		"tags": [
+			"blip"
+		],
+		"cap": {
+			"max": 2
+		}
+	},
+	"charge_secs": {
+		"unit": "s",
+		"desc": "Time until a spare use is back. Tag = spell.",
+		"used_by": [
+			"client"
+		],
+		"base": 0,
+		"tags": [
+			"blip"
+		]
+	},
+	"slide_time": {
+		"unit": "x",
+		"desc": "Length of a slide.",
+		"used_by": [
+			"client"
+		],
+		"base": 1.3,
+		"cap": {
+			"max": 4
+		}
+	},
+	"surface_radius": {
+		"unit": "x",
+		"desc": "Size of your ground patches. Tag = kind.",
+		"used_by": [
+			"sim"
+		],
+		"base": 1,
+		"tags": [
+			"kind"
+		],
+		"cap": {
+			"max": 2
+		}
+	},
+	"damage_to_mana": {
+		"unit": "share",
+		"desc": "Part of the damage taken from mana instead of health.",
+		"used_by": [
+			"sim"
+		],
+		"base": 0,
+		"cap": {
+			"max": 0.6
+		}
+	},
+	"mana_max": {
+		"unit": "mana",
+		"desc": "Size of the mana bar.",
+		"used_by": [
+			"client"
+		],
+		"base": 100,
+		"cap": {
+			"max": 200
+		}
+	},
+	"tier_up": {
+		"unit": "tiers",
+		"desc": "Guns count as this many tiers higher, up to unreal. Tag = weapon class.",
+		"used_by": [
+			"sim",
+			"client"
+		],
+		"base": 0,
+		"tags": [
+			"class"
+		],
+		"cap": {
+			"max": 2
+		}
+	},
+	"sig_early": {
+		"unit": "switch",
+		"desc": "The signature of a gun wakes up below epic too.",
+		"used_by": [
+			"sim",
+			"client"
+		],
+		"base": 0
+	},
+	"mod_slots": {
+		"unit": "n",
+		"desc": "Mod slots of a gun. The tier gives the base.",
+		"used_by": [
+			"sim",
+			"client"
+		],
+		"base": "tier table",
+		"tags": [
+			"gun tags"
+		],
+		"cap": {
+			"max": 5
+		}
+	},
+	"perk_slots": {
+		"unit": "n",
+		"desc": "How many snacks fit.",
+		"used_by": [
+			"sim",
+			"client"
+		],
+		"base": 5,
+		"cap": {
+			"max": 7
+		}
+	},
+	"spell_trick": {
+		"unit": "yes or no",
+		"desc": "A spell gets the numbers in its `with` row. Tag = spell.trick, as in fireball.charge.",
+		"used_by": [
+			"sim",
+			"client"
+		],
+		"base": 0,
+		"cap": {
+			"max": 3
+		}
+	},
+	"spell_slots": {
+		"unit": "n",
+		"desc": "How many spells you can carry.",
+		"used_by": [
+			"sim",
+			"client"
+		],
+		"base": 2,
+		"cap": {
+			"max": 3
+		}
+	},
+	"blip_return": {
+		"unit": "s",
+		"desc": "Time in which a second Blip takes you back.",
+		"used_by": [
+			"sim",
+			"client"
+		],
+		"base": 0,
+		"cap": {
+			"max": 5
+		}
+	},
+	"cheat_down": {
+		"unit": "share",
+		"desc": "A blow that would down you leaves this share of max health and 1.5 s of safety.",
+		"used_by": [
+			"sim"
+		],
+		"base": 0,
+		"cap": {
+			"max": 0.5
+		}
+	},
+	"cheat_rounds": {
+		"unit": "rounds",
+		"desc": "Rounds until cheat_down is ready again.",
+		"used_by": [
+			"sim"
+		],
+		"base": 0
+	},
+	"ability_count": {
+		"unit": "n",
+		"desc": "Jumps, extra projectiles, zombies carried. Tag = spell.",
+		"used_by": [
+			"sim"
+		],
+		"base": "spell's",
+		"tags": [
+			"spell"
+		]
+	},
+	"extra_power": {
+		"unit": "share",
+		"desc": "Strength of the extra ones from ability_count.",
+		"used_by": [
+			"sim"
+		],
+		"base": 0,
+		"tags": [
+			"spell"
+		],
+		"cap": {
+			"max": 1
+		}
+	},
+	"ability_delay": {
+		"unit": "s",
+		"desc": "Time before an ability lands.",
+		"used_by": [
+			"sim",
+			"client"
+		],
+		"base": "spell's",
+		"tags": [
+			"spell"
+		],
+		"cap": {
+			"min": 0.3
+		}
+	},
+	"ability_width": {
+		"unit": "m",
+		"desc": "How wide a spell is that has a width: Ice Patch, Ward, Ice Wall (how thick).",
+		"used_by": [
+			"sim",
+			"client"
+		],
+		"base": "spell's",
+		"tags": [
+			"spell"
+		],
+		"cap": {
+			"max_x": 2.5
+		}
+	},
+	"ability_jump": {
+		"unit": "m",
+		"desc": "reach of one lightning jump",
+		"used_by": [
+			"sim"
+		],
+		"base": "spell's",
+		"tags": [
+			"shock"
+		],
+		"cap": {
+			"max": 12
+		}
+	},
+	"ability_length": {
+		"unit": "m",
+		"desc": "Length of a painted line.",
+		"used_by": [
+			"sim",
+			"client"
+		],
+		"base": "spell's",
+		"tags": [
+			"spell"
+		],
+		"cap": {
+			"max": 20
+		}
+	},
+	"ability_radius": {
+		"unit": "m",
+		"desc": "Size of an ability. Tag = school or spell.",
+		"used_by": [
+			"sim"
+		],
+		"base": "spell's",
+		"tags": [
+			"school, spell"
+		],
+		"cap": {
+			"max_x": 2
+		}
+	},
+	"ability_range": {
+		"unit": "m",
+		"desc": "Reach of an ability. Tag = spell or blip.",
+		"used_by": [
+			"sim",
+			"client"
+		],
+		"base": "spell's",
+		"tags": [
+			"blip"
+		],
+		"cap": {
+			"max": 40
+		}
+	},
+	"ability_secs": {
+		"unit": "s",
+		"desc": "how long the thing stays",
+		"used_by": [
+			"sim",
+			"client"
+		],
+		"base": "spell's",
+		"tags": [
+			"school, spell"
+		],
+		"cap": {
+			"max_x": 2.5
+		}
+	},
+	"air_mana_cost": {
+		"unit": "x",
+		"desc": "only when I start the cast in the air",
+		"used_by": [
+			"client"
+		],
+		"base": 1,
+		"tags": [
+			"school"
+		]
+	},
+	"air_run": {
+		"unit": "m",
+		"desc": "metres over nothing before you fall",
+		"used_by": [
+			"client"
+		],
+		"base": 0,
+		"tags": [
+			"lightning_sprint"
+		],
+		"cap": {
+			"max": 8
+		}
+	},
+	"anvil_random": {
+		"unit": "switch",
+		"desc": "The anvil becomes a random heavy thing.",
+		"used_by": [
+			"sim"
+		],
+		"base": 0
+	},
+	"bubble_hits": {
+		"unit": "n",
+		"desc": "Hits a bubble takes.",
+		"used_by": [
+			"sim"
+		],
+		"base": "spell's",
+		"tags": [
+			"bubble"
+		],
+		"cap": {
+			"max": 40
+		}
+	},
+	"bubble_rolls": {
+		"unit": "switch",
+		"desc": "The bubble becomes a hamster ball.",
+		"used_by": [
+			"sim"
+		],
+		"base": 0
+	},
+	"charge_time": {
+		"unit": "s",
+		"desc": "Seconds to charge.",
+		"used_by": [
+			"client"
+		],
+		"base": "spell's",
+		"tags": [
+			"spell"
+		],
+		"cap": {
+			"min": 1
+		}
+	},
+	"charge_walk": {
+		"unit": "switch",
+		"desc": "full speed while charging",
+		"used_by": [
+			"client"
+		],
+		"base": 0,
+		"tags": [
+			"spell"
+		]
+	},
+	"cooldown": {
+		"unit": "x",
+		"desc": "Time until an ability is ready again.",
+		"used_by": [
+			"client"
+		],
+		"base": "spell's",
+		"tags": [
+			"blip"
+		],
+		"cap": {
+			"min_x": 0.4
+		}
+	},
+	"damage_to_heavy": {
+		"unit": "x",
+		"desc": "extra factor against Big Lads",
+		"used_by": [
+			"sim"
+		],
+		"base": 1,
+		"tags": [
+			"spell"
+		],
+		"cap": {
+			"max": 4
+		}
+	},
+	"halo_revive": {
+		"unit": "s",
+		"desc": "0 = off, else the time a full revive in the ring takes",
+		"used_by": [
+			"sim"
+		],
+		"base": 0
+	},
+	"hole_heavy": {
+		"unit": "switch",
+		"desc": "Big Lads fall into your holes too.",
+		"used_by": [
+			"sim"
+		],
+		"base": 0
+	},
+	"patch_damage": {
+		"unit": "x",
+		"desc": "Everybody on your patches does this much more damage.",
+		"used_by": [
+			"sim"
+		],
+		"base": 1,
+		"tags": [
+			"kind"
+		],
+		"cap": {
+			"max": 1.5
+		}
+	},
+	"patch_heal": {
+		"unit": "hp/s",
+		"desc": "Everybody on your patches gets this much health per second.",
+		"used_by": [
+			"sim"
+		],
+		"base": 0,
+		"tags": [
+			"kind"
+		],
+		"cap": {
+			"max": 20
+		}
+	},
+	"patch_reload": {
+		"unit": "x",
+		"desc": "Everybody on your patches reloads this much faster.",
+		"used_by": [
+			"sim"
+		],
+		"base": 1,
+		"tags": [
+			"kind"
+		],
+		"cap": {
+			"min": 0.5
+		}
+	},
+	"patch_speed": {
+		"unit": "share",
+		"desc": "Everybody on your patches is this much faster.",
+		"used_by": [
+			"sim"
+		],
+		"base": 0,
+		"tags": [
+			"kind"
+		],
+		"cap": {
+			"max": 0.5
+		}
+	},
+	"return_max": {
+		"unit": "k",
+		"desc": "Most a stance gives back, in walker healths.",
+		"used_by": [
+			"sim"
+		],
+		"base": "spell's",
+		"tags": [
+			"spell"
+		],
+		"cap": {
+			"max": 3
+		}
+	},
+	"status_power": {
+		"unit": "x",
+		"desc": "How strong statuses you cause are. Tag = status id.",
+		"used_by": [
+			"sim"
+		],
+		"base": 1,
+		"tags": [
+			"status id"
+		],
+		"cap": {
+			"max": 1.3
+		}
+	},
+	"tag_shock": {
+		"unit": "switch",
+		"desc": "Hits of this gun count as shock.",
+		"used_by": [
+			"sim"
+		],
+		"base": 0,
+		"tags": [
+			"gun tags"
+		]
+	},
+	"glide": {
+		"unit": "switch",
+		"desc": "hold jump: fall at 2.2 m/s",
+		"used_by": [
+			"client"
+		],
+		"base": 0
+	},
+	"self_push": {
+		"unit": "x",
+		"desc": "Throw by your own blasts.",
+		"used_by": [
+			"client"
+		],
+		"base": 1,
+		"cap": {
+			"max": 2
+		}
+	},
+	"pellets": {
+		"unit": "n",
+		"desc": "Bullets per shot.",
+		"used_by": [
+			"sim",
+			"client"
+		],
+		"base": "gun's",
+		"tags": [
+			"gun tags"
+		],
+		"cap": {
+			"max_x": 2
+		}
+	},
+	"projectile_speed": {
+		"unit": "x",
+		"desc": "Speed of rockets and thrown things.",
+		"used_by": [
+			"client"
+		],
+		"base": 1,
+		"tags": [
+			"gun tags"
+		],
+		"cap": {
+			"max": 2
+		}
+	},
+	"tag_ice": {
+		"unit": "switch",
+		"desc": "Hits of this gun count as ice.",
+		"used_by": [
+			"sim"
+		],
+		"base": 0,
+		"tags": [
+			"gun tags"
+		]
+	}
+}

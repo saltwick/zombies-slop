@@ -1,0 +1,13 @@
+{
+	"rules": {"dur": 30, "min_round": 3, "max_active": 2, "chance": 0.006, "per_round": 1, "armor": 0.6, "eye": 1.65, "budget": 0.9, "refill": 1.15, "bazooka_cost": 0.5, "rocket_cost": 0.35, "lag_slack": 1.2, "step_up": 0.6,
+		"early_hp": 1.05, "late_hp": 0.72, "early_round": 10, "cap_round": 20, "late_growth": 1.07, "tiny": 0.27, "gatling_points_rate": 5, "gatling_points_burst": 3},
+	"pistol": {"range": 12, "pad": 0.5, "cd": 0.42, "k": 1, "max": 1, "kick": 12, "stun": 0.8, "t": 0.5, "fling": 2.2},
+	"gatling": {"range": 7, "angle": 0.5, "cd": 0.12, "k": 0.4, "max": 4, "kick": 4, "stun": 0.3, "t": 0.2, "delay": 0.24, "fling": 1.3},
+	"bazooka": {"range": 6.5, "angle": 0.62, "cd": 2, "k": 2.4, "max": 10, "kick": 19, "stun": 1.5, "t": 0.8, "wind": 0.3, "fling": 3},
+	"rocket": {"range": 14, "min": 2, "cd": 1.3, "speed": 16, "up": 14, "flat": 17},
+	"cap": {
+		"brute": {"pistol": 0.14, "gatling": 0.045, "bazooka": 0.34},
+		"llama": {"pistol": 0.025, "gatling": 0.007, "bazooka": 0.07},
+		"boss": {"pistol": 0.007, "gatling": 0.002, "bazooka": 0.022}
+	}
+}

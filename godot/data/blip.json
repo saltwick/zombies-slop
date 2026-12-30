@@ -1,0 +1,31 @@
+{
+"_note": "Blip is owned by everybody from the start. base = numbers, tree = upgrades, source id up:blip.<id>. Any altar sells them.",
+"base": {"name": "Blip", "desc": "Hold to aim, let go to be there. {range} m, {mana} mana.", "icon": "blip", "flavor": "",
+  "range": 14, "mana": 22, "cd": 0.25, "climb": 1.5, "min": 0.5, "keep_speed": 0.25, "cutout": 0.5, "hit_r": 1.6, "tags": ["blip"]},
+"tree": {
+  "far": {"name": "Longer Legs", "short": "Blip {0.add} m further", "icon": "blip", "cost": 1500, "flavor": "", "needs": {},
+    "desc": "Blip {0.add} m further.",
+    "effects": [{"stat": "ability_range", "tag": "blip", "add": 4}]},
+  "farther": {"name": "Somebody Else's Legs", "short": "Another {0.add} m further", "icon": "blip", "cost": 3000, "flavor": "", "needs": {"ups": ["far"]},
+    "desc": "Blip another {0.add} m further.",
+    "effects": [{"stat": "ability_range", "tag": "blip", "add": 6}]},
+  "quick": {"name": "Hiccups", "short": "Cheaper, ready twice as fast", "icon": "time", "cost": 2000, "flavor": "", "needs": {},
+    "desc": "Blip costs {0.mul~}% less mana and is ready again in half the time.",
+    "effects": [{"stat": "mana_cost", "tag": "blip", "mul": 0.72}, {"stat": "cooldown", "tag": "blip", "mul": 0.5}]},
+  "elbows": {"name": "Elbows Out", "short": "Landing knocks them away", "icon": "fist_bump", "cost": 2000, "flavor": "", "needs": {},
+    "desc": "Landing knocks everything within {0.r} m away and stuns it for {0.stun} s.",
+    "effects": [{"hook": "blip", "do": "knock", "around": "me", "r": 3.5, "speed": 10, "stun": 0.6, "icd": 0.3}]},
+  "spare": {"name": "One for the Road", "short": "One free spare Blip", "icon": "double", "cost": 3500, "flavor": "", "needs": {},
+    "desc": "One spare Blip that costs no mana. It comes back after {1.add} s.",
+    "effects": [{"stat": "ability_charges", "tag": "blip", "add": 1}, {"stat": "charge_secs", "tag": "blip", "add": 12}]},
+  "decoy": {"name": "Cardboard Me", "short": "Leaves a decoy they chase", "icon": "person", "cost": 3000, "flavor": "", "needs": {},
+    "desc": "Your cut-out stays for {0.secs} s and zombies within {0.r} m go for it. One at a time.",
+    "effects": [{"hook": "blip", "do": "summon", "around": "from", "what": "cutout", "secs": 3, "r": 16, "max": 1, "icd": 4}]},
+  "splat": {"name": "Bad Landing", "short": "Landing flattens small zombies", "icon": "flattened", "cost": 3000, "flavor": "", "needs": {"ups": ["elbows"]},
+    "desc": "Small zombies within {0.r} m of where you land are flattened for {0.secs} s: slow, +50% damage taken.",
+    "effects": [{"hook": "blip", "do": "status", "around": "me", "id": "flattened", "secs": 3, "r": 1.6, "icd": 0.3}]},
+  "house_call": {"name": "House Call", "short": "Blip to downed friends for free", "icon": "revive", "cost": 2500, "flavor": "", "needs": {},
+    "desc": "A Blip that ends within 3 m of a downed friend costs nothing, and you revive {1.mul}x as fast for {1.secs} s.",
+    "effects": [{"hook": "blip", "if": "near_downed", "do": "mana", "refund": 1}, {"hook": "blip", "if": "near_downed", "do": "buff", "stat": "revive_speed", "mul": 2, "secs": 4}]}
+}
+}

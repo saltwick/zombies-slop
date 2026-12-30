@@ -1,0 +1,66 @@
+{
+"jug": {"name": "Big Lunch", "icon": "jug", "color": "#ff5a6e", "cost": 2500, "flavor": "",
+  "base": "+{0.add} max health.", "twist": "Above 75% health, sprinting into small zombies knocks them aside.",
+  "desc": "+{0.add} max health. Above 75% health, sprinting into small zombies knocks them aside and stuns them for {1.stun} s.",
+  "effects": [
+    {"stat": "max_hp", "add": 150},
+    {"hook": "bump", "if": ["sprinting", "high_hp", "small"], "do": "knock", "around": "it", "r": 1.2, "speed": 7, "stun": 0.5, "icd": 0.15}]},
+"speed": {"name": "Jitter Juice", "icon": "speed", "color": "#4be38a", "cost": 3000, "flavor": "",
+  "base": "Reload in half the time.", "twist": "Reloading an empty gun pushes zombies away, further with a bigger magazine.",
+  "desc": "Reload in {0.mul%}% of the time. Starting to reload an empty gun pushes zombies away: {1.r} m around you, more with a bigger magazine, up to 6 m.",
+  "effects": [
+    {"stat": "reload_time", "mul": 0.5},
+    {"hook": "reload", "if": "empty", "do": "knock", "around": "me", "r": 2, "r_per": {"of": "mag", "k": 0.05, "max": 4}, "speed": 9, "stun": 0.4, "icd": 1.5}]},
+"dtap": {"name": "Second Helpings", "icon": "dtap", "color": "#ffc83d", "cost": 2000, "flavor": "",
+  "base": "Every bullet counts twice.", "twist": "Every 8th gun kill in one streak puts free bullets into the magazine.",
+  "desc": "Bullets do {0.mul}x damage, explosive guns {1.mul}x. All of them fire {4.mul}x as fast. Every {3.every}th gun kill with no more than {3.gap} s between kills loads {3.frac%}% of the magazine for free.",
+  "effects": [
+    {"stat": "damage", "tag": "bullet", "mul": 2},
+    {"stat": "damage", "tag": "launcher", "mul": 1.5},
+    {"stat": "damage", "tag": "wonder", "mul": 1.5},
+    {"hook": "kill", "tag": "gun", "every": 8, "gap": 3, "do": "ammo", "frac": 0.4, "to": "mag"},
+    {"stat": "fire_rate", "mul": 1.2}]},
+"revive": {"name": "Up You Get", "icon": "revive", "color": "#5ac8ff", "cost": 1500, "flavor": "",
+  "base": "Revive in half the time. Alone: get up by yourself once.", "twist": "After a revive you both cannot be hurt for 5 s and shock what is close.",
+  "desc": "Revive {0.mul}x as fast. Playing alone, you get up by yourself once. After a revive you both cannot be hurt for {2.secs} s and everything within {3.r} m is shocked.",
+  "effects": [
+    {"stat": "revive_speed", "mul": 2},
+    {"stat": "self_revive", "add": 1},
+    {"hook": "revive", "do": "safe", "who": "both", "secs": 5},
+    {"hook": "revive", "do": "status", "id": "shocked", "secs": 1.5, "r": 4}]},
+"stam": {"name": "Zoomie Juice", "icon": "stam", "color": "#ff9d3d", "cost": 2000, "flavor": "",
+  "base": "Move 25% faster.", "twist": "Sliding into zombies trips them. Tripped zombies take +50% damage.",
+  "desc": "Move {0.mul~}% faster. Sliding into small zombies trips them for {1.secs} s. Tripped zombies take 50% more damage.",
+  "effects": [
+    {"stat": "move_speed", "mul": 1.25},
+    {"hook": "bump", "if": ["sliding", "small"], "do": "status", "id": "tripped", "secs": 1.8}]},
+"mana": {"name": "Brain Fizz", "icon": "mana", "color": "#a77bff", "cost": 2500, "flavor": "",
+  "base": "Mana comes back twice as fast, spells hit 40% harder.", "twist": "3 kills with one cast give half its mana back.",
+  "desc": "Mana comes back {0.mul}x as fast and spells do {1.mul~}% more damage. {2.need} kills with one cast give back {2.refund%}% of its mana.",
+  "effects": [
+    {"stat": "mana_regen", "mul": 2},
+    {"stat": "damage", "tag": "ability", "mul": 1.4},
+    {"hook": "multikill", "tag": "ability", "need": 3, "do": "mana", "refund": 0.5}]},
+"bounce": {"name": "Spring Soup", "icon": "bounce", "color": "#ff7ae0", "cost": 2000, "flavor": "",
+  "base": "No damage from your own blasts or falls, jump higher.", "twist": "Landing from over 3 m slams the ground. Higher hits harder.",
+  "desc": "Your own explosions and falls never hurt you, and you jump much higher. Landing from over {3.fell} m slams everything around you, harder and wider the higher you were.",
+  "effects": [
+    {"stat": "damage_taken", "tag": "self", "mul": 0},
+    {"stat": "damage_taken", "tag": "fall", "mul": 0},
+    {"stat": "jump_speed", "mul": 1.2},
+    {"hook": "land", "if": "fell:3", "fell": 3, "do": "explode", "around": "me", "k": 0.2, "k_per": {"of": "drop", "k": 0.06, "max": 0.6}, "r": 2.5, "r_per": {"of": "drop", "k": 0.3, "max": 2.5}, "knock": 9, "tags": ["slam"], "icd": 2}]},
+"magnet": {"name": "Clingy Cola", "icon": "magnet", "color": "#ff6b4f", "cost": 1500, "flavor": "",
+  "base": "Pick up drops from 6 m away, they stay twice as long.", "twist": "Every 25th kill drops a coin pile that grows until somebody walks over it.",
+  "desc": "Pick up drops from 6 m away and they stay {1.mul}x as long. Every {2.every}th kill drops a coin pile: 50 points, growing by 25 a second up to 400. Anybody can grab it.",
+  "effects": [
+    {"stat": "pickup_radius", "add": 4.3},
+    {"stat": "drop_life", "mul": 2},
+    {"hook": "kill", "every": 25, "do": "drop", "kind": "coins"}]},
+"luck": {"name": "Lucky Dip", "icon": "luck", "color": "#7dff6b", "cost": 2500, "flavor": "",
+  "base": "Better Claw Machine tiers, a second mod for free now and then, 1 glow-up reroll per offer.", "twist": "4% of kills pay five times the points.",
+  "desc": "The Claw Machine is half again as likely to give a better tier, a mod from the bench now and then brings the other one along for nothing, and you may reroll each glow-up offer {1.add} time. {2.chance%}% of kills pay {2.mul}x points.",
+  "effects": [
+    {"stat": "luck", "add": 1},
+    {"stat": "glow_rerolls", "add": 1},
+    {"hook": "kill", "chance": 0.04, "do": "points", "mul": 5}]}
+}

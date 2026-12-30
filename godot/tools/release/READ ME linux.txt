@@ -1,0 +1,4 @@
+Dead Silly for Linux
+
+1. Unpack the whole folder.
+2. Start DeadSilly.x86_64. Both files must stay in the same folder.

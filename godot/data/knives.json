@@ -1,0 +1,150 @@
+{
+	"bowie": {
+		"name": "Sharpish Knife",
+		"desc": "180 damage, one swing every 0.6 s.",
+		"icon": "knife_bowie",
+		"rarity": "grey",
+		"dmg": 180,
+		"range": 2.4,
+		"cooldown": 0.6
+	},
+	"huntsman": {
+		"name": "Kitchen Accident",
+		"desc": "320 damage, one swing every 0.55 s.",
+		"icon": "knife_huntsman",
+		"rarity": "blue",
+		"dmg": 320,
+		"range": 2.5,
+		"cooldown": 0.55,
+		"off": true
+	},
+	"flip": {
+		"name": "Letter Opener",
+		"desc": "300 damage, one swing every 0.45 s.",
+		"icon": "knife_flip",
+		"rarity": "blue",
+		"dmg": 300,
+		"range": 2.4,
+		"cooldown": 0.45,
+		"off": true
+	},
+	"gut": {
+		"name": "Tin Opener",
+		"desc": "420 damage, one swing every 0.65 s.",
+		"icon": "knife_gut",
+		"rarity": "blue",
+		"dmg": 420,
+		"range": 2.4,
+		"cooldown": 0.65,
+		"off": true
+	},
+	"falchion": {
+		"name": "Wide Berth",
+		"desc": "One wide swing cuts and shoves up to {most} zombies. Hits block {0.mul~}% damage for {0.secs} s.",
+		"icon": "knife_falchion",
+		"rarity": "purple",
+		"dmg": 300,
+		"range": 3.0,
+		"cooldown": 0.55,
+		"k": 0.8,
+		"most": 8,
+		"arc": 0.1,
+		"knock": 8,
+		"stun": 0.6,
+		"effects": [
+			{
+				"hook": "hit",
+				"tag": "knife",
+				"do": "buff",
+				"stat": "damage_taken",
+				"mul": 0.6,
+				"secs": 1.2
+			}
+		]
+	},
+	"m9": {
+		"name": "Right of Way",
+		"desc": "Leaps up to {lunge} m at whoever you aim at and hits hardest. Hits block {0.mul~}% damage for {0.secs} s.",
+		"icon": "knife_m9",
+		"rarity": "purple",
+		"dmg": 550,
+		"range": 3.2,
+		"cooldown": 0.6,
+		"k": 1.05,
+		"most": 2,
+		"lunge": 2.4,
+		"effects": [
+			{
+				"hook": "hit",
+				"tag": "knife",
+				"do": "buff",
+				"stat": "damage_taken",
+				"mul": 0.6,
+				"secs": 1.2
+			}
+		]
+	},
+	"butterfly": {
+		"name": "Social Butterfly",
+		"desc": "Every hit makes the next swings {1.mul~}% faster, up to {1.stacks} times. Hits block {0.mul~}% damage for {0.secs} s.",
+		"icon": "knife_butterfly",
+		"rarity": "pink",
+		"dmg": 210,
+		"range": 2.5,
+		"cooldown": 0.36,
+		"k": 0.4,
+		"effects": [
+			{
+				"hook": "hit",
+				"tag": "knife",
+				"do": "buff",
+				"stat": "damage_taken",
+				"mul": 0.6,
+				"secs": 1.2
+			},
+			{
+				"hook": "hit",
+				"tag": "knife",
+				"do": "buff",
+				"stat": "melee_rate",
+				"mul": 1.08,
+				"secs": 2.5,
+				"stacks": 5
+			}
+		]
+	},
+	"karambit": {
+		"name": "Small Claws Court",
+		"desc": "Every knife kill heals {1.add} health. Hits block {0.mul~}% damage for {0.secs} s.",
+		"icon": "knife_karambit",
+		"rarity": "pink",
+		"dmg": 290,
+		"range": 2.6,
+		"cooldown": 0.42,
+		"k": 0.55,
+		"effects": [
+			{
+				"hook": "hit",
+				"tag": "knife",
+				"do": "buff",
+				"stat": "damage_taken",
+				"mul": 0.6,
+				"secs": 1.2
+			},
+			{
+				"stat": "knife_heal",
+				"add": 18
+			}
+		]
+	},
+	"gold": {
+		"name": "Golden Toenail",
+		"desc": "2500 damage, one swing every 0.38 s.",
+		"icon": "knife_gold",
+		"rarity": "gold",
+		"dmg": 2500,
+		"range": 3,
+		"cooldown": 0.38,
+		"off": true
+	}
+}

@@ -1,0 +1,585 @@
+{
+  "loading_tip": [
+    "Common guns hold four mod slots and cost 30% less to raise at the Tinker Bench. A pampered starter pistol can rival a Claw Machine epic.",
+    "Washing a gun below Epic gives it a random element. Its signature wakes up on its own once the gun reaches Epic.",
+    "A second trip to the Gun Wash costs 10,000 points and rolls a different element.",
+    "Fire on ice creates a Steam Bath that blinds nearby zombies and leaves a puddle behind.",
+    "Shocking a puddle turns it into Live Water, stunning and damaging every zombie standing in it.",
+    "Ice on water freezes the whole patch into a larger skating sheet.",
+    "Letting go of a Ward with the right glow-up fans nearby fire outward into extra burning patches.",
+    "Putting fire onto a Healing Halo makes Holy Fire, which burns zombies harder and heals friends faster.",
+    "Sending fire into a Pocket Hole turns the exit into a Fire Geyser that launches friends upward unharmed.",
+    "Any fire ignites the gas clouds left by Bug Sprayer or The Fart Cannon.",
+    "Shocking or burning a Bubble Shield turns its rim into a Tesla Dome or Flaming Dome.",
+    "Rolling a Hamster Ball across ice doubles its speed for three seconds after leaving the patch.",
+    "Hitting a frozen zombie with fire, or a burning zombie with ice, shatters it into cold shards.",
+    "Wind blasts send flattened zombies flying like paper planes into the crowd behind them.",
+    "Wet zombies take 50% more shock damage and chain lightning onto extra targets.",
+    "Triggering an elemental reaction pays bonus points to both the finisher and whoever laid the first patch.",
+    "Spells never harm other players, however large the fire.",
+    "Zombies walk around your Fire Wall unless you block every route through.",
+    "Toon Trouble never fizzles twice in a row. After a fizzle, the next one is sure to land.",
+    "Raise an Ice Wall under your own feet and it lifts you up. From the top you can shoot over the crowd.",
+    "Pocket Hole swallows up to 24 small zombies. Cast again within five seconds to place the exit, or jump in with friends as a lift.",
+    "A Ward stops claws and spit, but friends can shoot out through it. An Ice Wall stops everything, your own bullets too.",
+    "You carry two spells from any school. Swap one at an altar and it stays paid for: taking it back costs nothing.",
+    "Glow-up offers favour the spells you carry. Leave a spell behind and its glow-ups sleep until you take it back.",
+    "Glow-up offers arrive after every fifth round. Downed and dead players still get to choose.",
+    "Repairing window boards pays 10 points per plank, up to 400 points each round.",
+    "Melee kills pay 130 points, headshots pay 100, and body kills pay 60. Use your knife early to open doors sooner.",
+    "The Idiot barely scratches you and pays 200 points when you finally put it down.",
+    "Big Lads have eight times normal health and shrug off most knockback. Mark them or aim for the head.",
+    "Gobbers start joining waves from round 7, so high balconies will not stay quiet forever.",
+    "Bad Dogs arrive every fifth round from round 5. Sugar Crash begins turning up on round 7.",
+    "Upgrading a gun to Bananas tier at the Tinker Bench requires an Emergency Banana, dropped by Sugar Crash or tucked away on the map.",
+    "Disposable Dave explodes harder when you reload with more bullets still in the magazine.",
+    "Sleeve Surprise uses no ammo and kills standard zombies in one hit while you are airborne.",
+    "Participation Trophy kills regular zombies in a single shot, though it will wear out and break eventually.",
+    "Hold fire with Clingy Rockets to load up to three homing rockets into one volley.",
+    "You can hold five perks by default. Big Lunch also bowls over small zombies when you sprint above 75% health.",
+    "Zoomie Juice lets your slide trip small zombies, making them take 50% more damage.",
+    "Coin piles from Clingy Cola start at 50 points and grow to 400 if you leave them alone before walking over them.",
+    "Put a Healing Halo or a Bubble Shield over a downed teammate and you can revive them in peace.",
+    "A good knife does damage in step with the round, and landing a hit with it blocks part of the next bite.",
+    "Bribe the goose three times for 500 points each to earn the Goose Launcher.",
+    "Flushing a toilet can hand out points, a power-up, Clearance, or an angry tenant. Give it 25 seconds to refill.",
+    "Friends who join late start with extra points scaled to the round, plus an SMG from round 5 or a Tea Break from round 10.",
+    "Standing on any ice patch speeds players up while slowing zombies down.",
+    "Soggy Bottom Resort passed its 1994 safety inspection on a technicality that has since expired.",
+    "Please refrain from running on the pool tiles unless being pursued by former guests.",
+    "All complaints regarding biting should be placed in the suggestion box by reception.",
+    "Check-out is at eleven. The undead have been billed a late fee accordingly.",
+    "Towel hire is non-refundable once the towel has been used to staunch a wound.",
+    "If the Claw Machine walks off, please do not chase it into the staff corridor.",
+    "Lost flip-flops remain the property of the Big Drain until claimed.",
+    "The lazy river moves at a gentle pace, which is more than can be said for the Joggers.",
+    "Do not feed the geese from the balcony. Bribe them politely at floor level instead.",
+    "The Boiler Room reaches comfortable tropical temperatures for forty seconds at a time.",
+    "Management accepts no liability for items swallowed by a Pocket Hole.",
+    "Three urns are hidden on every map. Smash all of them and everybody gets paid.",
+    "If a snack stall is dark, find the main power switch before complaining to catering.",
+    "Press Tab at any time to check your perks, mods, glow-ups, and active quests."
+  ],
+  "announcer_round": [
+    "Attention guests. A fresh group has arrived in reception without a booking.",
+    "Good evening. The next wave of early check-ins is now making its way poolside.",
+    "Please mind the damp tiles. Another coach party has just found the fire exit.",
+    "Reminder: the buffet is closed, though the incoming visitors appear unconvinced.",
+    "Housekeeping would like to advise that the corridors are busy again.",
+    "We regret to inform guests that the quiet hour has been postponed.",
+    "A small queue has formed at the windows. Please assist them promptly.",
+    "Maintenance reports another leak in the perimeter. Expect brisk foot traffic.",
+    "Thank you for your patience. Additional uninvited guests are now entering the lobby.",
+    "Poolside announcement: the next shift of shamblers has clocked on.",
+    "Could the owner of a groaning crowd please move them away from the fire doors.",
+    "This is a courtesy call. More people from the car park have figured out the latch.",
+    "The lifeguard is on lunch. Please manage the incoming splash zone yourselves.",
+    "Reception notes that tonight's occupancy is now well over the fire certificate.",
+    "Another round of enthusiastic day-trippers is heading your way.",
+    "Please keep arms and guns inside the main loop while the next wave arrives.",
+    "Lost property would like to remind everyone to keep hold of their limbs.",
+    "The wave machine is broken, so we have arranged a fresh crowd instead.",
+    "Gentle reminder that biting in the dining area violates dress code.",
+    "Our evening entertainment has resumed in the hallways.",
+    "Could guests kindly stop letting strangers through the boarded windows.",
+    "The hotel bar remains unattended. The incoming crowd does not seem fussed.",
+    "Staff notice: the door locks are decorative. Please prepare accordingly.",
+    "A polite heads-up from the front desk: the lobby is filling up again.",
+    "We hope you are enjoying your stay. The next group certainly plans to.",
+    "Security has stepped out for a biscuit. You are covering the floor.",
+    "Please step clear of the vents. Fresh arrivals are squeezing through.",
+    "The night porter wishes you all the very best with this lot.",
+    "Another batch of former guests has declined to leave a review and come back.",
+    "Service announcement: reload while reception is still upright."
+  ],
+  "announcer_round_5": [
+    "Round five. Five rounds in and the carpets are only mildly ruined. Also, mind the dogs.",
+    "Attention guests, round five. Someone left the kennel gate on the latch again.",
+    "Round five has begun. Unregistered pets are loose near the pool deck."
+  ],
+  "announcer_round_10": [
+    "Round ten. Double figures. Management would clap, except both hands are holding the office door shut.",
+    "Attention guests, round ten. You have officially outlasted our last three security guards.",
+    "Round ten. The kettle in the staff room has boiled dry, and the dogs are back."
+  ],
+  "announcer_round_15": [
+    "Round fifteen. At this point we are legally obliged to offer you a loyalty card.",
+    "Attention guests, round fifteen. The local council has stopped answering our calls.",
+    "Round fifteen. Please watch your ankles, the kennels are empty again."
+  ],
+  "announcer_round_20": [
+    "Round twenty. Congratulations. You have spent longer here than the last resort manager.",
+    "Attention guests, round twenty. The insurance assessor has quietly driven away.",
+    "Round twenty. Fresh towels are no longer available, though the dogs remain plentiful."
+  ],
+  "announcer_round_25": [
+    "Round twenty-five. A quarter-century of rounds and still nobody has filled out the feedback slip.",
+    "Attention guests, round twenty-five. The chlorine has given up and gone home.",
+    "Round twenty-five. We are genuinely surprised the stairs are still attached."
+  ],
+  "announcer_round_30": [
+    "Round thirty. If you survive this shift, you qualify for a lukewarm cup of tea.",
+    "Attention guests, round thirty. The building is mostly held together by paint and habit now.",
+    "Round thirty. The dogs appear to have organised a rota."
+  ],
+  "announcer_round_35": [
+    "Round thirty-five. Reception has moved behind the radiator for the rest of the evening.",
+    "Attention guests, round thirty-five. We have run out of incident report forms.",
+    "Round thirty-five. At this stage the zombies are technically long-stay residents."
+  ],
+  "announcer_round_40": [
+    "Round forty. The night porter is writing a strongly worded letter to head office.",
+    "Attention guests, round forty. Even the geese are looking concerned.",
+    "Round forty. Please keep the noise down, some of us are trying to panic quietly."
+  ],
+  "announcer_round_45": [
+    "Round forty-five. Management would like to know what you are still doing awake.",
+    "Attention guests, round forty-five. The scoreboard is starting to make a worrying click.",
+    "Round forty-five. Surely you have somewhere drier to be."
+  ],
+  "announcer_round_50": [
+    "Round fifty. Half a hundred rounds. The freehold is practically yours at this point.",
+    "Attention guests, round fifty. Reception salutes you from inside a linen cupboard.",
+    "Round fifty. If the roof stays on until morning, breakfast is on the house."
+  ],
+  "announcer_offer_mild": [
+    "Intermission. A modest selection of upgrades is now available at the desk.",
+    "Complimentary glow-up offer: mild options today, vetted by administration.",
+    "Please choose one sensible improvement before the next wave arrives.",
+    "Today's courtesy tray contains three mild adjustments. Take your pick.",
+    "Glow-up time. Nothing too reckless on the menu this round.",
+    "A tidy trio of mild glow-ups has been left by the reception bell."
+  ],
+  "announcer_offer_spicy": [
+    "Intermission. The kitchen has sent out something a little spicier this round.",
+    "Glow-up offer: spicy stock only. Please sign the waiver mentally.",
+    "Three fairly lively upgrades are waiting for your selection.",
+    "Management advises caution with this batch. Pick one before the bell.",
+    "Spicy glow-ups are out. Try not to melt the pool cover.",
+    "Slightly bolder options on the trolley tonight. Choose wisely."
+  ],
+  "announcer_offer_unhinged": [
+    "Intermission. Someone unlocked the back cupboard. Unhinged offers only.",
+    "Glow-up alert: unhinged tier. Health and safety has left the premises.",
+    "Three thoroughly inadvisable upgrades are now on the table.",
+    "Unhinged offer. Reception denies all knowledge of how these got here.",
+    "Tonight's trolley has gone completely off-script. Pick one and stand back.",
+    "Unhinged glow-ups available. Do try to leave at least one wall standing."
+  ],
+  "down_self": [
+    "I have reached the floor ahead of schedule.",
+    "Could somebody please haul me off these tiles.",
+    "HELP! My knees have resigned!",
+    "Down on the lino. Still shooting, mostly at ankles.",
+    "Lifeguard! I am horizontal and damp!",
+    "I appear to have misplaced my footing.",
+    "A quick hand here would be lovely.",
+    "On my bum and deeply unimpressed.",
+    "Someone fetch a mop and pick me up!",
+    "This floor is far colder than advertised.",
+    "Slightly nibbled. Mostly embarrassed. Help would be grand.",
+    "Excuse me, I seem to be lying in a puddle.",
+    "HOLD ON! Do not leave me with the tourists!",
+    "My ankles are no longer accepting bookings.",
+    "Still breathing, just doing it from floor level."
+  ],
+  "down_friend": [
+    "{name} has gone horizontal. Somebody fetch them.",
+    "{name} is inspecting the tiles at close range.",
+    "{name} needs a hand getting back upright.",
+    "Housekeeping: {name} is on the floor again.",
+    "{name} tripped over the apocalypse. Give them a lift.",
+    "{name} is down and complaining about the damp.",
+    "Somebody please collect {name} before they grow moss.",
+    "{name} has taken an unplanned lie-down.",
+    "{name} is out of vertical. Rescue advised.",
+    "Poolside notice: {name} requires assistance.",
+    "{name} dropped everything, including themselves.",
+    "{name} is currently losing an argument with the carpet.",
+    "Could a friend kindly peel {name} off the floor.",
+    "{name} is down. Still firing from the floor.",
+    "{name} is waiting patiently on the lino."
+  ],
+  "revive": [
+    "{name} hauled {who} back onto their feet.",
+    "{name} dusted {who} off and sent them back to work.",
+    "{name} rescued {who} from the damp tiles.",
+    "{who} owes {name} a hot tea after this shift.",
+    "{name} peeled {who} off the lino without fuss.",
+    "{name} signed {who} back into the land of the upright.",
+    "{who} is vertical again, courtesy of {name}.",
+    "{name} gave {who} a brisk pat and a second chance.",
+    "{name} pulled {who} clear of the crowd.",
+    "{who} thanked {name} and immediately pretended nothing happened.",
+    "{name} filed {who} back under operational.",
+    "{name} got {who} upright before reception noticed."
+  ],
+  "game_over_title": [
+    "CHECK-OUT COMPLETE",
+    "SHIFT OVER",
+    "POOL CLOSED",
+    "OUT OF SERVICE",
+    "RESERVATION CANCELLED",
+    "SORRY, WE ARE FULL",
+    "DO NOT DISTURB",
+    "END OF SEASON",
+    "MIND THE STEP",
+    "NO LIFEGUARD ON DUTY",
+    "KEY CARDS DEACTIVATED",
+    "CLOSED FOR CLEANING",
+    "ALL TOWELS RECLAIMED",
+    "CONDEMNED AS ADVERTISED",
+    "THANK YOU FOR STAYING",
+    "DEPOSIT FORFEITED",
+    "LIGHTS OUT",
+    "QUIET HOURS RESUMED",
+    "WELL, THAT WAS DAMP",
+    "BETTER LUCK NEXT BOOKING"
+  ],
+  "game_over_sub": [
+    "Thank you for choosing Soggy Bottom Resort. Please leave your weapons in the tray.",
+    "Your deposit will not be returned due to extensive bite marks on the furniture.",
+    "Housekeeping will sweep up what is left before the morning coach arrives.",
+    "You put up a respectable fuss. The management is mildly moved.",
+    "Every window was boarded at least once, which counts for something.",
+    "The geese have already claimed the lobby.",
+    "A fresh kettle is on in the next run whenever you are ready.",
+    "Nobody left a tip, though under the circumstances we understand.",
+    "The Rotfather sends his compliments to the chef.",
+    "Your belongings have been moved to Lost Property for the next shift.",
+    "We regret that the lazy river was not quite lazy enough.",
+    "That went considerably better than Tuesday's guests managed.",
+    "Reception has logged your heroic efforts under miscellaneous.",
+    "If you had bought one more door, who knows. Probably the same ending, just roomier.",
+    "The Claw Machine sends its warmest commiserations.",
+    "Please rate your apocalypse out of five stars on the way out.",
+    "The plumbing won this round. It usually does.",
+    "Everybody died with at least one unspent plan still in their pocket.",
+    "The lifeguard would have helped, had he not resigned in 2016.",
+    "Your complimentary shower caps are yours to keep.",
+    "Try bringing a thicker towel next time.",
+    "The snack stalls will reopen shortly after we hose down the counter.",
+    "A valiant effort, undone by overconfidence and a damp corner.",
+    "Health and safety has added three new paragraphs because of tonight.",
+    "The fire exits were clearly marked, though admittedly full of shamblers.",
+    "You lasted long enough to ruin the night porter's crossword.",
+    "All outstanding points have been donated to the building repair fund.",
+    "Next time, maybe look behind you before admiring the Claw Machine.",
+    "The Soggy Bottom stands undefeated, mostly because nobody wants to buy it.",
+    "Same time tomorrow. We will leave the big switch unlocked."
+  ],
+  "awards": {
+    "most_kills": {
+      "name": "Employee of the Month",
+      "desc": "Put down more unbooked guests than anybody else on the rota."
+    },
+    "most_downs": {
+      "name": "Floor Inspector",
+      "desc": "Spent the most time verifying the dampness of the tiles."
+    },
+    "most_revives": {
+      "name": "Duty Lifeguard",
+      "desc": "Picked more teammates off the lino than anyone else."
+    },
+    "most_spent": {
+      "name": "Big Spender",
+      "desc": "Single-handedly kept the resort economy afloat."
+    },
+    "longest_fall": {
+      "name": "Scenic Route",
+      "desc": "Covered the greatest vertical distance without using the stairs."
+    },
+    "most_toilet": {
+      "name": "Loo Resident",
+      "desc": "Spent an impressive share of the apocalypse inside a cubicle."
+    },
+    "most_blips": {
+      "name": "Pop Goes the Guest",
+      "desc": "Left more cardboard cutouts behind than reception could sweep up."
+    },
+    "most_launched": {
+      "name": "Unlicensed Travel Agent",
+      "desc": "Sent the most friends flying across rooms against their itinerary."
+    },
+    "most_furniture": {
+      "name": "Deposit Voided",
+      "desc": "Caused the highest estimated repair bill to hotel property."
+    },
+    "most_headshots": {
+      "name": "Tidy Work",
+      "desc": "Landed the most headshots with quiet professional pride."
+    },
+    "most_melee": {
+      "name": "Personal Space Violator",
+      "desc": "Settled the most arguments at arm's length with a blade."
+    },
+    "most_boards": {
+      "name": "Odd-Job Champion",
+      "desc": "Nailed more planks back onto windows than the actual carpenter."
+    },
+    "most_doors": {
+      "name": "Bellhop",
+      "desc": "Paid to open the most doors while everyone else stood politely behind."
+    },
+    "most_chair": {
+      "name": "Executive Observer",
+      "desc": "Collected the highest wages while firmly seated."
+    },
+    "most_reactions": {
+      "name": "Pool Chemist",
+      "desc": "Mixed the most elements without consulting a single safety sheet."
+    },
+    "most_self_damage": {
+      "name": "Hazard to Self",
+      "desc": "Stood closest to their own explosions out of pure curiosity."
+    },
+    "most_reloads": {
+      "name": "Anxious Mag-Checker",
+      "desc": "Reloaded the most times, frequently after firing two bullets."
+    },
+    "most_misses": {
+      "name": "Interior Decorator",
+      "desc": "Put the highest number of holes into perfectly innocent walls."
+    },
+    "most_boxes": {
+      "name": "Claw Devotee",
+      "desc": "Fed the Claw Machine until it packed its bags and left."
+    },
+    "most_flushes": {
+      "name": "Plumbing Enthusiast",
+      "desc": "Pulled the chain more times than the cistern was rated for."
+    },
+    "most_slides": {
+      "name": "Wet Tile Specialist",
+      "desc": "Travelled the furthest distance on their backside."
+    },
+    "most_healed": {
+      "name": "First-Aid Tin",
+      "desc": "Restored the most health to battered teammates."
+    },
+    "most_unspent": {
+      "name": "Thrifty Ghost",
+      "desc": "Died sitting on the largest pile of unspent points."
+    },
+    "most_goose": {
+      "name": "Friend of Waterfowl",
+      "desc": "Invested the most points and faith into local geese."
+    },
+    "most_ping": {
+      "name": "Long Distance Caller",
+      "desc": "Took part from the far end of a very long cable."
+    },
+    "least_kills": {
+      "name": "Conscientious Objector",
+      "desc": "Harmed the fewest guests, and those mostly by accident."
+    },
+    "least_downs": {
+      "name": "Still Upright",
+      "desc": "Kept their shoes clean with the fewest trips to the floor."
+    }
+  },
+  "room_joke": {
+    "classic": {
+      "tavern": "Last orders were called in 1987, yet the regulars are still leaning on the bar.",
+      "courtyard": "Historic cobblestones, tasteful lamp posts, and a gallows with surprisingly good footfall.",
+      "works": "Produces industrial quantities of lukewarm gravy and one very important electrical switch.",
+      "asylum": "Take a numbered ticket and wait forty minutes for somebody to ignore you.",
+      "library": "Shushing is strictly enforced, even during an active biting incident.",
+      "docks": "Three steps onto the timber and both socks are done for the evening.",
+      "crypt": "Filled with engraved brass plaques for people who scheduled unnecessary meetings.",
+      "westhall": "A steady breeze from nowhere in particular and a light bulb on its final shift.",
+      "easthall": "Narrow enough to make every encounter deeply personal.",
+      "void": "Technically part of the council drainage network. Watch your step on the pipes.",
+      "forge": "Forty seconds of steam, bubbles, and clean gun barrels before the chute spits you out."
+    },
+    "big": {
+      "clock": "Runs twelve minutes slow, which somehow makes everything feel more urgent.",
+      "archive": "Every overdue book here carries compound interest and mild damp.",
+      "sump": "Smells like vegetable broth left unattended since a bank holiday in 2004.",
+      "casino": "The odds are printed on the wall in letters too small to read while running.",
+      "ball": "Sprung dance floor, tarnished mirror ball, zero regard for personal space.",
+      "grill": "Rated one star out of five purely for owning a working fire extinguisher.",
+      "powerhouse": "Hums loud enough to rattle loose fillings from three rooms away.",
+      "wheel": "Turns steadily in the dark while nobody admits to owning the ticket booth.",
+      "fish": "The glass is green, the tanks are empty, and nobody remembers who fed them last.",
+      "laundry": "Warm lint, tumbling drums, and forty odd socks waiting for closure.",
+      "ride": "Still plays its tune half a semitone flat if you bump the railing.",
+      "tent": "Striped canvas held up by optimism and three slightly bent pegs.",
+      "pier": "Splintered decking, sea mist, and a goose that clearly thinks it owns the freehold.",
+      "ticket": "Cash only, exact change, no returns under any biological circumstances.",
+      "arcade": "Rows of blinking cabinets eating coins long after the town went to bed.",
+      "void": "Deep in the pier's under-plumbing, where every lost coin eventually gathers.",
+      "forge": "Hot pipes, soapy brushes, and a brief truce while your gun gets a rinse."
+    }
+  },
+  "lobby_wait": [
+    "Waiting for everyone to find their shoes.",
+    "Reception is holding the doors while the leader makes up their mind.",
+    "Feel free to pick a colour. Towels are not colour-coded, just optimistic.",
+    "Checking the chlorine levels. Still alarming.",
+    "Late arrivals can drop in once the round starts, provided they knock.",
+    "Testing the tannoy. One, two, mild dread.",
+    "Somebody check if the kettle is boiled before we start.",
+    "Reviewing tonight's layout and pretending we have a plan.",
+    "Polishing the Claw Machine glass. The prizes remain questionable.",
+    "Warming up the snack stalls. Big Lunch takes a minute in the microwave.",
+    "Waiting on the final tick box. No pressure, honestly.",
+    "Counting wristbands. Eight is the legal capacity.",
+    "Flip-flops neatly stacked in the wrong places, ready for the shift.",
+    "The geese are in position. Whenever the leader is ready.",
+    "Stand by. The lobby doors only stick a little."
+  ],
+  "kick_reason_none": [
+    "The host asked you to vacate your room early.",
+    "Your reservation has been cancelled without further comment.",
+    "Removed from the guest list at the leader's discretion.",
+    "Asked to leave the lobby. No reason given on the form.",
+    "Checked out by the leader. Please return your key card."
+  ],
+  "how_to_play": [
+    {
+      "id": "move",
+      "title": "Move",
+      "body": "Use WASD to walk, Shift to sprint, and Space to jump. Crouch while sprinting to slide under trouble, and time your jumps as you land to keep your momentum. You can mantle low ledges, and ice patches make you glide faster while slowing zombies down."
+    },
+    {
+      "id": "shoot",
+      "title": "Shoot",
+      "body": "Left click shoots, right click aims, R reloads, and your melee key swings your knife for quick close-range kills. You can carry up to three guns by default. Aim for the head for heavy bonus damage, and remember that cheap common guns have four mod slots so they scale deep into a run."
+    },
+    {
+      "id": "points_and_boards",
+      "title": "Points and boards",
+      "body": "Every bullet hit pays 10 points; kills pay 60, headshots 100, and melee kills 130. Hold the interact key at broken windows to hammer planks back up for 10 points each, up to 400 points per round. Early on, weigh buying a better gun now against saving for doors."
+    },
+    {
+      "id": "doors_and_power",
+      "title": "Doors and power",
+      "body": "Bought doors open for the whole team, so take turns paying to open the map faster. Find and pull the main power switch to wake up the snack stalls, the Tinker Benches and the Plughole. The Gun Wash runs without it. Every run rolls a slightly different layout, so keep an eye out for blocked routes or open shortcuts."
+    },
+    {
+      "id": "blip_and_schools",
+      "title": "Blip and spells",
+      "body": "Everyone starts with Blip on Q: hold to aim your spot, let go to pop there in a puff of confetti. Altars sell two spells each and you carry two, from any school: look at the one you want, press F once, keep running. Cast them with E and Z. With both slots full, press E or Z at the altar to replace that spell. Hold X for the wheel with everything you can hold, tap X for the gun you had before. Mix elements with friends: fire on ice makes steam, shock on water makes live water. The tutor makes Blip better; spells grow through glow-ups."
+    },
+    {
+      "id": "bench_and_wash",
+      "title": "Tinker Bench and Gun Wash",
+      "body": "A Tinker Bench has four things to look at: ammo, the next tier, and two random mods for the gun in your hands. One press on F buys one. Reaching Bananas tier also needs an Emergency Banana. Between rounds, hold F at a bench for the full page. The Gun Wash costs 5,000 points once per gun for 2.5x damage and 50% more ammo. Washing the Banned Deck adds a fourth card to your hand (up to six with Overdraft), still from 40 cards. Guns at Epic or higher wake their unique signature; lower guns gain a random element until they reach Epic."
+    },
+    {
+      "id": "glow_ups",
+      "title": "Glow-ups",
+      "body": "After every fifth round, the whole team rolls a Mild, Spicy, or Unhinged glow-up offer and picks one of three cards. Some boost stats or passives, some upgrade guns or the spells you carry, and quests unlock new moves or bonuses once you hit their goal. Press Tab whenever you want to inspect your build and quest progress. Between rounds, F on that screen opens the planner."
+    },
+    {
+      "id": "helping_friends",
+      "title": "Helping friends",
+      "body": "Downed teammates can still shoot for 45 seconds. Hold interact beside them to pull them up and earn 200 points. If someone bleeds out, they return at the start of the next round. Share puddles and fire walls for reaction bonuses, and try not to abandon anyone on the wrong side of the lazy river."
+    }
+  ],
+  "resort_signs": [
+    "NO RUNNING BY THE POOL. FAST WALKING ALSO DISCOURAGED.",
+    "SHALLOW END: 1.2 METRES. DEEP END: UNCERTAIN.",
+    "PLEASE SHOWER BEFORE ENTERING THE APOCALYPSE.",
+    "TOWEL RETURN BIN. DO NOT DEPOSIT ZOMBIES.",
+    "WATER SLIDE CLOSED SINCE 2017 DUE TO ENTHUSIASM.",
+    "EMERGENCY BANANA: BREAK GLASS ONLY IN TIER EMERGENCIES.",
+    "LIFEGUARD ON DUTY: PROBABLY NOT.",
+    "CLAW MACHINE OUT OF ORDER. DO NOT FEED AFTER MIDNIGHT.",
+    "CHECK-IN 3 PM. CHECK-OUT 11 AM. BITING NEVER.",
+    "WET FLOOR. ALSO DAMP CEILING.",
+    "STAFF ONLY. UNDEAD GUESTS PLEASE USE MAIN CORRIDOR.",
+    "CONFERENCE BUFFET: COLD PASTA UNTIL 10 AM.",
+    "THIS LIFT LAST INSPECTED BY SOMEONE NAMED BRIAN.",
+    "PLEASE DO NOT CLIMB ON THE INFLATABLE FLAMINGO.",
+    "FIRE EXIT: KEEP CLEAR OF LUGGAGE AND SHAMBLERS.",
+    "COMPLIMENTARY WIFI: PASSWORD ON BACK OF BROKEN FRIDGE.",
+    "LOST PROPERTY: OPEN WHENEVER THE DOOR UNSTICKS.",
+    "CHILDREN MUST BE ACCOMPANIED BY AN ADULT WITH A SHOTGUN.",
+    "MAXIMUM OCCUPANCY: 8 IDIOTS.",
+    "CHLORINE LEVEL: ROBUST.",
+    "LAZY RIVER SPEED: GENTLE. GUEST SPEED: VARIES.",
+    "NO GLASSWARE POOLSIDE. GUNS AT OWN RISK.",
+    "THE MANAGEMENT REGRETS ANY INCONVENIENCE CAUSED BY THE COLLAPSE.",
+    "ROOFTOP BAR: SMART CASUAL. SWIM RINGS PERMITTED.",
+    "SPA QUIET ZONE. PLEASE GROAN SOFTLY.",
+    "BOILER ROOM: AUTHORISED PERSONNEL AND DIRTY WEAPONS ONLY.",
+    "DO NOT TAUNT THE RESORT GEESE.",
+    "PLEASE FLUSH TWICE. THE CISTERN HAS CHARACTER.",
+    "KEY CARDS COST 500 POINTS TO REPLACE.",
+    "IN CASE OF FLOOD, MOVE TO FLOOR TWO AND COMPLAIN.",
+    "WAVE MACHINE SCHEDULE: ERRATIC.",
+    "SNACK STALLS REQUIRE POWER. DO NOT SHAKE THE COUNTER.",
+    "MIND THE GAP BETWEEN THE BALCONY AND YOUR PLANS.",
+    "ALL COMPLAINTS FILED DIRECTLY INTO THE BIG DRAIN.",
+    "PARKING ENFORCEMENT OPERATES 24 HOURS. NO EXCEPTIONS.",
+    "STEAM ROOM VALVE OUTSIDE THE GLASS. DO NOT LOCK FRIENDS IN.",
+    "KIDS SPLASH ZONE: NO DIVING, NO BITING, NO REFUNDS.",
+    "PUMP ROOM: IF IT STOPS HUMMING, RUN.",
+    "PENTHOUSE SUITE: CURRENTLY OCCUPIED BY SOMETHING LARGE.",
+    "THANK YOU FOR VISITING SOGGY BOTTOM RESORT. TELL NOBODY."
+  ],
+  "resort_rooms": {
+    "lobby": {
+      "name": "The Soggy Lobby",
+      "line": "Revolving door stuck half open, reception bell still dinging by itself."
+    },
+    "wave_pool": {
+      "name": "The Wave Pool",
+      "line": "Knee-deep neon water, a giant wave button, and excellent news for anyone carrying lightning."
+    },
+    "lazy_river": {
+      "name": "The Lazy River",
+      "line": "A gentle circular loop built for inflatable rings and desperate kiting."
+    },
+    "slide_tower": {
+      "name": "Slide Tower",
+      "line": "Three storeys of damp fibreglass stairs and a view over everyone else's mistakes."
+    },
+    "kids_splash_zone": {
+      "name": "Splash Kingdom",
+      "line": "A tipping bucket every thirty seconds and ankle-deep chaos."
+    },
+    "spa": {
+      "name": "The Damp Spa",
+      "line": "Eucalyptus steam, cracked mosaic tiles, and zero actual relaxation."
+    },
+    "buffet": {
+      "name": "All-You-Can-Flee Buffet",
+      "line": "Heat lamps still glowing over trays nobody has dared lift since 2018."
+    },
+    "laundry": {
+      "name": "Linen & Laundry",
+      "line": "Industrial tumble dryers, missing socks, and a warm place to get cornered."
+    },
+    "boiler_room": {
+      "name": "The Boiler Room",
+      "line": "Hissing copper pipes, soapy gun brushes, and forty seconds of relative peace."
+    },
+    "rooftop_bar": {
+      "name": "The Leaky Rooftop",
+      "line": "String lights, plastic stools, and a long drop onto the pool deck below."
+    },
+    "penthouse": {
+      "name": "The Condemned Penthouse",
+      "line": "Velvet curtains, leaky skylight, and the best balcony for dropping anvils."
+    },
+    "ballroom": {
+      "name": "Grand Ballroom",
+      "line": "Wide sprung parquet floor built for wedding discos and very large trains."
+    },
+    "arcade": {
+      "name": "Token Trouble",
+      "line": "Flickering screens, sticky carpets, and a Claw Machine eyeing the exit."
+    },
+    "staff_corridor": {
+      "name": "Staff Corridor",
+      "line": "Linoleum shortcut behind the scenes, lined with mop buckets and old rotas."
+    },
+    "pump_room": {
+      "name": "The Pump Room",
+      "line": "Loud iron valves, wet concrete, and the beating heart of the plumbing."
+    }
+  }
+}

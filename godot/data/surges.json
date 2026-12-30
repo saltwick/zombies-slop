@@ -1,0 +1,22 @@
+{
+	"about": {"desc": "Whole rooms that get cleared at the press of a button: items of kind `surge` on the map say where the button hangs and which room, the row here says what happens. Costs, metres, seconds, m/s. `feed`: the pump that has to run first, see data/pumps.json."},
+	"wave": {
+		"shape": "wave", "cost": 1000, "rest": 3, "hold": 0.0,
+		"warn": 2.5, "speed": 8.5, "crest": 3.6, "reach": 3.1, "body": 7.0,
+		"rise": 0.22, "fall": 0.65, "flood": 2.5, "drain": 3.0,
+		"sweep": 0.92, "carry_min": 0.35, "carry_max": 1.25, "per_tick": 5,
+		"points": 20, "points_max": 800, "most": 999,
+		"heavy": {"push": 6.0, "secs": 0.6, "stun": 1.4, "hurt": 0.1}, "big": {"stun": 0.8, "hurt": 0.01},
+		"wash": "all", "refreeze": 20.0,
+		"me": {"drag": 7.5, "secs": 1.5, "under": 2.4, "turn": 1.1, "roll": 0.22, "shake": 0.5}
+	},
+	"steam": {
+		"shape": "cloud", "cost": 500, "rest": 2, "hold": 0.6,
+		"warn": 1.2, "secs": 5.0, "every": 0.5, "clear": 1.6,
+		"cook_min": 0.7, "cook_max": 1.9, "per_tick": 3,
+		"points": 20, "points_max": 280, "most": 14,
+		"heavy": {"push": 0.0, "secs": 0.0, "stun": 0.0, "hurt": 0.3}, "big": {"stun": 0.0, "hurt": 0.01},
+		"player": 1.2, "alone": 0.15,
+		"wash": ["fire", "holy_fire"]
+	}
+}

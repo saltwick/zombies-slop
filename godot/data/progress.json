@@ -1,0 +1,26 @@
+{
+	"limits": {
+		"desc": "Brakes for everything hooks can do. pre = product of all scale actions on one hit. taken = all statuses together. mana per second (burst = saved up). refund = share of a cast's mana that can come back. linked = hook-made hits per player and tick. safe = seconds in a row, then the pause.",
+		"pre": 6, "taken": 2.5, "mana": 8, "mana_burst": 16, "refund": 0.75, "linked": 120, "safe": 5, "safe_pause": 3, "summons": 6, "casts": 4, "depth": 4
+	},
+	"glow": {
+		"desc": "The offer after every `every`th round. odds move by per_offer with each later one and by per_luck with the luck of the luckiest player.",
+		"every": 5, "secs": 25, "after": 3, "cards": 3,
+		"odds": {"mild": 60, "spicy": 30, "unhinged": 10},
+		"per_offer": {"mild": -6, "spicy": 4, "unhinged": 2},
+		"per_luck": {"mild": -4, "spicy": 3, "unhinged": 1},
+		"stat_most": {"mild": 2, "spicy": 1, "unhinged": 1},
+		"school_weight": 2, "spell_weight": 4, "bot_wait": 2
+	},
+	"bench": {"desc": "Mods cost mod_price + mod_step per slot already used. shown = how many to choose from. both_per_luck = chance per point of luck that the mod you did not pick comes with it for nothing, when there is an empty slot. ammo = filling up the held gun, by its tier; wonder = times that for the odd ones.", "ammo": [500, 750, 1000, 1500, 2250, 3000], "wonder": 1.5, "mod_price": 2000, "mod_step": 1000, "shown": 2, "both_per_luck": 0.35},
+	"wash": {"desc": "Elements a gun below epic can come out with.", "elements": ["fire", "ice", "shock"]},
+	"coins": {"desc": "A pile that grows until somebody walks over it.", "start": 50, "grow": 25, "max": 400, "life": 26, "reach": 1.7, "most": 6},
+	"candy": {"desc": "Small treats, the magnet works.", "points": 30, "heal": 10, "life": 15, "reach": 1.7},
+	"summons": {
+		"desc": "Speeds in m/s. leash = how far a goose hunts, home = how close it stays when nobody is around.",
+		"goose": {"speed": 6, "leash": 8, "home": 2.5, "turn": 1.0},
+		"bees": {"speed": 7, "seek": 12},
+		"storm": {"high": 6},
+		"tell_every": 0.2
+	}
+}

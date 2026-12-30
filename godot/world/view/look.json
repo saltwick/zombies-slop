@@ -1,0 +1,12 @@
+{
+	"_help": "The darker look (docs/LOOK.md). Every value is mixed in by the amount (0 = today, 1 = dark). paint: texture layer -> [colour, share]: what the walls and floors become. env: Environment properties. fog: [colour, share, density times].",
+	"paint": {
+		"damask": ["#9c4f5c", 0.86], "stripes": ["#8a4a58", 0.6], "plaster": ["#6e3a4a", 0.74], "terrazzo": ["#262a3e", 0.94], "rug": ["#5c1626", 0.85], "funkcarpet": ["#4a2a52", 0.45],
+		"planks": ["#5a382c", 0.4], "beam": ["#4c3028", 0.3], "checker": ["#3c4258", 0.4], "pooltile": ["#23636b", 0.4], "wardtile": ["#3f6a66", 0.42], "concrete": ["#3a4356", 0.45], "cobble": ["#30384e", 0.35], "flagstone": ["#30384e", 0.35]
+	},
+	"wet": {"terrazzo": 0.9, "checker": 0.6, "pooltile": 0.75, "wardtile": 0.6, "concrete": 0.62, "planks": 0.3, "plate": 0.5, "cobble": 0.7, "flagstone": 0.65, "dockwood": 0.62},
+	"env": {"ambient_light_color": "#3f62b0", "ambient_light_energy": 0.17, "tonemap_exposure": 1.16, "adjustment_saturation": 0.98, "adjustment_contrast": 1.1, "glow_intensity": 0.85, "ssao_intensity": 3.2, "ssao_radius": 1.3},
+	"fog": ["#101c30", 0.72, 1.5],
+	"lamps": {"energy": 2.1, "falloff": 2.1, "warm": "#ffb060", "warm_share": 0.4},
+	"mirror": {"steps": 40, "from": "high"}
+}

@@ -1,0 +1,233 @@
+class_name WorldTrims
+extends RefCounted
+## Puts the kit on the bare shell: wainscots, posts, crowns, wall panels, columns, rails, beams, roof edges and the house fronts behind open rooms.
+
+var shell: WorldShell
+var g: MapGrid
+var bin: MeshBin
+var busy: Dictionary = {}                 # Vector2i(cell, dir) -> true: something hangs there already
+var free_walls: Array[Dictionary] = []    # wall fields left for posters and shelves
+
+func build(s: WorldShell) -> void:
+	shell = s
+	g = s.g
+	bin = s.bin
+	_mark_items()
+	for w: Dictionary in shell.walls:
+		bin.room = shell.room_ix(w["room"])
+		_wall(w)
+	_columns()
+	_rails()
+	_beams()
+	_facades()
+
+func _mark(pos: Vector3, facing: Vector3) -> void:
+	var d: int = WorldShell.DIRS.find(Vector2i(-roundi(facing.x), -roundi(facing.z)))
+	busy[Vector2i(floori(pos.z * 0.5) * g.width + floori(pos.x * 0.5), d)] = true
+
+func _mark_items() -> void:
+	for it: Dictionary in g.items.values():
+		_mark(it["pos"] + it["facing"] * 0.3, it["facing"])
+		if it["kind"] in ["box", "pap", "machine", "power", "bench", "portal"]:
+			var side := Vector3(it["facing"].z, 0, -it["facing"].x) * 2.0
+			_mark(it["pos"] + it["facing"] * 0.3 + side, it["facing"])
+			_mark(it["pos"] + it["facing"] * 0.3 - side, it["facing"])
+	for c: Dictionary in g.quest.get("clues", []):
+		_mark(c["pos"] + c["dir"] * 0.5, c["dir"])
+
+## Is the next wall field to that side in line with this one?
+func _runs_on(w: Dictionary, step: int) -> bool:
+	var side := Vector3(w["n"].z, 0, -w["n"].x) * step
+	var x: int = int(w["cell"]) % g.width + roundi(side.x)
+	var z: int = int(w["cell"]) / g.width + roundi(side.z)
+	if x < 0 or z < 0 or x >= g.width or z >= g.depth:
+		return false
+	var j: int = z * g.width + x
+	for t: int in range(g.cell_first[j], g.cell_first[j] + g.cell_count[j]):
+		if absf(shell.base[t] - shell.base[w["span"]]) < 0.7 and shell.wall_at.has(Vector2i(t, w["dir"])) and not shell.is_door(t):
+			return true
+	return false
+
+func _wall(w: Dictionary) -> void:
+	var th: Dictionary = shell.theme_of(w["room"])
+	var kit: String = th["kit"]
+	var h: float = float(w["hi"]) - float(w["lo"])
+	var pos := Vector3(w["pos"].x, 0, w["pos"].z)
+	var yaw: float = w["yaw"]
+	var sky: bool = shell.is_sky(w["span"])
+	var door: bool = shell.is_door(w["span"])
+	if w["sea"] and w["window"] == "":
+		if w["kind"] != WorldShell.HEADER and not door:
+			bin.put("sets", "quay", pos + Vector3(0, w["lo"], 0), yaw, Vector3(1, 1.5, 1))
+		return
+	if w["window"] != "":
+		if not sky and not door:
+			bin.put(kit, "crown", pos + Vector3(0, w["top"], 0), yaw)
+		return
+	var touches_top: bool = float(w["hi"]) > float(w["top"]) - 0.05
+	if touches_top and not sky and not door:
+		bin.put(kit, "crown", pos + Vector3(0, w["hi"], 0), yaw)
+	if touches_top and sky:
+		bin.put("outside", "coping", pos + Vector3(0, w["hi"], 0) - w["n"] * 0.3, yaw)
+		bin.put("outside", "eave", pos + Vector3(0, w["hi"] - 0.05, 0), yaw)
+		bin.put(kit, "crown", pos + Vector3(0, w["hi"] - 0.25, 0), yaw)
+	if w["kind"] == WorldShell.RISER and w["level"] and h >= 1.0:           # balcony: a lip you can see from below and from above
+		bin.put(kit, "crown", pos + Vector3(0, w["hi"] - 0.02, 0), yaw)
+		bin.put("outside", "coping", pos + Vector3(0, w["hi"] - 0.1, 0) - w["n"] * 0.02, yaw, Vector3(1, 0.8, 0.3))
+	if w["kind"] == WorldShell.HEADER or not w["level"] or h < 1.0:
+		if w["kind"] == WorldShell.RISER and w["level"] and h > 0.25:     # edge of a stage or balcony
+			bin.put("outside", "coping", pos + Vector3(0, w["hi"] - 0.15, 0) - w["n"] * 0.04, yaw, Vector3(1, 0.9, 0.22))
+		return
+	var bh: float = WorldKit.height(kit, "base")
+	if h > bh + 0.1:
+		bin.put(kit, "base", pos + Vector3(0, w["lo"], 0), yaw)
+	if door or h < 2.0:
+		return
+	_wall_posts(w, th, h, touches_top and not sky)
+	if busy.has(Vector2i(w["cell"], w["dir"])):
+		return
+	if h > bh + 2.2 and WorldShell.hash01(int(w["cell"]), int(w["dir"]) + 11) < float(th.get("panels", 0.0)):
+		var parts: Array[String] = ["panel_a", "panel_b", "panel_c"]
+		var pick: int = int(WorldShell.hash01(int(w["cell"]), int(w["dir"]) + 3) * 2.99)
+		bin.put(kit, parts[pick], pos + Vector3(0, w["lo"] + bh, 0), yaw)
+	else:
+		free_walls.append(w)
+	if th.get("books", false) and h > 4.0:
+		_book_wall(w, pos, h)
+
+func _wall_posts(w: Dictionary, th: Dictionary, h: float, capped: bool) -> void:
+	var every: int = int(th.get("post", 2))
+	if every <= 0:
+		return
+	var side := Vector3(w["n"].z, 0, -w["n"].x)
+	var kit: String = th["kit"]
+	for step: int in [-1, 1]:
+		var at: Vector3 = Vector3(w["pos"].x, 0, w["pos"].z) + side * step
+		var line: int = roundi((at.x if absf(side.x) > 0.5 else at.z) * 0.5)
+		var ends: bool = not _runs_on(w, step)
+		if not ends and (step > 0 or line % every != 0):
+			continue
+		if ends:
+			var inner: bool = shell.wall_at.has(Vector2i(w["span"], ([3, 2, 0, 1] if step < 0 else [2, 3, 1, 0])[w["dir"]]))
+			at -= side * step * (0.16 if inner else 0.02)
+		_post(kit, at + Vector3(0, w["lo"], 0), float(w["yaw"]), h, capped)
+
+## Base, as many metres of shaft as fit (stretched a little), cap.
+func _post(kit: String, foot: Vector3, yaw: float, h: float, capped: bool) -> void:
+	var body: float = h - 0.7 - (1.0 if capped else 0.0)
+	bin.put(kit, "post_base", foot, yaw)
+	var n: int = maxi(1, roundi(body))
+	var each: float = body / n
+	for k: int in n:
+		bin.put(kit, "post_mid", foot + Vector3(0, 0.7 + k * each, 0), yaw, Vector3(1, each, 1))
+	if capped:
+		bin.put(kit, "post_cap", foot + Vector3(0, h, 0), yaw)
+
+## Library walls: a wall of books above the wainscot, with real shelves in front of the painted spines.
+func _book_wall(w: Dictionary, pos: Vector3, h: float) -> void:
+	var side := Vector3(w["n"].z, 0, -w["n"].x)
+	var n: Vector3 = w["n"]
+	var y0: float = float(w["lo"]) + 1.45
+	var y1: float = float(w["hi"]) - 0.6
+	var q: Vector3 = pos + n * 0.09
+	var u: float = q.dot(side)
+	bin.quad([q - side * 0.92 + Vector3(0, y0, 0), q + side * 0.92 + Vector3(0, y0, 0), q + side * 0.92 + Vector3(0, y1, 0), q - side * 0.92 + Vector3(0, y1, 0)], n, Color(0.5, 0.48, 0.48), WorldMats.layer("books"), [0.8, 0.8, 0.95, 0.95],
+		[Vector2(u - 0.92, -y0), Vector2(u + 0.92, -y0), Vector2(u + 0.92, -y1), Vector2(u - 0.92, -y1)])
+	var y: float = ceilf(y0 / 0.65) * 0.65
+	while y < y1:
+		var board: ArrayMesh = WorldKit.mesh("common", "bookboard%d" % (int(WorldShell.hash01(int(w["cell"]), int(y * 10.0)) * 2.99)))
+		bin.stamp(board, Transform3D(Basis(Vector3.UP, w["yaw"]), q + Vector3(0, y, 0)))
+		y += 0.65
+
+func _columns() -> void:
+	for i: int in shell.pillars:
+		var x: int = i % g.width
+		var z: int = i / g.width
+		var lo: float = INF
+		var hi: float = -INF
+		var room: String = ""
+		for d: Vector2i in WorldShell.DIRS:
+			var j: int = (z + d.y) * g.width + x + d.x
+			for t: int in range(g.cell_first[j], g.cell_first[j] + g.cell_count[j]):
+				lo = minf(lo, shell.base[t])
+				hi = maxf(hi, shell.top_of(t))
+				room = g.room_ids[g.span_room[t]]
+		if room == "" or shell.theme_of(room)["kit"] == "" or shell.theme_of(room).get("own_pillars", false):
+			continue
+		bin.room = shell.room_ix(room)
+		var kit: String = shell.theme_of(room)["kit"]
+		if str(g.rooms[room]["theme"]) == "void":
+			bin.put("sets", "standpipe", Vector3(x * 2.0 + 1.0, lo, z * 2.0 + 1.0), WorldShell.hash01(i) * TAU)
+			continue
+		var at := Vector3(x * 2.0 + 1.0, lo, z * 2.0 + 1.0)
+		var body: float = hi - lo - 2.0
+		var n: int = maxi(1, roundi(body))
+		bin.put(kit, "col_base", at)
+		for k: int in n:
+			bin.put(kit, "col_mid", at + Vector3(0, 1.0 + k * body / n, 0), 0.0, Vector3(1, body / n, 1))
+		bin.put(kit, "col_cap", at + Vector3(0, hi - lo, 0))
+
+func _rails() -> void:
+	var glass: Dictionary = {}                                       # panes of a steam room: client/fun/steam_view.gd
+	for e: Dictionary in g.map.get("edges", []):
+		if str(e.get("look", "")) == "glass":
+			var l: Array = e["line"]
+			glass[Vector3i(0 if l[0] == l[2] else 1, mini(l[0], l[2]), mini(l[1], l[3]))] = true
+	for key: Vector3i in shell.edge_prims:
+		if glass.has(key):
+			continue
+		for p: Array in shell.edge_prims[key]:
+			if p[2] != MapGrid.K_RAIL:
+				continue
+			var at := Vector3(key.y * 2.0 + (0.0 if key.x == 0 else 1.0), p[0], key.z * 2.0 + (1.0 if key.x == 0 else 0.0))
+			var room: String = g.room_at(at + Vector3(0.3, 0.1, 0.3))
+			if room == "":
+				room = g.room_at(at + Vector3(-0.3, 0.1, -0.3))
+			bin.room = shell.room_ix(room)
+			var free: Vector2 = SlideHoles.rail(g, at, key.x == 1)       # a water slide pushes through between the bars
+			if free.y < 0.15:
+				continue
+			at[2 if key.x == 0 else 0] += free.x
+			var n: int = maxi(1, roundi((p[1] - p[0]) / 1.2))       # bars too high to jump over are two rails, not a rail for giants
+			for k: int in n:
+				bin.put(shell.theme_of(room)["kit"], "rail", at + Vector3(0, k * (p[1] - p[0]) / n, 0), PI * 0.5 if key.x == 0 else 0.0, Vector3(free.y, (p[1] - p[0]) / n, 1))
+
+func _beams() -> void:
+	for s: int in g.node_count():
+		var room: String = g.room_ids[g.span_room[s]]
+		var th: Dictionary = shell.theme_of(room)
+		var every: int = int(th.get("beam", 0))
+		if every == 0 or shell.is_sky(s) or shell.is_door(s):
+			continue
+		bin.room = g.span_room[s]
+		var i: int = g.span_cell[s]
+		var along_x: bool = not shell.turned(s)          # beams cross the short way
+		var line: int = i % g.width if along_x else i / g.width
+		if line % every != 0:
+			continue
+		var at := Vector3((i % g.width) * 2.0 + 1.0, shell.top_of(s), (i / g.width) * 2.0 + 1.0)
+		bin.put(th["kit"], "beam", at, PI * 0.5 if along_x else 0.0)
+		if not th.get("bracket", false):
+			continue
+		for d: int in ([2, 3] if along_x else [0, 1]):
+			if shell.wall_at.has(Vector2i(s, d)):
+				var n := Vector3(-WorldShell.DIRS[d].x, 0, -WorldShell.DIRS[d].y)
+				bin.put(th["kit"], "bracket", at - n * 1.0, atan2(n.x, n.z) - PI * 0.5)
+
+## Crooked houses look over the walls of rooms under the sky.
+func _facades() -> void:
+	for w: Dictionary in shell.walls:
+		var th: Dictionary = shell.theme_of(w["room"])
+		if w["sea"] or not th.get("facade", false) or not shell.is_sky(w["span"]) or float(w["hi"]) < float(w["top"]) - 0.05:
+			continue
+		var side := Vector3(w["n"].z, 0, -w["n"].x)
+		var line: int = roundi((w["pos"].x if absf(side.x) > 0.5 else w["pos"].z) * 0.5 - 0.5)
+		if line % 3 != 1:
+			continue
+		bin.room = shell.room_ix(w["room"])
+		var seed_a: int = int(w["cell"]) * 4 + int(w["dir"])
+		var n: int = 1 + int(WorldShell.hash01(seed_a, 21) * 2.6)
+		var at: Vector3 = Vector3(w["pos"].x, w["hi"], w["pos"].z) - w["n"] * (0.75 + WorldShell.hash01(seed_a, 8) * 0.5)
+		for k: int in n:
+			bin.put("outside", "storey%d" % (int(WorldShell.hash01(seed_a, 31 + k) * 2.99)), at + Vector3(0, k * 3.0, 0), w["yaw"])
+		bin.put("outside", ["roof", "roof2", "roof", "roof3"][int(WorldShell.hash01(seed_a, 41) * 3.99)], at + Vector3(0, n * 3.0, 0), w["yaw"])

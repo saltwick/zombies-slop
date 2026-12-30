@@ -1,0 +1,4 @@
+{
+	"_meta": "Where the game looks for updates. github is \"owner/repository\" of a public GitHub project. Empty = no updates, the game asks nobody. Set it BEFORE a full version is made: a copy that went out without it can never update itself. docs/UPDATES.md",
+	"github": "saltwick/zombies-slop"
+}

@@ -1,0 +1,48 @@
+{
+	"stash": {
+		"name": "Unattended Luggage",
+		"desc": "Usually a gun. Sometimes a knife or gloves.",
+		"icon": "crate",
+		"cost": 1500,
+		"color": "#6f7d4f",
+		"odds": {
+			"gun": 88,
+			"knife": 7,
+			"gloves": 5
+		},
+		"guns": {
+			"ak": 10,
+			"inlaws": 7,
+			"dualies": 5,
+			"yeet": 5,
+			"famas": 14,
+			"p90": 14,
+			"m60": 12,
+			"awp": 10,
+			"deagle": 7,
+			"bigiron": 7,
+			"minigun": 6,
+			"golden": 4,
+			"crossbow": 4,
+			"seeker": 3,
+			"raygun": 1.5,
+			"goose": 1
+		},
+		"knives": {
+			"falchion": 3,
+			"m9": 3,
+			"butterfly": 2,
+			"karambit": 2
+		},
+		"gloves": {
+			"specialist": 3,
+			"bloodhound": 3,
+			"sport": 2,
+			"midas": 2
+		},
+		"luck": 1.0,
+		"roll_time": 5.4,
+		"refund": 750,
+		"near_miss": 0.25
+	}
+}

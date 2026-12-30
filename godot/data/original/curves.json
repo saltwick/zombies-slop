@@ -1,0 +1,2342 @@
+{
+ "1": {
+  "hp": 150,
+  "llama": false,
+  "dummies": 0,
+  "n": [
+   {
+    "players": 1,
+    "total": 8,
+    "alive": 25,
+    "brutes": 0,
+    "bossHp": 38160,
+    "llamaHp": 3900
+   },
+   {
+    "players": 2,
+    "total": 12,
+    "alive": 30,
+    "brutes": 0,
+    "bossHp": 64872,
+    "llamaHp": 6435
+   },
+   {
+    "players": 4,
+    "total": 19,
+    "alive": 40,
+    "brutes": 0,
+    "bossHp": 118296,
+    "llamaHp": 11505
+   },
+   {
+    "players": 8,
+    "total": 34,
+    "alive": 60,
+    "brutes": 0,
+    "bossHp": 225144,
+    "llamaHp": 21645
+   }
+  ]
+ },
+ "2": {
+  "hp": 250,
+  "llama": false,
+  "dummies": 1,
+  "n": [
+   {
+    "players": 1,
+    "total": 10,
+    "alive": 25,
+    "brutes": 0,
+    "bossHp": 40320,
+    "llamaHp": 4800
+   },
+   {
+    "players": 2,
+    "total": 15,
+    "alive": 30,
+    "brutes": 0,
+    "bossHp": 68544,
+    "llamaHp": 7920
+   },
+   {
+    "players": 4,
+    "total": 24,
+    "alive": 40,
+    "brutes": 0,
+    "bossHp": 124992,
+    "llamaHp": 14160
+   },
+   {
+    "players": 8,
+    "total": 43,
+    "alive": 60,
+    "brutes": 0,
+    "bossHp": 237888,
+    "llamaHp": 26640
+   }
+  ]
+ },
+ "3": {
+  "hp": 350,
+  "llama": false,
+  "dummies": 1,
+  "n": [
+   {
+    "players": 1,
+    "total": 13,
+    "alive": 25,
+    "brutes": 0,
+    "bossHp": 42480,
+    "llamaHp": 5700
+   },
+   {
+    "players": 2,
+    "total": 18,
+    "alive": 30,
+    "brutes": 0,
+    "bossHp": 72216,
+    "llamaHp": 9405
+   },
+   {
+    "players": 4,
+    "total": 30,
+    "alive": 40,
+    "brutes": 0,
+    "bossHp": 131688,
+    "llamaHp": 16815
+   },
+   {
+    "players": 8,
+    "total": 52,
+    "alive": 60,
+    "brutes": 0,
+    "bossHp": 250632,
+    "llamaHp": 31635
+   }
+  ]
+ },
+ "4": {
+  "hp": 450,
+  "llama": false,
+  "dummies": 1,
+  "n": [
+   {
+    "players": 1,
+    "total": 15,
+    "alive": 25,
+    "brutes": 0,
+    "bossHp": 44640,
+    "llamaHp": 6600
+   },
+   {
+    "players": 2,
+    "total": 21,
+    "alive": 30,
+    "brutes": 0,
+    "bossHp": 75888,
+    "llamaHp": 10890
+   },
+   {
+    "players": 4,
+    "total": 35,
+    "alive": 40,
+    "brutes": 0,
+    "bossHp": 138384,
+    "llamaHp": 19470
+   },
+   {
+    "players": 8,
+    "total": 61,
+    "alive": 60,
+    "brutes": 0,
+    "bossHp": 263376,
+    "llamaHp": 36630
+   }
+  ]
+ },
+ "5": {
+  "hp": 550,
+  "llama": false,
+  "dummies": 1,
+  "n": [
+   {
+    "players": 1,
+    "total": 17,
+    "alive": 25,
+    "brutes": 0,
+    "bossHp": 46800,
+    "llamaHp": 7500
+   },
+   {
+    "players": 2,
+    "total": 25,
+    "alive": 30,
+    "brutes": 0,
+    "bossHp": 79560,
+    "llamaHp": 12375
+   },
+   {
+    "players": 4,
+    "total": 40,
+    "alive": 40,
+    "brutes": 0,
+    "bossHp": 145080,
+    "llamaHp": 22125
+   },
+   {
+    "players": 8,
+    "total": 71,
+    "alive": 60,
+    "brutes": 0,
+    "bossHp": 276120,
+    "llamaHp": 41625
+   }
+  ]
+ },
+ "6": {
+  "hp": 650,
+  "llama": false,
+  "dummies": 2,
+  "n": [
+   {
+    "players": 1,
+    "total": 19,
+    "alive": 25,
+    "brutes": 1,
+    "bossHp": 48960,
+    "llamaHp": 8400
+   },
+   {
+    "players": 2,
+    "total": 28,
+    "alive": 30,
+    "brutes": 1,
+    "bossHp": 83232,
+    "llamaHp": 13860
+   },
+   {
+    "players": 4,
+    "total": 45,
+    "alive": 40,
+    "brutes": 2,
+    "bossHp": 151776,
+    "llamaHp": 24780
+   },
+   {
+    "players": 8,
+    "total": 80,
+    "alive": 60,
+    "brutes": 3,
+    "bossHp": 288864,
+    "llamaHp": 46620
+   }
+  ]
+ },
+ "7": {
+  "hp": 750,
+  "llama": true,
+  "dummies": 2,
+  "n": [
+   {
+    "players": 1,
+    "total": 21,
+    "alive": 25,
+    "brutes": 1,
+    "bossHp": 51120,
+    "llamaHp": 9300
+   },
+   {
+    "players": 2,
+    "total": 31,
+    "alive": 30,
+    "brutes": 1,
+    "bossHp": 86904,
+    "llamaHp": 15345
+   },
+   {
+    "players": 4,
+    "total": 50,
+    "alive": 40,
+    "brutes": 2,
+    "bossHp": 158472,
+    "llamaHp": 27435
+   },
+   {
+    "players": 8,
+    "total": 89,
+    "alive": 60,
+    "brutes": 3,
+    "bossHp": 301608,
+    "llamaHp": 51615
+   }
+  ]
+ },
+ "8": {
+  "hp": 850,
+  "llama": false,
+  "dummies": 2,
+  "n": [
+   {
+    "players": 1,
+    "total": 24,
+    "alive": 25,
+    "brutes": 1,
+    "bossHp": 53280,
+    "llamaHp": 10200
+   },
+   {
+    "players": 2,
+    "total": 34,
+    "alive": 30,
+    "brutes": 1,
+    "bossHp": 90576,
+    "llamaHp": 16830
+   },
+   {
+    "players": 4,
+    "total": 55,
+    "alive": 40,
+    "brutes": 2,
+    "bossHp": 165168,
+    "llamaHp": 30090
+   },
+   {
+    "players": 8,
+    "total": 98,
+    "alive": 60,
+    "brutes": 3,
+    "bossHp": 314352,
+    "llamaHp": 56610
+   }
+  ]
+ },
+ "9": {
+  "hp": 950,
+  "llama": false,
+  "dummies": 2,
+  "n": [
+   {
+    "players": 1,
+    "total": 26,
+    "alive": 26,
+    "brutes": 2,
+    "bossHp": 55440,
+    "llamaHp": 11100
+   },
+   {
+    "players": 2,
+    "total": 37,
+    "alive": 31,
+    "brutes": 2,
+    "bossHp": 94248,
+    "llamaHp": 18315
+   },
+   {
+    "players": 4,
+    "total": 61,
+    "alive": 41,
+    "brutes": 3,
+    "bossHp": 171864,
+    "llamaHp": 32745
+   },
+   {
+    "players": 8,
+    "total": 107,
+    "alive": 61,
+    "brutes": 4,
+    "bossHp": 327096,
+    "llamaHp": 61605
+   }
+  ]
+ },
+ "10": {
+  "hp": 1062,
+  "llama": false,
+  "dummies": 2,
+  "n": [
+   {
+    "players": 1,
+    "total": 28,
+    "alive": 27,
+    "brutes": 2,
+    "bossHp": 57600,
+    "llamaHp": 12000
+   },
+   {
+    "players": 2,
+    "total": 41,
+    "alive": 32,
+    "brutes": 2,
+    "bossHp": 97920,
+    "llamaHp": 19800
+   },
+   {
+    "players": 4,
+    "total": 66,
+    "alive": 42,
+    "brutes": 3,
+    "bossHp": 178560,
+    "llamaHp": 35400
+   },
+   {
+    "players": 8,
+    "total": 116,
+    "alive": 62,
+    "brutes": 4,
+    "bossHp": 339840,
+    "llamaHp": 66600
+   }
+  ]
+ },
+ "11": {
+  "hp": 1187,
+  "llama": false,
+  "dummies": 2,
+  "n": [
+   {
+    "players": 1,
+    "total": 30,
+    "alive": 27,
+    "brutes": 2,
+    "bossHp": 59760,
+    "llamaHp": 12900
+   },
+   {
+    "players": 2,
+    "total": 44,
+    "alive": 32,
+    "brutes": 2,
+    "bossHp": 101592,
+    "llamaHp": 21285
+   },
+   {
+    "players": 4,
+    "total": 71,
+    "alive": 42,
+    "brutes": 3,
+    "bossHp": 185256,
+    "llamaHp": 38055
+   },
+   {
+    "players": 8,
+    "total": 125,
+    "alive": 62,
+    "brutes": 4,
+    "bossHp": 352584,
+    "llamaHp": 71595
+   }
+  ]
+ },
+ "12": {
+  "hp": 1328,
+  "llama": true,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 32,
+    "alive": 28,
+    "brutes": 3,
+    "bossHp": 61920,
+    "llamaHp": 13800
+   },
+   {
+    "players": 2,
+    "total": 47,
+    "alive": 33,
+    "brutes": 3,
+    "bossHp": 105264,
+    "llamaHp": 22770
+   },
+   {
+    "players": 4,
+    "total": 76,
+    "alive": 43,
+    "brutes": 4,
+    "bossHp": 191952,
+    "llamaHp": 40710
+   },
+   {
+    "players": 8,
+    "total": 134,
+    "alive": 63,
+    "brutes": 5,
+    "bossHp": 365328,
+    "llamaHp": 76590
+   }
+  ]
+ },
+ "13": {
+  "hp": 1484,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 35,
+    "alive": 29,
+    "brutes": 3,
+    "bossHp": 64080,
+    "llamaHp": 14700
+   },
+   {
+    "players": 2,
+    "total": 50,
+    "alive": 34,
+    "brutes": 3,
+    "bossHp": 108936,
+    "llamaHp": 24255
+   },
+   {
+    "players": 4,
+    "total": 81,
+    "alive": 44,
+    "brutes": 4,
+    "bossHp": 198648,
+    "llamaHp": 43365
+   },
+   {
+    "players": 8,
+    "total": 144,
+    "alive": 64,
+    "brutes": 5,
+    "bossHp": 378072,
+    "llamaHp": 81585
+   }
+  ]
+ },
+ "14": {
+  "hp": 1659,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 37,
+    "alive": 30,
+    "brutes": 3,
+    "bossHp": 66240,
+    "llamaHp": 15600
+   },
+   {
+    "players": 2,
+    "total": 53,
+    "alive": 35,
+    "brutes": 3,
+    "bossHp": 112608,
+    "llamaHp": 25740
+   },
+   {
+    "players": 4,
+    "total": 86,
+    "alive": 45,
+    "brutes": 4,
+    "bossHp": 205344,
+    "llamaHp": 46020
+   },
+   {
+    "players": 8,
+    "total": 153,
+    "alive": 65,
+    "brutes": 5,
+    "bossHp": 390816,
+    "llamaHp": 86580
+   }
+  ]
+ },
+ "15": {
+  "hp": 1855,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 39,
+    "alive": 31,
+    "brutes": 4,
+    "bossHp": 68400,
+    "llamaHp": 16500
+   },
+   {
+    "players": 2,
+    "total": 57,
+    "alive": 36,
+    "brutes": 4,
+    "bossHp": 116280,
+    "llamaHp": 27225
+   },
+   {
+    "players": 4,
+    "total": 92,
+    "alive": 46,
+    "brutes": 5,
+    "bossHp": 212040,
+    "llamaHp": 48675
+   },
+   {
+    "players": 8,
+    "total": 162,
+    "alive": 66,
+    "brutes": 6,
+    "bossHp": 403560,
+    "llamaHp": 91575
+   }
+  ]
+ },
+ "16": {
+  "hp": 2074,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 41,
+    "alive": 31,
+    "brutes": 4,
+    "bossHp": 70560,
+    "llamaHp": 17400
+   },
+   {
+    "players": 2,
+    "total": 60,
+    "alive": 36,
+    "brutes": 4,
+    "bossHp": 119952,
+    "llamaHp": 28710
+   },
+   {
+    "players": 4,
+    "total": 97,
+    "alive": 46,
+    "brutes": 5,
+    "bossHp": 218736,
+    "llamaHp": 51330
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 66,
+    "brutes": 6,
+    "bossHp": 416304,
+    "llamaHp": 96570
+   }
+  ]
+ },
+ "17": {
+  "hp": 2319,
+  "llama": true,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 43,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 72720,
+    "llamaHp": 18300
+   },
+   {
+    "players": 2,
+    "total": 63,
+    "alive": 37,
+    "brutes": 4,
+    "bossHp": 123624,
+    "llamaHp": 30195
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 47,
+    "brutes": 5,
+    "bossHp": 225432,
+    "llamaHp": 53985
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 67,
+    "brutes": 6,
+    "bossHp": 429048,
+    "llamaHp": 101565
+   }
+  ]
+ },
+ "18": {
+  "hp": 2592,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 46,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 74880,
+    "llamaHp": 19200
+   },
+   {
+    "players": 2,
+    "total": 66,
+    "alive": 38,
+    "brutes": 5,
+    "bossHp": 127296,
+    "llamaHp": 31680
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 48,
+    "brutes": 6,
+    "bossHp": 232128,
+    "llamaHp": 56640
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 68,
+    "brutes": 7,
+    "bossHp": 441792,
+    "llamaHp": 106560
+   }
+  ]
+ },
+ "19": {
+  "hp": 2898,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 48,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 77040,
+    "llamaHp": 20100
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 39,
+    "brutes": 5,
+    "bossHp": 130968,
+    "llamaHp": 33165
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 49,
+    "brutes": 6,
+    "bossHp": 238824,
+    "llamaHp": 59295
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 69,
+    "brutes": 7,
+    "bossHp": 454536,
+    "llamaHp": 111555
+   }
+  ]
+ },
+ "20": {
+  "hp": 3240,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 50,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 79200,
+    "llamaHp": 21000
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 5,
+    "bossHp": 134640,
+    "llamaHp": 34650
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 50,
+    "brutes": 6,
+    "bossHp": 245520,
+    "llamaHp": 61950
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 70,
+    "brutes": 7,
+    "bossHp": 467280,
+    "llamaHp": 116550
+   }
+  ]
+ },
+ "21": {
+  "hp": 3623,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 81360,
+    "llamaHp": 21900
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 138312,
+    "llamaHp": 36135
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 50,
+    "brutes": 7,
+    "bossHp": 252216,
+    "llamaHp": 64605
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 70,
+    "brutes": 8,
+    "bossHp": 480024,
+    "llamaHp": 121545
+   }
+  ]
+ },
+ "22": {
+  "hp": 4050,
+  "llama": true,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 83520,
+    "llamaHp": 22800
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 141984,
+    "llamaHp": 37620
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 51,
+    "brutes": 7,
+    "bossHp": 258912,
+    "llamaHp": 67260
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 71,
+    "brutes": 8,
+    "bossHp": 492768,
+    "llamaHp": 126540
+   }
+  ]
+ },
+ "23": {
+  "hp": 4528,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 85680,
+    "llamaHp": 23700
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 145656,
+    "llamaHp": 39105
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 52,
+    "brutes": 7,
+    "bossHp": 265608,
+    "llamaHp": 69915
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 72,
+    "brutes": 8,
+    "bossHp": 505512,
+    "llamaHp": 131535
+   }
+  ]
+ },
+ "24": {
+  "hp": 5062,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 87840,
+    "llamaHp": 24600
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 149328,
+    "llamaHp": 40590
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 53,
+    "brutes": 8,
+    "bossHp": 272304,
+    "llamaHp": 72570
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 73,
+    "brutes": 9,
+    "bossHp": 518256,
+    "llamaHp": 136530
+   }
+  ]
+ },
+ "25": {
+  "hp": 5660,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 90000,
+    "llamaHp": 25500
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 153000,
+    "llamaHp": 42075
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 54,
+    "brutes": 8,
+    "bossHp": 279000,
+    "llamaHp": 75225
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 9,
+    "bossHp": 531000,
+    "llamaHp": 141525
+   }
+  ]
+ },
+ "26": {
+  "hp": 6328,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 92160,
+    "llamaHp": 26400
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 156672,
+    "llamaHp": 43560
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 54,
+    "brutes": 8,
+    "bossHp": 285696,
+    "llamaHp": 77880
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 9,
+    "bossHp": 543744,
+    "llamaHp": 146520
+   }
+  ]
+ },
+ "27": {
+  "hp": 7074,
+  "llama": true,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 94320,
+    "llamaHp": 27300
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 160344,
+    "llamaHp": 45045
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 55,
+    "brutes": 9,
+    "bossHp": 292392,
+    "llamaHp": 80535
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 10,
+    "bossHp": 556488,
+    "llamaHp": 151515
+   }
+  ]
+ },
+ "28": {
+  "hp": 7909,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 96480,
+    "llamaHp": 28200
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 164016,
+    "llamaHp": 46530
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 9,
+    "bossHp": 299088,
+    "llamaHp": 83190
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 10,
+    "bossHp": 569232,
+    "llamaHp": 156510
+   }
+  ]
+ },
+ "29": {
+  "hp": 8842,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 98640,
+    "llamaHp": 29100
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 167688,
+    "llamaHp": 48015
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 9,
+    "bossHp": 305784,
+    "llamaHp": 85845
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 10,
+    "bossHp": 581976,
+    "llamaHp": 161505
+   }
+  ]
+ },
+ "30": {
+  "hp": 9886,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 100800,
+    "llamaHp": 30000
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 171360,
+    "llamaHp": 49500
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 312480,
+    "llamaHp": 88500
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 11,
+    "bossHp": 594720,
+    "llamaHp": 166500
+   }
+  ]
+ },
+ "31": {
+  "hp": 11052,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 102960,
+    "llamaHp": 30900
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 175032,
+    "llamaHp": 50985
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 319176,
+    "llamaHp": 91155
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 11,
+    "bossHp": 607464,
+    "llamaHp": 171495
+   }
+  ]
+ },
+ "32": {
+  "hp": 12356,
+  "llama": true,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 105120,
+    "llamaHp": 31800
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 178704,
+    "llamaHp": 52470
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 325872,
+    "llamaHp": 93810
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 11,
+    "bossHp": 620208,
+    "llamaHp": 176490
+   }
+  ]
+ },
+ "33": {
+  "hp": 13814,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 107280,
+    "llamaHp": 32700
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 182376,
+    "llamaHp": 53955
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 332568,
+    "llamaHp": 96465
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 12,
+    "bossHp": 632952,
+    "llamaHp": 181485
+   }
+  ]
+ },
+ "34": {
+  "hp": 15444,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 109440,
+    "llamaHp": 33600
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 186048,
+    "llamaHp": 55440
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 339264,
+    "llamaHp": 99120
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 12,
+    "bossHp": 645696,
+    "llamaHp": 186480
+   }
+  ]
+ },
+ "35": {
+  "hp": 17267,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 111600,
+    "llamaHp": 34500
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 189720,
+    "llamaHp": 56925
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 345960,
+    "llamaHp": 101775
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 12,
+    "bossHp": 658440,
+    "llamaHp": 191475
+   }
+  ]
+ },
+ "36": {
+  "hp": 19304,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 113760,
+    "llamaHp": 35400
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 193392,
+    "llamaHp": 58410
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 352656,
+    "llamaHp": 104430
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 13,
+    "bossHp": 671184,
+    "llamaHp": 196470
+   }
+  ]
+ },
+ "37": {
+  "hp": 21582,
+  "llama": true,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 115920,
+    "llamaHp": 36300
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 197064,
+    "llamaHp": 59895
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 359352,
+    "llamaHp": 107085
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 13,
+    "bossHp": 683928,
+    "llamaHp": 201465
+   }
+  ]
+ },
+ "38": {
+  "hp": 24129,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 118080,
+    "llamaHp": 37200
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 200736,
+    "llamaHp": 61380
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 366048,
+    "llamaHp": 109740
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 13,
+    "bossHp": 696672,
+    "llamaHp": 206460
+   }
+  ]
+ },
+ "39": {
+  "hp": 26976,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 120240,
+    "llamaHp": 38100
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 204408,
+    "llamaHp": 62865
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 372744,
+    "llamaHp": 112395
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 14,
+    "bossHp": 709416,
+    "llamaHp": 211455
+   }
+  ]
+ },
+ "40": {
+  "hp": 30159,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 122400,
+    "llamaHp": 39000
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 208080,
+    "llamaHp": 64350
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 379440,
+    "llamaHp": 115050
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 14,
+    "bossHp": 722160,
+    "llamaHp": 216450
+   }
+  ]
+ },
+ "41": {
+  "hp": 33718,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 124560,
+    "llamaHp": 39900
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 211752,
+    "llamaHp": 65835
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 386136,
+    "llamaHp": 117705
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 14,
+    "bossHp": 734904,
+    "llamaHp": 221445
+   }
+  ]
+ },
+ "42": {
+  "hp": 37697,
+  "llama": true,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 126720,
+    "llamaHp": 40800
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 215424,
+    "llamaHp": 67320
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 392832,
+    "llamaHp": 120360
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 15,
+    "bossHp": 747648,
+    "llamaHp": 226440
+   }
+  ]
+ },
+ "43": {
+  "hp": 42145,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 128880,
+    "llamaHp": 41700
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 219096,
+    "llamaHp": 68805
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 399528,
+    "llamaHp": 123015
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 15,
+    "bossHp": 760392,
+    "llamaHp": 231435
+   }
+  ]
+ },
+ "44": {
+  "hp": 47118,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 131040,
+    "llamaHp": 42600
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 222768,
+    "llamaHp": 70290
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 406224,
+    "llamaHp": 125670
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 15,
+    "bossHp": 773136,
+    "llamaHp": 236430
+   }
+  ]
+ },
+ "45": {
+  "hp": 52678,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 133200,
+    "llamaHp": 43500
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 226440,
+    "llamaHp": 71775
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 412920,
+    "llamaHp": 128325
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 16,
+    "bossHp": 785880,
+    "llamaHp": 241425
+   }
+  ]
+ },
+ "46": {
+  "hp": 58894,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 135360,
+    "llamaHp": 44400
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 230112,
+    "llamaHp": 73260
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 419616,
+    "llamaHp": 130980
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 16,
+    "bossHp": 798624,
+    "llamaHp": 246420
+   }
+  ]
+ },
+ "47": {
+  "hp": 65843,
+  "llama": true,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 137520,
+    "llamaHp": 45300
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 233784,
+    "llamaHp": 74745
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 426312,
+    "llamaHp": 133635
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 16,
+    "bossHp": 811368,
+    "llamaHp": 251415
+   }
+  ]
+ },
+ "48": {
+  "hp": 73613,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 139680,
+    "llamaHp": 46200
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 237456,
+    "llamaHp": 76230
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 433008,
+    "llamaHp": 136290
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 17,
+    "bossHp": 824112,
+    "llamaHp": 256410
+   }
+  ]
+ },
+ "49": {
+  "hp": 82299,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 141840,
+    "llamaHp": 47100
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 241128,
+    "llamaHp": 77715
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 439704,
+    "llamaHp": 138945
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 17,
+    "bossHp": 836856,
+    "llamaHp": 261405
+   }
+  ]
+ },
+ "50": {
+  "hp": 92011,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 144000,
+    "llamaHp": 48000
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 244800,
+    "llamaHp": 79200
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 446400,
+    "llamaHp": 141600
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 17,
+    "bossHp": 849600,
+    "llamaHp": 266400
+   }
+  ]
+ },
+ "51": {
+  "hp": 102868,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 146160,
+    "llamaHp": 48900
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 248472,
+    "llamaHp": 80685
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 453096,
+    "llamaHp": 144255
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 18,
+    "bossHp": 862344,
+    "llamaHp": 271395
+   }
+  ]
+ },
+ "52": {
+  "hp": 115006,
+  "llama": true,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 148320,
+    "llamaHp": 49800
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 252144,
+    "llamaHp": 82170
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 459792,
+    "llamaHp": 146910
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 18,
+    "bossHp": 875088,
+    "llamaHp": 276390
+   }
+  ]
+ },
+ "53": {
+  "hp": 128577,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 150480,
+    "llamaHp": 50700
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 255816,
+    "llamaHp": 83655
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 466488,
+    "llamaHp": 149565
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 18,
+    "bossHp": 887832,
+    "llamaHp": 281385
+   }
+  ]
+ },
+ "54": {
+  "hp": 143749,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 152640,
+    "llamaHp": 51600
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 259488,
+    "llamaHp": 85140
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 473184,
+    "llamaHp": 152220
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 18,
+    "bossHp": 900576,
+    "llamaHp": 286380
+   }
+  ]
+ },
+ "55": {
+  "hp": 160711,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 154800,
+    "llamaHp": 52500
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 263160,
+    "llamaHp": 86625
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 479880,
+    "llamaHp": 154875
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 18,
+    "bossHp": 913320,
+    "llamaHp": 291375
+   }
+  ]
+ },
+ "56": {
+  "hp": 179675,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 156960,
+    "llamaHp": 53400
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 266832,
+    "llamaHp": 88110
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 486576,
+    "llamaHp": 157530
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 18,
+    "bossHp": 926064,
+    "llamaHp": 296370
+   }
+  ]
+ },
+ "57": {
+  "hp": 200877,
+  "llama": true,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 159120,
+    "llamaHp": 54300
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 270504,
+    "llamaHp": 89595
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 493272,
+    "llamaHp": 160185
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 18,
+    "bossHp": 938808,
+    "llamaHp": 301365
+   }
+  ]
+ },
+ "58": {
+  "hp": 224580,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 161280,
+    "llamaHp": 55200
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 274176,
+    "llamaHp": 91080
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 499968,
+    "llamaHp": 162840
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 18,
+    "bossHp": 951552,
+    "llamaHp": 306360
+   }
+  ]
+ },
+ "59": {
+  "hp": 251081,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 163440,
+    "llamaHp": 56100
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 277848,
+    "llamaHp": 92565
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 506664,
+    "llamaHp": 165495
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 18,
+    "bossHp": 964296,
+    "llamaHp": 311355
+   }
+  ]
+ },
+ "60": {
+  "hp": 280709,
+  "llama": false,
+  "dummies": 3,
+  "n": [
+   {
+    "players": 1,
+    "total": 51,
+    "alive": 32,
+    "brutes": 4,
+    "bossHp": 165600,
+    "llamaHp": 57000
+   },
+   {
+    "players": 2,
+    "total": 68,
+    "alive": 40,
+    "brutes": 6,
+    "bossHp": 281520,
+    "llamaHp": 94050
+   },
+   {
+    "players": 4,
+    "total": 102,
+    "alive": 56,
+    "brutes": 10,
+    "bossHp": 513360,
+    "llamaHp": 168150
+   },
+   {
+    "players": 8,
+    "total": 170,
+    "alive": 74,
+    "brutes": 18,
+    "bossHp": 977040,
+    "llamaHp": 316350
+   }
+  ]
+ }
+}

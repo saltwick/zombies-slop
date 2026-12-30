@@ -1,0 +1,5 @@
+{
+	"about": {"desc": "Machines somebody has to start once per game. Items of kind `pump` on the map ({pump: row here}); a `surge` item with `feed: <item id>` waits for it. hold = seconds at the wheel."},
+	"blue": {"hold": 3.0, "color": "#3fa9ff", "loop": "pump_blue_run"},
+	"boiler": {"hold": 3.0, "color": "#ff6a4a", "loop": "boiler_run"}
+}

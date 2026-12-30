@@ -1,0 +1,121 @@
+{
+	"normal": {
+		"name": "Normal",
+		"desc": "Standard pace. Starts steady, then ramps up to match your gear.",
+		"ramp": 1.0,
+		"offset": 0.0,
+		"pressure": 1.0,
+		"toughness": 1.0,
+		"cruelty": 1.0,
+		"curves": {
+			"zombie_hp": {"base": 50, "segments": [{"from": 1, "linear": 100}, {"from": 10, "exp": 1.118}, {"from": 13, "exp": 1.18}, {"from": 21, "exp": 1.14}], "round": "nearest"},
+			"zombie_dmg": {"base": 1.0, "segments": [{"from": 1, "linear": 0.02}, {"from": 13, "linear": 0.032}, {"from": 21, "linear": 0.12}], "cap": 8},
+			"walker_speed": {"base": 1.0, "segments": [{"from": 2, "linear": 0.08}, {"from": 9, "linear": 0.04}, {"from": 10, "linear": 0.0}, {"from": 13, "linear": 0.02}], "cap": 1.85},
+			"runner_speed": {"base": 1.0, "segments": [{"from": 1, "linear": 0.011}, {"from": 13, "linear": 0.016}, {"from": 25, "linear": 0.022}], "cap": 1.75},
+			"count": {"base": 6, "segments": [{"from": 1, "linear": 2.2}, {"from": 13, "linear": 5}], "per_player": 0.45, "cap": 34, "cap_per_player": 17, "cap_from": 13, "cap_linear": 5, "cap_linear_per_player": 3, "limit": 600, "round": "nearest"},
+			"alive_cap": {"base": 20, "add_per_player": 5, "segments": [{"from": 9, "linear": 0.8}, {"from": 13, "linear": 1.6, "linear_per_player": 0.8}], "cap": 24, "cap_per_player": 8, "cap_from": 13, "cap_linear": 1.6, "cap_linear_per_player": 0.8, "max": 46, "max_per_player": 26, "limit": 150, "round": "nearest"},
+			"spawn_interval": {"base": 2.2, "segments": [{"from": 1, "exp": 0.92}], "divide_per_player": 0.22, "min": 0.08},
+			"runner_share": {"base": 0.0, "segments": [{"from": 3, "linear": 0.14285714285714285}], "cap": 1.0},
+			"spitter_share": {"base": 0.06, "start": 7, "segments": [{"from": 8, "linear": 0.01}], "cap": 0.25},
+			"hound_share": {"base": 0.02, "start": 16, "segments": [{"from": 17, "linear": 0.008}], "cap": 0.12},
+			"brutes": {"base": 1, "start": 6, "segments": [{"from": 7, "linear": 0.3333333333333333}], "bonus_every_players": 4, "cap": 2, "cap_per_player": 2, "cap_from": 13, "cap_linear": 0.2, "round": "floor"},
+			"dummies": {"base": 1, "start": 2, "segments": [{"from": 1, "linear": 0.16666666666666666}], "cap": 3, "round": "floor"},
+			"hounds": {"base": 6, "add_per_player": 4, "segments": [{"from": 1, "linear": 1}, {"from": 13, "linear": 2}], "cap": 70, "cap_from": 13, "cap_linear": 1.5, "limit": 120, "round": "nearest"},
+			"boss_hp": {"base": 36000, "segments": [{"from": 1, "linear": 2160}, {"from": 13, "exp": 1.15}, {"from": 26, "exp": 1.1}], "per_player": 0.7, "round": "nearest"},
+			"llama_hp": {"base": 3000, "segments": [{"from": 1, "linear": 900}, {"from": 13, "exp": 1.15}, {"from": 26, "exp": 1.1}], "per_player": 0.65, "round": "nearest"},
+			"price": {"base": 1.0, "segments": []},
+			"income": {"base": 1.0, "segments": []},
+			"tier_luck": {"base": 0.0, "segments": [{"from": 5, "linear": 0.025}], "cap": 0.5},
+			"effect_power": {"base": 1.0, "segments": [{"from": 1, "linear": 0.0}, {"from": 21, "exp": 0.92}], "min": 0.12}
+		},
+		"cadence": {
+			"special": {"first": 5, "every": 5},
+			"llama": {"first": 7, "every": 5}
+		}
+	},
+	"casual": {
+		"inherits": "normal",
+		"name": "Casual Friday",
+		"desc": "Time passes slower, fewer zombies, softer hits, a bit more money.",
+		"ramp": 0.8,
+		"pressure": 0.8,
+		"toughness": 0.85,
+		"cruelty": 0.75,
+		"curves": {
+			"spitter_share": {"cap": 0.15},
+			"hound_share": {"cap": 0.06},
+			"income": {"base": 1.15}
+		}
+	},
+	"overtime": {
+		"inherits": "normal",
+		"name": "Unpaid Overtime",
+		"desc": "Time passes faster, more and meaner zombies.",
+		"ramp": 1.2,
+		"offset": 1.0,
+		"pressure": 1.2,
+		"toughness": 1.1,
+		"cruelty": 1.25,
+		"curves": {
+			"hound_share": {"cap": 0.18}
+		}
+	},
+	"_meta": {
+		"order": ["casual", "normal", "overtime"],
+		"masters": {
+			"ramp": {"label": "Ramp", "unit": "x", "desc": "How fast difficulty time passes. Every curve is read at 1 + (round - 1) x ramp + offset.", "range": [0.4, 2.0, 0.05]},
+			"offset": {"label": "Head start", "unit": "rounds", "desc": "Extra effective rounds added from the start.", "range": [0, 15, 0.5]},
+			"pressure": {"label": "Pressure", "unit": "x", "desc": "Multiplies zombies per round, how many are alive at once, pack size and spawn speed.", "range": [0.4, 2.0, 0.05]},
+			"toughness": {"label": "Toughness", "unit": "x", "desc": "Multiplies the health of zombies, the llama and the boss.", "range": [0.4, 2.5, 0.05]},
+			"cruelty": {"label": "Cruelty", "unit": "x", "desc": "Multiplies the damage zombies do.", "range": [0.25, 2.5, 0.05]}
+		},
+		"curves": {
+			"zombie_hp": {"label": "Zombie health", "unit": "hp", "desc": "Round health; each zombie type multiplies it.", "value": [0, 2000, 10], "linear": [0, 500, 5]},
+			"zombie_dmg": {"label": "Zombie damage", "unit": "x", "desc": "Multiplier on the damage of the zombie type.", "value": [0, 10, 0.05], "linear": [0, 0.2, 0.002]},
+			"walker_speed": {"label": "Walker speed", "unit": "x", "desc": "Multiplier on walker speed.", "value": [0.5, 3, 0.05], "linear": [0, 0.2, 0.002]},
+			"runner_speed": {"label": "Runner speed", "unit": "x", "desc": "Multiplier on runner speed.", "value": [0.5, 2, 0.05], "linear": [0, 0.1, 0.001]},
+			"count": {"label": "Zombies per round", "unit": "zombies", "desc": "Size of a normal wave.", "value": [0, 600, 1], "linear": [0, 20, 0.1]},
+			"alive_cap": {"label": "Alive at once", "unit": "zombies", "desc": "Spawning waits while this many are alive.", "value": [0, 150, 1], "linear": [0, 10, 0.1]},
+			"spawn_interval": {"label": "Spawn interval", "unit": "s", "desc": "Time between two spawns. Hound rounds are 0.7x of this.", "value": [0.05, 5, 0.01], "linear": [-0.2, 0.2, 0.005]},
+			"runner_share": {"label": "Runner share", "unit": "share", "desc": "Part of the walking zombies that run.", "value": [0, 1, 0.01], "linear": [0, 0.3, 0.005]},
+			"spitter_share": {"label": "Spitter share", "unit": "share", "desc": "Part of a wave that spits.", "value": [0, 0.5, 0.01], "linear": [0, 0.05, 0.001]},
+			"hound_share": {"label": "Hounds in waves", "unit": "share", "desc": "Part of a normal wave that is hounds.", "value": [0, 0.5, 0.01], "linear": [0, 0.05, 0.001]},
+			"brutes": {"label": "Brutes", "unit": "per round", "desc": "Brutes swapped into a wave.", "value": [0, 30, 1], "linear": [0, 2, 0.05]},
+			"dummies": {"label": "Dummies", "unit": "per round", "desc": "Really dumb zombies in a wave.", "value": [0, 10, 1], "linear": [0, 1, 0.01]},
+			"hounds": {"label": "Hound round size", "unit": "hounds", "desc": "Pack size on a hound round.", "value": [0, 150, 1], "linear": [0, 8, 0.25]},
+			"boss_hp": {"label": "Boss health", "unit": "hp", "desc": "Per stage, three stages.", "value": [0, 200000, 1000], "linear": [0, 10000, 100]},
+			"llama_hp": {"label": "Llama health", "unit": "hp", "desc": "The giant pinata.", "value": [0, 50000, 100], "linear": [0, 5000, 50]},
+			"price": {"label": "Prices", "unit": "x", "desc": "Multiplier on every price.", "value": [0.25, 4, 0.05], "linear": [-0.1, 0.1, 0.005]},
+			"income": {"label": "Income", "unit": "x", "desc": "Multiplier on kill points.", "value": [0.25, 4, 0.05], "linear": [-0.1, 0.1, 0.005]},
+			"tier_luck": {"label": "Box tier luck", "unit": "chance", "desc": "Chance the mystery box rolls a tier above native.", "value": [0, 1, 0.01], "linear": [0, 0.1, 0.0025]},
+			"effect_power": {"label": "Spell and effect strength", "unit": "x", "desc": "Spells, burning, shocks, cards and glow-up effects hit for a share of a walker's health. This is how much of it is left.", "value": [0, 1, 0.01], "linear": [-0.1, 0.1, 0.005]}
+		},
+		"cadence": {
+			"special": {"label": "Hound rounds", "desc": "Which rounds are hound rounds."},
+			"llama": {"label": "Llama rounds", "desc": "Which rounds bring the llama."}
+		},
+		"fields": {
+			"base": {"label": "start value", "desc": "Value before the first segment."},
+			"from": {"label": "from round", "unit": "round", "desc": "First effective round this segment changes the value.", "range": [1, 60, 1]},
+			"linear": {"label": "add per round", "desc": "Added every round while this segment lasts."},
+			"linear_per_player": {"label": "add per round per extra player", "desc": "Added on top every round for each player after the first."},
+			"exp": {"label": "multiply per round", "unit": "x", "desc": "Multiplied in every round while this segment lasts.", "range": [0.8, 1.4, 0.002]},
+			"start": {"label": "appears at round", "unit": "round", "desc": "Zero before this effective round.", "range": [1, 60, 1]},
+			"per_player": {"label": "per extra player", "unit": "share", "desc": "Fraction added for each player after the first.", "range": [0, 1.5, 0.05]},
+			"add_per_player": {"label": "add per player", "desc": "Flat amount added for each player."},
+			"divide_per_player": {"label": "faster per extra player", "unit": "share", "desc": "Interval is divided by 1 + this x extra players.", "range": [0, 1, 0.01]},
+			"bonus_every_players": {"label": "one more per N players", "unit": "players", "desc": "One extra for every N players, 0 for none.", "range": [0, 8, 1]},
+			"cap": {"label": "cap", "desc": "Upper bound before per player and per round growth of the cap."},
+			"cap_per_player": {"label": "cap per player", "desc": "Cap grows by this for each player."},
+			"cap_from": {"label": "cap grows from round", "unit": "round", "desc": "First round the cap itself grows.", "range": [1, 60, 1]},
+			"cap_linear": {"label": "cap growth per round", "desc": "Added to the cap every round once it grows."},
+			"cap_linear_per_player": {"label": "cap growth per extra player", "desc": "Extra cap growth per round for each player after the first."},
+			"max": {"label": "ceiling", "desc": "Second upper bound, independent of round."},
+			"max_per_player": {"label": "ceiling per player", "desc": "Ceiling grows by this for each player."},
+			"limit": {"label": "hard limit", "desc": "Never above this, even with pressure."},
+			"min": {"label": "floor", "desc": "Never below this."},
+			"first": {"label": "first round", "unit": "round", "desc": "First round it happens.", "range": [1, 60, 1]},
+			"every": {"label": "repeats every", "unit": "rounds", "desc": "Gap between them, 0 for never.", "range": [0, 20, 1]}
+		}
+	}
+}

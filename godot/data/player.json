@@ -1,0 +1,19 @@
+{
+	"hp": 100,
+	"regen_delay": 4,
+	"regen": 40,
+	"mana": 100,
+	"mana_regen": 7,
+	"bleedout": 45,
+	"revive_time": 3,
+	"use_range": 2.6,
+	"height": 1.8,
+	"eye": 1.65,
+	"radius": 0.4,
+	"late_join": {
+		"weapons": {
+			"5": "smg",
+			"10": "ak"
+		}
+	}
+}
