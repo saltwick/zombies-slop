@@ -83,6 +83,9 @@ func _look(it: Dictionary) -> Dictionary:
 	return {"icon": str(row.get("icon", "glow_ability")), "name": str(row.get("name", "")), "note": note, "tone": Pal.SCHOOL.get(str(row.get("school", "")), Pal.MAGIC), "key": Controls.label(SpellInput.KEYS[mini(int(it["i"]), 2)])}
 
 func tick(dt: float) -> void:
+	if open and Controls.using_pad:
+		_v = Controls.stick(true) * LEASH
+		_aim()
 	_t += dt
 	var was: float = _k
 	_k = move_toward(_k, 1.0 if open else 0.0, dt / 0.1)
@@ -97,7 +100,7 @@ func _line(it: Dictionary) -> String:
 	match str(it["kind"]):
 		"spell": return UiData.fill(AbilityRules.numbers(ctx.stats, it["id"])) if it["ok"] else Data.text("wheel_empty_spell")
 		"gun": return Data.text("wheel_draw") if it["ok"] else Data.text("wheel_empty_gun")
-	return Data.text("wheel_use" if it["ok"] else "wheel_empty_nade")
+	return Data.text("wheel_pad_use", {"key": Controls.label("fire")}) if Controls.using_pad and it["ok"] else Data.text("wheel_use" if it["ok"] else "wheel_empty_nade")
 
 func _draw() -> void:
 	if _k <= 0.0 or items.is_empty():
@@ -135,7 +138,7 @@ func _draw() -> void:
 	Sketch.shape(ci, Sketch.circle(c, 80, 3, 0.03, 26), Color(Pal.NIGHT, 0.95 * _k), 4.0, Vector2(3, 5))
 	draw_circle(c + _v * 0.5, 9, Color(Pal.INK, _k))
 	draw_circle(c + _v * 0.5, 6, Color(Pal.GOLD, _k))
-	var line: String = Data.text("wheel_hint") if _hot < 0 else _line(items[_hot])
+	var line: String = Data.text("wheel_pad" if Controls.using_pad else "wheel_hint") if _hot < 0 else _line(items[_hot])
 	var para := TextParagraph.new()
 	para.width = 620
 	para.alignment = HORIZONTAL_ALIGNMENT_CENTER

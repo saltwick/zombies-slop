@@ -33,7 +33,7 @@ func refresh() -> void:
 		line.get_child(n * COLUMNS / ups.size()).add_child(_up(str(ups[n]), have, str(ups[n]) == next, wish.has(ups[n])))
 	p.body.add_child(line)
 	p.body.add_child(Ui.para(Data.text("plan_how"), 1100, "", 17))
-	p.body.add_child(Ui.label(Data.text("shop_close", {"key": KeyCap.label_for("interact")}), "Note", 17))
+	p.body.add_child(Ui.label(Data.text("pad_close", {"key": Controls.pad_name("b")}) if Controls.using_pad else Data.text("shop_close", {"key": KeyCap.label_for("interact")}), "Note", 17))
 
 func _up(id: String, have: Dictionary, next: bool, wished: bool) -> Control:
 	var u: Dictionary = AbilityRules.tree("blip")[id]

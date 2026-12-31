@@ -55,13 +55,19 @@ func setup(c: Ctx) -> void:
 	_fit()
 	get_viewport().size_changed.connect(_fit)
 	Settings.changed.connect(_on_setting)
+	Settings.prompts_changed.connect(_prompts)
 
 func _on_setting(k: String) -> void:
 	if k == "ui_scale":
 		_fit()
-	elif k == "keybinds": # the panels draw key names and only draw again when their numbers change
-		for p: HudPart in parts.values():
-			p.queue_redraw()
+
+func _prompts() -> void:
+	for p: HudPart in parts.values():
+		p.queue_redraw()
+	for card: Card in glow._cards:
+		card.queue_redraw()
+	tab._sig = []
+	shop._sig = ""
 
 func _fit() -> void:
 	if not is_inside_tree():

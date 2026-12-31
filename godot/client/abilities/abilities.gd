@@ -290,6 +290,7 @@ func _go(id: String, at: Vector3 = Vector3.INF, who: int = 0, more: Dictionary =
 	_told = id
 	_pending.append(s)
 	_send(s, "press", more)
+	Controls.buzz(0.55, 0.08)
 	hand.cast(id)
 	ctx.player.stop_dance()
 	schools[s.school].begin(s)

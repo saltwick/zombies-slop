@@ -36,7 +36,9 @@ static func word(k: String, v: Variant) -> String:
 			return "%d m" % roundi(f)
 		if k in ["shadow_lights"]:
 			return str(roundi(f))
-		if k == "sens":
+		if k in ["pad_x", "pad_y"]:
+			return "%d°/s" % roundi(f)
+		if k in ["sens", "pad_curve"]:
 			return "%.2f" % f
 		return "%d%%" % roundi(f * 100.0)
 	return Ui.tr_or("opt_" + str(v), str(v).capitalize() if not str(v).contains("x") else str(v).replace("x", " x ") if str(v).length() > 4 else str(v))
@@ -113,8 +115,11 @@ func refresh() -> void:
 		_show.text = word(key, v)
 	if _prev: # the ends of the list are visible
 		var at: int = _at(v)
+		var focused := Controls.using_pad and (_prev.has_focus() or _next.has_focus())
 		_prev.disabled = at <= 0
 		_next.disabled = at >= Settings.options_of(key).size() - 1
+		if focused and _next.disabled != _prev.disabled:
+			(_prev if _next.disabled else _next).grab_focus()
 
 ## Where a value stands in the list. A window size that is not in it (another screen, --res) counts as the nearest below.
 func _at(v: Variant) -> int:

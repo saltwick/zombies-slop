@@ -76,4 +76,10 @@ func dev_button() -> StickerButton:
 	return b
 
 func feedback_button() -> StickerButton:
-	return StickerButton.make(Data.text("feedback_button"), func() -> void: get_tree().call_group("dev_panel", "take_feedback"), "Teal", "copy", 0.5)
+	var b := StickerButton.make("", func() -> void: get_tree().call_group("dev_panel", "take_feedback"), "Teal", "copy", 0.5)
+	Settings.prompts_changed.connect(_feedback_text.bind(b))
+	_feedback_text(b)
+	return b
+
+func _feedback_text(b: Button) -> void:
+	b.text = Data.text("pad_feedback" if Controls.using_pad else "feedback_button")

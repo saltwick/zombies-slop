@@ -25,7 +25,10 @@ func build() -> void:
 	for v: Array in [["pause_settings", "gear", "settings", 0.6], ["menu_how", "tutor", "how", -0.5]]:
 		p.body.add_child(StickerButton.make(Data.text(v[0]), _push.bind(v[2]), "", v[1], v[3]))
 	p.body.add_child(feedback_button())
-	p.body.add_child(Ui.para(Data.text("chat_hint"), 340, "", 18, Pal.MUTED))
+	var hint := Ui.para("", 340, "", 18, Pal.MUTED)
+	p.body.add_child(hint)
+	Settings.prompts_changed.connect(_hint.bind(hint))
+	_hint(hint)
 	if Args.panel():
 		p.body.add_child(dev_button())
 	p.body.add_child(StickerButton.make(Data.text("pause_leave"), _ask.bind("pause_leave_sure", app_call.bind("leave")), "Danger", "quit", -0.8))
@@ -50,6 +53,9 @@ func build() -> void:
 		keys.name = "spell_keys"
 		keys.body.add_child(SpellSwap.make(ctx))
 		right.add_child(keys)
+
+func _hint(hint: Label) -> void:
+	hint.text = Data.text("pad_hint") if Controls.using_pad else Data.text("chat_hint")
 
 func _on_pause(on: bool) -> void:
 	_says.text = Data.text("pause_text_solo" if on else "pause_text")

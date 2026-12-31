@@ -124,6 +124,20 @@ func _build() -> void:
 	var all: VBoxContainer = UiD.col([top, canvas, UiD.row([words, send], 8), UiD.label(Data.text("feedback_privacy"), "OnNight"), _hint], 8)
 	add_child(Ui.full(Ui.pad(all, 14, 10, 14, 10)))
 	words.grab_focus.call_deferred()
+	Settings.prompts_changed.connect(_prompts)
+	_prompts()
+
+func _prompts() -> void:
+	for b: BaseButton in find_children("*", "BaseButton", true, false):
+		b.focus_mode = FOCUS_ALL if Controls.using_pad else FOCUS_NONE
+		if b.has_meta("full_label"):
+			b.text = b.get_meta("full_label")
+		else:
+			b.set_meta("full_label", b.text)
+		if Controls.using_pad:
+			b.text = b.text.get_slice(" (", 0)
+	_hint.text = Data.text("pad_draw", {"key": Controls.pad_name("rb")}) if Controls.using_pad else Data.text("feedback_draw")
+	canvas.queue_redraw()
 
 static func _chip(c: String, ink: int) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()

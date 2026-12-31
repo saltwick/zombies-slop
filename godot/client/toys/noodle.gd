@@ -305,7 +305,7 @@ func _smack(at: Vector3, d: Vector3, big: bool) -> void:
 
 ## Foam lands softly and pops up again. Not while jump is held: a bunny hop is already better.
 func _bounce(hard: float) -> float:
-	if not _on or ctx.player.down or hard < 5.6 or Input.is_action_pressed("jump"):
+	if not _on or ctx.player.down or hard < 5.6 or Controls.down("jump"):
 		return 0.0
 	var v: float = minf(8.0, hard * 0.5)
 	toys.sound("gumBoing", Vector3.INF, 0.6, 1.25 - v * 0.06)
