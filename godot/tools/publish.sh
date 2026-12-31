@@ -28,7 +28,7 @@ here=$(cd "$dir" && sha256sum -- * | sort)
 [ -n "$draft" ] && { echo "Draft v$v is up and checked, nobody else sees it. Make it public: tools/publish.sh $v"; exit; }
 
 gh release edit "v$v" --repo "$repo" --target "$commit" --draft=false --latest >/dev/null || stop "could not make it public"
-for i in {1..12}; do # what the game itself asks for
+for i in {1..48}; do # what the game itself asks for GitHub can take minutes
 	curl -fsSL "https://github.com/$repo/releases/latest/download/version.json" 2>/dev/null | cmp -s - "$dir/version.json" && { echo "v$v is public, games fetch it from now on: https://github.com/$repo/releases/tag/v$v"; exit; }
 	sleep 5
 done
