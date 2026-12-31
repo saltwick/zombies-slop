@@ -7,6 +7,8 @@ var _t: float = 0.0
 var _picture: UiIcon
 var _secs: Label
 var _tip: Label
+var _title: Label
+var _says: Label
 
 func build() -> void:
 	can_close = false
@@ -25,6 +27,8 @@ func build() -> void:
 	var waiting: bool = again and App.net != null and App.net.relay != null and App.net.relay.waiting
 	var t: Label = Ui.label(Data.text("wait_host" if waiting else ("wait_again" if again else "wait_title")), "Display", 42)
 	var s: Label = Ui.para(Data.text("wait_again_text" if again else "wait_text"), 420, "", 20)
+	_title = t
+	_says = s
 	_secs = Ui.label("0 s", "Note")
 	for l: Label in [t, s, _secs]:
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -43,5 +47,8 @@ func _process(dt: float) -> void:
 	if int(_t / 7.0) != int((_t + dt) / 7.0):
 		_tip.text = Data.text("loading_tip")
 	_t += dt
+	if not again and App._loading != null: # we are in, the map is being built
+		_title.text = Data.text("wait_load")
+		_says.text = Data.text("wait_load_text")
 	_picture.offset_transform_rotation = sin(_t * 3.0) * 0.3
 	_secs.text = "%d s" % int(_t)

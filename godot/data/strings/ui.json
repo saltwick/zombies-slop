@@ -430,6 +430,8 @@
  ],
  "wait_title": "Knocking",
  "wait_text": "Waiting for somebody to open the door.",
+ "wait_load": "Loading the map",
+ "wait_load_text": "The first time takes longest.",
  "wait_again": "The line went dead",
  "wait_again_text": "Trying to get you back in. Your things are still where you dropped them.",
  "wait_cancel": "Give up",
