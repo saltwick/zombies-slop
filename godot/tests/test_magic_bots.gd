@@ -19,7 +19,7 @@ func test_each_of_the_twelve() -> void:
 		r.sim.remove_zombie(alone)
 		b.pos = r.at(0, 0)
 		for i: int in 12:
-			r.tank(r.at((2.5 if id in ["ward", "bubble"] else 7.0) + 0.6 * (i % 4), -1.0 + 0.8 * (i / 4)))
+			r.tank(r.at((2.5 if id in ["ward", "bubble"] else 4.0 if id == "thunder" else 7.0) + 0.6 * (i % 4), -1.0 + 0.8 * (i / 4)))
 		for i: int in 60:
 			b.pos = r.at(0, 0)
 			r.run(0.1)

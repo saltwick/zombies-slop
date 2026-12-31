@@ -31,6 +31,19 @@ func test_alone() -> void:
 	ok(not r.paused, "leaving never leaves a frozen room behind")
 	r.dispose()
 
+## Swapping the keys of two spells is told at once, though no tick follows.
+func test_spell_keys_while_paused() -> void:
+	var r := _room()
+	var p: SimPlayer = r.sim.players.values()[0]
+	p.spells.assign(["fireball", "thunder"])
+	r.handle(1, {"t": "pause", "on": true})
+	r.packets = []
+	for i: int in 9:
+		r.handle(1, {"t": "order", "spells": true, "a": 0, "b": 1})
+	eq(Array(p.spells), ["thunder", "fireball"], "nine swaps")
+	ok(not r.packets.is_empty(), "and the screen hears of it")
+	r.dispose()
+
 func test_a_friend_comes_in() -> void:
 	var r := _room()
 	r.handle(1, {"t": "pause", "on": true})

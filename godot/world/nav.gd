@@ -26,6 +26,7 @@ var _gates: PackedInt32Array           # block indices that must all be open
 var _extra: PackedFloat32Array         # layout or fire: added for walking through a node
 var _walls: Dictionary[int, float] = {}  # edge -> dearer because something that will not stay stands across it
 var _alias: PackedInt32Array           # node nobody can stand on -> neighbour to use as goal
+var _covered: Dictionary               # like a machine, until its blocker is removed
 var _links: Dictionary = {}            # a * n + b -> link row
 var _cache: Dictionary[int, FlowField] = {}
 var _spawn: FlowField
@@ -43,12 +44,16 @@ func setup(from_grid: MapGrid) -> void:
 	_gates = b.gates
 	_links = b.links
 	_alias = b.alias
+	_covered = b.covered
 	_extra.resize(_n)
 	_extra.fill(0.0)
 	refresh()
 
 ## Doors or blockers changed.
 func refresh() -> void:
+	for s: int in _covered:
+		var entry: Array = _covered[s]
+		_alias[s] = s if grid.open.has(grid.block_ids[entry[0]]) else entry[1]
 	for k: int in range(0, _gated.size(), 3):
 		var all_open: bool = true
 		for j: int in range(_gated[k + 1], _gated[k + 2]):
@@ -183,6 +188,11 @@ func _compute(goal: int) -> FlowField:
 						last += 1
 					buckets[at].append(n)
 		b += 1
+	# A zombie beside a removable prop can leave its cell, as at a machine.
+	for s: int in _covered:
+		if _alias[s] != s and is_inf(dist[s]) and is_finite(dist[_alias[s]]):
+			dist[s] = dist[_alias[s]] + 1.0
+			next[s] = _alias[s]
 	return f
 
 ## Can a body walk straight from one point to another: nothing in the way, no ledge up or down?

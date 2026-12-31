@@ -3,7 +3,7 @@ extends RefCounted
 ## Bytes <-> messages. A packet is one format byte, then the message: 0 = var_to_bytes, 1 = u32 plain size + zstd of the same.
 ## Objects are never allowed. Everything from the network goes through decode_client / decode_server, which return {} for anything odd.
 
-const VERSION := 6                    # raise when an old client can no longer play with a new host
+const VERSION := 7                    # raise when an old client can no longer play with a new host
 const PORT := 8190
 const ZIP_OVER := 1024
 const MAX_CLIENT := 16384             # a client never has a reason to send more

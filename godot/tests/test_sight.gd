@@ -10,7 +10,7 @@ func test_nothing_missing_through_an_opening() -> void:
 	var g: MapGrid = MapGrid.compile(Layout.roll(MapLoader.read("resort"), 9).patched())
 	var s := RoomSight.new()
 	s.build(g)
-	for two: String in ["spa tower2", "ball lobby", "ball skybridge", "balcony lobby", "arcade balcony", "lobby spa", "board ball", "kitchen roof", "lobby roof", "mezz roof", "mezz staff", "kitchen mezz", "hall spa", "spa shaft", "spa pump"]:
+	for two: String in ["spa tower2", "ball lobby", "ball skybridge", "balcony lobby", "arcade balcony", "arcade mezz", "lobby spa", "board ball", "kitchen roof", "lobby roof", "mezz roof", "mezz staff", "kitchen mezz", "hall spa", "spa shaft", "spa pump"]:
 		var k: PackedStringArray = two.split(" ")
 		ok(s.sees(g.room_ids.find(k[0]), g.room_ids.find(k[1])), two)
 	ok(not s.sees(g.room_ids.find("laundry"), g.room_ids.find("roof")), "and not simply everything")

@@ -9,6 +9,20 @@ var meter: SimModule
 
 static var try_out: Dictionary = {}    # {preset: {...}} tried on top of data/difficulty.json, which core/difficulty.gd reads by itself
 
+var also: Dictionary = {}       # one more item on the map, only for the bots
+
+## As in Sim, with that item on the map.
+func load_world(_ready_grid: MapGrid = null) -> void:
+	if also.is_empty():
+		return super()
+	var map: Dictionary = Data.map(map_id)
+	map["items"].append(also)
+	layout = Layout.roll(map, game_seed if game_seed != 0 else rng.randi() % 1000000000, layout_picks)
+	grid = MapGrid.new()
+	layout.apply(grid)
+	nav = Nav.new()
+	nav.setup(grid)
+
 func load_difficulty() -> void:
 	super()
 	for id: String in ["normal", difficulty]:

@@ -30,3 +30,17 @@ func test_round_waits_for_the_first_screen() -> void:
 	r.run(1.0)
 	ok(float(r.sim.G["inter"]) < before, "and runs once somebody is there")
 	r.done()
+
+func test_stale_input_near_spawn_does_not_end_loading() -> void:
+	var r := SimRig.new()
+	r.p.loads = true
+	var old := {"t": "i", "run": r.sim.G.get("run", 0), "pos": r.p.pos + Vector3.RIGHT, "yaw": 0.0, "pitch": 0.0, "f": 0}
+	r.sim.start()
+	var spawn := r.p.pos
+	r.sim.message(r.p, old)
+	eq(r.p.pos, spawn, "old body cannot move new player")
+	ok(r.p.load_t > r.sim.now, "still protected while the new grid loads")
+	old.run = r.sim.G.get("run", 0)
+	r.sim.message(r.p, old)
+	eq(r.p.pos, old.pos, "movement from the new game works immediately")
+	r.done()

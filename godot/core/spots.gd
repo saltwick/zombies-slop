@@ -106,7 +106,7 @@ static func _bench(G: Dictionary, me: Dictionary, st: Stats) -> Array[Dictionary
 		return out
 	var w: Dictionary = weapons[cur]
 	for what: String in ["ammo", "tier", "mod", "mod"]:
-		out.append({"what": what, "id": what, "gun": str(w["id"]), "cost": 0, "ok": false, "why": "", "free": false})
+		out.append({"what": what, "id": what, "gun": str(w["id"]), "gun_name": Guns.display_name(w), "cost": 0, "ok": false, "why": "", "free": false})
 	var tier: int = maxi(int(w.get("tier", 0)), Guns.native_tier(w["id"]))
 	out[1].merge({"tier": tier, "have": tier + 1, "of": E.TIERS.size()})
 	var fill: int = Progress.ammo_cost(w, G, me)
@@ -125,13 +125,16 @@ static func _bench(G: Dictionary, me: Dictionary, st: Stats) -> Array[Dictionary
 	var table: Array = (me.get("bench", {}) as Dictionary).get(str(w["id"]), [])
 	var used: int = (w.get("mods", []) as Array).size()
 	var room: int = Guns.slots_of(w, st)
-	var price: int = Progress.mod_cost(w, G, me)
+	var swap: bool = used >= room and used > 0
+	var price: int = Progress.mod_cost(w, G, me, swap)
 	for i: int in 2:
 		var s: Dictionary = out[2 + i]
 		s.merge({"have": used, "of": room})
 		if i < table.size():
 			s["id"] = str(table[i])
-		if used >= room:
+		if swap:
+			s["swap"] = w["mods"] # one of these goes
+		if used >= room and not swap:
 			_no(s, "full")
 		elif i >= table.size():
 			_no(s, "none")

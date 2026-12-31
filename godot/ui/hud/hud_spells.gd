@@ -5,6 +5,7 @@ extends HudPart
 const AT := Vector2(588, 134)
 const STEP := 100.0
 var _sig: Array = []
+var _left: float = 0.0
 
 func setup() -> void:
 	anchor(Control.PRESET_CENTER_BOTTOM, Vector2(0, 14), Vector2(700, 190)) # the same sheet as HudVitals
@@ -13,6 +14,12 @@ func tick(_dt: float) -> void:
 	var v: HudVitals = hud.part("HudVitals") as HudVitals
 	var sig: Array = []
 	var list: Array = ctx.me.get("spells", [])
+	var left: float = -50.0 if list.size() > 2 else 0.0 # a third one would lie on the guns
+	if _left != left:
+		_left = left
+		for part: HudPart in [self, v]:
+			part.offset_transform_enabled = true
+			part.offset_transform_position = Vector2(left, 0)
 	for i: int in list.size():
 		var id: String = str(list[i])
 		if id == "":

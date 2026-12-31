@@ -186,6 +186,18 @@
 		},
 		"holds": true
 	},
+	"stunned": {
+		"bit": 14,
+		"name": "Stunned",
+		"desc": "Sees stars and does nothing.",
+		"icon": "status_tripped",
+		"max": 4,
+		"stack": "refresh",
+		"big": {
+			"time": 0
+		},
+		"holds": true
+	},
 	"tripped": {
 		"bit": 10,
 		"name": "Tripped",

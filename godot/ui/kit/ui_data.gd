@@ -3,6 +3,7 @@ extends RefCounted
 ## Names, descriptions and pictures of game things for the interface. Every lookup survives a missing table or row.
 
 const TABLE := {"perk": "perks", "glow": "glowups", "glove": "gloves", "knife": "knives", "mod": "mods", "sig": "signatures", "tier": "tiers", "power": "powerups", "house": "house_rules", "weapon": "weapons", "school": "schools", "drink": "drinks"}
+const ROMAN: Array[String] = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
 static var _num: RegEx
 
 static func row(kind: String, id: String) -> Dictionary:
@@ -49,11 +50,13 @@ static func fill(r: Dictionary, key: String = "desc") -> String:
 		s = s.replace(m.get_string(), v)
 	return s
 
+## Taken more than once: "Longer Chain II". nth = which one of it this is.
+static func glow_name(id: String, nth: int) -> String:
+	var r: Dictionary = row("glow", Effects.base_id(id))
+	return str(r.get("name", id.capitalize())) + (" " + ROMAN[mini(nth, ROMAN.size()) - 1] if nth > 1 else "")
+
 static func gun_name(w: Dictionary) -> String:
-	var r: Dictionary = Data.row("weapons", str(w.get("id", "")))
-	if bool(w.get("pap", false)):
-		return str(r.get("pap_name", r.get("name", w.get("id"))))
-	return str(r.get("name", w.get("id", "?")))
+	return Guns.display_name(w) if w.has("id") else "?"
 
 static func tier_of(w: Dictionary) -> String:
 	var t: Variant = w.get("tier", Data.row("weapons", str(w.get("id", ""))).get("native", "common"))

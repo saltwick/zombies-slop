@@ -61,6 +61,8 @@ func refresh(row: Dictionary, player_sources: Array[String], buffs: Array = []) 
 	tags = Guns.tags(row)
 	auto = bool(def.get("auto", false))
 	gap = 60.0 / maxf(1.0, stats.value("fire_rate", float(def.get("rpm", 300.0)), tags))
+	if def.has("ray"): # rate bonuses increase cold per second, fuel always ticks at the same pace
+		gap = 60.0 / float(def["rpm"])
 	pellets = maxi(1, roundi(stats.value("pellets", float(def.get("pellets", 1.0)), tags)))
 	pierce = maxi(1, roundi(stats.value("pierce", float(def.get("pierce", 1.0)), tags)))
 	spread = maxf(0.0, stats.value("spread", float(def.get("spread", 0.0)), tags))

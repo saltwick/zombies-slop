@@ -142,7 +142,7 @@ func _boom(id: String, w: String) -> void:
 
 # ---- guns ----
 const GUNS := {"pistol": [2.0, 0.06], "shotgun": [2.0, 0.06], "ak": [2.0, 1.2], "raygun": [2.0, 0.06], "voidstaff": [2.0, 0.06], "violet": [3.0, 1.9], "gust": [2.0, 0.06],
-	"freezer": [2.2, 0.06], "shrink": [2.0, 0.06], "hole": [5.0, 0.06], "bees": [3.6, 0.06], "goose": [2.4, 0.06]}
+	"freezer": [4.2, 3.4], "shrink": [2.0, 0.06], "hole": [5.0, 0.06], "bees": [3.6, 0.06], "goose": [2.4, 0.06]}
 
 func _gun(id: String) -> void:
 	await _hold(id)

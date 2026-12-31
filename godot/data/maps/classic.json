@@ -78,7 +78,7 @@
 		"asylum": {"name": "The Waiting Room", "theme": "asylum", "zone": "asylum", "h": 0, "ceil": 9, "sky": false, "sees": ["docks"], "rects": [[29, 7, 39, 18], [40, 10, 41, 15]]},
 		"crypt": {"name": "Middle Management Crypt", "theme": "crypt", "zone": "crypt", "h": -4, "ceil": 9, "sky": false, "rects": [[29, 19, 39, 32], [40, 23, 41, 30]]},
 		"library": {"name": "The Forbidden Library", "theme": "library", "zone": "library", "h": 4, "ceil": 10, "sky": false, "rects": [[13, 2, 28, 11], [16, 12, 21, 13]]},
-		"westhall": {"name": "Draughty Tunnel", "theme": "tunnel", "zone": "tunnel", "h": -4, "ceil": 3.7, "sky": false, "passage": true, "sees": ["crypt", "docks"], "rects": [[18, 19, 28, 20], [11, 21, 19, 22], [23, 21, 28, 22]]},
+		"westhall": {"name": "Draughty Tunnel", "theme": "tunnel", "zone": "tunnel", "h": -4, "ceil": 3.7, "sky": false, "passage": true, "sees": ["crypt", "docks"], "access": "crypt", "rects": [[18, 19, 28, 20], [11, 21, 19, 22], [23, 21, 28, 22]]},
 		"void": {"name": "The Overflow", "theme": "void", "zone": "void", "h": 0, "ceil": 30, "sky": true, "rects": [[12, 43, 31, 57]], "oval": {"cx": 21.5, "cz": 50, "rx": 10, "rz": 7.5}, "apart": true},
 		"forge": {"name": "The Boiler Room", "theme": "void", "zone": "void", "h": 0, "ceil": 30, "sky": true, "rects": [[3, 46, 7, 50]], "apart": true}
 	},
@@ -183,7 +183,7 @@
 		{"id": "d_tunnel", "a": "docks", "b": "westhall", "cost": 1250, "label": "Draughty Tunnel", "line": [11, 21, 11, 23], "y": -4}
 	],
 	"edges": [
-		{"line": [29, 21, 29, 23], "y": -4, "kind": "open"},
+		{"line": [29, 21, 29, 23], "y": -4, "kind": "open", "h": 2.8},
 		{"line": [16, 14, 22, 14], "y": 4, "kind": "rail", "look": "gallery", "h": 10},
 		{"line": [16, 12, 16, 14], "y": 4, "kind": "rail", "look": "gallery", "h": 10},
 		{"line": [22, 12, 22, 14], "y": 4, "kind": "rail", "look": "gallery", "h": 10},
@@ -327,29 +327,6 @@
 						},
 						{"op": "add", "to": "decor", "rows": [{"kind": "traffic_cone", "at": [41.5, 0, 34.5]}, {"kind": "traffic_cone", "at": [46.6, 0, 46.4]}]}
 					]
-				}
-			]
-		},
-		{
-			"id": "gunwash",
-			"name": "The Gun Wash",
-			"options": [
-				{"id": "boiler", "w": 2},
-				{
-					"id": "docks",
-					"w": 1,
-					"do": [
-						{"op": "add", "to": "items", "rows": [{"id": "pap_x", "kind": "machine", "room": "docks", "cx": 3, "cz": 28, "fx": 1, "fz": 0}]}
-					],
-					"say": "A second Gun Wash opened in Wet Sock Docks."
-				},
-				{
-					"id": "ward",
-					"w": 1,
-					"do": [
-						{"op": "add", "to": "items", "rows": [{"id": "pap_x", "kind": "machine", "room": "asylum", "cx": 41, "cz": 14, "fx": -1, "fz": 0}]}
-					],
-					"say": "A second Gun Wash opened in The Waiting Room."
 				}
 			]
 		},

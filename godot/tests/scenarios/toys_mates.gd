@@ -19,6 +19,17 @@ func _act(_c: Ctx) -> void:
 	await tp(at, yaw)
 	check(await until(func() -> bool: return ctx.players.size() >= 1, 50.0), "a guest came")
 	await wait(3.0)
+	if Args.text("only") == "freezer":
+		check(await until(func() -> bool:
+			return not ctx.players.is_empty() and ctx.row(ctx.players.keys()[0]).get("ready", false), 45.0), "guest finished loading")
+		await _give("freezer")
+		await _crowd(9)
+		_aim(6.5, 0.15, 0.95)
+		await press("fire", 3.65)
+		await wait(0.6)
+		await press("fire")
+		await wait(1.0)
+		return
 	await _crowd(9)
 	dev("gum", {"n": 1, "v": 15})
 	await wait(1.6)
@@ -55,7 +66,7 @@ func _act(_c: Ctx) -> void:
 		await _give(id)
 		await _crowd(9)
 		_aim(6.5, 0.0, 0.8)
-		await press("fire", 1.2 if id == "violet" else 0.05)
+		await press("fire", 3.5 if id == "freezer" else 1.2 if id == "violet" else 0.05)
 		await wait(0.9 if id != "hole" else 2.0)
 	await wait(1.0)
 
@@ -68,11 +79,13 @@ func _watch() -> void:
 	ctx.player.auto = true
 	dev("god")
 	check(await until(func() -> bool: return ctx.players.size() >= 1, 5.0), "I see the host")
+	if Args.text("only") == "freezer":
+		ctx.send({"t": "ready"})
 	var pics: Array[PackedByteArray] = []
 	var names: PackedStringArray = []
 	var t0: int = Time.get_ticks_msec()
 	var seen: Dictionary = {}
-	for ev: String in ["card", "cfx", "gum", "lid", "flame", "wonder"]:
+	for ev: String in ["card", "cfx", "gum", "lid", "flame", "cold_ray", "cold_snap", "wonder"]:
 		ctx.on(ev, func(_e: Dictionary) -> void: seen[ev] = int(seen.get(ev, 0)) + 1)
 	var toys: Toys = get_tree().root.find_child("Toys", true, false) as Toys
 	var most: float = 0.0
@@ -96,7 +109,8 @@ func _watch() -> void:
 			pics.append(img.save_jpg_to_buffer(0.88))
 			names.append("noodles" if q.hands == PView.H.FISTS else q.weapon)
 	print("[scenario] toys cost of the watcher: at most %.3f ms per frame" % most)
-	for ev: String in ["card", "cfx", "gum", "lid", "flame", "wonder"]:
+	var expected := ["cold_ray", "cold_snap"] if Args.text("only") == "freezer" else ["card", "cfx", "gum", "lid", "flame", "cold_ray", "cold_snap", "wonder"]
+	for ev: String in expected:
 		check(seen.has(ev), "heard %s (%d)" % [ev, seen.get(ev, 0)])
 	var dir: String = ProjectSettings.globalize_path("res://.shots/toys_mates")
 	DirAccess.make_dir_recursive_absolute(dir)

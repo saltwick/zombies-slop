@@ -10,12 +10,12 @@ const CHANGES := {
 	"ice_rink": {"slide_after": [0.5], "ribbon_stay": [6.0]},
 	"ice_wall_big": {"hp": [13.0], "width": [1.3], "len": [9.5]}, "ice_wall_shards": {"shard_k": [0.4]}, "ice_wall_topple": {"fall_k": [1.3]},
 	"chain_more": {"n": [9], "jump": 1.2}, "chain_ball": {"ball_secs": [8.0]},
-	"rush_long": {"secs": [9.5], "r": [11.0]}, "rush_bump": {"bump_k": [0.2]}, "rush_frenzy": {"more": [0.4]},
+	"thunder_far": {"r": [11.0]}, "thunder_wide": {"wide": [140.0]}, "thunder_stun": {"stun": [2.0]}, "thunder_round": {"wide": [360.0]},
 	"beam_wide": {"r": 1.25}, "beam_mark": {"status": ["marked"]}, "beam_walk": {"walk": [3.0]}, "hydra_breath": {"extra": [2]},
 	"halo_big": {"r": [5.0], "ttl": [10.0]}, "halo_save": {"save_hp": [0.4]},
 	"toon_big": {"r": 1.25}, "toon_luck": {"fizzle_odds": [10.0]}, "toon_piano": {"piano": [true]},
 	"hole_more": {"r": [2.6], "ttl": [9.0]}, "hole_vortex": {"pull": [7.0]},
-	"ward_wide": {"width": [7.0], "mana_s": [3.0]}, "ward_spikes": {"spike_k": [0.08]}, "ward_throw": {"throw_v": [9.0]},
+	"ward_wide": {"width": [7.0], "mana_s": [7.5]}, "ward_spikes": {"spike_k": [0.08]}, "ward_throw": {"throw_v": [9.0]},
 	"bubble_big": {"r": [3.8], "hits": [24.0]}, "spiky": {"sting_k": [0.5]},
 }
 const ELSEWHERE: Array[String] = ["fire_burst", "chain_bullets", "halo_choir", "hole_heavy", "hamster"] # hooks and switches: tests of their own below
@@ -194,7 +194,7 @@ func test_third_slot() -> void:
 	eq([r.p.spells, r.p.points - had], [["fireball", "halo", "ward"], 0], "for nothing")
 	_carry(r, r.p, ["fireball", "halo", ""])
 	r.p.points = 9000
-	r.sim.module("altars").call("take", r.p, "rush", -1)
+	r.sim.module("altars").call("take", r.p, "thunder", -1)
 	eq(r.p.points, 6500, "the next one has a price again")
 	r.done()
 

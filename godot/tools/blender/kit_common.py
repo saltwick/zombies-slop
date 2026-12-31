@@ -29,6 +29,86 @@ def lamps(k):
     m = k('chain'); [m.ring(0, .07 + i * .125, 0, .04, .011, IRON2, seg=6, ts=3, ry=(i % 2) * PI / 2) for i in range(8)]                     # 1 m, repeat
 
 
+def laundry_fire(m):
+    """A vented hamper with striped towels, charred at the centre."""
+    frame, edge = '#326575', '#afd9cf'
+    m.box(0, .06, 0, 1.08, .1, .72, frame, 'paint', .03)
+    for y in (.14, .34, .55):
+        for sign in (-1, 1):
+            m.box(0, y, sign * .36, 1.12, .055, .055, frame, 'paint', .015)
+            m.box(sign * .54, y, 0, .055, .055, .72, frame, 'paint', .015)
+    for sign in (-1, 1):
+        for i in range(-6, 7):
+            m.box(i * .09, .31, sign * .36, .033, .5, .035, frame, 'paint', .007)
+        for i in range(-3, 4):
+            m.box(sign * .54, .31, i * .09, .035, .5, .033, frame, 'paint', .007)
+        m.box(0, .59, sign * .36, 1.17, .065, .08, edge, 'paint', .024)
+        m.box(sign * .54, .59, 0, .08, .065, .72, edge, 'paint', .024)
+        m.tube([(sign * .54, .59, -.17), (sign * .54, .75, -.13), (sign * .54, .75, .13), (sign * .54, .59, .17)], .022, IRON, seg=6)
+    for i, tint in enumerate(('#48363a', '#7b999c', CREAM, '#ca624a', '#5bb8b5', CREAM)):
+        m.push(.05 * math.sin(i * 3), .16 + i * .125, .045 * math.cos(i * 3), 0, .14 * math.sin(i * 4))
+        m.box(0, 0, 0, .87, .14, .6, tint, 'canvas', .062, .014)
+        for x in (-.32, .32):
+            m.box(x, 0, 0, .05, .15, .61, '#28536b', 'canvas', .015)
+        m.pop()
+    for i in range(10):
+        x, z = m.r.uniform(-.29, .29), m.r.uniform(-.21, .21)
+        m.ball(x, .86, z, .125, '#392b2b', seg=7, rings=5, sy=.55, lump=.17)
+        m.ball(x, .91, z, .048, '#ff782c', seg=6, rings=4, sy=.45, glow=LIT + .85)
+
+
+def cookers(m):
+    """Each side of a 2 m island has a range and a prep cabinet, fronts facing the aisle."""
+    steel, trim, black = '#b4c3c2', '#778788', '#252931'
+    m.box(0, .06, 0, 1.88, .12, 1.8, black, 'plate', .015)
+    for facing in (0, PI):
+        m.push(ry=facing)
+        # Butcher block, drawers and a recessed plinth.
+        m.box(.51, .49, .49, .96, .79, .96, trim, 'plate', .012)
+        for j in range(3):
+            y = .23 + j * .26
+            m.box(.51, y, .972, .94, .246, .04, '#638985', 'paint', .012)
+            m.box(.51, y + .052, 1, .34, .025, .046, steel, 'plate', .008)
+        m.box(.51, .915, .492, .969, .07, .99, '#bb8754', 'planks', .012)
+        m.push(-.485, 0, 0)
+        m.box(0, .49, .472, 1.01, .81, .94, steel, 'plate', .02)
+        m.box(0, .895, .5, 1.016, .047, .99, trim, 'plate', .009)
+        m.box(0, .945, .026, 1.01, .095, .047, steel, 'plate', .008)
+        # Oven seal, smoked glass, reflected stripe, rack and two hot elements inside.
+        m.box(0, .428, .945, .948, .569, .065, black, 'paint', .027)
+        m.box(0, .416, .98, .82, .396, .009, '#492e30', 'paint', .004)
+        m.box(0, .45, .986, .77, .307, .006, '#20232c', 'paint', 0)
+        for y in (.264, .548):
+            m.box(0, y, .992, .694, .019, .005, '#ef6526', glow=LIT + .34, bev=0)
+        for y in (.33, .414):
+            m.box(0, y, .993, .75, .009, .005, '#b67856', bev=0)
+        for x in (-.35, .35):
+            m.box(x, .65, .998, .055, .042, .073, trim, bev=.006)
+        m.cyl(0, .65, 1.033, .021, .82, steel, 'plate', 8, .005, rz=PI / 2)
+        m.box(0, .803, .951, .954, .133, .046, '#404450', bev=.008)
+        for x in (-.36, -.21, 0, .21, .36):
+            m.cyl(x, .8, .981, .049, .023, steel, seg=10, bev=.004, rx=PI / 2)
+            m.cyl(x, .8, 1.003, .041, .043, RED, seg=10, bev=.005, rx=PI / 2)
+            m.box(x, .822, 1.026, .008, .026, .006, CREAM, bev=0)
+        # Four 29 cm burners. Only the one under the pot is lit.
+        for x in (-.236, .236):
+            for z in (.294, .699):
+                m.cyl(x, .926, z, .15, .017, black, seg=14, bev=.003)
+                hot = x < 0 and z > .5
+                m.ring(x, .938, z, .107, .011, '#ff6c31' if hot else trim, seg=14, ts=4, rx=PI / 2, glow=LIT + .58 if hot else 0)
+                for angle in (.78, -.78):
+                    m.box(x, .949, z, .34, .014, .023, IRON, bev=.002, ry=angle)
+        m.push(-.236, .956, .699)
+        m.lathe([(.126, 0), (.158, .021), (.16, .183), (.17, .19), (.154, .201), (.146, .18), (.143, .137), (0, .137)],
+                '#bb6f41' if facing else steel, 'plate', 16, cols=[None, None, None, steel, trim, trim, '#96431c'])
+        for s in (-1, 1):
+            m.box(s * .186, .142, 0, .081, .023, .081, black, bev=.008)
+        if facing:
+            m.lathe([(.167, .2), (.155, .212), (.097, .239), (0, .245)], steel, 'plate', 16)
+            m.cyl(0, .265, 0, .04, .044, black, seg=9, bev=.005)
+        m.pop().pop().pop()
+
+
 def furniture(k):
     """2x2 m footprint, exact heights of the maps: the collision box is the whole cell."""
     m = k('table')                                                  # .9: a banquet bench table that fills the cell
@@ -76,22 +156,16 @@ def furniture(k):
     m = k('stack'); shelf_block(m, 2.7)
     m = k('chips'); m.box(0, .45, 0, 1.3, .9, 1.3, '#5a2f38', 'beam', .08, taper=.8); m.box(0, .06, 0, 1.6, .12, 1.6, GOLD, 'paint', .04); m.box(0, .88, 0, 2.0, .2, 2.0, '#6b3a34', 'beam', .07); m.box(0, .985, 0, 1.76, .02, 1.76, '#3d8a62', 'canvas', .004)  # 1.0 card table
     for i, (x, z) in enumerate(((-.55, .4), (-.4, .52), (.5, -.5), (.62, -.34))): m.lathe([(.075, j * .02) for j in range(4 + i * 2)] + [(0, .02 * (3 + i * 2))], RED, 'paint', 9, x, .99, z, cols=[[RED, CREAM, TEAL][(j + i) % 3] for j in range(5 + i * 2)])
-    for i in range(5): m.box(-.3 + i * .15, 1.0, .1 + abs(i - 2) * .04, .2, .006, .3, CREAM, bev=0, ry=-.3 + i * .15); m.box(-.3 + i * .15, 1.005, .08 + abs(i - 2) * .04, .07, .004, .08, RED if i % 2 else IRON, bev=0, ry=.78)
-    m = k('game'); m.box(0, .5, 0, 1.96, 1.0, 1.5, '#4c3a78', 'paint', .05); m.box(0, 1.62, 0, 1.96, 1.16, 1.1, '#4c3a78', 'paint', .05); m.box(0, 2.1, 0, 2.0, .2, 1.6, '#e2557f', 'paint', .05)                                                    # 2.2 two cabinets back to back
-    for s in (0, PI):
-        m.push(0, 0, 0, 0, s); m.box(0, 1.06, .72, 1.9, .1, .54, IRON, 'paint', .03, rx=.18)
-        for x, sc in ((-.48, '#5ff3ff'), (.48, '#ff8ad0')): m.box(x, 1.58, .56, .82, .72, .06, IRON, bev=.03, rx=-.12); m.box(x, 1.58, .6, .68, .58, .02, sc, bev=.005, rx=-.12, glow=POWER + .5); m.cyl(x - .2, 1.16, .74, .02, .14, '#d5dedb', seg=6); m.ball(x - .2, 1.25, .74, .05, RED, seg=8, rings=6); [m.cyl(x + .05 + j * .11, 1.12, .74, .035, .04, ['#f0b545', '#3fc1b4', '#e2557f'][j], seg=8, rx=.18, glow=POWER + .3) for j in range(3)]; m.box(x, .55, .77, .3, .4, .04, IRON2, 'plate', .02); m.box(x, .62, .8, .05, .1, .01, '#ffce43', bev=0, glow=POWER + .6)
-        [m.box(x, 1.58, .5, .05, .9, .12, '#ffce43', bev=.02, glow=POWER + .3) for x in (-.96, 0, .96)]; m.pop()
+    for i in range(5): m.box(-.3 + i * .15, 1.0 + i * .003, .1 + abs(i - 2) * .04, .2, .006, .3, CREAM, bev=0, ry=-.3 + i * .15); m.box(-.3 + i * .15, 1.003 + i * .003, .08 + abs(i - 2) * .04, .07, .004, .08, RED if i % 2 else IRON, bev=0, ry=.78)
+    from kit_arcade import cabinets
+    cabinets(k)
     m = k('washer'); m.box(0, .9, 0, 1.98, 1.78, 1.9, '#d6e0dc', 'paint', .06)                                                    # 1.8
     for s in (0, PI):
         m.push(0, 0, 0, 0, s); m.box(0, 1.58, .96, 1.9, .3, .04, '#5a7f92', 'paint', .02); [m.cyl(-.7 + i * .25, 1.58, 1.0, .06, .06, CREAM, seg=10, rx=PI / 2) for i in range(3)]; m.box(.55, 1.58, .985, .5, .14, .01, '#9ff3d0', bev=0, glow=POWER + .4)
         m.lathe([(.62, 0), (.62, .05), (.52, .1), (.46, .1), (.44, .03), (0, .06)], '#b9c6c2', 'paint', 20, 0, .8, .95, PI / 2, cols=[None, '#9fb0ae', '#9fb0ae', '#6d8086', '#2f6a80']); m.box(.6, .8, 1.03, .1, .2, .06, IRON2, bev=.02); m.ball(-.12, .72, .98, .14, '#e08a5a', seg=8, rings=5, sz=.4, lump=.1); m.ball(.14, .84, .98, .12, '#e6dcc2', seg=8, rings=5, sz=.4, lump=.1); m.pop()
     m.box(.3, 1.82, .2, .7, .04, .5, '#e6dcc2', 'canvas', .015, .01, ry=.2)
-    m = k('hob'); m.box(0, .5, 0, 1.96, 1.0, 1.9, '#a9b2b0', 'plate', .04); m.box(0, 1.03, 0, 2.02, .1, 2.02, '#8a9492', 'plate', .03)                                                 # 1.1
-    for x in (-.46, .46):
-        for z in (-.46, .46): m.cyl(x, 1.09, z, .32, .03, IRON, seg=14); m.ring(x, 1.105, z, .2, .025, '#ff7a3a', seg=14, ts=5, rx=PI / 2, glow=LIT + .5); [m.box(x, 1.12, z, .6, .02, .04, IRON2, bev=.005, ry=q) for q in (.78, -.78)]
-    for s in (0, PI): m.push(0, 0, 0, 0, s); m.box(0, .45, .96, 1.5, .6, .05, IRON, 'plate', .03); m.box(0, .5, .99, 1.1, .3, .01, '#ff9a4a', bev=0, glow=LIT + .3); m.cyl(0, .84, 1.0, .03, 1.5, '#d5dedb', seg=8, rz=PI / 2); [m.cyl(-.6 + i * .3, .95, .98, .055, .05, RED, seg=10, rx=PI / 2) for i in range(5)]; m.pop()
-    m = k('hob_top'); m.lathe([(.26, 0), (.3, .04), (.3, .34), (.32, .36), (.28, .36), (.27, .3), (0, .3)], '#7f8a8c', 'plate', 14, -.46, .03, -.46, cols=[None, None, None, None, None, '#8f5a2c']); m.lathe([(.18, 0), (.26, .06), (.25, .06), (0, .02)], IRON, 'paint', 12, .46, .03, .46); m.box(.46, .08, .9, .05, .03, .6, WOOD2, 'beam', .01, rx=.12)
+    cookers(k('hob'))
+    laundry_fire(k('laundry_fire'))
     m = k('drum'); m.lathe([(.9, 0), (.97, .04), (.97, .04), (.97, 1.12), (.97, 1.12), (1.0, 1.14), (1.0, 1.18), (.9, 1.2), (0, 1.2)], RED, 'canvas', 20, cols=[None, None, None, None, None, GOLD, GOLD, CREAM]); m.lathe([(.98, .08), (1.0, .1), (1.0, .2), (.98, .22)], GOLD, 'paint', 20); [m.box(math.sin(q) * .985, .64, math.cos(q) * .985, .05, .95, .03, CREAM, bev=.01, ry=q, rz=(.32 if i % 2 else -.32)) for i, q in enumerate([i * PI / 8 for i in range(16)])]; duck2d(m, .05, 1.21, 0, .01, CREAM) if 0 else None    # 1.2
     m = k('sofa'); m.box(0, .3, 0, 1.9, .4, 1.0, '#a85468', 'canvas', .1, .01); m.box(0, .75, -.4, 1.9, .7, .28, '#a85468', 'canvas', .1, .01); [m.box(s * .88, .52, 0, .26, .5, 1.0, '#9a4a60', 'canvas', .1) for s in (-1, 1)]; [m.box(s * .38, .54, .06, .72, .18, .74, '#b8647a', 'canvas', .07, .01) for s in (-1, 1)]
 

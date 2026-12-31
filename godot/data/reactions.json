@@ -180,6 +180,32 @@
 			]
 		}
 	},
+	"splash": {
+		"when": "surface",
+		"a": "wind",
+		"b": "water",
+		"name": "Splash Zone",
+		"desc": "The blast sprays the water around. Zombies it hits get wet.",
+		"icon": "react_splash",
+		"bonus": 50,
+		"ttl": 10,
+		"spread": {
+			"n": 6,
+			"dist": 2.6,
+			"grow": 0.9,
+			"most": 10
+		},
+		"burst": {
+			"r": 1.8,
+			"statuses": [
+				[
+					"wet",
+					6,
+					1
+				]
+			]
+		}
+	},
 	"holy_fire": {
 		"when": "surface",
 		"a": "fire",

@@ -47,7 +47,7 @@ func test_original_stays_clean() -> void:
 func test_edits() -> void:
 	var m: Dictionary = MapLoader.read("classic")
 	var g := MapGrid.compile(m)
-	var off := {"rules": [], "power": "works", "tunnels": "clear", "yard": "dry", "gunwash": "boiler", "banana": "catwalk"}
+	var off := {"rules": [], "power": "works", "tunnels": "clear", "yard": "dry", "banana": "catwalk"}
 	Layout.roll(m, 1, off).apply(g)
 	eq(g.is_open("d_docks"), false, "door shut")
 	var plain: int = g.items.size()
@@ -70,9 +70,7 @@ func test_edits() -> void:
 	ok(g.blocked(Vector3(48.4, 0, 47.6), 0.4) and g.decor.size() > 0, "colliders and decor")
 	Layout.roll(m, 1, off.merged({"yard": "frozen"}, true)).apply(g)
 	eq(g.surfaces.size(), 3, "ice patches")
-	Layout.roll(m, 1, off.merged({"gunwash": "docks"}, true)).apply(g)
-	eq(g.items.size(), plain + 1, "one more machine")
-	eq(g.item("pap_x").get("room"), "docks", "in the docks")
+	eq(g.items_of("machine").map(func(it: Dictionary) -> String: return it["room"]), ["forge", "void"], "the Gun Wash is only down below")
 	var works: Vector3 = g.item("power")["pos"]
 	Layout.roll(m, 1, off.merged({"power": "ward"}, true)).apply(g)
 	eq(g.item("power")["room"], "asylum", "lever moved")

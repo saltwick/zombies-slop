@@ -40,7 +40,7 @@ func _look(g: Game) -> Dictionary:
 			domes.append([d.id, d.hits, d.most])
 	return {
 		"feet": g.ctx.ground.patches, "patches": ab.ground.patches.keys(), "domes": domes,
-		"walls": ab.input.blocks.walls.keys(), "fields": fields, "rush": ab.schools.lightning._rush.keys(),
+		"walls": ab.input.blocks.walls.keys(), "fields": fields,
 		"angels": ab.schools.holy._angels.map(func(a: Variant) -> int: return a.pid),
 		"ward": ab._shows.values().filter(func(s: SpellShow) -> bool: return s.spell == "ward").size(),
 		"bunnies": toys.of("bunnies")._all.keys(), "traps": toys.of("card_effects")._mats.keys(),
@@ -81,7 +81,7 @@ func test_the_room() -> void:
 	cards.clamp_trap(host, false, {"pid": host.id}, z.pos)
 	CardSummons.summon(cards, "moth", host, false, {"pid": host.id})
 	var a: Abilities = sim.module("abilities")
-	for spell: String in ["guardian_angel", "rush", "bubble", "ice_wall"]:
+	for spell: String in ["guardian_angel", "bubble", "ice_wall"]:
 		a.free_cast(host, spell, 1.0, at)
 	for s: SurfacePatch in sim.surfaces.patches.values():
 		if s.is_dome():

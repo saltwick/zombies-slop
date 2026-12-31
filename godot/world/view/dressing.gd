@@ -5,7 +5,7 @@ extends RefCounted
 
 ## Heights the kit furniture was built for. Taller map blocks stretch or stack.
 const NOMINAL := {"table": 0.9, "bar": 1.2, "crate": 1.4, "coffin": 1.0, "vat": 2.4, "bed": 0.8, "surgery": 1.0, "bookshelf": 3.0, "stack": 2.7, "barrels": 1.4,
-	"boat": 1.0, "chips": 1.0, "game": 2.2, "washer": 1.8, "hob": 1.1, "drum": 1.2, "sofa": 1.0,
+	"boat": 1.0, "chips": 1.0, "washer": 1.8, "hob": 0.95, "drum": 1.2, "sofa": 1.0,
 	"reception": 1.1, "hottub": 1.3, "lockers": 1.8, "luggage": 1.9}
 const TURNS: Array[String] = ["table", "crate", "vat", "barrels", "boat", "drum", "chips"]
 const BIG: Array[String] = ["barrel", "crate_s", "planter", "chair", "suitcase", "sack", "stool"]
@@ -41,10 +41,11 @@ func build(t: WorldTrims, parent: Node3D, m: WorldMats) -> void:
 	_open_floor()
 	_overhead()
 	_map_decor()
+	_hazard_sources()
 	var big := WorldSetPieces.new()
 	big.build(self)
 	glows.append_array(big.glows)
-	spinners = big.spinners
+	spinners.append_array(big.spinners)
 
 func _roll(a: int, b: int) -> float:
 	return WorldShell.hash01(a, b)
@@ -52,9 +53,10 @@ func _roll(a: int, b: int) -> float:
 # ---- map furniture
 
 func _furniture() -> void:
+	var arcade: Dictionary = {}
 	var kinds: Dictionary = {}
 	for p: Dictionary in g.props:
-		kinds[Vector2i(floori(p["pos"].x * 0.5), floori(p["pos"].z * 0.5))] = str(p["kind"])
+		kinds[p["pos"]] = str(p["kind"])
 	for p: Dictionary in g.props:
 		var kind: String = str(p["kind"])
 		var at: Vector3 = p["pos"]
@@ -64,12 +66,27 @@ func _furniture() -> void:
 		var on: int = g.node_at(at + Vector3.UP * h) if g.cell_count[cell] else -1    # its own storey, not the cellar below: rooms out of sight are hidden
 		bin.room = g.span_room[on] if on >= 0 else -1
 		var yaw: float = floorf(_roll(cell, 71) * 4.0) * PI * 0.5 if TURNS.has(kind) else 0.0
-		if kinds.get(c + Vector2i(0, 1), "") == kind or kinds.get(c - Vector2i(0, 1), "") == kind:
+		if kinds.get(at + Vector3.BACK * 2.0, "") == kind or kinds.get(at - Vector3.BACK * 2.0, "") == kind:
 			yaw = PI * 0.5                             # a row that runs along z
 		elif not TURNS.has(kind):                      # back to the nearest wall
 			for d: int in 4:
 				if on >= 0 and shell.wall_at.has(Vector2i(on, d)):
 					yaw = atan2(-WorldShell.DIRS[d].x, -WorldShell.DIRS[d].y)
+		if kind == "game":
+			var along: int = c.y if yaw == PI * 0.5 else c.x
+			var across: int = c.x if yaw == PI * 0.5 else c.y
+			if not arcade.has(bin.room):
+				arcade[bin.room] = SurfaceTool.new()
+				arcade[bin.room].begin(Mesh.PRIMITIVE_TRIANGLES)
+			var st: SurfaceTool = arcade[bin.room]
+			for side: int in 2:
+				var basis := Basis(Vector3.UP, yaw + side * PI).scaled(Vector3(1, h * 0.5, 1))
+				for seat: int in 2:
+					var game: int = posmod(2 * along + across - 1 + seat, 6) + 6 * side
+					var pose := Transform3D(basis, at + basis.x * (seat - 0.5))
+					bin.stamp(WorldKit.mesh("common", "game%d" % game), pose)
+					st.append_from(WorldKit.mesh("common", "game_art%d" % game), 0, pose)
+			continue
 		var swap: Dictionary = shell.theme_of(g.room_ids[g.span_room[on]]).get("swap", {}) if on >= 0 else {}
 		var part: String = str(swap.get(kind, kind))
 		var mesh: ArrayMesh = WorldKit.prop("boat") if kind == "boat" and WorldKit.has_prop("boat") else WorldKit.find(part)
@@ -84,6 +101,21 @@ func _furniture() -> void:
 			bin.put("common", part + "_top", at + Vector3(0, h, 0), yaw)
 		elif WorldKit.has("landmarks", part + "_top0"):         # four different things lie on it, in turn
 			bin.put("landmarks", part + "_top%d" % posmod(c.x + c.y, 4), at + Vector3(0, h, 0), yaw)
+
+	# One animated surface per room, hidden with the other moving set pieces.
+	for room: int in arcade:
+		var material := mats.make("arcade")
+		material.set_shader_parameter("atlas", load("res://assets/textures/arcade.png"))
+		var face := MeshInstance3D.new()
+		face.name = "arcade_%d" % room
+		face.mesh = arcade[room].commit()
+		face.material_override = material
+		face.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		face.set_meta("room", room)
+		face.set_meta("spin", 0.0)
+		face.set_meta("axis", Vector3.UP)
+		root.add_child(face)
+		spinners.append(face)
 
 const STAND_IN := {"plank": ["common", "board0"]}      # looks nobody made a model for
 
@@ -119,6 +151,26 @@ func _map_decor() -> void:
 		var k: float = float(d.get("scale", 1.0))
 		var at := Transform3D(Basis(Vector3.UP, d["yaw"]) * Basis.from_scale(Vector3.ONE * k), d["pos"])
 		bin.stamp(WorldKit.mesh(STAND_IN[kind][0], STAND_IN[kind][1]) if STAND_IN.has(kind) else WorldKit.find(kind), at)
+
+## Only permanent map hazards get props. A spell leaves no furniture behind.
+func _hazard_sources() -> void:
+	for patch: Dictionary in g.surfaces:
+		if patch.kind == "fire" and patch.get("ttl", 0.0) <= 0.0:
+			var p: Vector3 = patch.pos
+			bin.room = shell.room_ix(g.room_at(p + Vector3.UP * 0.1))
+			bin.put("common", "laundry_fire", p, _roll(int(p.x), int(p.z)) * TAU)
+	for slide: SlidePath in g.slides:
+		if not slide.row.get("waxed", false):
+			continue
+		# Keep the crew's mop and warning sign clear of the boarding line.
+		var back := -slide.flat_dir(0.0)
+		var side := Vector3(back.z, 0, -back.x)
+		var p := slide.top_at + back * 1.5 + side * 1.3
+		var yaw := atan2(back.x, back.z)
+		bin.room = shell.room_ix(g.room_at(p + Vector3.UP * 0.1))
+		bin.put("common", "bucket", p, yaw, Vector3.ONE * 1.35)
+		bin.put("common", "mop", p + Vector3.UP * 0.08, yaw)
+		bin.put("common", "wetsign", p + back * 0.55 - side * 0.3, yaw - 0.25, Vector3.ONE * 1.35)
 
 # ---- floor
 

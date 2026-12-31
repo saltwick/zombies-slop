@@ -367,6 +367,7 @@ func _mates() -> void:
 var _look_t: float = 0.0
 
 func tick(dt: float) -> void:
+	arms.fade_trail(dt)
 	_state(dt)
 	_input_mine(dt)
 	for i: int in range(_later.size() - 1, -1, -1):

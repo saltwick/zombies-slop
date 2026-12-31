@@ -36,6 +36,7 @@ var _mesh: Array[MultiMesh] = []
 var _used: Array[PackedByteArray] = []
 var _ghost := MultiMesh.new()
 var _ghost_t: float = -1.0
+var _dying: Array = []        # [wall, block, when it began, seconds]: solid no more, but still melting
 
 func setup(a: SpellCasting) -> void:
 	ab = a
@@ -214,18 +215,43 @@ func _hurt(w: Wall, b: Block, k: float) -> void:
 	vfx.smoke(mid, 0.6, Color("c3dfee"), 2.0, 0.8, 0.0)
 	ab.sound("ice_wall_crack", mid, 0.8, 1.1 - 0.25 * (1.0 - k))
 
-func _break(w: Wall, b: Block, how: String) -> void:
-	w.blocks.erase(b.i)
+func _free(b: Block) -> void:
 	_mesh[b.i % KINDS].set_instance_transform(b.slot, FireLines.NONE)
 	_used[b.i % KINDS][b.slot] = 0
+
+## It runs down into its own puddle: lower, a bit wider at the foot, in the end only a wet patch.
+func _melting() -> void:
+	for i: int in range(_dying.size() - 1, -1, -1):
+		var w: Wall = _dying[i][0]
+		var b: Block = _dying[i][1]
+		var k: float = (ab.clock - float(_dying[i][2])) / float(_dying[i][3])
+		if k >= 1.0:
+			_free(b)
+			_dying.remove_at(i)
+		elif k > 0.0:
+			var thin: float = 1.0 - 0.45 * k * k
+			var turn := Basis(Vector3.UP, w.yaw + (PI if b.i % 2 else 0.0))
+			var high: float = maxf(0.02, 1.0 - k * k * (3.0 - 2.0 * k))
+			_mesh[b.i % KINDS].set_instance_transform(b.slot, Transform3D(turn.scaled_local(Vector3(b.w * 1.03 * thin, (b.h + b.y) * high, w.thick * 1.05 * (thin + 0.3 * k))), b.pos - Vector3.UP * b.y * high))
+			if randf() < 0.35 * vfx.many and vfx.near(b.pos, 28.0):
+				vfx.whose(true)
+				var side := Vector3(randf_range(-0.5, 0.5) * b.w, b.h * high * randf(), (0.5 if randf() < 0.5 else -0.5) * w.thick)
+				vfx.chip(b.pos + Basis(Vector3.UP, w.yaw) * side, Vector3.DOWN * 0.6, randf_range(0.03, 0.07), Color("8fd3f2"), 0.7, b.pos.y, 1.3, 0.0)
+
+func _break(w: Wall, b: Block, how: String) -> void:
+	w.blocks.erase(b.i)
+	if how in ["end", "melt"]:
+		_dying.append([w, b, ab.clock + (0.09 * b.i if how == "end" else 0.0), 1.5 if how == "end" else 0.8])
+	else:
+		_free(b)
 	vfx.whose(true)
 	var up: Vector3 = Vector3.UP
 	var foot: Vector3 = b.pos
 	if how == "fall": # it lies along the ground now
 		up = w.fall_dir
 		foot += w.fall_dir * w.thick * 0.5 + Vector3.UP * 0.3
-	var melt: bool = how == "melt"
-	for i: int in vfx.count(6.0 if melt else (9.0 if how == "end" else 20.0)):
+	var melt: bool = how in ["end", "melt"]
+	for i: int in vfx.count(4.0 if melt else 20.0):
 		var at: Vector3 = foot + up * b.h * randf() + SpellVfx._ball() * b.w * 0.35
 		var d: Vector3 = SpellVfx._ball()
 		d.y = absf(d.y)
@@ -239,9 +265,9 @@ func _break(w: Wall, b: Block, how: String) -> void:
 			vfx.bit(SpellVfx.SMOKE, 0, at, SpellVfx._ball() * 1.6, 0.25, randf_range(0.7, 1.1), randf_range(0.7, 1.3), -0.3, 2.0, 1.0, Color(0.72, 0.87, 0.96, 0.45), 1.0)
 	if melt:
 		vfx.mark(SpellVfx.Mark.SPLAT, SpellVfx.Pal8.FROST, b.pos, b.w * 1.1, 5.0, Vector3.UP, Color("4f9cc4"))
-		ab.sound("ice_wall_melt", b.pos, 0.9)
+		ab.sound("ice_wall_melt", b.pos, 0.6 if how == "end" else 0.9)
 	else:
-		ab.sound("ice_wall_break", b.pos, 0.5 if how == "end" else 0.9)
+		ab.sound("ice_wall_break", b.pos, 0.9)
 		ab.shake(b.pos, 0.4 if how == "fall" else 0.12, 9.0)
 
 func tick(dt: float) -> void:
@@ -249,6 +275,7 @@ func tick(dt: float) -> void:
 		_ghost_t -= dt
 		if _ghost_t < 0.0:
 			_ghost.visible_instance_count = 0
+	_melting()
 	for w: Wall in walls.values():
 		if w.fall_t >= 0.0:
 			w.fall_t += dt
@@ -266,6 +293,9 @@ func tick(dt: float) -> void:
 				vfx.bit(SpellVfx.SMOKE, 0, b.pos + side + Vector3.UP * b.h * randf_range(0.1, 0.6), side.normalized() * 0.5 + Vector3.DOWN * 0.45, 0.16, randf_range(0.45, 0.7), randf_range(1.2, 1.9), 0.0, 1.1, 1.0, Color(0.60, 0.80, 0.92, 0.22), 1.0)
 
 func reset() -> void:
+	for d: Array in _dying:
+		_free(d[1])
+	_dying.clear()
 	for w: Wall in walls.values():
 		for b: Block in w.blocks.values():
 			_mesh[b.i % KINDS].set_instance_transform(b.slot, FireLines.NONE)

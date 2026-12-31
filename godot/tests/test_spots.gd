@@ -84,9 +84,36 @@ func test_bench() -> void:
 	eq(row["bench"]["ak"], [_spots(r, "bench")[2]["id"], _spots(r, "bench")[3]["id"]], "everybody's own table goes out with the state")
 	r.p.weapon()["tier"] = E.TIERS.size() - 1
 	eq(_spots(r, "bench")[1]["why"], "top", "the end of it")
-	for m: String in ["a", "b", "c", "d", "e", "f"]:
-		r.p.weapon()["mods"].append(m)
-	eq(_spots(r, "bench")[2]["why"], "full", "no empty slot")
+	r.done()
+
+## "there should be a way to replace a current mod"
+func test_swap_a_mod() -> void:
+	var r: MagicRig = _shop()
+	r.sim.G["power"] = true
+	r.sim.give_weapon(r.p, "m60")
+	r.sim.touch_state()
+	for i: int in 2:
+		_press(r, "bench", 2)
+	var mods: Array = r.p.weapon()["mods"]
+	eq(mods.size(), Guns.slots_of(r.p.weapon(), r.p.stats), "full")
+	var s: Dictionary = _spots(r, "bench")[2]
+	eq([s["ok"], s["swap"]], [true, mods], "a full gun may swap")
+	var was: Array = mods.duplicate()
+	var points: int = r.p.points
+	_press(r, "bench", 2, {"slot": 1, "want": s["id"]})
+	eq(mods, [was[0], s["id"]], "the second one went")
+	eq(points - r.p.points, s["cost"], "for the price on it")
+	s = _spots(r, "bench")[3]
+	_press(r, "bench", 3, {"want": s["id"]})
+	eq(mods, [s["id"], (mods as Array)[1]], "F: the first one goes")
+	was = mods.duplicate()
+	points = r.p.points
+	for bad: Variant in [2, 99]:
+		_press(r, "bench", 2, {"slot": bad})
+	eq([mods, r.p.points], [was, points], "no such mod, nothing sold")
+	r.run(1.0)
+	r.sim.message(r.p, {"t": "bench", "id": "bench", "what": "mod", "i": 0, "slot": 1})
+	eq([mods[0], mods[1] == was[1], mods.size()], [was[0], false, 2], "the page can do it too")
 	r.done()
 
 func test_luck_brings_the_other_mod() -> void:
@@ -158,6 +185,21 @@ func test_gun_order() -> void:
 	r.sim.G["quiet"] = false
 	r.sim.message(r.p, {"t": "order", "a": 0, "b": 1})
 	eq(ids.call(), ["smg", "ak", "pistol"], "not a slot I do not have, and not while they are coming")
+	r.done()
+
+## Spells change keys whenever I like, also into an empty place, and their wait goes with them.
+func test_spell_order() -> void:
+	var r: MagicRig = _shop()
+	r.p.spells.assign(["fireball", "thunder", ""])
+	r.sim.refresh_stats(r.p)
+	r.sim.G["quiet"] = false
+	var swap: Callable = func(a: int, b: int) -> Array:
+		r.sim.message(r.p, {"t": "order", "spells": true, "a": a, "b": b})
+		return Array(r.p.spells)
+	eq(swap.call(0, 1), ["thunder", "fireball", ""], "in the middle of a round")
+	eq(swap.call(0, 2), ["", "fireball", "thunder"], "into the empty place")
+	for bad: Array in [[0, 1], [1, 3], [-1, 1], [1, 1]]:
+		eq(swap.call(bad[0], bad[1]), ["", "fireball", "thunder"], "nothing to move: %s" % [bad])
 	r.done()
 
 func test_quiet() -> void:

@@ -4,37 +4,38 @@
 	// Things are listed here by cell and room instead of as marks: with four floors there are not enough characters.
 	"id": "resort", "name": "Soggy Bottom Resort", "size": [42, 50], "cast": "resort",
 	"legend": {"L": "laundry", "P": "pump", "w": "stairs_w", "e": "stairs_e", "V": "shaft", "O": "lobby", "A": "arcade", "R": "river", "H": "hall", "B": "ball", "K": "kitchen", "F": "buffet",
-		"M": "mezz", "S": "spa", "t": "tower1", "c": "catwalk", "h": "chute", "g": "gal_w", "b": "bridge", "G": "gal_e", "C": "balcony", "T": "staff", "u": "roofstairs", "D": "tower2", "y": "skybridge", "Y": "roof", "N": "sign", "X": "skylight"},
+		"M": "mezz", "S": "spa", "t": "tower1", "c": "catwalk", "h": "chute", "g": "gal_w", "b": "bridge", "G": "gal_e", "C": "balcony", "T": "staff", "f": "landing", "u": "roofstairs", "D": "tower2", "y": "skybridge", "Y": "roof", "N": "sign", "X": "skylight"},
 	"rooms": {
 		"lobby":     {"name": "The Lobby",            "sees": ["hall", "mezz", "gal_w", "gal_e", "bridge", "skybridge"], "theme": "lobby",      "zone": "lobby",   "h": 0,  "ceil": 7.7},
 		"mezz":      {"name": "The Mezzanine",        "sees": ["lobby", "hall", "gal_w", "gal_e", "bridge", "skybridge"], "theme": "lobby",      "zone": "lobby",   "h": 4,  "ceil": 3.7, "edge": "rail"},
 		"arcade":    {"name": "Token Effort",         "theme": "arcade",     "zone": "arcade",  "h": 0,  "ceil": 3.7, "sees": ["laundry"]},
 		"hall":      {"name": "The Wave Pool",        "theme": "pool",       "zone": "pool",    "h": 0,  "ceil": 12},
 		"river":     {"name": "The Lazy River",       "theme": "garden",     "zone": "river",   "h": 0,  "ceil": 9, "sky": true},
-		"tower1":    {"name": "The Slide Tower",      "theme": "funfair",    "zone": "river",   "h": 4,  "ceil": 5, "sky": true, "edge": "rail", "passage": true},
-		"tower2":    {"name": "The Slide Tower",      "theme": "funfair",    "zone": "river",   "h": 8,  "ceil": 4, "sky": true, "edge": "rail", "passage": true},
-		"catwalk":   {"name": "The Towel Run",        "theme": "funfair",    "zone": "river",   "h": 4,  "ceil": 5, "sky": true, "edge": "rail", "passage": true},
-		"chute":     {"name": "The Kiddie Slide",     "theme": "funfair",    "zone": "river",   "h": 4,  "ceil": 5, "sky": true, "edge": "rail", "passage": true},
-		"skybridge": {"name": "The Skybridge",        "theme": "pool",       "zone": "pool",    "h": 8,  "ceil": 4, "edge": "rail", "passage": true},
-		"gal_w":     {"name": "The Lifeguard Deck",   "theme": "pool",       "zone": "pool",    "h": 4,  "ceil": 8, "edge": "rail", "passage": true},
-		"bridge":    {"name": "The Duck Bridge",      "theme": "pool",       "zone": "pool",    "h": 4,  "ceil": 8, "edge": "rail", "passage": true},
-		"gal_e":     {"name": "The Towel Deck",       "theme": "pool",       "zone": "pool",    "h": 4,  "ceil": 8, "edge": "rail", "passage": true},
-		"board":     {"name": "The Diving Board",     "theme": "pool",       "zone": "pool",    "h": 4,  "ceil": 8, "edge": "open", "passage": true, "dead_end": true, "no_climb": true, "rects": [[16, 4, 17, 4]]},
+		"tower1":    {"name": "The Slide Tower",      "theme": "funfair",    "zone": "river",   "h": 4,  "ceil": 8, "sky": true, "edge": "rail", "passage": true, "access": "river"},
+		"tower2":    {"name": "Big Slide & Skybridge", "theme": "funfair",    "zone": "river",   "h": 8,  "ceil": 4, "sky": true, "edge": "rail", "passage": true, "access": "hall"},
+		"catwalk":   {"name": "The Towel Run",        "theme": "funfair",    "zone": "river",   "h": 4,  "ceil": 5, "sky": true, "edge": "rail", "passage": true, "access": "river"},
+		"chute":     {"name": "The Kiddie Slide",     "theme": "funfair",    "zone": "river",   "h": 4,  "ceil": 5, "sky": true, "edge": "rail", "passage": true, "access": "river"},
+		"skybridge": {"name": "The Skybridge",        "theme": "pool",       "zone": "pool",    "h": 8,  "ceil": 4, "edge": "rail", "passage": true, "access": "hall"},
+		"gal_w":     {"name": "The Lifeguard Deck",   "theme": "pool",       "zone": "pool",    "h": 4,  "ceil": 8, "edge": "rail", "passage": true, "access": "hall"},
+		"bridge":    {"name": "The Duck Bridge",      "theme": "pool",       "zone": "pool",    "h": 4,  "ceil": 8, "edge": "rail", "passage": true, "access": "hall"},
+		"gal_e":     {"name": "The Towel Deck",       "theme": "pool",       "zone": "pool",    "h": 4,  "ceil": 8, "edge": "rail", "passage": true, "access": "hall"},
+		"board":     {"name": "The Diving Board",     "theme": "pool",       "zone": "pool",    "h": 4,  "ceil": 8, "edge": "open", "passage": true, "dead_end": true, "no_climb": true, "rects": [[16, 4, 17, 4]], "access": "hall"},
 		"ball":      {"name": "The Ballroom",         "theme": "ball",       "zone": "ball",    "h": 0,  "ceil": 12},
-		"balcony":   {"name": "The Ballroom Balcony", "theme": "ball",       "zone": "ball",    "h": 4,  "ceil": 8, "edge": "rail"},
+		"balcony":   {"name": "The Ballroom Balcony", "theme": "ball",       "zone": "ball",    "h": 4,  "ceil": 8, "edge": "rail", "access": "ball"},
 		"kitchen":   {"name": "The Kitchen",          "theme": "kitchen",    "zone": "kitchen", "h": 0,  "ceil": 3.7},
-		"buffet":    {"name": "All You Can Eat",      "theme": "grill",      "zone": "kitchen", "h": 0,  "ceil": 7.7, "sees": ["pump"]},
+		"buffet":    {"name": "All You Can Eat",      "theme": "grill",      "zone": "kitchen", "h": 0,  "ceil": 7.7, "sees": ["pump"], "access": "kitchen"},
+		"landing":   {"name": "All You Can Eat",      "theme": "grill",      "zone": "kitchen", "h": 4,  "ceil": 3.7, "passage": true, "access": "kitchen"},
 		"staff":     {"name": "Staff Only",           "theme": "asylum",     "zone": "staff",   "h": 4,  "ceil": 3.7},
-		"roofstairs":{"name": "Staff Stairs",         "theme": "asylum",     "zone": "staff",   "h": 4,  "ceil": 7.7, "passage": true},
-		"spa":       {"name": "The Spa",              "theme": "fish",       "zone": "spa",     "h": 4,  "ceil": 4},
+		"roofstairs":{"name": "Staff Stairs",         "theme": "asylum",     "zone": "staff",   "h": 4,  "ceil": 7.7, "passage": true, "access": "roof"},
+		"spa":       {"name": "The Spa",              "theme": "fish",       "zone": "spa",     "h": 4,  "ceil": 4, "access": "mezz"},
 		"roof":      {"name": "The Rooftop Bar",      "theme": "pier",       "zone": "roof",    "h": 8,  "ceil": 5, "sky": true, "edge": "rail"},
-		"skylight":  {"name": "All You Can Eat",      "theme": "grill",      "zone": "kitchen", "h": 0,  "ceil": 13, "sky": true, "edge": "open", "passage": true, "dead_end": true},
-		"sign":      {"name": "The Big Neon Sign",    "theme": "pier",       "zone": "roof",    "h": 8.4,"ceil": 5, "sky": true, "edge": "open", "passage": true, "dead_end": true, "blip": true},
+		"skylight":  {"name": "All You Can Eat",      "theme": "grill",      "zone": "kitchen", "h": 0,  "ceil": 13, "sky": true, "edge": "open", "passage": true, "dead_end": true, "access": "kitchen"},
+		"sign":      {"name": "The Big Neon Sign",    "theme": "pier",       "zone": "roof",    "h": 8.4,"ceil": 5, "sky": true, "edge": "open", "passage": true, "dead_end": true, "blip": true, "access": "river"},
 		"laundry":   {"name": "The Laundry",          "theme": "laundry",    "zone": "cellar",  "h": -4, "ceil": 3.7},
 		"pump":      {"name": "The Pump Room",        "theme": "powerhouse", "zone": "cellar",  "h": -4, "ceil": 3.7},
-		"stairs_w":  {"name": "Laundry Stairs",       "theme": "laundry",    "zone": "cellar",  "h": -4, "ceil": 7.7, "passage": true},
-		"stairs_e":  {"name": "Cellar Stairs",        "theme": "sump",       "zone": "cellar",  "h": -4, "ceil": 11.7, "passage": true},
-		"shaft":     {"name": "The Lift",             "sees": ["spa"], "theme": "tunnel",     "zone": "cellar",  "h": -4, "ceil": 11.7, "passage": true, "dead_end": true},
+		"stairs_w":  {"name": "Laundry Stairs",       "theme": "laundry",    "zone": "cellar",  "h": -4, "ceil": 7.7, "passage": true, "access": "laundry"},
+		"stairs_e":  {"name": "Cellar Stairs",        "theme": "sump",       "zone": "cellar",  "h": -4, "ceil": 11.7, "passage": true, "access": "kitchen"},
+		"shaft":     {"name": "The Lift",             "sees": ["spa"], "theme": "tunnel",     "zone": "cellar",  "h": -4, "ceil": 11.7, "passage": true, "dead_end": true, "access": "pump"},
 		"void":      {"name": "The Overflow",         "theme": "void",       "zone": "void",    "h": 0,  "ceil": 30, "sky": true, "apart": true, "rects": [[12, 33, 31, 47]], "oval": {"cx": 21.5, "cz": 40, "rx": 10, "rz": 7.5}},
 		"forge":     {"name": "The Boiler Room",      "theme": "void",       "zone": "void",    "h": 0,  "ceil": 30, "sky": true, "apart": true, "rects": [[3, 37, 7, 41]]}
 	},
@@ -52,7 +53,6 @@
 		{"id": "plunge", "room": "spa", "x0": 5, "z0": 22, "x1": 8, "z1": 24, "h": 3.5},
 		{"id": "roofpool", "room": "roof", "x0": 32, "z0": 21, "x1": 36, "z1": 24, "h": 7.5},
 		{"id": "hood", "room": "buffet", "x0": 38, "z0": 26, "x1": 39, "z1": 27, "h": 4},
-		{"id": "service", "room": "buffet", "x0": 32, "z0": 18, "x1": 32, "z1": 19, "h": 4},
 		{"id": "laundry_landing", "room": "stairs_w", "x0": 2, "z0": 19, "x1": 3, "z1": 19, "h": 0}
 	],
 	"ramps": [
@@ -69,6 +69,7 @@
 		{"id": "down_pump", "room": "stairs_e", "x0": 29, "z0": 26, "x1": 32, "z1": 27, "dir": 1, "lo": -4, "hi": 0, "stairs": true}
 	],
 	"holes": [
+		{"id": "under_landing", "room": "buffet", "x0": 30, "z0": 18, "x1": 32, "z1": 19},
 		// Solid service pockets behind the two north repair windows.
 		{"id": "service_w", "room": "hall", "x0": 15, "z0": 18, "x1": 17, "z1": 18},
 		{"id": "service_e", "room": "hall", "x0": 24, "z0": 18, "x1": 26, "z1": 18},
@@ -87,8 +88,8 @@
 		{"room": "arcade", "x": 6, "z": 25, "h": 1.9, "kind": "game"}, {"room": "arcade", "x": 7, "z": 25, "h": 1.9, "kind": "game"}, {"room": "arcade", "x": 8, "z": 25, "h": 1.9, "kind": "game"},
 		{"room": "laundry", "x": 6, "z": 22, "h": 1.8, "kind": "washer"}, {"room": "laundry", "x": 7, "z": 22, "h": 1.8, "kind": "washer"}, {"room": "laundry", "x": 8, "z": 22, "h": 1.8, "kind": "washer"}, {"room": "laundry", "x": 9, "z": 22, "h": 1.8, "kind": "washer"},
 		{"room": "laundry", "x": 6, "z": 24, "h": 1.8, "kind": "washer"}, {"room": "laundry", "x": 7, "z": 24, "h": 1.8, "kind": "washer"}, {"room": "laundry", "x": 8, "z": 24, "h": 1.8, "kind": "washer"}, {"room": "laundry", "x": 9, "z": 24, "h": 1.8, "kind": "washer"},
-		{"room": "kitchen", "x": 32, "z": 14, "h": 1.1, "kind": "hob"}, {"room": "kitchen", "x": 33, "z": 14, "h": 1.1, "kind": "hob"}, {"room": "kitchen", "x": 35, "z": 14, "h": 1.1, "kind": "hob"}, {"room": "kitchen", "x": 36, "z": 14, "h": 1.1, "kind": "hob"},
-		{"room": "kitchen", "x": 32, "z": 15, "h": 1.1, "kind": "hob"}, {"room": "kitchen", "x": 33, "z": 15, "h": 1.1, "kind": "hob"}, {"room": "kitchen", "x": 35, "z": 15, "h": 1.1, "kind": "hob"}, {"room": "kitchen", "x": 36, "z": 15, "h": 1.1, "kind": "hob"},
+		{"room": "kitchen", "x": 33, "z": 14, "h": 0.95, "kind": "hob"}, {"room": "kitchen", "x": 36, "z": 14, "h": 0.95, "kind": "hob"},
+		{"room": "kitchen", "x": 33, "z": 15, "h": 0.95, "kind": "hob"}, {"room": "kitchen", "x": 36, "z": 15, "h": 0.95, "kind": "hob"},
 		{"room": "buffet", "x": 33, "z": 21, "h": 1.1, "kind": "bar"}, {"room": "buffet", "x": 34, "z": 21, "h": 1.1, "kind": "bar"}, {"room": "buffet", "x": 35, "z": 21, "h": 1.1, "kind": "bar"}, {"room": "buffet", "x": 33, "z": 22, "h": 1.1, "kind": "bar"},
 		{"room": "buffet", "x": 35, "z": 22, "h": 1.1, "kind": "bar"}, {"room": "buffet", "x": 33, "z": 23, "h": 1.1, "kind": "bar"}, {"room": "buffet", "x": 34, "z": 23, "h": 1.1, "kind": "bar"}, {"room": "buffet", "x": 35, "z": 23, "h": 1.1, "kind": "bar"},
 		{"room": "ball", "x": 33, "z": 6, "h": 0.9, "kind": "table"}, {"room": "ball", "x": 34, "z": 6, "h": 1.9, "kind": "fountain"}, {"room": "ball", "x": 35, "z": 6, "h": 0.9, "kind": "table"},
@@ -121,8 +122,10 @@
 		{"id": "d_kitchen", "a": "hall", "b": "kitchen", "cost": 1000, "label": "Kitchen", "line": [29, 14, 29, 16], "y": 0},
 		{"id": "d_ball", "a": "hall", "b": "ball", "cost": 1250, "label": "Ballroom", "line": [29, 2, 29, 4], "y": 0},
 		{"id": "d_kb", "a": "ball", "b": "kitchen", "cost": 1250, "label": "Ballroom", "line": [36, 12, 38, 12], "y": 0},
+		{"id": "d_launch", "a": "tower1", "b": "tower2", "cost": 1000, "label": "Big Slide & Skybridge", "line": [5, 14, 7, 14], "y": 8},
+		{"id": "d_balcony", "a": "balcony", "b": "staff", "cost": 1000, "label": "Staff Only", "line": [36, 12, 38, 12], "y": 4},
 		{"id": "d_staff", "a": "gal_e", "b": "staff", "cost": 1000, "label": "Staff Only", "line": [29, 13, 29, 15], "y": 4},
-		{"id": "d_service", "a": "buffet", "b": "staff", "cost": 1000, "label": "Staff Only", "line": [32, 18, 33, 18], "y": 4},
+		{"id": "d_service", "a": "landing", "b": "staff", "cost": 1000, "label": "Staff Only", "line": [30, 18, 32, 18], "y": 4},
 		{"id": "d_roof", "a": "staff", "b": "roofstairs", "cost": 1500, "label": "Rooftop", "line": [33, 16, 33, 18], "y": 4},
 		{"id": "d_sky", "a": "skybridge", "b": "roof", "cost": 1500, "label": "Rooftop", "line": [29, 14, 29, 16], "y": 8},
 		{"id": "d_laundry", "a": "arcade", "b": "stairs_w", "cost": 750, "label": "Laundry", "line": [4, 19, 4, 20], "y": 0},
@@ -131,19 +134,39 @@
 	],
 	"edges": [
 		// stairs and slides meet their floors
-		{"kind": "open", "line": [15, 2, 15, 4], "y": 4}, {"kind": "open", "line": [13, 19, 13, 21], "y": 4}, {"kind": "open", "line": [8, 10, 10, 10], "y": 4},
-		{"kind": "open", "line": [5, 14, 7, 14], "y": 8}, {"kind": "open", "line": [8, 10, 9, 10], "y": 8},
+		{"kind": "open", "line": [15, 2, 15, 4], "y": 4}, {"kind": "open", "line": [13, 19, 13, 21], "y": 4, "h": 2.8}, {"kind": "open", "line": [8, 10, 10, 10], "y": 4},
+		{"kind": "open", "line": [8, 10, 9, 10], "y": 8},
 		{"kind": "open", "line": [7, 6, 8, 6], "y": 4}, {"kind": "open", "line": [7, 3, 8, 3], "y": 1.3}, {"kind": "open", "line": [29, 4, 31, 4], "y": 4},
-		{"kind": "open", "line": [37, 16, 37, 18], "y": 8}, {"kind": "open", "line": [2, 24, 4, 24], "y": -4}, {"kind": "open", "line": [33, 26, 33, 28], "y": 0},
-		{"kind": "rail", "line": [7, 10, 7, 14], "y": 8}, {"kind": "rail", "line": [29, 26, 33, 26], "y": 0}, {"kind": "rail", "line": [4, 20, 4, 24], "y": 0, "h": 3.7}, {"kind": "rail", "line": [2, 24, 4, 24], "y": 0, "h": 3.7},
+		{"kind": "open", "line": [37, 16, 37, 18], "y": 8}, {"kind": "open", "line": [2, 24, 4, 24], "y": -4, "h": 2.8}, {"kind": "open", "line": [33, 26, 33, 28], "y": 0, "h": 2.8},
+		{"kind": "rail", "line": [29, 26, 33, 26], "y": 0}, {"kind": "rail", "line": [4, 20, 4, 24], "y": 0, "h": 3.7}, {"kind": "rail", "line": [2, 24, 4, 24], "y": 0, "h": 3.7},
 		// decks meet bridges
-		{"kind": "open", "line": [10, 6, 10, 10], "y": 4}, {"kind": "open", "line": [13, 14, 13, 16], "y": 8}, {"kind": "open", "line": [15, 6, 15, 8], "y": 4}, {"kind": "open", "line": [27, 6, 27, 8], "y": 4}, {"kind": "open", "line": [16, 4, 16, 5], "y": 4},
+		{"kind": "open", "line": [10, 6, 10, 10], "y": 4}, {"kind": "open", "line": [13, 14, 13, 16], "y": 8}, {"kind": "open", "line": [15, 6, 15, 8], "y": 4}, {"kind": "open", "line": [15, 6, 16, 6], "y": 4}, {"kind": "open", "line": [27, 6, 27, 8], "y": 4}, {"kind": "open", "line": [16, 4, 16, 5], "y": 4},
 		// arches inside one area
-		{"kind": "open", "line": [30, 18, 32, 18], "y": 0, "h": 2.8}, {"kind": "open", "line": [37, 18, 39, 18], "y": 0, "h": 2.8},
-		{"id": "arch_w", "kind": "open", "line": [31, 12, 33, 12], "y": 4, "h": 2.8}, {"id": "arch_e", "kind": "open", "line": [38, 12, 40, 12], "y": 4, "h": 2.8},
+		{"kind": "open", "line": [29, 18, 30, 18], "y": 0, "h": 2.8}, {"kind": "open", "line": [37, 18, 39, 18], "y": 0, "h": 2.8},
+		// The ballroom and service corridors have separate tickets. Keep the entire seam solid except at the doors.
+		{"kind": "wall", "line": [29, 12, 36, 12], "y": 4}, {"kind": "wall", "line": [38, 12, 40, 12], "y": 4},
+		{"kind": "open", "line": [33, 18, 33, 20], "y": 4}, {"kind": "rail", "line": [30, 20, 33, 20], "y": 4},
+		// A full-height grille over the west arch keeps the paid Blip sightline.
+		{"kind": "rail", "line": [29, 18, 30, 18], "y": 4, "h": 3.7, "shots_pass": true},
+		{"kind": "rail", "line": [30, 18, 30, 20], "y": 4},
+		// The upper tower launches into the pool. Its glass screens keep riders off the unpaid river below.
+		{"kind": "rail", "look": "gallery", "line": [13, 2, 13, 6], "y": 4, "h": 5},
+		{"kind": "rail", "look": "gallery", "line": [7, 10, 7, 14], "y": 8, "h": 3.7},
+		{"kind": "rail", "look": "gallery", "line": [7, 10, 8, 10], "y": 8, "h": 3.7},
+		{"kind": "rail", "look": "gallery", "line": [9, 10, 10, 10], "y": 8, "h": 3.7},
+		{"kind": "rail", "look": "gallery", "line": [10, 10, 10, 14], "y": 8, "h": 3.7},
+		{"kind": "rail", "look": "gallery", "line": [10, 14, 13, 14], "y": 8, "h": 3.7},
+		{"kind": "rail", "look": "gallery", "line": [5, 14, 5, 16], "y": 8, "h": 3.7},
+		{"kind": "rail", "line": [5, 16, 13, 16], "y": 8, "h": 3.7, "shots_pass": true},
+		// Open metal guards admit shots and aimed Blips. A body cannot fall into an unpaid room.
+		{"kind": "rail", "line": [29, 12, 40, 12], "y": 8, "h": 4, "shots_pass": true},
+		{"kind": "rail", "line": [30, 23, 32, 23], "y": 8, "h": 3, "shots_pass": true},
+		{"kind": "rail", "line": [30, 25, 32, 25], "y": 8, "h": 3, "shots_pass": true},
+		{"kind": "rail", "line": [30, 23, 30, 25], "y": 8, "h": 3, "shots_pass": true},
+		{"kind": "rail", "line": [32, 23, 32, 25], "y": 7.5, "h": 3.5, "shots_pass": true},
 		// gaps in the rails: people drop, zombies climb. This is what makes a high spot strong but not safe
 		{"kind": "open", "line": [13, 8, 15, 8], "y": 4}, {"kind": "open", "line": [27, 10, 27, 12], "y": 4}, {"kind": "open", "line": [22, 14, 23, 14], "y": 8}, {"kind": "open", "line": [15, 16, 16, 16], "y": 8},
-		{"kind": "open", "line": [32, 10, 34, 10], "y": 4}, {"kind": "open", "line": [38, 8, 38, 9], "y": 4}, {"kind": "open", "line": [30, 18, 32, 18], "y": 4}, {"kind": "rail", "line": [37, 18, 40, 18], "y": 4}, {"kind": "open", "line": [36, 12, 37, 12], "y": 8},
+		{"kind": "open", "line": [32, 10, 34, 10], "y": 4}, {"kind": "open", "line": [38, 8, 38, 9], "y": 4},
 		// the roof looks at the ballroom, not into the pool hall (the skybridge door would be for nothing)
 		{"kind": "wall", "line": [29, 12, 29, 14], "y": 8}, {"kind": "wall", "line": [29, 16, 29, 19], "y": 8},
 		// between areas with their own door: walls, or bars too high to jump. The Mezzanine still looks at the waves
@@ -155,7 +178,7 @@
 		{"kind": "rail", "look": "gallery", "line": [22, 19, 24, 19], "y": 0, "h": 4}, {"kind": "wall", "line": [29, 2, 29, 13], "y": 4}, {"kind": "wall", "line": [29, 15, 29, 17], "y": 4}, {"kind": "wall", "line": [29, 4, 29, 8], "y": 1}, {"kind": "wall", "line": [29, 4, 29, 8], "y": 3}, {"kind": "wall", "line": [29, 21, 29, 25], "y": 1}, {"kind": "wall", "line": [29, 21, 29, 25], "y": 3},
 		// the steam room: glass up to the ceiling, two ways in
 		{"kind": "rail", "look": "glass", "line": [2, 25, 3, 25], "y": 4, "h": 3.4}, {"kind": "rail", "look": "glass", "line": [4, 25, 5, 25], "y": 4, "h": 3.4}, {"kind": "rail", "look": "glass", "line": [5, 25, 5, 26], "y": 4, "h": 3.4}, {"kind": "rail", "look": "glass", "line": [5, 27, 5, 28], "y": 4, "h": 3.4},
-		{"id": "lift_foot", "kind": "open", "line": [15, 26, 15, 28], "y": -4}
+		{"id": "lift_foot", "kind": "open", "line": [15, 26, 15, 28], "y": -4, "h": 2.8}
 	],
 	"windows": [
 		{"id": "w_lobby_1", "room": "lobby", "x": 17, "z": 28, "dx": 0, "dz": -1}, {"id": "w_lobby_2", "room": "lobby", "x": 24, "z": 28, "dx": 0, "dz": -1},
@@ -229,7 +252,6 @@
 		{"id": "steam", "kind": "surge", "surge": "steam", "feed": "boiler", "room": "spa", "cx": 5, "cz": 25, "fx": 1, "fz": 0, "zone": {"room": "spa", "x0": 2, "z0": 25, "x1": 4, "z1": 27}},
 
 		{"id": "perk_magnet", "kind": "perk", "perk": "magnet", "room": "laundry", "cx": 12, "cz": 25, "fx": -1, "fz": 0},
-		{"id": "pap_x", "kind": "machine", "room": "laundry", "cx": 7, "cz": 19, "fx": 0, "fz": 1},
 		{"id": "wb_smg2", "kind": "wallbuy", "weapon": "smg", "cost": 1200, "room": "laundry", "cx": 4, "cz": 27, "fx": 0, "fz": -1},
 
 		{"id": "power", "kind": "power", "room": "pump", "cx": 21, "cz": 27, "fx": 0, "fz": -1},
@@ -275,7 +297,7 @@
 			{"id": 0, "room": "arcade", "cx": 3, "cz": 27, "y": 2.2, "fx": 0, "fz": -1}, {"id": 1, "room": "spa", "cx": 5, "cz": 19, "y": 6.2, "fx": 0, "fz": 1},
 			{"id": 2, "room": "laundry", "cx": 10, "cz": 19, "y": -1.8, "fx": 0, "fz": 1}, {"id": 3, "room": "buffet", "cx": 37, "cz": 27, "y": 2.2, "fx": 0, "fz": -1}
 		],
-		"ducks": [{"id": "duck0", "room": "lobby", "cx": 28, "cz": 24, "dy": 0.26}, {"id": "duck1", "room": "roof", "cx": 38, "cz": 26, "dy": 0.26}, {"id": "duck2", "room": "kitchen", "cx": 36, "cz": 15, "dy": 0.26}]
+		"ducks": [{"id": "duck0", "room": "lobby", "cx": 28, "cz": 24, "dy": 0.26}, {"id": "duck1", "room": "roof", "cx": 38, "cz": 26, "dy": 0.26}, {"id": "duck2", "room": "kitchen", "cx": 39, "cz": 12, "dy": 0.26}]
 	},
 	"hints": {
 		"power": "The lights are off. Something under the lobby wants pulling.",
@@ -290,7 +312,12 @@
 	"house_rules": {"count": [0, 2]},
 	"variants": [
 		{"id": "pool", "name": "The wave pool", "options": [
-			{"id": "drained", "w": 2, "say": "The wave pool is empty. Mind the step."},
+			{"id": "drained", "w": 2, "say": "Somebody pulled the plug in the wave pool. Ankle deep, still running.", "do": [
+					{"op": "add", "to": "waters", "rows": [
+						{"id": "pool_low", "room": "hall", "x0": 17, "z0": 6, "x1": 24, "z1": 13, "level": -1.46},
+						{"id": "bay_low", "room": "hall", "x0": 20, "z0": 4, "x1": 24, "z1": 5, "level": -1.46}
+					]}
+				]},
 			{"id": "flooded", "w": 2, "say": "The wave pool is full. Of something.", "do": [{"op": "add", "to": "waters", "rows": [{"id": "wave_pool", "room": "hall", "x0": 17, "z0": 6, "x1": 24, "z1": 14, "level": -0.6}, {"id": "wave_bay", "room": "hall", "x0": 20, "z0": 4, "x1": 24, "z1": 5, "level": -0.6}]}]},
 			{"id": "frozen", "w": 1.5, "say": "The wave pool froze over. Bring socks.", "do": [
 				{"op": "set", "in": "plats", "id": "basin", "v": {"h": -0.35}}, {"op": "set", "in": "plats", "id": "bay", "v": {"h": -0.35}},
@@ -310,6 +337,7 @@
 		{"id": "lift", "name": "The lift", "options": [
 			{"id": "shut", "w": 2},
 			{"id": "open", "w": 1.5, "say": "The lift doors are open. The lift is not there.", "do": [
+				{"op": "set", "in": "rooms", "id": "shaft", "v": {"access": "mezz"}},
 				{"op": "add", "to": "edges", "rows": [{"kind": "open", "line": [13, 26, 13, 28], "y": 4}]},
 				{"op": "drop", "from": "edges", "id": "lift_foot"},
 				{"op": "add", "to": "links", "rows": [{"id": "lift_ladder", "kind": "ladder", "from": [27, -4, 53], "to": [25, 4, 53], "secs": 1.65}]},
@@ -328,11 +356,6 @@
 			{"id": "stage", "w": 1.5, "say": "The wedding DJ took the power lever.", "do": [
 				{"op": "set", "in": "items", "id": "power", "v": {"room": "ball", "cx": 37, "cz": 2, "fx": 0, "fz": 1}},
 				{"op": "set", "in": "hints", "v": {"power": "The lights are off. The wedding DJ has the lever, behind the stage."}}]}
-		]},
-		{"id": "gunwash", "name": "The Gun Wash", "options": [
-			{"id": "laundry", "w": 2},
-			{"id": "kitchen", "w": 1, "say": "The Gun Wash moved into the kitchen. Same water.", "do": [{"op": "set", "in": "items", "id": "pap_x", "v": {"room": "kitchen", "cx": 33, "cz": 12, "fx": 0, "fz": 1}}]},
-			{"id": "roof", "w": 1, "say": "The Gun Wash moved to the roof. Rinse with a view.", "do": [{"op": "set", "in": "items", "id": "pap_x", "v": {"room": "roof", "cx": 29, "cz": 21, "fx": 1, "fz": 0}}]}
 		]},
 		{"id": "chandelier", "name": "The chandelier", "options": [
 			{"id": "up", "w": 2},
@@ -394,7 +417,6 @@
 		{"at": [53, -4, 48], "size": [1.5, 3.0], "h": 1.3, "look": "none"},
 		{"at": [16, 4, 39.0], "size": [2.7, 1.6], "h": 2.4, "look": "none"},
 		{"at": [23, 0, 43], "size": [1.8, 1.8], "h": 2.4, "look": "none"},
-		{"at": [69, 0, 30], "r": 0.95, "h": 2.05, "look": "none"},
 		{"at": [10, -0.5, 10], "r": 0.28, "h": 3.0, "look": "none"},
 		{"at": [20, -0.5, 10], "r": 0.28, "h": 3.0, "look": "none"},
 		{"at": [10, -0.5, 32], "r": 0.28, "h": 3.0, "look": "none"},
@@ -428,7 +450,6 @@
 		{"kind": "pumpset", "at": [53, -4, 48], "yaw": 180},
 		{"kind": "zenduck", "at": [16, 4, 39.0], "yaw": 0},
 		{"kind": "joystick", "at": [23, 0, 43], "yaw": 25},
-		{"kind": "stockpot", "at": [69, 0, 30], "yaw": 40},
 		{"kind": "palm_small", "at": [10, -0.5, 10], "yaw": 20, "scale": 1.0},
 		{"kind": "palm_small", "at": [20, -0.5, 10], "yaw": 140, "scale": 0.95},
 		{"kind": "palm_small", "at": [10, -0.5, 32], "yaw": 80, "scale": 0.95},
@@ -533,8 +554,8 @@
 ##########cc###############GGTTTTTTTTTTT##
 ##########cc###############GGTTTTuuuuTTT##
 ##########cc#################TTTTuuuuTTT##
-##########cc##############################
-##SSSSSSSSSSSMMMMMMMMMMMMMMMM#############
+##########cc##################fff#########
+##SSSSSSSSSSSMMMMMMMMMMMMMMMM#fff#########
 ##SSSSSSSSSSSMMMMMMMMMMMMMMMM#############
 ##SSSSSSSSSSSMM###########################
 ##SSSSSSSSSSSMM###########################

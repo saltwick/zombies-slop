@@ -53,7 +53,7 @@
   }},
 "lightning": {"name": "Lightning", "icon": "lightning", "color": "#ffe14a", "element": "shock", "cost": 2500, "flavor": "",
   "desc": "Many targets, little each. Room to breathe. Loves water.",
-  "spells": ["chain_lightning", "rush"], "old": ["thunderclap", "lightning_sprint"],
+  "spells": ["chain_lightning", "thunder"], "old": ["thunderclap", "lightning_sprint"],
   "ups": {
     "more_jumps": {"name": "Extension Lead", "short": "Jumps to {0.add} more zombies", "icon": "chain_lightning", "cost": 2000, "flavor": "", "needs": {"spell": "chain_lightning"},
       "desc": "Chain Lightning jumps to {0.add} more zombies.",

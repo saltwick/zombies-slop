@@ -1,7 +1,7 @@
 class_name MapMotion
 extends RefCounted
-## What the map itself does to my legs: springboards throw them, currents carry them, a surge washes them along. Mover calls step() in every substep
-## and jump() before an ordinary jump. No nodes, so tests can run it. Numbers: data/attractions.json.
+## Springboards, currents, surges and the carousel. Mover calls step() in every substep
+## and jump() before an ordinary jump. Numbers: data/attractions.json.
 
 signal loaded(board: Springboards.Board, share: float)                    # the board starts to bend
 signal thrown(board: Springboards.Board, share: float, level: int)
@@ -13,6 +13,8 @@ var wash := Vector2.ZERO              # m/s a surge drags me along with, set by 
 var level: int = 0                    # jumps in rhythm so far
 var fresh: bool = false               # the jump key was pressed again, not just held
 
+var _angle: float = -1.0
+var _turn_rate: float = 0.0
 var _c: Dictionary
 var _w: Dictionary
 var _on: Springboards.Board = null
@@ -36,7 +38,21 @@ static func of(grid: MapGrid) -> MapMotion:
 func busy() -> bool:
 	return _load >= 0.0
 
+## Spread the shared clock's advance across the movement substeps.
+func sync_carousel(angle: float, dt: float) -> void:
+	_turn_rate = (angle - _angle) / dt if _angle >= 0.0 and angle > 0.0 and dt > 0.0 else 0.0
+	_angle = angle
+
 func step(m: Mover, dt: float) -> void:
+	var deck := m.grid.carousel
+	if deck and _turn_rate != 0.0 and m.on_ground and deck.holds(m.pos, m._radius):
+		var turn: float = _turn_rate * dt
+		var to: Vector3 = deck.turn(m.pos, turn)
+		to = m.grid.push_out(to, m._radius)
+		if to.is_finite():
+			m.pos = to
+			m.yaw += turn
+			m.vel = m.vel.rotated(Vector3.UP, turn)
 	if not boards.is_empty():
 		_board(m, dt)
 	_carry(m, dt)
@@ -72,6 +88,8 @@ func _board(m: Mover, dt: float) -> void:
 func jump(m: Mover) -> bool:
 	if _load >= 0.0:
 		return true
+	if _angle > 0.0 and m.grid.carousel and m.grid.carousel.holds(m.pos, m._radius):
+		m.vel += m.grid.carousel.tangent(m.pos)
 	for b: Springboards.Board in boards:
 		var k: float = b.along(m.pos)
 		if k < float(_c["from"]):

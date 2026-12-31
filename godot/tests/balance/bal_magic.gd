@@ -223,7 +223,7 @@ func _go_blip(at: Vector3, look: Vector3, eye: Vector3) -> void:
 	bot.look_t = 0.0
 
 func _attack(keep: float) -> void:
-	for id: String in ["mini_nuke", "halo", "firewall", "pocket_hole", "snowball", "ice_lance", "shove_it", "lightning_sprint", "boxing_glove", "rush", "toon_trouble", "chain_lightning", "fireball", "smite", "anvil", "frost_shot", "ice_wall", "guardian_angel", "bubble"]:
+	for id: String in ["mini_nuke", "halo", "firewall", "pocket_hole", "snowball", "ice_lance", "shove_it", "lightning_sprint", "boxing_glove", "thunder", "toon_trouble", "chain_lightning", "fireball", "smite", "anvil", "frost_shot", "ice_wall", "guardian_angel", "bubble"]:
 		if can(id) and mana - AbilityRules.mana_cost(p.stats, id) >= keep * 0.99 and _try(id):
 			return
 
@@ -297,9 +297,9 @@ func _try(id: String) -> bool:
 				lead.y = 0.0
 				_cast(id, at + lead)
 				return true
-		"rush":
-			if _within(14.0) >= 6 and bot.foe != null:
-				_cast(id)
+		"thunder":
+			if bot.foe != null and _within(6.0) >= 4:
+				_cast(id, bot.foe.pos)
 				return true
 		"toon_trouble":
 			var at: Vector3 = crowd(num(id, "r"), 1.5, 24.0)

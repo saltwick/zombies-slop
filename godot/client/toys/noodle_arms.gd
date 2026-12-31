@@ -6,6 +6,8 @@ const POKE := {"out": 0.085, "hold": 0.135, "back": 0.3, "end": 0.42}
 const CLAP := {"slam": 0.3, "out": 0.38, "hold": 0.47, "back": 0.78, "end": 0.98}
 const GHOSTS_MATE := 2             # my own flurry is the one I look at
 const GHOSTS := 6                  # extra arms of a flurry, per player
+const TRAIL := 18                 # after-images on screen at most, everybody's together
+const TRAIL_SECS := 0.17
 const TIRED := 5.0                 # last seconds: the foam goes limp
 const PAIR := [Color("ff7fb6"), Color("5fd8d0")]   # right, left
 
@@ -24,6 +26,7 @@ class Arm:
 	var let_go: bool = false
 	var life: float = 0.2
 	var shown: bool = false
+	var mark: Vector3 = Vector3.INF # where its last after-image is
 
 class Pair:
 	var pid: int
@@ -43,6 +46,9 @@ class Pair:
 
 var _tube: ArrayMesh
 var _bob: float = 0.0
+var _trail: Array[Arm] = []
+var _trail_at: int = 0
+var _ghost: Array[ShaderMaterial] = []   # tube, fist
 
 func ready_up() -> void:
 	_tube = _tube_mesh()
@@ -98,6 +104,65 @@ func pair(pairs: Dictionary[int, Pair], pid: int) -> Pair:
 		p.arms = [_arm(1.0, toys.mine(pid)), _arm(-1.0, toys.mine(pid))]
 		pairs[pid] = p
 	return pairs[pid]
+
+# ---- after-images ----
+## An arm on its way out or back leaves itself behind every hand's breadth, and that fades.
+func _leave(a: Arm, size: float) -> void:
+	var to: Vector3 = a.fist.position
+	if a.k == "" or not a.mark.is_finite() or a.mark.distance_squared_to(to) > 36.0:
+		a.mark = to
+		return
+	if a.mark.distance_squared_to(to) < 0.1 * maxf(1.0, a.len):
+		return
+	a.mark = to
+	if _ghost.is_empty():
+		_ghost = [ToyModels.material(preload("res://client/toys/shaders/ghost_noodle.gdshader")), ToyModels.material(preload("res://client/toys/shaders/ghost.gdshader"))]
+	if _trail.size() < TRAIL:
+		var g := Arm.new()
+		g.tube = MeshInstance3D.new()
+		g.tube.mesh = _tube
+		g.tube.material_override = _ghost[0]
+		g.tube.custom_aabb = AABB(Vector3(-20, -20, -20), Vector3(40, 40, 40))
+		add_child(g.tube)
+		g.fist = ToyModels.make("fist")
+		add_child(g.fist)
+		g.skin = ToyModels.meshes(g.fist)
+		for m: MeshInstance3D in g.skin:
+			m.material_override = _ghost[1]
+		for m: MeshInstance3D in g.skin + [g.tube]:
+			m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_trail.append(g)
+		_trail_at = _trail.size() - 1
+	var g: Arm = _trail[_trail_at]
+	_trail_at = (_trail_at + 1) % TRAIL
+	g.t = 0.0
+	g.life = TRAIL_SECS
+	g.shown = true
+	g.tube.visible = true
+	g.fist.visible = true
+	g.tube.position = a.tube.position
+	for p: StringName in [&"p_a", &"p_c", &"p_b"]:
+		g.tube.set_instance_shader_parameter(p, a.tube.get_instance_shader_parameter(p))
+	g.fist.transform = a.fist.transform.scaled_local(Vector3.ONE * size)
+	if a.side < 0.0: # the other hand is this one in a mirror
+		g.fist.transform.basis.x = -g.fist.transform.basis.x
+	var c: Color = PAIR[0 if a.side > 0.0 else 1].lightened(0.25)
+	for m: MeshInstance3D in g.skin + [g.tube]:
+		m.set_instance_shader_parameter(&"flash", c)
+		m.set_instance_shader_parameter(&"near", a.tube.get_instance_shader_parameter(&"near"))
+
+func fade_trail(dt: float) -> void:
+	for g: Arm in _trail:
+		if not g.shown:
+			continue
+		g.t += dt
+		var k: float = 1.0 - g.t / g.life
+		if k <= 0.0:
+			hide_arm(g)
+			continue
+		for m: MeshInstance3D in g.skin:
+			m.set_instance_shader_parameter(&"fade", 0.6 * k)
+		g.tube.set_instance_shader_parameter(&"fade", 0.4 * k)
 
 static func hide_arm(a: Arm) -> void:
 	if a.shown:
@@ -305,3 +370,4 @@ func _put(a: Arm, from: Vector3, bend: Vector3, to: Vector3, r0: float, r1: floa
 	var y: Vector3 = f.cross(x)
 	var fat: float = size / sqrt(maxf(0.2, a.squash))
 	a.fist.transform = Transform3D(Basis(x * fat, y * fat, f * size * a.squash), to - y * 0.17 * fat - f * 0.02)
+	_leave(a, 0.98)

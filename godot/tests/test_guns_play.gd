@@ -247,3 +247,12 @@ func test_frame_cost_speed() -> void:
 	print("  weapons frame while shooting an smg into 150: %.3f ms" % ms)
 	ok(ms < 1.5, "frame takes %.2f ms" % ms)
 	_done()
+
+## Sam: "sixty percent off, seventy percent off, etc". Washed it is Black Friday whatever the tier.
+func test_a_name_for_each_tier() -> void:
+	var got: Array = range(2, 6).map(func(t: int) -> String: return UiData.gun_name({"id": "m60", "tier": t}))
+	eq(got, ["Sixty Percent Off", "Seventy Percent Off", "Eighty Percent Off", "Ninety Percent Off"], "each tier")
+	eq(UiData.gun_name({"id": "m60", "tier": 0}), "Sixty Percent Off", "never less than sixty")
+	eq(UiData.gun_name({"id": "m60", "tier": 4, "pap": true}), "Black Friday", "washed")
+	eq(UiData.gun_name({"id": "pistol", "tier": 4}), Data.row("weapons", "pistol").name, "the others keep theirs")
+	eq(Rules.weapon_name("m60", Data.tables, false, 4), "Eighty Percent Off", "prompts say the same")

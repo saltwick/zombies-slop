@@ -119,6 +119,7 @@ func _read_zombies(from: PackedByteArray, to: PackedByteArray, contiguous: bool 
 		z.hp = to[o + 11]
 		z.status = to.decode_u16(o + 12)
 		z.act = to[o + 14]
+		z.cold = to[o + 17] / 255.0
 		z.scale = to[o + 16] / Snapshot.SCALE_ONE
 		if z.stamp == 0:
 			z.pos = z.p1

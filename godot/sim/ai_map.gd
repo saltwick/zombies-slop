@@ -160,7 +160,9 @@ func center(node: int) -> Vector3:
 	return grid.node_center(node)
 
 func height(node: int, x: float, z: float) -> float:
-	return grid.node_floor(node, x, z)
+	if grid.carousel and grid.carousel.over(Vector3(x, 0, z)):
+		return grid.carousel.center.y
+	return grid.span_floor[node] if grid.span_dir[node] == 0 else grid.node_floor(node, x, z)
 
 func is_step(a: int, b: int) -> bool:
 	return _links.is_empty() or not _links.has(a * _n + b)
@@ -322,7 +324,7 @@ func fit(z: Zom, rad: float, dt: float) -> void:
 			if n < 0:
 				z.pos = p
 				return
-	var h: float = grid.span_floor[n] if grid.span_dir[n] == 0 else grid.node_floor(n, p.x, p.z)
+	var h: float = height(n, p.x, p.z)
 	p.y = maxf(h, p.y - FALL * dt) if p.y > h else h
 	z.node = n
 	z.pos = p
@@ -340,7 +342,7 @@ func land(z: Zom, at: Vector3, node: int = -1) -> void:
 	z.node = node if node >= 0 else grid.node_at(at)
 	z.pos = at
 	if z.node >= 0:
-		z.pos.y = grid.node_floor(z.node, at.x, at.z)
+		z.pos.y = height(z.node, at.x, at.z)
 	z.ok_pos = z.pos
 	z.last_pos = z.pos
 

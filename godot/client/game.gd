@@ -11,7 +11,7 @@ var _fx: Array = []
 var _first_state := true
 
 static func key_of(g: Dictionary) -> String:
-	return "%s|%s" % [g.get("map", ""), var_to_str(g.get("layout", {}))]
+	return "%s|%s|%s" % [g.get("run", 0), g.get("map", ""), var_to_str(g.get("layout", {}))]
 
 func setup(net: NetClient, prepared: RefCounted) -> void:
 	ctx = prepared.context

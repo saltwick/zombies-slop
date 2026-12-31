@@ -6,7 +6,7 @@ From the lobby you can see the Mezzanine through the glass. The hall beyond is 1
 
 The lobby has two 500-point wall guns and four repair windows. The pool and arcade each cost 750. Upstairs the 1,000 gate buys the Mezzanine and the walk into the Spa. The shaft has no lobby stop. When the lift is open, step off the Spa into the shaft or push forward against the ladder to climb back up. The 2,250 door at the bottom connects to the Pump Room.
 
-The main footprint is 42 × 28 cells of 2 m, with about 2,100 navigation nodes. There are 17 doors plus the optional lift door, 18 repair windows and 34 ground spawns. The 13 variant groups give 3,779,136 combinations before constraints and house rules. The validator sampled 324 distinct floor plans in the redesign run.
+The main footprint is 42 × 28 cells of 2 m, with about 2,100 navigation nodes. There are 19 doors plus the optional lift door, 18 repair windows and 34 ground spawns. The 13 variant groups give 3,779,136 combinations before constraints and house rules. The validator covers 360 distinct floor plans, including combinations of broken bridges, blocked gates and the lift.
 
 **Roof, 8 m**: D slide tower with the way into the Big Slide · y skybridge · Y rooftop bar · N neon sign · X skylight
 
@@ -31,7 +31,7 @@ The main footprint is 42 × 28 cells of 2 m, with about 2,100 navigation nodes. 
 #############################YYYYYYYYYYY##
 ```
 
-**First floor, 4 m**: S spa · M mezzanine · g lifeguard deck · b duck bridge · G towel deck · C balcony · T staff only · u staff stairs · t c h slide tower, towel run, kiddie slide
+**First floor, 4 m**: S spa · M mezzanine · g lifeguard deck · b duck bridge · G towel deck · C balcony · T staff only · f buffet landing · u staff stairs · t c h slide tower, towel run, kiddie slide
 
 ```
 #############gg##############CCCCCCCCCCC##
@@ -50,8 +50,8 @@ The main footprint is 42 × 28 cells of 2 m, with about 2,100 navigation nodes. 
 ##########cc###############GGTTTTTTTTTTT##
 ##########cc###############GGTTTTuuuuTTT##
 ##########cc#################TTTTuuuuTTT##
-##########cc##############################
-##SSSSSSSSSSSMMMMMMMMMMMMMMMM#############
+##########cc##################fff#########
+##SSSSSSSSSSSMMMMMMMMMMMMMMMM#fff#########
 ##SSSSSSSSSSSMMMMMMMMMMMMMMMM#############
 ##SSSSSSSSSSSMM###########################
 ##SSSSSSSSSSSMM###########################
@@ -119,18 +119,24 @@ The main footprint is 42 × 28 cells of 2 m, with about 2,100 navigation nodes. 
 | Arcade | giant joystick, two rows of cabinets; purple | round both rows (40 m) | cabinet tops, but zombies climb up | speed perk, box, toilet, three slot machines, altar |
 | Spa | Golden Duck, plunge pool, wooden tubs; salmon and wood | round the pool (36 m) | corner by the bench, but two windows face it | bounce perk, bench |
 | Ballroom + Balcony | wedding fountain, chandelier, neon heart; burgundy and parquet | round the dance floor (52 m), or balcony and stairs | balcony corner, but there are gaps on both sides | dials, juggernaut, altar, crossbow |
-| Kitchen + Buffet | copper stock pot between the hobs, cream tiles; buffet island, ALL YOU CAN EAT, avocado green | round the island (32 m) or the hobs (36 m), through both arches | hood top, but they climb it | double tap, box, AK, altar |
-| Staff Only | locker row, punch clock; nicotine yellow and mint | round the washers (24 m), longer through the arches and over the balcony | top of the staff stairs, but the ballroom arches are behind you | bench, way to the roof |
+| Kitchen + Buffet | two cooker islands, cream tiles, avocado green buffet and ALL YOU CAN EAT | round either island or through both arches | hood top, but they climb it | double tap, box, AK, altar |
+| Staff Only | locker row, punch clock; nicotine yellow and mint | round the washers (24 m), longer via the balcony and buffet once bought | top of the staff stairs, exposed to the roof and the landing | bench, way to the roof |
 | Rooftop Bar | pool under parasols, neon cocktail; night blue | round the pool and the skylight (52 m) | far south east corner, but no exit there: worst place to be late | altar, minigun, luck, the bar's next drink |
-| Laundry + Pump Room | giant washer, lavender tiles; red and yellow boiler, two pump sets, rust orange | figure of eight round the two blocks (48 m), washers (36 m) | wall by the lever, but they come round the blocks from both sides | power, Gun Wash, altar, bench |
+| Laundry + Pump Room | giant washer, lavender tiles; red and yellow boiler, two pump sets, rust orange | figure of eight round the two blocks (48 m), washers (36 m) | wall by the lever, but they come round the blocks from both sides | power, altar, bench |
 
 **What the resort sells**: the counter on the roof (`roof_bar`) pours one of eight drinks and turns to another after each sale. Token Effort has two slot machines by the lobby corner and one next to the toilet; five points a pull for nothing, one in 500 breaks and throws loot across the carpet. Numbers and rules: CONTENT.md, section 13.
 
 For power behind the wedding stage, go via the Wave Pool and Ballroom for 2,000. For the pumps, the Arcade, Laundry and west pump doors cost 750, 750 and 1,000. The west gate encloses the entire stair landing, including the old blind corner. The Wave Pool, Kitchen and east pump route costs 3,250. The gun wash needs power. Revive has moved to the Arcade, the tutor to the Spa and the first box site to the Laundry. Grenade pegs are in the Arcade, Wave Pool and Ballroom.
 
+### Which routes cost points
+
+- The Ballroom includes its stairs, balcony and drops to the dance floor. The Kitchen includes both Buffet arches, the service landing and the east cellar stairs. Those free routes keep two ways around the furniture when a crowd fills one aisle.
+- Each entrance to Staff Only costs 1,000. The Towel Deck, Ballroom Balcony and Buffet landing each have a separate door. The grille above the west arch gives a sightline for a Blip once both sides are accessible. The 1,500-point Staff Stairs door buys the Rooftop Bar. The stairs open directly onto the roof, with a second route via the Skybridge.
+- The lower Slide Tower and Towel Run belong to the Lazy River. A 1,000-point door at the top buys the Wave Pool side, including the Big Slide and Skybridge. Their drops stay useful even if the tube jams. The tall guards prevent a reverse drop to an unpaid River, Ballroom or Buffet.
+
 ## Blip lines
 
-The following shortcuts and the closed lobby boundaries are checked by `tests/test_resort_blip.gd` with the client's own aiming. 14 m is what everybody has.
+These shortcuts require access to both ends. The shortcuts and the closed lobby boundaries are checked by `tests/test_resort_blip.gd` with the client's own aiming. 14 m is what everybody has.
 
 | Line | Shortest | Needs |
 |---|---|---|
@@ -159,7 +165,7 @@ A closed water slide from the Slide Tower (8 m) to the deep end of the Wave Pool
 
 - **Players** walk or jump in at the top: about 5.8 s, 8.5 to 15 m/s. Left and right steer up the wall, you can look, shoot, cast and Blip (it goes along the tube) and you bowl over whoever is in the way. Nobody walks up: whoever creeps in below gets about 3 m far, then the water throws them out.
 - **Zombies** slide down after you (about 6 s) and crawl up when that is their shorter way (walker 26 s, runner 20 s, hound 14 s). In the tube nobody is safe: the water always carries a player out and they wait at the exit. On top of it nobody can stand.
-- The old wooden stair is gone. It was a free way both ways between tower and hall; the tube is one for zombies, for players only downwards. On foot tower and hall stay connected over the Skybridge and over the tower stairs with the gallery door. The Skybridge can be broken (group `closed`), then the way up costs that door or a Blip.
+- Zombies can climb the tube. Players travel down it or climb the tower stairs via the upper gate. A broken Skybridge leaves a drop to the pool on each side of the gap.
 - Shots go through the plastic, bodies do not.
 
 ## Things that work
@@ -202,7 +208,6 @@ All six schools have an altar in every layout; which one stands where changes (g
 | lift | shut · open (a shaft from Spa to cellar, with its own paid door below) |
 | slide | runs · waxed (4.4 s, up to 21 m/s, soap in front of it) · jammed (a giant duck sits in the entry: closed for everybody, both ways) |
 | power | pump room · roof · behind the wedding stage |
-| gunwash | laundry · kitchen · roof |
 | chandelier | up · bridge · crashed (cover below, a hole in the balcony) |
 | cellar | dry · flooded · fire |
 | closed | none · kitchen to ballroom · river door · skybridge broken |
@@ -239,8 +244,8 @@ Bots and tools only. Ten bot games (4 bots to round 12, three of them mortal; 8 
 
 ## Weak spots and open wishes
 
-- **Nobody has played this map.** Bots roam and shoot, they do not train zombies, do not blip and do not plan. Whether loops feel good, whether round 5 power is right and whether people find the way is unknown.
+- The runs above predate the Staff Only and Slide Tower doors. Repeat the playtest to measure their effect on crowd pressure and route costs.
 - Roof corner see above. The roof and the Lazy River have the least cover.
-- Cover added by the art pass (validator, Blip lines and tests pass, no human has played round it): two palm rings and a luggage heap in the lobby; mushroom shower, lounger stack, towel trolley, lifeguard chair and parasol on the pool deck; two pump sets; the Golden Duck in the spa; the giant joystick in the arcade; the stock pot, which closes the gap between the hobs.
+- The lobby has two palm rings and a luggage heap for cover. The pool deck has a mushroom shower, lounger stack, towel trolley, lifeguard chair and parasol. Other cover includes the two pump sets, the Golden Duck in the spa and the giant joystick in the arcade.
 
 Commands: `tools/maps/build.py resort`, validator, `tools/maps/playtest.tscn`, `heat.py`, `probe.gd`, `leaks.tscn`, `tools/run.sh --scenario=resort_tour --picks=bridge:broken`. See `docs/MAPS.md`.

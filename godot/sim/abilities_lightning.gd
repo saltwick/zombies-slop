@@ -1,6 +1,6 @@
 class_name SpellsLightning
 extends RefCounted
-## Lightning: Chain Lightning (and the ball it may leave), Rush, Thunderclap, Lightning Sprint.
+## Lightning: Chain Lightning (and the ball it may leave), Thunder, Thunderclap, Lightning Sprint.
 
 static func check(m: Abilities, c: SpellCast) -> String:
 	c.at = Vector3.INF
@@ -8,20 +8,23 @@ static func check(m: Abilities, c: SpellCast) -> String:
 		var z: Zom = lock(m, c)
 		if z == null:
 			c.target = 0
-			return "" if c.row.get("seek", false) else "aim"
+			c.at = SurfacePools.aim(m.sim.surfaces, c.o, c.d, c.n("range"))
+			return "" if c.at.is_finite() or c.row.get("seek", false) else "aim"
 		c.target = z.id
 	return ""
 
 static func begin(m: Abilities, c: SpellCast) -> void:
 	match c.spell:
 		"chain_lightning":
-			if c.linked:
+			if c.linked and c.target == 0:
+				into_water(m, c)
+			elif c.linked:
 				pass_on(m, c)
 			else:
 				c.row["late"] = true
 				m.start(Stream.new(m, c))
-		"rush":
-			rush(m, c)
+		"thunder":
+			thunder(m, c)
 		"thunderclap":
 			if not c.linked and c.p.airborne() and c.p.pos.y - m.sim.grid.floor_at(c.p.pos) > 0.6:
 				c.row["late"] = true
@@ -45,6 +48,12 @@ static func lock(m: Abilities, c: SpellCast) -> Zom:
 			least = off
 			best = q
 	return best
+
+## Nobody to aim at, but water: everything that stands in it or comes in gets it.
+static func into_water(m: Abilities, c: SpellCast, first: bool = true) -> void:
+	if first:
+		m.sim.ev("chain", {"pts": [c.o, c.at], "look": "", "by": c.p.id})
+	SpellKit.touch(m, c, c.at, c.n("water_r"))
 
 static func pass_on(m: Abilities, c: SpellCast, targets: Array[int] = []) -> void:
 	var z: Zom = m.sim.zombies[c.target]
@@ -75,6 +84,7 @@ class Stream extends SpellRun:
 	var held: bool = false
 	var struck: bool = false
 	var targets: Array[int] = []
+	var wet: Vector3 = Vector3.INF # where it goes into water
 	var slot: int
 
 	func _init(m_: Abilities, c_: SpellCast) -> void:
@@ -84,16 +94,20 @@ class Stream extends SpellRun:
 		due = born + c.n("pulse")
 		slot = c.p.cur
 		c.p.mem["channel"] = c.spell
-		if c.target != 0:
+		if c.target != 0 or c.at.is_finite():
 			_open()
 
 	func _open() -> void:
 		struck = true
-		c.at = m.sim.zombies[c.target].pos # an echo aims at the same spot
-		SpellsLightning.pass_on(m, c)
+		if c.target != 0:
+			c.at = m.sim.zombies[c.target].pos # an echo aims at the same spot
+			SpellsLightning.pass_on(m, c)
+		else:
+			SpellsLightning.into_water(m, c)
 		if c.row.has("ball_secs") and not SpellsLightning._has_ball(m, c.p):
 			var ball := c.part(1.0)
 			ball.target = c.target
+			ball.at = c.at
 			ball.id = m.sim.new_id() # its end cannot close the stream
 			m.start(Ball.new(m, ball))
 		m.paid(c)
@@ -123,9 +137,12 @@ class Stream extends SpellRun:
 		c.target = 0 # reacquire in the current cone, without the press's latency allowance
 		var z: Zom = SpellsLightning.lock(m, c)
 		targets = []
-		if z != null:
-			c.target = z.id
-			targets.append(z.id)
+		wet = SurfacePools.aim(m.sim.surfaces, c.o, c.d, c.n("range")) if z == null else Vector3.INF
+		if z != null or wet.is_finite():
+			if z != null:
+				c.target = z.id
+				targets.append(z.id)
+			c.at = wet
 			if not struck:
 				_open()
 			else:
@@ -135,8 +152,12 @@ class Stream extends SpellRun:
 					l.take(cost)
 					c.bill["mana"] += cost
 				var part := c.part(cost / c.n("mana"))
-				part.target = z.id
-				SpellsLightning.pass_on(m, part, targets)
+				if z != null:
+					part.target = z.id
+					SpellsLightning.pass_on(m, part, targets)
+				else:
+					part.at = wet
+					SpellsLightning.into_water(m, part, false)
 		m.sim.ev("spell", _path())
 		if not free and l.mana <= 0.001:
 			stop("empty")
@@ -144,7 +165,10 @@ class Stream extends SpellRun:
 		return true
 
 	func _path() -> Dictionary:
-		return {"a": "stream", "spell": c.spell, "id": c.id, "pid": c.p.id, "targets": targets, "spent": c.bill["mana"]}
+		var e: Dictionary = {"a": "stream", "spell": c.spell, "id": c.id, "pid": c.p.id, "targets": targets, "spent": c.bill["mana"]}
+		if wet.is_finite():
+			e["at"] = wet
+		return e
 
 	func catch_up(p: SimPlayer) -> void:
 		m.sim.ev_to(p, "spell", _path())
@@ -177,7 +201,7 @@ class Ball extends SpellRun:
 	func _init(m_: Abilities, c_: SpellCast) -> void:
 		super(m_, c_)
 		var z: Zom = m.sim.zombies.get(c.target)
-		pos = _over(z.pos if z != null else c.o + c.flat() * 4.0)
+		pos = _over(z.pos if z != null else c.at if c.at.is_finite() else c.o + c.flat() * 4.0)
 		zap_t = born + 0.4
 		hop_t = born + 0.9
 		m.sim.ev("spell", _told(c.n("ball_secs")))
@@ -186,7 +210,7 @@ class Ball extends SpellRun:
 		return {"a": "ball", "id": c.id, "pid": c.p.id, "spell": c.spell, "pos": pos, "secs": snappedf(secs, 0.1)}
 
 	func _over(p: Vector3) -> Vector3:
-		return Vector3(p.x, m.sim.grid.floor_at(p) + 1.2, p.z)
+		return Vector3(p.x, maxf(m.sim.grid.floor_at(p), m.sim.grid.water_at(p)) + 1.2, p.z)
 
 	func tick(_dt: float) -> bool:
 		var now: float = m.sim.now
@@ -243,67 +267,27 @@ class Ball extends SpellRun:
 	func catch_up(p: SimPlayer) -> void:
 		m.sim.ev_to(p, "spell", _told(c.n("ball_secs") - (m.sim.now - born)))
 
-# ---- everybody faster ----
-const RUSH := {"move_speed": "run", "fire_rate": "gun", "reload_time": ""}
-
-static func rush(m: Abilities, c: SpellCast) -> void:
-	var run := Rush.new(m, c)
-	var pids: Array[int] = []
-	for q: SimPlayer in m.sim.standing():
-		if q != c.p and (q.pos.distance_to(c.p.pos) > c.n("r") or not SpellKit.open(m, SpellKit.eye(c.p), SpellKit.eye(q)) and q.pos.distance_to(c.p.pos) > c.n("r") * 0.6):
-			continue
-		pids.append(q.id)
-		run.with.append(q)
-		var gun: float = c.n("gun")
-		for stat: String in RUSH:
-			var mul: float = c.n(RUSH[stat]) if RUSH[stat] != "" else 1.0 / gun
-			Buffs.give(m.sim, q, "rush:" + stat, "spell:rush", "", {"stat": stat, "mul": mul, "secs": c.n("secs")})
-		q.mem["rush"] = {"end": m.sim.now + c.n("secs"), "from": m.sim.now, "run": run, "mul": c.n("run")}
-	m.sim.ev("spell", {"a": "land", "id": c.id, "pid": c.p.id, "spell": c.spell, "pos": c.p.pos, "r": c.n("r"), "secs": c.n("secs"), "pids": pids})
-	SpellKit.touch(m, c, c.p.pos, c.n("touch_r"))
-	m.start(run)
-	m.sim.touch_state(false)
-
-## With the glow-up a kill of somebody who has it makes it last longer for everybody who got it from the same cast.
-static func rush_on(m: Abilities, p: SimPlayer) -> void:
-	var it: Dictionary = p.mem["rush"]
-	var run: Rush = it["run"]
-	if run.c.row.has("more"):
-		for q: SimPlayer in run.with:
-			var his: Dictionary = q.mem.get("rush", {})
-			if his.get("run") == run:
-				his["end"] = clampf(float(his["end"]) + run.c.n("more"), float(his["end"]), maxf(float(his["end"]), float(his["from"]) + run.c.n("most")))
-				for stat: String in RUSH:
-					if q.buffs.has("rush:" + stat):
-						q.buffs["rush:" + stat]["end"] = his["end"]
-		m.sim.touch_state(false)
-
-class Rush extends SpellRun:
-	var with: Array[SimPlayer] = []
-
-	func tick(_dt: float) -> bool:
-		var any: bool = false
-		for q: SimPlayer in with:
-			var it: Dictionary = q.mem.get("rush", {})
-			if it.get("run") != self:
-				continue
-			if m.sim.now >= float(it["end"]) or not q.alive():
-				q.mem.erase("rush")
-				continue
-			any = true
-			if c.row.has("bump_r") and Vector2(q.vel.x, q.vel.z).length() > 3.5:
-				_bump(q)
-		return any
-
-	func _bump(q: SimPlayer) -> void:
-		for z: Zom in m.sim.near(q.pos + Vector3.UP * 0.8, c.n("bump_r")):
-			if SpellKit.fair(z) and not z.outside() and m.sim.now >= float(c.seen.get(z.id, 0.0)):
-				c.seen[z.id] = m.sim.now + 1.2
-				m.sim.ev("spell", {"a": "bump", "id": c.id, "pid": q.id, "spell": c.spell, "z": z.id, "pos": z.chest()})
-				SpellKit.strike(m, c, z, c.n("bump_k"), {"statuses": [["shocked", c.n("bump_stun"), 1.0]], "dir": Hooks.flat_dir(q.pos, z.pos)})
-
-	func stop(_why: String) -> void:
-		m.runs.append(self) # the others keep theirs
+# ---- thunder ----
+## Everybody small in the cone in front flies away; fire and water there go on ahead. wide = degrees of the cone, 360 = all round.
+static func thunder(m: Abilities, c: SpellCast) -> void:
+	var at := Vector3(c.p.pos.x, m.sim.grid.floor_at(c.p.pos), c.p.pos.z)
+	var ahead: Vector3 = c.flat()
+	var wide: float = c.n("wide")
+	var stun: Array = [["stunned", c.n("stun"), 1.0]] if c.n("stun") > 0.0 else []
+	var eye: Vector3 = SpellKit.eye(c.p)
+	c.at = at
+	m.sim.ev("spell", {"a": "land", "id": c.id, "pid": c.p.id, "spell": c.spell, "pos": at, "r": c.n("r"), "wide": wide, "yaw": snappedf(atan2(-ahead.x, -ahead.z), 0.01)})
+	SurfaceReact.gust(m.sim.surfaces, at, ahead, wide, c.n("r"), c.p)
+	SpellKit.wave(m, c, at + Vector3.UP * 0.8, c.n("r"), func(z: Zom) -> void:
+		var dir: Vector3 = Hooks.flat_dir(at, z.pos)
+		if not SurfaceReact.within(at, ahead, wide, z.pos, z.radius) or not m.sim.sees(eye, z) or SpellKit.strike(m, c, z, c.n("k"), {"statuses": []}):
+			return
+		if z.big or z.outside(): # they only stand there and shake
+			for st: Array in stun:
+				m.sim.status.call("add", z, st[0], st[1], st[2], c.p, c.linked)
+			return
+		m.sim.status.call("remove", z, "shocked") # held ones do not fly
+		SpellKit.fling(m, c, z, dir if dir != Vector3.ZERO else ahead, c.n("knock"), 0.4, stun))
 
 ## Everybody small flies away. fallen = metres it was slammed down.
 static func clap(m: Abilities, c: SpellCast, fallen: float) -> void:

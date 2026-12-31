@@ -89,6 +89,12 @@ func _open(it: Dictionary, kind: String) -> void:
 		await tp(it["stand"] + (it["facing"] as Vector3) * 0.7)
 		look_at(it["pos"] + Vector3.UP * 0.6)
 		await wait(0.4)
+	if Args.has("no"):
+		await press("cast2")
+		check(await until(func() -> bool: return _state(it) == "idle", 1.0), "%s: turned down" % kind)
+		await wait(0.6)
+		await shot(tag + "5_no")
+		return
 	await press("interact")
 	check(await until(func() -> bool: return _state(it) == "idle", 1.0), "%s: taken" % kind)
 	var mine: bool = Rules.slot_of(ctx.me["weapons"], what[1]) >= 0 if kind == "gun" else ctx.me[what[0]] == what[1]

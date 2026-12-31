@@ -3,14 +3,14 @@ extends "res://tests/scenarios/spells_reel.gd"
 ## --tag=.. --fps=.. --look=dark; frames as in spells_reel. One entry may also be one of PLAYS: a spell with the glow-ups that belong to it.
 ## After each: did the host say it was cast?
 
-const TWELVE: Array[String] = ["fireball", "firewall", "frost_shot", "ice_wall", "chain_lightning", "rush", "smite", "halo", "toon_trouble", "pocket_hole", "ward", "bubble"]
+const TWELVE: Array[String] = ["fireball", "firewall", "frost_shot", "ice_wall", "chain_lightning", "thunder", "smite", "halo", "toon_trouble", "pocket_hole", "ward", "bubble"]
 ## name -> [spell, glow-ups, seconds the key is down, seconds of film]
 const PLAYS := {
 	"fireball": ["fireball", [], 0.9, 2.6], "firewall": ["firewall", [], 1.7, 4.6], "frost_shot": ["frost_shot", [], 0.08, 2.6], "slide": ["frost_shot", ["slide"], 1.8, 3.9],
-	"ice_wall": ["ice_wall", [], 0.7, 4.0], "chain_lightning": ["chain_lightning", [], 0.08, 1.8], "rush": ["rush", [], 0.08, 3.0], "smite": ["smite", [], 0.3, 2.4], "halo": ["halo", [], 0.3, 3.4],
+	"ice_wall": ["ice_wall", [], 0.7, 4.0], "chain_lightning": ["chain_lightning", [], 0.08, 1.8], "thunder": ["thunder", [], 0.08, 2.4], "smite": ["smite", [], 0.3, 2.4], "halo": ["halo", [], 0.3, 3.4],
 	"charged": ["fireball", ["charge", "nuke"], 1.6, 4.4], "leaping": ["firewall", ["leap"], 1.7, 6.0], "solid": ["frost_shot", ["solid", "shatter"], 0.08, 3.0], "shards": ["ice_wall", ["shards"], 0.7, 4.0],
 	"ball": ["chain_lightning", ["ball"], 0.08, 5.0], "walk": ["smite", ["mark", "walk"], 0.3, 3.4], "vortex": ["pocket_hole", ["vortex"], 0.3, 4.4], "spiky": ["bubble", ["spiky"], 0.5, 4.4], "throw": ["ward", ["throw"], 2.4, 4.2],
-	"piano": ["toon_trouble", ["piano"], 0.08, 4.6], "rink": ["frost_shot", ["slide", "rink"], 2.6, 5.2], "topple": ["ice_wall", ["topple"], 0.7, 4.6], "wide": ["ward", ["wide", "spikes"], 3.0, 4.2], "bump": ["rush", ["bump", "frenzy"], 0.08, 3.4],
+	"piano": ["toon_trouble", ["piano"], 0.08, 4.6], "rink": ["frost_shot", ["slide", "rink"], 2.6, 5.2], "topple": ["ice_wall", ["topple"], 0.7, 4.6], "wide": ["ward", ["wide", "spikes"], 3.0, 4.2], "surround": ["thunder", ["round", "stun"], 0.08, 3.4],
 	"toon_trouble": ["toon_trouble", [], 0.08, 3.0], "pocket_hole": ["pocket_hole", [], 0.3, 3.6], "ward": ["ward", [], 3.0, 4.2], "bubble": ["bubble", [], 0.5, 3.4],
 }
 
@@ -65,14 +65,11 @@ func _play() -> void:
 func _press(n: String, secs: float) -> void:
 	hold("cast", true)
 	get_tree().create_timer(secs).timeout.connect(func() -> void: hold("cast", false))
-	match {"leaping": "firewall", "throw": "ward", "wide": "ward", "rink": "slide", "bump": "rush"}.get(n, n):
+	match {"leaping": "firewall", "throw": "ward", "wide": "ward", "rink": "slide"}.get(n, n):
 		"firewall": _swing([[0.4, 0.0], [-0.45, 1.3]])
 		"slide":
 			_swing([[0.25, 0.9], [-0.25, 0.8], [-3.0, 0.7]]) # at the end a look back along the ice
 			_nod([[0.0, 0.5], [0.10, 0.6], [-0.10, 0.8]])
-		"rush":
-			hold("move_forward", true)
-			_swing([[0.3, 0.7], [-0.5, 0.9], [-2.4, 1.0]])
 		"ward": hold("move_forward", true)
 		"topple": get_tree().create_timer(2.2).timeout.connect(func() -> void: # the key once more pushes it over
 			hold("cast", true)

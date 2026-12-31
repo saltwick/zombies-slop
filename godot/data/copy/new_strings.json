@@ -12,6 +12,7 @@
     "Any fire ignites the gas clouds left by Bug Sprayer or The Fart Cannon.",
     "Shocking or burning a Bubble Shield turns its rim into a Tesla Dome or Flaming Dome.",
     "Rolling a Hamster Ball across ice doubles its speed for three seconds after leaving the patch.",
+    "Two freeze rays on the same zombie work twice as fast. Any hit can break the ice.",
     "Hitting a frozen zombie with fire, or a burning zombie with ice, shatters it into cold shards.",
     "Wind blasts send flattened zombies flying like paper planes into the crowd behind them.",
     "Wet zombies take 50% more shock damage and chain lightning onto extra targets.",
@@ -33,7 +34,7 @@
     "Bad Dogs arrive every fifth round from round 5. Sugar Crash begins turning up on round 7.",
     "Upgrading a gun to Bananas tier at the Tinker Bench requires an Emergency Banana, dropped by Sugar Crash or tucked away on the map.",
     "Disposable Dave explodes harder when you reload with more bullets still in the magazine.",
-    "Sleeve Surprise uses no ammo and kills standard zombies in one hit while you are airborne.",
+    "Blip gets you over gaps and up ledges, but never past a door nobody has paid for.",
     "Participation Trophy kills regular zombies in a single shot, though it will wear out and break eventually.",
     "Hold fire with Clingy Rockets to load up to three homing rockets into one volley.",
     "You can hold five perks by default. Big Lunch also bowls over small zombies when you sprint above 75% health.",
@@ -57,7 +58,6 @@
     "The Boiler Room reaches comfortable tropical temperatures for forty seconds at a time.",
     "Management accepts no liability for items swallowed by a Pocket Hole.",
     "Three urns are hidden on every map. Smash all of them and everybody gets paid.",
-    "If a snack stall is dark, find the main power switch before complaining to catering.",
     "Press Tab at any time to check your perks, mods, glow-ups, and active quests."
   ],
   "announcer_round": [
@@ -455,17 +455,17 @@
     {
       "id": "doors_and_power",
       "title": "Doors and power",
-      "body": "Bought doors open for the whole team, so take turns paying to open the map faster. Find and pull the main power switch to wake up the snack stalls, the Tinker Benches and the Plughole. The Gun Wash runs without it. Every run rolls a slightly different layout, so keep an eye out for blocked routes or open shortcuts."
+      "body": "Bought doors open for the whole team, so take turns paying to open the map faster. Find and pull the main power switch to wake up the snack stalls, the Tinker Benches and the Plughole. The Gun Wash is down in the Boiler Room: jump into the Plughole. Every run rolls a slightly different layout, so keep an eye out for blocked routes or open shortcuts."
     },
     {
       "id": "blip_and_schools",
       "title": "Blip and spells",
-      "body": "Hold Q to aim Blip. Let go to teleport. After round 1, pick a free spell with 1, 2 or 3. Everyone gets their own draw. Altars sell two spells each and you carry two, from any school: look at the one you want, press F once, keep running. Cast them with E and Z. With both slots full, press E or Z at the altar to replace that spell. Hold X for the wheel with everything you can hold, tap X for the gun you had before. Mix elements with friends: fire on ice makes steam, shock on water makes live water. The tutor makes Blip better; spells grow through glow-ups."
+      "body": "Hold Q to aim Blip, let go to teleport. After round 1 you pick a free spell. Altars sell more: look at one, press F. You carry two and cast them with E and Z. Hold X to see everything you can hold. Mix with friends: fire on ice makes steam, shock on water makes live water."
     },
     {
       "id": "bench_and_wash",
       "title": "Tinker Bench and Gun Wash",
-      "body": "A Tinker Bench has four things to look at: ammo, the next tier, and two random mods for the gun in your hands. One press on F buys one. Reaching Bananas tier also needs an Emergency Banana. Between rounds, hold F at a bench for the full page. The Gun Wash costs 5,000 points once per gun for 2.5x damage and 50% more ammo. Washing the Banned Deck adds a fourth card to your hand (up to six with Overdraft), still from 40 cards. Guns at Epic or higher wake their unique signature; lower guns gain a random element until they reach Epic."
+      "body": "A bench sells ammo, the next tier and two random mods for the gun in your hands. Look at one, press F. No mod slot left? The new mod replaces one you pick. The top tier also needs an Emergency Banana. The Gun Wash gives a gun 2.5x damage and 50% more ammo, once, for 5,000 points."
     },
     {
       "id": "glow_ups",

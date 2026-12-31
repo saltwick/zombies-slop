@@ -38,8 +38,8 @@ static func line(s: Dictionary) -> String:
 	match str(s["what"]):
 		"spell": return Data.text("spot_again" if s.get("paid", false) else "spot_spell", {"name": r.get("name", "")})
 		"up", "mod": return UiData.fill(r, "short") if r.has("short") else Data.text("spot_at_mod")
-		"ammo": return Data.text("spot_ammo", {"name": UiData.name_of("weapon", s["gun"])})
-		"tier": return Data.text("spot_tier", {"name": r.get("name", ""), "gun": UiData.name_of("weapon", s["gun"])})
+		"ammo": return Data.text("spot_ammo", {"name": str(s["gun_name"])})
+		"tier": return Data.text("spot_tier", {"name": r.get("name", ""), "gun": str(s["gun_name"])})
 	return title(s)
 
 ## The small one: what a spell does, or where an upgrade belongs.
@@ -48,7 +48,7 @@ static func small(s: Dictionary) -> String:
 	match str(s["what"]):
 		"spell": return UiData.fill(r, "short")
 		"up": return Data.text("spot_up_of", {"spell": title(s), "name": r.get("name", ""), "n": int(s["have"]) + 1, "max": s["of"]})
-		"mod": return Data.text("spot_mod_of", {"name": r.get("name", ""), "n": int(s["have"]) + 1, "max": s["of"]})
+		"mod": return Data.text("spot_mod_swap", {"name": r.get("name", "")}) if s.has("swap") else Data.text("spot_mod_of", {"name": r.get("name", ""), "n": int(s["have"]) + 1, "max": s["of"]})
 		"tier":
 			return Data.text("bench_tier_text", {"n": roundi((float(r.get("damage", 1.0)) / float(Guns.tier_row(int(s["tier"])).get("damage", 1.0)) - 1.0) * 100.0)})
 	return ""
@@ -63,8 +63,8 @@ static func prompt(s: Dictionary, quiet: bool) -> Dictionary:
 		return p
 	p["text"] = line(s)
 	p["small"] = small(s)
-	if s.get("full", false):
-		p["page"] = false
+	if s.get("full", false) or s.has("swap"):
+		p["page"] = quiet and s.has("swap")
 		p["keys"] = [] # which key puts it where: client/spot_aim.gd fills in what is there now
 	if s["free"]:
 		p["warn"] = Data.text("spot_free")

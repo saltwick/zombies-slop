@@ -250,7 +250,7 @@ func _difficulty(m: Dictionary) -> void:
 
 ## A different option of one variant group: the run starts again on the same seed with every other pick kept.
 func _layout(p: SimPlayer, group: String, option: String) -> void:
-	if sim.layout == null or Layout.option(sim.layout.map, group, option).is_empty():
+	if sim.layout == null or sim.layout.picks.get(group) == option or Layout.option(sim.layout.map, group, option).is_empty():
 		return
 	var picks: Dictionary = sim.layout.picks.duplicate(true)
 	picks[group] = option

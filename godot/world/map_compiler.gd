@@ -284,7 +284,10 @@ func add_prim(type: int, bits: int, kind: int, blk: int, f: Array, cells: Array)
 	_prims.append([type, bits, kind, blk, f, cells])
 
 func _colliders() -> void:
+	g.carousel = null
 	for c: Dictionary in m.get("colliders", []):
+		if c.get("carousel", false):
+			g.carousel = Carousel.new(c)
 		var at: Vector3 = vec(c["at"])
 		var y0: float = at.y
 		var y1: float = at.y + float(c.get("h", 1.0))
@@ -302,7 +305,7 @@ func _colliders() -> void:
 			add_prim(MapGrid.P_OBB, bits, MapGrid.K_PROP, blk, [at.x, at.z, hx, hz, cos(yaw), sin(yaw), y0, y1], cells_in(at.x - ex, at.z - ez, at.x + ex, at.z + ez))
 
 ## Solid bodies of machines, stalls and altars (data/bodies.json). Bodies stop at the ceiling, shots at the real height, so nobody can camp
-## on top of a stall. The claw machine's is a block "body:<id>", see MapGrid.show_boxes. `"bodies": false` in a map leaves them all out.
+## on top of a stall. Low ones with "stand" can be jumped on: zombies reach you there like on a crate. The claw machine's is a block "body:<id>", see MapGrid.show_boxes. `"bodies": false` in a map leaves them all out.
 func _bodies() -> void:
 	if not m.get("bodies", true):
 		return
@@ -322,7 +325,7 @@ func _bodies() -> void:
 		var ez: float = absf(f.x) * hx + absf(f.z) * half
 		var cells: Array = cells_in(at.x - ex, at.z - ez, at.x + ex, at.z + ez)
 		var blk: int = block("body:" + str(it["id"])) if b.get("swap", false) else -1
-		var top: float = at.y + maxf(float(b["h"]), 4.0)
+		var top: float = at.y + (float(b["h"]) if b.get("stand", false) else maxf(float(b["h"]), 4.0))
 		for part: Array in [[MapGrid.PF_BODY, top], [MapGrid.PF_SHOT, at.y + float(b["h"])]]:
 			if part[0] == MapGrid.PF_BODY and b.get("shots_only", false):
 				continue # leave the gallery lane past the wave button open

@@ -146,7 +146,7 @@ func _apply(row: Dictionary, key: Vector3i, a: int, b: int, low: float, high: fl
 		"rail":
 			var y: float = row.get("y", high)
 			var h: float = row.get("h", 1.0)
-			_prim(key, y, y + h, MapGrid.K_RAIL, all)
+			_prim(key, y, y + h, MapGrid.K_RAIL, MapGrid.PF_BODY if row.get("shots_pass", false) else all)
 			_corner(key, y, y + h, true)
 			_link(a, b, MapGrid.K_RAIL)
 		"door", "blocker":

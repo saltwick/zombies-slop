@@ -454,6 +454,7 @@ func _powers() -> void:
 		await shot("glow_offer_" + rarity)
 		verdict("powers.offer_" + rarity, up, "pressed %s: panel closed %s, three cards up %s (%s)" % [rarity, not host.is_open, cards.visible, cards.rarity])
 		var had: int = (me("glow", []) as Array).size()
+		await until(func() -> bool: return cards.dealt(), 4.0)
 		await keys.tap("card1") # answered, so the next offer is not queued behind it
 		await arrived(func() -> bool: return (me("glow", []) as Array).size() > had)
 		await wait(2.0)

@@ -49,6 +49,7 @@ var last_pos: Vector3
 var path_d: float
 var status: Dictionary = {}   # id -> {end, power, p, next}; owned by sim/status.gd
 var status_bits: int = 0
+var cold: float = 0.0         # Ice Cold Take, shared by all the beams on this body
 var flame_end: float = 0.0    # Violet can end before the burning status
 var status_t: float = INF     # earliest expiry or damage tick
 var slow: float = 1.0         # product of all slows this tick; owned by sim/status.gd

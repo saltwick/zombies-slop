@@ -1,14 +1,14 @@
 class_name RarityTag
 extends Control
-## Mild, Spicy, Unhinged as a small label, with "x2" when it is stacked.
+## Mild, Spicy, Unhinged as a small label.
 
 var rare: String = "mild"
 var _s: String = ""
 
-static func make(id: String, n: int = 1) -> RarityTag:
+static func make(id: String) -> RarityTag:
 	var t := RarityTag.new()
 	t.rare = id
-	t._s = Data.text("rarity_" + id) + (" x%d" % n if n > 1 else "")
+	t._s = Data.text("rarity_" + id)
 	t.custom_minimum_size = Vector2(Sketch.width(UiTheme.display, t._s, 17) + 18, 24)
 	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	t.mouse_filter = MOUSE_FILTER_IGNORE

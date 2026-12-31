@@ -6,7 +6,7 @@ const LAYOUTS := 6              # together they show every option of every group
 # The lift shaft and doors looking through the glazed gallery need oblique
 # views which the centre-to-centre rays miss. See tools/maps/door_views.sh.
 const BY_HAND := {"resort": ["pump spa", "hall spa", "kitchen mezz", "mezz staff", "mezz roof", "lobby roof", "kitchen lobby", "lobby staff", "ball skybridge", "balcony lobby",
-	"arcade balcony", "arcade laundry", "hall stairs_e", "lobby spa", "pump roof"]}
+	"arcade balcony", "arcade mezz", "arcade laundry", "hall stairs_e", "lobby spa", "pump roof"]}
 var g: MapGrid
 var _points: Array[PackedVector3Array] = []
 var _pairs: Array[Vector2i] = []

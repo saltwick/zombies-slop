@@ -1,8 +1,8 @@
 extends SimModule
 ## The luggage case: a reel of cards, mostly guns, rarely a knife, rarely gloves. The host picks the winner when the case opens, the clients only show it.
-## When the reel stops the item lies in the case and only its owner can take it (F). It waits while they are down or dead. Left behind too long it turns into points.
-## Everybody sees the case itself: G.cases[item id] = {s: idle|spin|wait, by, t: seconds since s began, left: seconds until it is gone, item: [kind, id, tier] once the reel stopped}.
-## Events: case{pid, crate, at, strip, win, stop, secs, gone?} it opens, unbox{pid, at, item, rare} the reel stopped, case_got{pid, item, how: new|better|spare|left, refund}.
+## When the reel stops the item lies in the case and only its owner can take it (F), or leaves it to whoever wants it, or says no and has some points back. It waits while they are down or dead. Left behind too long it turns into points.
+## Everybody sees the case itself: G.cases[item id] = {s: idle|spin|wait, by, t: seconds since s began, left: seconds until it is gone, item: [kind, id, tier] once the reel stopped, shared: anybody may take it}.
+## Events: case{pid, crate, at, strip, win, stop, secs, gone?} it opens, unbox{pid, at, item, rare} the reel stopped, case_got{pid, item, how: new|better|spare|left|no, refund}, case_shared{pid, at, item}. Message case{id, do: share|no} from the owner.
 ## Numbers: data/crates.json and economy.crates.
 
 const KINDS := {"knife": "knives", "gloves": "gloves"}
@@ -118,7 +118,7 @@ func tick(dt: float) -> void:
 
 # ---- taking it ----
 func _close(id: String, p: SimPlayer, how: String) -> void:
-	var refund: int = int(_row(id).get("refund", 750)) if how in ["spare", "left"] else 0
+	var refund: int = int(_row(id).get("refund", 750)) if how in ["spare", "left", "no"] else 0
 	var item: Array = sim.G["cases"][id]["item"]
 	_rolls.erase(id)
 	_case(id, "idle", 0)
@@ -149,10 +149,29 @@ func on_use(p: SimPlayer, item: Dictionary) -> bool:
 	if k.get("s") == "idle":
 		sim.ev("buy", {"pid": p.id, "what": str(item.get("crate", "stash")), "kind": "case"})
 		open(p, id)
-	elif k.get("s") == "wait" and int(k["by"]) == p.id:
+	elif k.get("s") == "wait" and (int(k["by"]) == p.id or k.get("shared", false)): # what is worth nothing to a friend, the prompt has refused
 		_close(id, p, _take(p, k["item"]))
 	else:
 		return false
+	return true
+
+func on_message(p: SimPlayer, m: Dictionary) -> bool:
+	if str(m.get("t", "")) != "case":
+		return false
+	var id: Variant = m.get("id")
+	if not id is String or not p.alive() or not sim.G["cases"].has(id):
+		return true
+	var k: Dictionary = sim.G["cases"][id]
+	if k["s"] != "wait" or int(k["by"]) != p.id or sim.module("shop").call("_far", p, sim.grid.items[id]["pos"], 4.2):
+		return true
+	match str(m.get("do", "")):
+		"no": _close(id, p, "no")
+		"share":
+			if not k.get("shared", false) and sim.players.values().any(func(q: SimPlayer) -> bool: return q != p and q.online):
+				k["shared"] = true
+				k["left"] = float(_cfg().get("wait", 25.0)) # they have to get here first
+				sim.touch_state()
+				sim.ev("case_shared", {"pid": p.id, "at": id, "item": k["item"]})
 	return true
 
 ## Back after a lost connection while it was spinning: the reel goes on where it would be.

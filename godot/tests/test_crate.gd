@@ -202,3 +202,72 @@ func test_new_game_starts_closed() -> void:
 	r.advance(6.0)
 	eq(r.events("unbox").size(), 0, "nothing left over")
 	r.close()
+
+func _say(r: Rig, what: String, who: SimPlayer = null) -> void:
+	r.sim.message(who if who != null else r.p, {"t": "case", "id": "case0", "do": what})
+
+func test_no_thanks() -> void:
+	var r := Rig.new()
+	r.p.points = 1500
+	r.p.weapons = [r.gun("pistol")]
+	_open(r, "gun", "awp", 3)
+	_say(r, "no")
+	eq(_case(r)["s"], "spin", "nothing to turn down while it runs")
+	r.advance(5.5)
+	eq(_prompt(r)["also"], ["share", "no"], "both on offer")
+	eq(_prompt(r)["refund"], 750, "says what comes back")
+	r.p.pos = Vector3(-60, 0, -60)
+	_say(r, "no")
+	eq(_case(r)["s"], "wait", "not from the other end of the map")
+	r.go("case0")
+	_say(r, "no")
+	eq(_case(r)["s"], "idle", "closed, the next one can open it")
+	eq([r.p.points, r.p.weapons.size()], [750, 1], "half the price back, no gun")
+	eq(r.events("case_got")[0]["how"], "no", "told")
+	_say(r, "no")
+	eq(r.p.points, 750, "once")
+	r.close()
+
+func test_share_with_the_team() -> void:
+	var r := Rig.new()
+	r.p.points = 1500
+	_open(r, "gun", "awp", 3)
+	r.advance(5.5)
+	_say(r, "share")
+	ok(not _case(r).get("shared", false), "alone there is nobody to share with")
+	var q: SimPlayer = r.add_player()
+	q.weapons = [r.gun("awp", {"tier": 4}), r.gun("ak")]
+	r.go("case0", q)
+	eq(_prompt(r, q)["key"], "prompt_case_busy", "not theirs yet")
+	_say(r, "share", q)
+	_say(r, "no", q)
+	eq([_case(r)["s"], _case(r).get("shared", false)], ["wait", false], "only the owner decides")
+	r.advance(15.0)
+	_say(r, "share")
+	eq(r.events("case_shared").size(), 1, "everybody hears of it")
+	eq(_prompt(r)["also"], ["no"], "shared once is enough")
+	ok(not _prompt(r, q)["ok"], "a friend with a better one leaves it")
+	r.use("case0", q)
+	eq(_case(r)["s"], "wait", "still there")
+	r.advance(15.0)
+	eq(_case(r)["s"], "wait", "the time starts again, they have to walk")
+	q.weapons = [r.gun("ak")]
+	r.use("case0", q)
+	eq(q.weapons.size(), 2, "theirs")
+	eq([q.weapons[1]["id"], q.weapons[1]["tier"]], ["awp", 3], "in the tier the reel showed")
+	eq([_case(r)["s"], _case(r).get("shared", false)], ["idle", false], "closed, and the next find is private again")
+	eq(r.p.points, 0, "sharing pays nothing")
+	r.close()
+
+func test_shared_but_nobody_wants_it() -> void:
+	var r := Rig.new()
+	r.p.points = 1500
+	var q: SimPlayer = r.add_player()
+	q.gloves = "sport"
+	_open(r, "gloves", "sport")
+	r.advance(5.5)
+	_say(r, "share")
+	eq(_prompt(r, q)["key"], "prompt_case_have", "they wear the same")
+	r.advance(26.0)
+	eq([_case(r)["s"], r.p.points], ["idle", 750], "the points go to whoever paid")
+	r.close()

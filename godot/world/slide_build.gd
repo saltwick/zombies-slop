@@ -28,15 +28,38 @@ static func solids(c: MapCompiler) -> void:
 			# two boxes make the round tube a little less square: a wide one round the middle, a slim one over the full height
 			_box(c, mid, way, out, bend, minf(a.y, b.y) - out * 0.62, maxf(a.y, b.y) + out * 0.62)
 			_box(c, mid, way, out * 0.6, bend, minf(a.y, b.y) - out, maxf(a.y, b.y) + out)
+		if q.is_jammed(c.g):
+			_jam(c, q)
 		for p: Dictionary in posts(c.g, q):
 			_post(c, p)
 
-static func _box(c: MapCompiler, mid: Vector3, way: Vector2, half: float, bend: float, y0: float, y1: float) -> void:
+## The ordinary shell stops short of both mouths to let a rider board.
+## Plug those gaps and give the protruding float and beak round bodies.
+## As on machines, shots stop at the real height but bodies cannot Blip
+## onto the prop. All shapes disappear with the layout blocker.
+static func _jam(c: MapCompiler, q: SlidePath) -> void:
+	var block: int = c.g.block_ix[q.jam]
+	var mid := q.duck_center()
+	var front := mid - q.flat_dir(0.0) * q.r
+	var base := q.floor_at(0.0).y - 0.1
+	var top := base + 2.0 * q.r + 0.2
+	for p: Vector3 in [mid, front]:
+		var r := q.r + SlidePath.WALL if p == mid else q.r * 0.5
+		var cells := c.cells_in(p.x - r, p.z - r, p.x + r, p.z + r)
+		for flag: int in [MapGrid.PF_BODY, MapGrid.PF_SHOT]:
+			var height := maxf(top, base + 4.0) if flag == MapGrid.PF_BODY else top
+			c.add_prim(MapGrid.P_CYL, flag | MapGrid.PF_FREE, MapGrid.K_PROP, block, [p.x, p.z, r, 0, 0, 0, base, height], cells)
+	for end: float in [0.0, q.length]:
+		var a := q.at(end)
+		var b := q.at(SlidePath.LIP if end == 0.0 else q.length - SlidePath.LIP)
+		_box(c, (a + b) * 0.5, Vector2(b.x - a.x, b.z - a.z), q.r + SlidePath.WALL, 0.0, minf(a.y, b.y) - q.r - 0.1, maxf(a.y, b.y) + q.r + 0.1, block)
+
+static func _box(c: MapCompiler, mid: Vector3, way: Vector2, half: float, bend: float, y0: float, y1: float, block: int = -1) -> void:
 	var hx: float = way.length() * 0.5 * (1.0 + bend * half)        # the outer side of a bend is longer
 	var u: Vector2 = way.normalized()
 	var ex: float = absf(u.x) * hx + absf(u.y) * half
 	var ez: float = absf(u.y) * hx + absf(u.x) * half
-	c.add_prim(MapGrid.P_OBB, MapGrid.PF_BODY | MapGrid.PF_FREE, MapGrid.K_PROP, -1, [mid.x, mid.z, hx, half, u.x, -u.y, y0, y1], c.cells_in(mid.x - ex, mid.z - ez, mid.x + ex, mid.z + ez))
+	c.add_prim(MapGrid.P_OBB, MapGrid.PF_BODY | MapGrid.PF_FREE, MapGrid.K_PROP, block, [mid.x, mid.z, hx, half, u.x, -u.y, y0, y1], c.cells_in(mid.x - ex, mid.z - ez, mid.x + ex, mid.z + ez))
 
 static func _post(c: MapCompiler, p: Dictionary) -> void:
 	var at: Vector3 = p["at"]

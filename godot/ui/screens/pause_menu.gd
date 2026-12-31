@@ -29,19 +29,27 @@ func build() -> void:
 	if Args.panel():
 		p.body.add_child(dev_button())
 	p.body.add_child(StickerButton.make(Data.text("pause_leave"), _ask.bind("pause_leave_sure", app_call.bind("leave")), "Danger", "quit", -0.8))
+	var right := Ui.column([], 26)
+	right.set_anchors_preset(Control.PRESET_CENTER_LEFT)
+	right.grow_vertical = Control.GROW_DIRECTION_BOTH
+	right.offset_left = 600
+	right.custom_minimum_size.x = 400
+	add_child(right)
 	var words: String = str(lob.get("invite", "")) if str(lob.get("invite", "")) != "" else str(lob.get("address", ""))
 	if words != "":
 		var slip: SketchPanel = SketchPanel.make("", {"pin": true, "seed": 83, "fill": Pal.PAPER_LIGHT, "tilt": 1.4, "pad": Vector2(24, 24), "gap": 8})
-		slip.set_anchors_preset(Control.PRESET_CENTER_LEFT)
-		slip.offset_left = 600
-		slip.offset_top = -180
-		slip.custom_minimum_size.x = 400
 		slip.body.add_child(Ui.label(Data.text("pause_invite"), "Strong", 19))
 		slip.body.add_child(Ui.label(words, "Heading", 30, Pal.RED_DARK))
 		slip.body.add_child(StickerButton.make(Data.text("lobby_copy"), func() -> void:
 			DisplayServer.clipboard_set(words)
 			Ui.sound("ui_ready"), "Teal", "copy"))
-		add_child(slip)
+		right.add_child(slip)
+	var ctx: Ctx = app.get("ctx") as Ctx
+	if SpellSwap.useful(ctx):
+		var keys: SketchPanel = SketchPanel.make(Data.text("swap_title"), {"tape": Pal.CYAN, "seed": 85, "tilt": -0.6, "pad": Vector2(24, 20), "gap": 8})
+		keys.name = "spell_keys"
+		keys.body.add_child(SpellSwap.make(ctx))
+		right.add_child(keys)
 
 func _on_pause(on: bool) -> void:
 	_says.text = Data.text("pause_text_solo" if on else "pause_text")

@@ -14,10 +14,12 @@ var downs: Dictionary = {}       # what put people down: zombie type or tag
 var firsts: Dictionary = {}      # first time of something: {what: [round, second]}
 var by_source: Dictionary = {}   # damage of the whole game per gun / spell / effect
 var hurt_by: Dictionary = {}     # damage taken per kind of zombie
+var frozen: Dictionary = {}    # distinct zombies frozen this round, including those shattered before tick
 var ended: bool = false
 
 func on_round_start(n: int) -> void:
 	_close()
+	frozen.clear()
 	row = {"r": n, "t0": sim.now, "secs": 0.0, "n": int((sim.module("rounds").get("queue") as Array).size()), "downs": 0, "deaths": 0, "earned": 0, "spent": 0, "alive_max": 0, "alive_sum": 0.0, "ticks": 0,
 		"kills": 0, "spell_kills": 0, "gun": 0.0, "spell": 0.0, "effect": 0.0, "melee": 0.0, "nade": 0.0, "wasted": 0.0, "ttk": {}, "dry": 0.0, "ran": 0.0, "held": held, "shots": 0, "special": sim.G["special"], "hurt": 0.0}
 	for b: RefCounted in bots:
@@ -41,6 +43,7 @@ func _close() -> void:
 	row["unspent"] = purse
 	for k: String in ["dry", "ran", "gun", "spell", "effect", "melee", "nade", "wasted", "hurt"]:
 		row[k] = snappedf(float(row[k]), 0.1)
+	row["frozen"] = frozen.size()
 	row.erase("t0")
 	row.erase("alive_sum")
 	row.erase("ticks")
@@ -64,6 +67,9 @@ func tick(_dt: float) -> void:
 	row["alive_max"] = maxi(row["alive_max"], sim.zombies.size())
 	row["alive_sum"] += sim.zombies.size()
 	row["ticks"] += 1
+	for z: Zom in sim.bodies():
+		if z.status.has("frozen"):
+			frozen[z.id] = true
 
 func on_event(k: String, m: Dictionary) -> void:
 	match k:
@@ -143,6 +149,8 @@ func on_kill(z: Zom, p: SimPlayer, h: Hit) -> void:
 		hits.erase(z.id)
 		return
 	if not row.is_empty():
+		if z.status.has("frozen"):
+			frozen[z.id] = true
 		row.kills += 1
 		if h.has_tag("ability"):
 			row.spell_kills += 1

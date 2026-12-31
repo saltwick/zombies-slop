@@ -107,8 +107,8 @@ func _weapon(w: String) -> void:
 	if w == "cards":
 		dev("card", {"l":["bunny"],"free":true})
 	await wait(0.21)
-	var dur: float = {"hole":4.8,"bees":3.6,"violet":3.2,"yeet":3.3,"seeker":3.5,"shield":3.6}.get(w,2.2)
-	var firing: float = {"seeker":1.55,"violet":1.9,"yeet":0.4}.get(w,0.92 if Data.row("weapons",w).auto else 0.08)
+	var dur: float = {"freezer":4.4,"hole":4.8,"bees":3.6,"violet":3.2,"yeet":3.3,"seeker":3.5,"shield":3.6}.get(w,2.2)
+	var firing: float = {"freezer":3.55,"seeker":1.55,"violet":1.9,"yeet":0.4}.get(w,0.92 if Data.row("weapons",w).auto else 0.08)
 	await _roll(take,dur,func() -> void:
 		if w == "shield":
 			await press("ads",0.65)
@@ -222,13 +222,13 @@ func _magic(name_: String, upgraded: bool) -> void:
 			return
 		if id == "firewall":
 			create_tween().tween_method(func(k: float) -> void: ctx.player.yaw = YAW+k,0.48,-0.48,1.25)
-		if id in ["rush","ward"] or up == "hamster":
+		if id == "ward" or up == "hamster":
 			press("move_forward",1.3)
 		await press("cast",length)
 		if up == "ice_wall_topple":
 			await wait(0.9)
 			press("cast")
-		if up in ["ice_wall_shards","ice_shatter","fire_burst","rush_frenzy","halo_choir"]:
+		if up in ["ice_wall_shards","ice_shatter","fire_burst","halo_choir"]:
 			await wait(0.74)
 			_pose(-0.1)
 			press("fire",1.65 if up == "ice_wall_shards" else 0.12))
@@ -963,8 +963,6 @@ func _signature(w: String) -> void:
 	await _crowd(16,4.9 if w in ["blade","shrink"] else 6.4)
 	if w == "raygun":
 		dev("status",{"id":"chilled","secs":5.0})
-	if w == "freezer":
-		dev("status",{"id":"frozen","secs":5.0})
 	_pose(-0.1)
 	var secs: float = {"golden":7.7,"hole":5.6,"seeker":4,"ak":6.1,"cards":5.6,"bees":4.8}.get(w,3.6)
 	if w == "deagle" and ctx.zombies.size():
@@ -1040,8 +1038,13 @@ func _signature(w: String) -> void:
 		if w == "blade":
 			press("move_forward",0.65)
 			await wait(0.38)
-		if w in ["pistol","rifle","raygun","voidstaff","freezer","golden","cards","dualies"]:
-			var count: int = {"pistol":7,"dualies":5,"rifle":4,"raygun":3,"voidstaff":4,"freezer":3,"golden":4,"cards":5}[w]
+		if w == "freezer":
+			await press("fire",2.18)
+			await wait(0.5)
+			press("fire")
+			return
+		if w in ["pistol","rifle","raygun","voidstaff","golden","cards","dualies"]:
+			var count: int = {"pistol":7,"dualies":5,"rifle":4,"raygun":3,"voidstaff":4,"golden":4,"cards":5}[w]
 			for i: int in count:
 				_pose(-0.09)
 				if w in ["pistol","rifle","golden","dualies"]:

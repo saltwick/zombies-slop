@@ -57,8 +57,7 @@ static func slots_of(w: Dictionary, stats: Stats) -> int:
 	return maxi(int(stats.ask("mod_slots", base, tags(w))), (w.get("mods", []) as Array).size())
 
 static func display_name(w: Dictionary) -> String:
-	var d: Dictionary = def(w["id"])
-	return str(d.get("pap_name" if w.get("pap", false) else "name", w["id"]))
+	return Rules.weapon_name(str(w["id"]), Data.tables, w.get("pap", false), tier_of(w))
 
 ## Tags of a normal hit: bullet / explosive / ..., the class (smg, sniper...), "gun" and the element.
 static func tags(w: Dictionary) -> PackedStringArray:

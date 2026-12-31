@@ -4,11 +4,12 @@ extends RefCounted
 ## Looks per reaction in LOOKS; names in data/reactions.json; the elements' names in data/strings/spells.json.
 
 const REACH := 34.0
-## colour, second colour, how: steam bolt frost flame light geyser bang dome shards paper
+## colour, second colour, how: steam bolt frost flame light geyser bang dome shards paper splash
 const LOOKS := {
 	"steam_bath": ["eaf7ff", "ff8a3c", "steam"], "ice_on_fire": ["eaf7ff", "6fdcf2", "steam"],
 	"live_water": ["ffe14a", "4aa8ff", "bolt"], "overcharge": ["ffe14a", "4aa8ff", "bolt"],
 	"big_freeze": ["bff1ff", "4aa8ff", "frost"], "water_on_ice": ["bff1ff", "4aa8ff", "frost"], "freeze_live": ["bff1ff", "ffe14a", "frost"],
+	"splash": ["cfeeff", "4aa8ff", "splash"],
 	"fanned_flames": ["ff9a3c", "ffe14a", "flame"], "holy_fire": ["ffe9a0", "ff8a3c", "light"], "fire_on_holy": ["ffe9a0", "ff8a3c", "light"],
 	"hole_geyser": ["ff8be0", "ff8a3c", "geyser"], "gas_bang": ["c8e04a", "ff8a3c", "bang"],
 	"tesla_dome": ["ffe14a", "62f0b4", "dome"], "flaming_dome": ["ff9a3c", "62f0b4", "dome"], "speed_ball": ["bff1ff", "62f0b4", "dome"],
@@ -67,6 +68,14 @@ func _show(how: String, at: Vector3, r: float, mine: bool) -> void:
 			ab.schools["ice"].call("cold_burst", up, r)
 			v.whose(mine)
 			v.mark(SpellVfx.Mark.FRONT, SpellVfx.Pal8.FROST, at, r * 1.2, 0.45)
+		"splash": # a bucketful in the air, and what comes down again
+			for i: int in v.count(26.0):
+				var d: Vector3 = (SpellVfx._ball() + Vector3.UP * 0.9).normalized()
+				v.bit(SpellVfx.WISP, SpellVfx.Pal8.FROST, at + Vector3(d.x, 0.1, d.z) * r * 0.4, d * randf_range(3.0, 7.5), randf_range(0.05, 0.11), 0.03, randf_range(0.5, 0.9), -11.0, 0.6, 2.6, Color(0.55, 0.85, 1.0, 0.9), 0.6)
+			for i: int in v.count(9.0):
+				var q: Vector3 = SpellVfx._ball() * r * 0.6
+				v.bit(SpellVfx.SMOKE, 0, at + Vector3(q.x, 0.25, q.z), Vector3(q.x, randf_range(0.8, 2.2), q.z), 0.2, randf_range(0.5, 0.9), randf_range(0.4, 0.7), -1.5, 1.6, 1.2, Color(0.62, 0.80, 0.92, 0.45), 1.0)
+			v.mark(SpellVfx.Mark.SPLAT, SpellVfx.Pal8.FROST, at, r, 2.5, Vector3.UP, Color("4f9cc4"))
 		"flame": # the wind goes into it
 			v.explode(up, r * 0.8, SpellVfx.Pal8.FIRE, 0.7)
 			ab.looks.swirl(at, r * 1.1, 0.8, SpellVfx.Pal8.FIRE)

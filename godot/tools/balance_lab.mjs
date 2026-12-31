@@ -76,14 +76,14 @@ if (mode === 'jobs') {
 		const kills = l.map(r => r.kills / min), m = avg(kills), sd = Math.sqrt(avg(kills.map(x => (x - m) ** 2)));
 		const src = {}; for (const r of l) for (const s in r.source) src[s] = (src[s] ?? 0) + r.source[s];
 		const tot = Object.values(src).reduce((a, b) => a + b, 0);
-		return { k, m, se: sd / Math.sqrt(l.length), hurt: avg(l.map(r => r.row.hurt / r.hp / min)), ttk: avg(l.map(r => (r.row.ttk.walker?.[1] ?? 0) / Math.max(1, r.row.ttk.walker?.[0] ?? 1))), brute: avg(l.map(r => (r.row.ttk.brute?.[1] ?? 0) / Math.max(1, r.row.ttk.brute?.[0] ?? 1))), part: ['gun', 'spell', 'effect'].map(p => 100 * avg(l.map(r => r.row[p] / Math.max(1, dmg(r))))), shots: avg(l.map(r => r.row.shots / Math.max(1, r.kills))), top: Object.entries(src).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([s, v]) => `${s} ${f(100 * v / tot, 0)}`).join(', ') };
+		return { k, m, frozen: avg(l.map(r => (r.row.frozen ?? 0) / min)), se: sd / Math.sqrt(l.length), hurt: avg(l.map(r => r.row.hurt / r.hp / min)), ttk: avg(l.map(r => (r.row.ttk.walker?.[1] ?? 0) / Math.max(1, r.row.ttk.walker?.[0] ?? 1))), brute: avg(l.map(r => (r.row.ttk.brute?.[1] ?? 0) / Math.max(1, r.row.ttk.brute?.[0] ?? 1))), part: ['gun', 'spell', 'effect'].map(p => 100 * avg(l.map(r => r.row[p] / Math.max(1, dmg(r))))), shots: avg(l.map(r => r.row.shots / Math.max(1, r.kills))), top: Object.entries(src).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([s, v]) => `${s} ${f(100 * v / tot, 0)}`).join(', ') };
 	});
 	const base = k => rows.find(r => r.k === `${k.split(': ')[0]}: none`) ?? rows.find(r => r.k === 'none' || r.k === 'gun only');
 	const groups = new Map(); for (const r of rows) { const g = r.k.includes(': ') ? r.k.split(': ')[0] : ''; groups.set(g, [...(groups.get(g) ?? []), r]); }
-	console.log(`round ${all[0].opts.lab.round}, crowd ${all[0].opts.lab.crowd}, ${all[0].opts.skill}: kills a minute (+- error), against the plain build, whole health bars lost a minute, seconds for a runner / brute, shots a kill, damage from guns / spells / effects, biggest sources`);
+	console.log(`round ${all[0].opts.lab.round}, crowd ${all[0].opts.lab.crowd}, ${all[0].opts.skill}: kills a minute (+- error), frozen a minute, against the plain build, whole health bars lost a minute, seconds for a runner / brute, shots a kill, damage from guns / spells / effects, biggest sources`);
 	const w = Math.max(...rows.map(r => r.k.length));
 	for (const l of groups.values()) for (const r of l.sort((a, b) => b.m - a.m)) {
 		const b = base(r.k);
-		console.log(r.k.padEnd(w), f(r.m).padStart(6), `+-${f(r.se)}`.padStart(6), (b ? `x${f(r.m / b.m, 2)}` : '').padStart(6), f(r.hurt, 2).padStart(6), (b ? `x${f(r.hurt / b.hurt, 2)}` : '').padStart(6), f(r.brute).padStart(6), f(r.shots).padStart(6), r.part.map(x => f(x, 0).padStart(4)).join(''), ' ', r.top);
+		console.log(r.k.padEnd(w), f(r.m).padStart(6), `+-${f(r.se)}`.padStart(6), f(r.frozen).padStart(6), (b ? `x${f(r.m / b.m, 2)}` : '').padStart(6), f(r.hurt, 2).padStart(6), (b ? `x${f(r.hurt / b.hurt, 2)}` : '').padStart(6), f(r.brute).padStart(6), f(r.shots).padStart(6), r.part.map(x => f(x, 0).padStart(4)).join(''), ' ', r.top);
 	}
 }

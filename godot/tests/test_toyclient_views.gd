@@ -206,5 +206,5 @@ func _round(k: int, what: String) -> void:
 		if (all or what == "lids") and k % 6 == 1:
 			rig.hear("lid", {"v": [[pid, k, LidRules.V.THROW, 0, Vector3(i, 1.3, 0), Vector3(i, 1.3, -9), 600, 0]]})
 		if (all or what == "wonder guns") and (k + i) % 6 == 0:
-			var fx: String = ["gust", "freeze", "shrink", "hole", "bees"][(k + i) / 6 % 5]
+			var fx: String = ["gust", "shrink", "hole", "bees"][(k + i) / 6 % 4]
 			rig.hear("wonder", {"pid": pid, "pos": Vector3(i, 1, -6), "fx": fx, "r": 5.0, "dir": d, "dur": 5.0, "f": k * 100 + i})

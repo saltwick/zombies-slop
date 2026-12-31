@@ -18,9 +18,10 @@ static func next_tier(w: Dictionary, G: Dictionary, me: Dictionary) -> Dictionar
 	var row: Dictionary = Guns.tier_row(to)
 	return {"to": to, "cost": Rules.cost_for(float(row["price"]) * float(Guns.tier_row(native)["price_factor"]), G, me, "bench"), "bananas": int(row.get("golden_bananas", 0))}
 
-static func mod_cost(w: Dictionary, G: Dictionary, me: Dictionary) -> int:
+## On a full gun a new one replaces an old one (`swap`), for what the last one cost.
+static func mod_cost(w: Dictionary, G: Dictionary, me: Dictionary, swap: bool = false) -> int:
 	var c: Dictionary = cfg("bench")
-	return Rules.cost_for(float(c["mod_price"]) + float(c["mod_step"]) * (w.get("mods", []) as Array).size(), G, me, "bench")
+	return Rules.cost_for(float(c["mod_price"]) + float(c["mod_step"]) * ((w.get("mods", []) as Array).size() - int(swap)), G, me, "bench")
 
 ## Filling up a gun at the bench: the only shop for ammo of box guns. 0 = nothing to fill (blades, lids, the deck) or not for sale (the trophy).
 static func ammo_cost(w: Dictionary, G: Dictionary, me: Dictionary) -> int:

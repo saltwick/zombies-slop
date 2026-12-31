@@ -41,6 +41,18 @@ static func under(m: Surfaces, pos: Vector3, reach: float) -> SurfacePatch:
 			return s
 	return null
 
+## Where a look meets water that conducts: a pool without ice on it, or a puddle. INF = nowhere.
+static func aim(m: Surfaces, o: Vector3, d: Vector3, reach: float) -> Vector3:
+	var at: Vector3 = AbilityRules.water_aim(m.sim.grid, o, d, reach)
+	if at.is_finite():
+		return at if _on(m, at, "ice") == null else Vector3.INF
+	if m.patches.is_empty():
+		return at
+	var hit: Dictionary = m.sim.grid.ray_hit(o, d, reach)
+	if hit.is_empty() or (m.kind_at(hit["pos"], "water") == null and m.kind_at(hit["pos"], "live_water") == null):
+		return Vector3.INF
+	return hit["pos"]
+
 ## The point of the pool closest to pos, at water height. INF when a pillar or an island is there.
 static func _spot(m: Surfaces, s: SurfacePatch, pos: Vector3) -> Vector3:
 	var at := Vector3(clampf(pos.x, s.clip.position.x + 0.05, s.clip.end.x - 0.05), s.pos.y, clampf(pos.z, s.clip.position.y + 0.05, s.clip.end.y - 0.05))
@@ -127,6 +139,38 @@ static func touch(m: Surfaces, pos: Vector3, r: float, element: String, by: SimP
 				SurfaceReact.announce(m, rx[0], at, maxf(r, SMALL), by, {}, []) # no thank you for hot water
 				SurfaceReact.burst(m, at, maxf(r, SMALL), rx[1]["burst"], by)
 				_put(m, "steam", at, r, float(rx[1]["result"][0]["ttl"]), by, pool)
+
+## Wind over open water: who is near its edge on the far side gets a puddle, who stands in the way gets wet. The pool stays as it is.
+static func splash(m: Surfaces, from: Vector3, ahead: Vector3, wide: float, r: float, by: SimPlayer, rx: Array) -> void:
+	var g: MapGrid = m.sim.grid
+	var first := Vector3.INF
+	var thrown: int = 0
+	var fans: int = 5 if wide < 360.0 else 9
+	for i: int in fans:
+		var dir: Vector3 = ahead.rotated(Vector3.UP, deg_to_rad(wide) * ((i + 0.5) / fans - 0.5))
+		var way: float = 0.5
+		var wet := Vector3.INF
+		while way <= r:
+			var at: Vector3 = from + dir * way
+			var level: float = g.water_at(at)
+			if level > -INF and absf(level - from.y) < 2.0 and _on(m, Vector3(at.x, level, at.z), "ice") == null:
+				wet = Vector3(at.x, level, at.z)
+				break
+			way += 0.5
+		if not wet.is_finite() or g.ray(from + Vector3.UP * 1.2, dir, way) < way - 0.05:
+			continue
+		if not first.is_finite():
+			first = wet
+		SurfaceReact.burst(m, wet, 2.4, rx[1]["burst"], by)
+		for far: float in [2.2, 4.2]: # what lands in the water again is just water
+			var to: Vector3 = wet + dir * (far + m.sim.rng.randf_range(-0.4, 0.4))
+			var up: Vector3 = wet + Vector3.UP * 0.6
+			if g.ray(up, dir, far + 0.5) < far + 0.45 or g.node_at(to + Vector3.UP * 0.5) < 0 or thrown >= 8:
+				continue
+			if m.add("water", to, {"r": 1.3, "by": by, "ttl": float(rx[1]["ttl"]), "quiet": true, "raw": true}) != null:
+				thrown += 1
+	if first.is_finite():
+		SurfaceReact.announce(m, rx[0], first, 2.0, by, rx[1], [])
 
 static func _put(m: Surfaces, kind: String, at: Vector3, r: float, ttl: float, by: SimPlayer, pool: SurfacePatch) -> SurfacePatch:
 	var s := SurfacePatch.new()

@@ -26,6 +26,7 @@ static func all() -> Array[GDScript]:
 		"res://sim/gum.gd",
 		"res://sim/lid.gd",
 		"res://sim/flame.gd",
+		"res://sim/cold_ray.gd",
 		"res://sim/wonder.gd",
 		"res://sim/ice_ride.gd",
 		"res://sim/springs.gd",

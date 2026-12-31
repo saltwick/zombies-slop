@@ -1,7 +1,7 @@
 class_name Snapshot
 extends RefCounted
 ## The 20 Hz message `s`: {t:'s', ts, z: PackedByteArray, p: rows}. The client decodes with the same file.
-## Zombie row, little endian: u16 id, u8 type, i16 x cm, i16 y cm, i16 z cm, u8 yaw, u8 state, u8 hp %, u16 status bits, u8 act, u8 look seed, u8 scale, u8 spare.
+## Zombie row, little endian: u16 id, u8 type, i16 x cm, i16 y cm, i16 z cm, u8 yaw, u8 state, u8 hp %, u16 status bits, u8 act, u8 look seed, u8 scale, u8 cold.
 ## Player row: [id, pos: Vector3, yaw, pitch, flags, weapon index, look bits (1 = been in the machine), tier index].
 
 const ROW := 18
@@ -29,6 +29,7 @@ static func encode(list: Array) -> PackedByteArray:
 		b[o + 14] = z.act & 255
 		b[o + 15] = z.seed & 255
 		b[o + 16] = clampi(roundi(z.scale * SCALE_ONE), 1, 255)
+		b[o + 17] = roundi(z.cold * 255.0)
 		o += ROW
 	return b
 

@@ -29,19 +29,108 @@ func test_gust() -> void:
 	eq(p.kills, 1, "paid")
 	k.done()
 
+func _hold(k: Variant, p: SimPlayer, pulses: int, other: SimPlayer = null) -> void:
+	for i: int in pulses:
+		k.send(p, {"t": "flame", "w": "freezer", "d": Vector3.FORWARD})
+		if other:
+			k.send(other, {"t": "flame", "w": "freezer", "d": Vector3.FORWARD})
+		k.run(0.1)
+
 func test_freeze() -> void:
 	var s := _setup("freezer")
 	var k: Variant = s[0]
+	var p: SimPlayer = s[1]
 	var z: Zom = k.zombie(Vector3(40, 0, 50), "walker", HP)
-	var llama: Zom = k.zombie(Vector3(42, 0, 50), "llama", HP)
-	_boom(k, s[1], "freezer", Vector3(40, 1, 50))
-	ok(z.status.has("frozen") and z.held, "frozen")
-	eq(z.hp, HP, "freezing does not hurt")
-	ok(llama.status.has("chilled") and not llama.status.has("frozen"), "big ones chill")
-	_boom(k, s[1], "freezer", Vector3(40, 1, 50))
-	ok(z.gone, "a second hit shatters")
-	k.run(5.0)
-	ok(not llama.status.has("chilled"), "thaws")
+	_hold(k, p, 12)
+	near(z.cold, 0.48, 0.001, "halfway")
+	var slow := z.slow
+	ok(slow < 1.0 and not z.held, "still moving")
+	k.run(0.3)
+	near(z.cold, 0.48, 0.001, "brief grace")
+	k.run(0.6)
+	ok(z.cold < 0.3 and z.slow > slow, "warms back up")
+	k.run(1.0)
+	eq(z.slow, 1.0, "no permanent slow")
+	_hold(k, p, 24)
+	ok(not z.held and z.slow < slow, "very slow just before full")
+	_hold(k, p, 1)
+	ok(z.held and z.status.has("frozen"), "solid at 2.5 seconds")
+	var left := z.hp
+	_hold(k, p, 6)
+	eq(z.hp, left, "the same beam never breaks its own ice")
+	eq(k.of("cold_snap").size(), 1, "one snap")
+	ok(k.sim.hit(Hit.make(z, k.player(), 1.0, ["gun"], "gun")), "a friend's hit shatters it")
+	k.done()
+
+func test_ray_order_cover_and_weight() -> void:
+	var s := _setup("freezer")
+	var k: Variant = s[0]
+	var p: SimPlayer = s[1]
+	var far: Zom = k.zombie(Vector3(40, 0, 47), "walker", HP)
+	var third: Zom = k.zombie(Vector3(40, 0, 49), "walker", HP)
+	var second: Zom = k.zombie(Vector3(40, 0, 51), "walker", HP)
+	var first: Zom = k.zombie(Vector3(40, 0, 53), "walker", HP)
+	var side: Zom = k.zombie(Vector3(41.1, 0, 51), "walker", HP)
+	_hold(k, p, 10)
+	ok(first.cold > second.cold and second.cold > third.cold and third.cold > 0.0, "three, weaker in depth order")
+	eq(far.cold + side.cold, 0.0, "no fourth or cone")
+	k.grid.walls.append(AABB(Vector3(39, 0, 55), Vector3(2, 3, 0.3)))
+	_hold(k, p, 14)
+	eq(first.cold, 0.0, "wall cuts off the ray")
+	k.done()
+	for ty: String in ["brute", "llama", "boss"]:
+		s = _setup("freezer")
+		k = s[0]
+		var z: Zom = k.zombie(Vector3(40, 0, 50), ty, HP)
+		_hold(k, s[1], 25)
+		ok(not z.held and z.slow < 1.0, ty + " takes longer")
+		_hold(k, s[1], 16)
+		eq(z.held, ty == "brute", ty + " only brutes freeze")
+		k.done()
+
+func test_ray_friends_and_new_shot() -> void:
+	var s := _setup("freezer")
+	var k: Variant = s[0]
+	var p: SimPlayer = s[1]
+	var q: SimPlayer = k.player()
+	k.arm(q, "freezer")
+	var z: Zom = k.zombie(Vector3(40, 0, 50), "walker", HP)
+	_hold(k, p, 12, q)
+	near(z.cold, 0.96, 0.001, "two players add up")
+	_hold(k, p, 5, q)
+	ok(z.held and not z.gone, "both may keep holding")
+	k.run(0.4)
+	_hold(k, q, 1)
+	ok(z.gone, "a new pull breaks it")
+	k.done()
+
+func test_ray_host_clock_and_fuel() -> void:
+	var s := _setup("freezer")
+	var k: Variant = s[0]
+	var p: SimPlayer = s[1]
+	var z: Zom = k.zombie(Vector3(40, 0, 50), "walker", HP)
+	_boom(k, p, "freezer", z.chest())
+	k.send(p, {"t":"hit", "w":"freezer", "h":[[z.id, true]]})
+	for i: int in 200:
+		k.send(p, {"t":"flame", "w":"freezer", "d":Vector3.FORWARD, "dt":90, "h":[[z.id,true]]})
+	eq(z.hp, HP, "zero time, zero hits")
+	k.run(0.1)
+	near(z.cold, 0.04, 0.001, "one pulse, even after spam")
+	k.run(0.9)
+	_hold(k, p, 63)
+	eq(p.mem.freezer.mag, 0, "6.5 seconds of fuel")
+	k.send(p, {"t":"did","k":"reload","w":"freezer","n":999})
+	_hold(k, p, 2)
+	eq(p.mem.freezer.mag, 0, "cannot fake a reload")
+	k.run(1.8)
+	k.send(p, {"t":"did","k":"reload","w":"freezer","n":999})
+	eq(p.mem.freezer.reserve, 325, "one magazine from reserve")
+	k.sim.ev("ammo", {"pid": p.id, "slot": p.cur})
+	_hold(k, p, 1)
+	eq(p.mem.freezer.reserve, 390, "slot refill")
+	k.sim.ev("ammo", {"pid":p.id,"slot":"all"})
+	_hold(k, p, 1)
+	eq(p.mem.freezer.reserve, 390, "Max Ammo")
 	k.done()
 
 func test_shrink_and_stomp() -> void:

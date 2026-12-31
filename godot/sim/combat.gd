@@ -38,7 +38,7 @@ static func str_of(v: Variant) -> String:
 # ---- guns ----
 func _fire(p: SimPlayer, m: Dictionary) -> void:
 	var w: Dictionary = p.owned(str_of(m.get("w")), sim.now)
-	if w.is_empty() or w.id == "cards" or not ok_vec(m.get("o")) or not (m.get("d") is Array or m.get("d") is PackedVector3Array) or not sim.bucket(p, "fire", 30.0, 40.0):
+	if w.is_empty() or w.id in ["cards", "freezer"] or not ok_vec(m.get("o")) or not (m.get("d") is Array or m.get("d") is PackedVector3Array) or not sim.bucket(p, "fire", 30.0, 40.0):
 		return
 	var dirs: Array = []
 	for d: Variant in m["d"]:

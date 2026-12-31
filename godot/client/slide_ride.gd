@@ -37,8 +37,13 @@ func step(m: Mover, dt: float) -> bool:
 		if m.grid.slides.is_empty():
 			return false
 		_slip(m, dt)
-		if _wait > 0.0 or not _enter(m):
+		if not _enter(m):
 			return false
+		if q == null: # brought out of a jam
+			return true
+	elif q.is_jammed(m.grid):
+		m.place(q.outside(m.grid, s))
+		return true
 	time += dt
 	var wax: bool = q.row.get("waxed", false)
 	var d: Vector3 = q.dir(s)
@@ -96,16 +101,21 @@ func _put(m: Mover) -> void:
 func _enter(m: Mover) -> bool:
 	for each: SlidePath in m.grid.slides:
 		var at: float = each.inside(m.pos, 0.25)
-		if at < 0.0: # the lip at the lower end is a step up from the pool
+		if at < 0.0 and not each.is_jammed(m.grid): # the lip at the lower end is a step up from the pool
 			at = each.inside(m.pos + Vector3.UP * 0.45, 0.25)
 			at = at if at > each.length * 0.5 else -1.0
-		if at < 0.0 or at >= each.length - 0.1:
+		if at < 0.0:
+			continue
+		if each.is_jammed(m.grid):
+			if not m.grid.blocked(m.pos, m._radius):
+				continue # outside, e.g. on top of the shell
+			m.place(each.outside(m.grid, at))
+			return true
+		if at >= each.length or _wait > 0.0:
 			continue
 		var top: bool = at < each.length * 0.5
-		if top and each.is_jammed(m.grid):
-			continue
 		var along: float = m.vel.dot(each.dir(at))
-		if top and at < 1.0 and along < 0.5: # stands in the doorway, looking out
+		if top and at <= 0.0 and along < 0.5: # stands in the doorway, looking out
 			continue
 		begin(m, each, at, maxf(float((_wax if each.row.get("waxed", false) else _r)["start"]), along) if top else maxf(along, -float(_r["up_max"])))
 		return true
@@ -147,7 +157,7 @@ func nudge(push: Vector3) -> void:
 
 ## A Blip along the tube. False when the place is not in it.
 func take(m: Mover, to: Vector3) -> bool:
-	if q == null:
+	if q == null or q.is_jammed(m.grid):
 		return false
 	var at: float = q.inside(to)
 	if at < 0.0:

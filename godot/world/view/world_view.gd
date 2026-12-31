@@ -234,5 +234,9 @@ func _process(dt: float) -> void:
 	props.tick(dt, lights.level)
 	pickups.tick(dt)
 	for m: MeshInstance3D in _spinners:
-		if m.visible:
+		if not m.visible:
+			continue
+		if m.has_meta("carousel"):
+			m.rotation.y = ctx.carousel_angle()
+		else:
 			m.rotate_object_local(m.get_meta("axis"), m.get_meta("spin") * dt * lights.level)

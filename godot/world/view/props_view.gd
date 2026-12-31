@@ -34,7 +34,7 @@ func setup(c: Ctx, m: WorldMats) -> void:
 	for it: Dictionary in g.items.values():
 		_place(it)
 	for id: String in Data.t("weapons"):
-		if Data.row("weapons", id).has("box"):
+		if float(Data.row("weapons", id).get("box", 0.0)) > 0.0:
 			_box_ids.append(id)
 	ctx.on("g", _state)
 	ctx.on("machine", _on_machine)
@@ -191,11 +191,15 @@ func _dial(row: Dictionary) -> void:
 	var signs: Array[Node3D] = []
 	for s: String in Data.t("quest").get("symbols", []):
 		var one: Node3D = model("dial_" + s)
-		one.position = Vector3(0, 1.02, 0.2) if plate == row["node"] else plate.transform.affine_inverse() * Vector3(0, 0.66, 0.2)
+		one.position = plate.transform.affine_inverse() * Vector3(0, 0.794 - 0.39 * 1.3, 0.24) # in the middle: the sign is all that counts
+		one.scale = Vector3(1.3, 1.3, 1.0)
 		one.visible = false
 		plate.add_child(one)
 		signs.append(one)
 	row["x"]["signs"] = signs
+	var number: Label3D = WorldText.label(str(int(row["it"].get("dial", 0)) + 1), 0.34, Color("#ffe7b8"), false, 20.0) # the task names them by it
+	number.position = Vector3(0, 1.84, 0.22)
+	(row["node"] as Node3D).add_child(number)
 
 # ---- state
 
@@ -352,6 +356,12 @@ func _animate(row: Dictionary, t: float, dt: float, on: bool) -> void:
 		"bar", "slots", "case", "surge", "pump":
 			_views[row["it"]["id"]].tick(t, dt)
 		"banana":
+			var gone: bool = (ctx.G.get("bananas_taken", {}) as Dictionary).has(str(row["it"]["id"]))
+			if gone != bool(row["x"].get("gone", false)): # somebody has it: an empty case with the lights out
+				row["x"]["gone"] = gone
+				_part(row, "banana").visible = not gone
+				for m: MeshInstance3D in row["meshes"]:
+					m.set_instance_shader_parameter("alive", 0.22 if gone else 1.0)
 			_move(row, "banana", Vector3(0, sin(s * 2.0) * 0.04, 0), Basis(Vector3.UP, s))
 
 func _claw(row: Dictionary, t: float, dt: float) -> void:

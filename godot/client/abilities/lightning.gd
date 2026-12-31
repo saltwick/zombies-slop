@@ -1,6 +1,6 @@
 extends SpellSchool
-## Lightning: thick bolts with side arms that jump from one to the next, a ball of it that hops round the room, and feet that crackle when somebody is
-## in a rush. Everything has corners. How thick a bolt is says how much it hurts.
+## Lightning: thick bolts with side arms that jump from one to the next, a ball of it that hops round the room, and a clap of
+## thunder that empties the floor in front of you. Everything has corners. How thick a bolt is says how much it hurts.
 
 const YELLOW := Color("ffd22e")
 
@@ -28,7 +28,6 @@ const HANG := 1.2                # metres over the floor
 var _streams: Array[SpellShow] = []
 var _arcs: MultiMesh
 var _balls: Dictionary[int, Ball] = {}
-var _rush: Dictionary[int, Dictionary] = {}   # player -> {end, foot, last, t}
 var _runs: Array[SpellShow] = []      # who runs for the bus
 var _claps: Array = []                # [left hand, right hand, seconds, size]
 var _clouds: Dictionary = {}          # summon id -> [prop, player id]
@@ -36,15 +35,12 @@ var _mine_t: float = -9.0             # my last first hop, already drawn
 var _slam: SpellShow = null
 var _lock: MeshInstance3D = null
 var _lock_z: ZView = null
+var _lock_w: Vector3 = Vector3.INF     # or the water it would go into
 var _lock_t: float = 0.0
 
 func ready_up() -> void:
 	_arcs = ab.looks.bolt_pool(60) # four hands, up to fourteen jumps each
 	ctx.on("chain", _on_chain)
-	ctx.on("roster", func(_e: Dictionary) -> void:
-		for row: Dictionary in ctx.G["players"]:
-			if row.has("rush"):
-				_shoes(row["id"], row["rush"]["left"]))
 	ctx.on("summon", _on_summon)
 	ab.moves.landed_slam.connect(_slam_lands)
 
@@ -56,20 +52,18 @@ func begin(s: SpellShow) -> void:
 				var z: ZView = ctx.zombies.get(s.target)
 				ab.vfx.whose(true)
 				_leaves(ab.hand.tip(), s.d)
-				if z:
+				var to: Vector3 = z.pos + Vector3.UP * z.height * 0.6 if z else _water()
+				if to.is_finite():
 					_mine_t = ab.clock
-					var to: Vector3 = z.pos + Vector3.UP * z.height * 0.6
 					ab.vfx.later(0.05, func() -> void: _hop(ab.hand.tip(), to, 1.15)) # the hand has to be up
 			if s.free:
 				s.over = true
 			else:
 				s.bag["targets"] = [s.target] if s.target != 0 else []
 				_streams.append(s)
-		"rush":
-			if s.mine and not s.free:
-				ab.sound("rush_cast")
-				ab.vfx.whose(true)
-				_leaves(ab.hand.tip(), Vector3.UP)
+		"thunder":
+			if s.mine and not s.free: # the host answers later, the ear does not wait
+				_thunder(ctx.player.pos, ctx.player.yaw, s.n("wide", 80.0), s.n("r"), s, true)
 		"thunderclap":
 			if s.mine and not s.free:
 				ab.sound("thunderclap_cast")
@@ -103,16 +97,16 @@ func heard(s: SpellShow, e: Dictionary) -> void:
 						var ids: Array = e["targets"]
 						s.bag["targets"] = ids
 						s.target = int(ids[0]) if not ids.is_empty() else 0
+						s.bag["wet"] = e.get("at", Vector3.INF)
 				"stream_end", "let_go":
 					if s:
 						_end_stream(s)
 				"ball": _ball_comes(e)
 				"hop": _ball_hops(e)
 				"end": _ball_goes(int(e.get("id", 0)))
-		"rush":
-			match str(e.get("a", "")):
-				"land": _rush_lands(e)
-				"bump": _bump(e)
+		"thunder":
+			if e.get("a") == "land" and not (s and s.landed):
+				_thunder(e["pos"], float(e.get("yaw", 0.0)), float(e.get("wide", 80.0)), float(e.get("r", 9.0)), s, ab.mine(e))
 		"lightning_sprint":
 			if e.get("a") == "end" and s:
 				_stop_run(s)
@@ -169,6 +163,10 @@ func _draw_streams() -> void:
 				var b: Vector3 = z.pos + Vector3.UP * z.height * 0.6
 				count = _arc(count, a, b, 0.040 if count == first else 0.024)
 				a = b
+		var wet: Vector3 = s.bag.get("wet", Vector3.INF)
+		if count == first and wet.is_finite(): # mine follows my look between two messages
+			var here: Vector3 = _water() if s.mine else wet
+			count = _arc(count, a, here if here.is_finite() else wet, 0.040)
 		if count == first:
 			var d: Vector3 = ab.look() if s.mine else AbilityRules.look(q.yaw, q.pitch)
 			var search: Vector3 = (d + Vector3(sin(ab.clock * 7.0), cos(ab.clock * 9.0), sin(ab.clock * 5.0)) * 0.09).normalized()
@@ -345,95 +343,49 @@ func _run_ball(id: int, b: Ball, dt: float) -> void:
 			else:
 				ab.looks.bolt(b.at, b.at + d * randf_range(0.5, 0.9), BLUE, 0.03, 0.16)
 
-# ---- Rush: everybody's shoes are on it ----
-func _shoes(pid: int, secs: float) -> void:
-	_rush[pid] = {"end": ab.clock + secs, "foot": 1.0, "last": ab.feet(pid), "t": 0.0, "began": ab.clock}
-
-func _rush_lands(e: Dictionary) -> void:
-	var at: Vector3 = e["pos"]
-	var r: float = float(e.get("r", 8.0))
+# ---- Thunder ----
+## No bolts: one white flash, then a wall of air that shoves everything out of the fan, and the dust it takes along.
+func _thunder(at: Vector3, yaw: float, wide: float, r: float, s: SpellShow, own: bool) -> void:
+	if s:
+		s.landed = true
+		ab.done(s)
 	var v: SpellVfx = ab.vfx
-	v.whose(ab.mine(e))
-	v.mark(SpellVfx.Mark.FRONT, SHOCK, at, r, 0.5)
-	v.mark(SpellVfx.Mark.FORK, SHOCK, at, r * 0.45, 1.8)
-	v.glow(at + Vector3.UP * 0.6, 2.6, SHOCK, 0.22, 0.6)
-	v.lamp(at + Vector3.UP * 1.2, SHOCK, 3.2, r * 1.6, 0.4, 2.0)
-	v.dust(at + Vector3.UP * 0.1, r * 0.5, Color("cfc3a8"), 10.0)
-	for pid: int in e.get("pids", [int(e.get("pid", 0))]):
-		var p: Vector3 = ab.feet(pid)
-		if not p.is_finite():
-			continue
-		_shoes(pid, float(e.get("secs", 7.0)))
-		if not (pid == ctx.my_id and not ctx.player.free_cam):
-			ab.looks.bolt(at + Vector3.UP * 0.4, p + Vector3.UP * 0.9, YELLOW, 0.07, 0.4, 0.7)
-			for i: int in 3: # it climbs up them once
-				var a: float = randf() * TAU
-				ab.looks.bolt(p + Vector3(cos(a) * 0.4, 0.05, sin(a) * 0.4), p + Vector3(-cos(a) * 0.35, 1.7, -sin(a) * 0.35), YELLOW, 0.045, 0.35, 0.6)
-	ab.sound("rush_impact", at if not e.get("pids", []).has(ctx.my_id) else Vector3.INF)
-	if _rush.has(ctx.my_id) and not ctx.player.free_cam:
-		ctx.player.rig.fov += 9.0 * float(ctx.setting("shake"))
+	var first: bool = own and not ctx.player.free_cam
+	at.y = ctx.grid.floor_at(at + Vector3.UP * 0.3)
+	ab.sound("thunder", Vector3.INF if first else at)
+	ab.shake(at, 0.75, 24.0)
+	if first:
+		ctx.player.rig.fov += 11.0 * float(ctx.setting("shake"))
+	if not v.near(at, 80.0):
+		return
+	v.whose(own)
+	var ahead: Vector3 = _out(yaw, 0.0)
+	var mid: Vector3 = at + ahead * (0.0 if wide >= 300.0 and not first else 2.0) + Vector3.UP * 1.3
+	v.bit(SpellVfx.GLOW, BLIP, mid, Vector3.ZERO, 5.0, 7.0, 0.2, 0.0, 1.0, 1.0, Color(1.5, 1.55, 1.7, 1.0), 0.0)
+	var l: SpellVfx.Lamp = v.lamp(mid + Vector3.UP * 0.8, BLIP, 14.0, r * 2.6, 0.3, 4.0)
+	if l:
+		l.on = 1.0 # a flash does not fade in
+		l.node.light_color = Color("eef2ff")
+	ab.looks.fan(at, yaw, wide, r * 1.1, 0.46 + r * 0.022)
+	_blow(at, yaw, wide, r)
+	ab.words.say(at + ahead * (3.2 if first else 0.0) + Vector3.UP * (1.9 if first else 2.7), Data.text("spells.thunder"), Color.WHITE, 1.5, 0.7, "", Color("b9c4ff"))
 
-func _bump(e: Dictionary) -> void:
-	var p: Vector3 = e["pos"]
-	ab.vfx.whose(ab.mine(e))
-	var mid: Vector3 = p + Vector3.UP * 1.0
-	ab.vfx.glow(mid, 1.1, SHOCK, 0.15, 0.7)
-	ab.vfx.sparks(mid, 0.8, SHOCK, 12.0)
-	for i: int in 3:
-		ab.looks.bolt(mid + SpellVfx._ball() * 0.2, mid + SpellVfx._ball() * 0.9, YELLOW, 0.05, 0.24, 0.6)
-	ab.sound("rush_bump", p, 0.8, randf_range(0.9, 1.1))
+static func _out(yaw: float, side: float) -> Vector3:
+	return Vector3(-sin(yaw + side), 0.0, -cos(yaw + side))
 
-func _run_rush(dt: float) -> void:
-	for pid: int in _rush.keys():
-		var q: Dictionary = _rush[pid]
-		var row: Dictionary = ctx.me if pid == ctx.my_id else ctx.row(pid)
-		if row.has("rush") and float((row["rush"] as Dictionary).get("left", 0.0)) > 0.0:
-			q["end"] = ab.clock + float(row["rush"]["left"])
-		var p: Vector3 = ab.feet(pid)
-		if ab.clock > float(q["end"]) or not p.is_finite() or ab.clock - float(q["began"]) > 60.0:
-			_rush.erase(pid)
-			if pid == ctx.my_id:
-				ctx.player.rig.fov_add = 0.0
-				ab.sound("lightning_sprint_end", Vector3.INF, 0.6)
-			continue
-		var own: bool = pid == ctx.my_id and not ctx.player.free_cam
-		var last: Vector3 = q["last"]
-		var way: Vector3 = p - last
-		way.y = 0.0
-		ab.vfx.whose(pid == ctx.my_id)
-		if way.length() > 0.55:
-			q["last"] = p
-			if way.length() < 4.0:
-				q["foot"] = -float(q["foot"])
-				var d: Vector3 = way.normalized()
-				var side := Vector3(-d.z, 0.0, d.x) * 0.16 * float(q["foot"])
-				var foot: Vector3 = p + side + Vector3.UP * 0.05
-				ab.looks.bolt(foot - d * 0.75, foot, YELLOW, 0.045, 0.34, 0.5)
-				ab.vfx.mark(SpellVfx.Mark.FORK, SHOCK, foot, 0.42, 1.1)
-				if not own:
-					ab.vfx.sparks(foot, 0.25, SHOCK, 4.0, -d, 0.026)
-				if randf() < 0.5:
-					ab.vfx.bit(SpellVfx.SMOKE, 0, foot + Vector3.UP * 0.1, -d * 0.8 + Vector3.UP * 0.4, 0.12, 0.42, 0.7, 0.3, 1.6, 1.0, Color(0.55, 0.50, 0.42, 0.42), 1.0)
-		q["t"] = float(q["t"]) - dt
-		if float(q["t"]) <= 0.0:
-			if own:
-				q["t"] = 0.03
-				var speed: float = ctx.player.mover.flat_speed()
-				if speed > 2.5: # air that rushes past the edge of my view
-					var cam: Transform3D = ctx.camera.global_transform
-					var a: float = randf() * TAU
-					var at: Vector3 = cam * Vector3(cos(a) * randf_range(2.6, 3.6), sin(a) * randf_range(1.5, 2.1), -7.0)
-					ab.vfx.bit(SpellVfx.SPARK, SHOCK, at, cam.basis.z * (14.0 + speed), 0.030, 0.016, 0.36, 0.0, 0.1, 7.0, Color(1, 1, 1, 0.8), 0.2)
-				if randf() < 0.22:
-					var h: Vector3 = ctx.camera.global_transform * Vector3(randf_range(0.18, 0.42), randf_range(-0.36, -0.2), -0.95)
-					ab.looks.bolt(h, h + SpellVfx._ball() * 0.22, YELLOW, 0.05, 0.14)
-			else: # it runs up and down them
-				q["t"] = 0.13
-				var a: float = randf() * TAU
-				var y: float = randf_range(0.1, 1.3)
-				ab.looks.bolt(p + Vector3(cos(a) * 0.32, y, sin(a) * 0.32), p + Vector3(cos(a + 1.6) * 0.32, y + 0.45, sin(a + 1.6) * 0.32), YELLOW, 0.035, 0.18, 0.3)
-		if own:
-			ctx.player.rig.fov_add = move_toward(ctx.player.rig.fov_add, clampf(ctx.player.mover.flat_speed() * 0.8, 0.0, 8.0) * float(ctx.setting("shake")), dt * 40.0)
+## Dust, grit and torn air along the fan.
+func _blow(at: Vector3, yaw: float, wide: float, r: float) -> void:
+	var v: SpellVfx = ab.vfx
+	var tan := Color("b9ad98").srgb_to_linear()
+	var n: int = v.count(clampf(wide / 4.0, 18.0, 56.0))
+	for i: int in n:
+		var d: Vector3 = _out(yaw, deg_to_rad(wide) * ((i + randf()) / n - 0.5))
+		tan.a = randf_range(0.30, 0.55)
+		v.bit(SpellVfx.SMOKE, 0, at + d * randf_range(1.2, 2.4) + Vector3.UP * randf_range(0.1, 0.4), d * r * randf_range(2.0, 3.8) + Vector3.UP * randf_range(0.1, 0.9), 0.22, randf_range(0.7, 1.3), randf_range(0.7, 1.35), 0.35, 3.4, 1.3, tan, 1.0, randf() * 0.05)
+		# streaks that show which way it went
+		v.bit(SpellVfx.WISP, BLIP, at + d * randf_range(1.5, 3.0) + Vector3.UP * randf_range(0.2, 2.0), d * r * randf_range(2.8, 4.4), 0.045, 0.02, 0.34, 0.0, 2.4, 8.0, Color(1.0, 1.0, 1.0, 0.45), 0.3)
+		if i % 2 == 0:
+			v.chip(at + d * randf_range(1.0, 3.0) + Vector3.UP * 0.15, d * r * randf_range(0.6, 1.3) + Vector3.UP * randf_range(1.5, 4.0), randf_range(0.05, 0.12), Color("6b5a4c"), randf_range(0.8, 1.6), at.y)
 
 # ---- Thunderclap ----
 func _slam_lands() -> void:
@@ -551,19 +503,29 @@ func _run_cloud(c: Array, dt: float) -> void:
 	ab.loop_at(c[2], n.position)
 
 # ---- who Chain Lightning would take ----
+## The water I look at. Puddles are the host's business.
+func _water() -> Vector3:
+	return AbilityRules.water_aim(ctx.grid, ab.eye(), ab.look(), float(Data.row("spells", "chain_lightning")["range"]))
+
 func _show_lock(dt: float) -> void:
 	_lock_t -= dt
 	var on: bool = ab.selected == "chain_lightning" and ab.aim == "" and ab.running == null and ab.ready_to_cast() and ab.refuses("chain_lightning") == ""
 	if not on:
 		_lock_z = null
+		_lock_w = Vector3.INF
 	elif _lock_t <= 0.0:
 		_lock_t = 0.08
 		var row: Dictionary = Data.row("spells", "chain_lightning")
 		_lock_z = ab.pick_zombie(float(row["cone"]), float(row["range"]))
+		_lock_w = _water() if _lock_z == null else Vector3.INF
 	if _lock_z and ctx.zombies.has(_lock_z.id):
 		if _lock == null:
 			_lock = ab.marks.take()
 		ab.marks.put(_lock, _lock_z.pos, 0.6 * maxf(1.0, _lock_z.scale), SpellMarks.LIGHT, YELLOW, 1.0, ab.clock * 1.5)
+	elif _lock_w.is_finite():
+		if _lock == null:
+			_lock = ab.marks.take()
+		ab.marks.put(_lock, _lock_w, 1.0, SpellMarks.LIGHT, YELLOW, 1.0, ab.clock * 1.5)
 	elif _lock:
 		ab.marks.give(_lock)
 		_lock = null
@@ -572,7 +534,6 @@ func tick(dt: float) -> void:
 	_draw_streams()
 	for id: int in _balls.keys():
 		_run_ball(id, _balls[id], dt)
-	_run_rush(dt)
 	var i: int = _runs.size() - 1
 	while i >= 0:
 		_run(_runs[i], dt)
@@ -594,7 +555,6 @@ func reset() -> void:
 		ab.looks.orb_back(b.orb)
 		ab.loop_end(b.loop)
 	_balls.clear()
-	_rush.clear()
 	while not _runs.is_empty():
 		_stop_run(_runs[0])
 	for c: Array in _claps:

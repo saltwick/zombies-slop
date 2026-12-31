@@ -21,6 +21,7 @@ var open: Dictionary = {}        # door and blocker ids that are open. Change it
 var spawns: Dictionary = {}
 var quest: Dictionary = {}
 var links: Array[Dictionary] = []
+var carousel: Carousel
 var slides: Array[SlidePath] = []    # water slides
 var props: Array[Dictionary] = []     # one-cell blocks that raise the floor: {kind, h, base, pos (floor under it)}
 var blockers: Dictionary = {}    # closed by the layout: id -> {id, look, pos, size, dir}. set_open(id) clears one
@@ -31,6 +32,7 @@ var rooms: Dictionary = {}       # id -> row of the map
 var waters: Array[Dictionary] = []
 var flags: Dictionary = {}       # from the layout: fog, low_gravity, price_mul ...
 var spawn_node: int = -1
+var paid: PaidArea = null         # made when somebody first asks, see PaidArea.of
 
 # per cell
 var cell_mode: PackedByteArray
@@ -273,6 +275,8 @@ func node_room(node: int) -> String:
 
 ## Floor under a point. Cells with one span answer the same at any height, like the browser game.
 func floor_at(pos: Vector3, step: float = 0.6) -> float:
+	if carousel and carousel.over(pos):
+		return carousel.center.y
 	var cx: int = floori(pos.x * 0.5)
 	var cz: int = floori(pos.z * 0.5)
 	if cx < 0 or cz < 0 or cx >= width or cz >= depth:

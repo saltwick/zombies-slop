@@ -299,7 +299,7 @@ A hit made with `power` has all bonuses inside already: it skips tier, wash, `da
 What changes in how you use the gun: Tetanus wants the middle of a crowd, Burp Gun wants half empty reloads in their faces, Grandpa's Argument wants 8 m, Jobsworth wants only heads, Tea Break reloads *inside* the crowd, Leaf Blower is held down and fans fires, Reheater wants two blasts on the same spot, Royal Plunger sets up its own water, Sleeve Surprise never lands, Mild West is drawn and put away, Bug Sprayer needs a friend with matches, The Apology buys time, The In-Laws fly, Dual Regrets sweep, Sixty Percent Off is what you hold before you shop.
 
 ## 10. Glow-ups
-113: 41 mild, 43 spicy, 29 unhinged. `kind`: stat, passive, quest, weapon, ability.
+114: 42 mild, 43 spicy, 29 unhinged. `kind`: stat, passive, quest, weapon, ability.
 - After round 1 everyone gets a private free draw of one spell per job. Glow-ups follow after rounds 3, 6, 10, 14, 18, then every fourth round. Set the list in `progress.glow.rounds`. The last gap repeats.
 - Each offer rolls one rarity for the team (80/18/2 for the first two, then 6 points from Mild to Spicy and 4 from Mild to Unhinged each time, plus the best player's luck). The first offer reserves a card for a carried spell. Then each player: all entries of that rarity whose `requires` hold and whose `stack` is not used up, drawn by `weight` without repeats, three cards. A `requires` with `school` counts double weight, a glow-up of a spell I carry (`spell`) four times. At most one card of kind `stat` in Spicy and Unhinged (there are none), at most two in Mild. Fewer than three left: fill from the rarity below.
 - **spell**: the glow-up belongs to that spell: only offered while it is in a slot, asleep while it is not. `replaces: [ids]`: the stronger version takes their place, they are not offered after it.
@@ -321,7 +321,7 @@ What a player carries: `docs/MAGIC.md`. Keys E, Z (5 for a third slot): tap for 
 | Ice Patch | a strip from the feet along the look, `len` x `width`, bends with stairs and slopes, ends at walls and ledges. `spread` s until it is all there. `solid`: `iced` instead of `chilled` |
 | Ice Wall | five blocks in a row across the look, each `hp` blows. Row and height shrink in doorways and under ceilings. Solid in the grid of host and clients. What takes how much off a block: `ice_wall` in abilities.json. A way round costs `avoid` cells, more than that and they break it |
 | Chain Lightning | nearest zombie within `cone` degrees of the crosshair, needs sight. Next jump: nearest within `jump` not hit yet, at most 14. Wet targets: `overcharge` |
-| Rush | everybody within `r` at that moment. `run` and `gun` are factors on speed, fire rate and reload. Shooting is allowed |
+| Thunder | everybody within `r` in a cone of `wide` degrees along the look, needs sight. `knock` throws them, `wall_k` when a wall stops them. Fire and water in the cone spread onwards (`fanned_flames`, `splash` in reactions.json). `with`: the values the glow-ups put in its place |
 | Holy Beam | circle on the floor, `delay` s later the pillar, 12 m up through bridges and balconies, not through a closed ceiling. x2 instead of the holy bonus on marked, not both |
 | Healing Halo | the patch. Heals the caster too. Ring height 3 m |
 | Toon Trouble | one roll by the host (`odds`), never `fizzle` twice in a row, over many casts still `odds`. The anvil lands where I aim, the mallet always in front of me. A free one (glow-ups) is always the anvil |

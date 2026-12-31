@@ -55,6 +55,9 @@ func start(h: Hud) -> void:
 static func tone(it: Array) -> Color:
 	return Pal.tier(TierBadge.id_of(it[2])) if it[0] == "gun" else Pal.GOLD
 
+static func _name(it: Array) -> String:
+	return UiData.gun_name({"id": it[1], "tier": int(it[2])}) if it[0] == "gun" else UiData.name_of(kind_of(it), it[1])
+
 static func kind_of(it: Array) -> String:
 	return {"gun": "weapon", "knife": "knife", "gloves": "glove"}[it[0]]
 
@@ -142,7 +145,7 @@ func _draw_card(ci: RID, it: Array, mid: Vector2, seed_: int) -> void:
 	Sketch.shape(ci, Sketch.rect(r, seed_ % 7 + 1, 8, 2), Pal.PAPER_LIGHT if gun else Color("#ffe9a8"), 3.0, Vector2.ZERO)
 	Sketch.fill(ci, Sketch.rect(Rect2(r.position + Vector2(3, CARD.y - 34), Vector2(CARD.x - 6, 31)), 2, 5, 0), c)
 	_band.draw_texture_rect(picture(it), Rect2(mid.x - 44, r.position.y + 3, 88, 88), false)
-	var s: String = UiData.name_of(kind_of(it), it[1])
+	var s: String = _name(it)
 	var fs: int = 17
 	while fs > 11 and Sketch.width(UiTheme.bold, s, fs) > CARD.x - 14:
 		fs -= 1
@@ -194,7 +197,7 @@ func _card_text(ci: RID, r: Rect2, it: Array) -> void:
 	var c: Color = tone(it)
 	Sketch.shape(ci, Sketch.turned(Sketch.rect(r, 6, 10, 3), -0.008, r.get_center()), Pal.PAPER_LIGHT, 4.0, Vector2(5, 8))
 	var kind: String = kind_of(it)
-	var nm: String = UiData.name_of(kind, it[1])
+	var nm: String = _name(it)
 	var x: float = r.position.x + 92
 	Sketch.text(ci, UiTheme.display, Vector2(x, r.position.y + 43), nm, _fit(UiTheme.display, nm, 34, 246), Pal.INK)
 	if it[0] == "gun":

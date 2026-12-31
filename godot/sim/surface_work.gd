@@ -26,10 +26,6 @@ static func run(m: Surfaces) -> void:
 			_help_up(m, s)
 		if s.pull > 0.0:
 			SurfacePull.run(m, s)
-		if s.dome and (s.follow != null or (m.sim.ticks + s.id) % 2 == 0):
-			_keep_out(m, s)
-			if not m.patches.has(s.id):
-				continue # it took one blow too many
 		if now >= s.next:
 			_work(m, s)
 			s.next = INF if s.flat else now + float(s.def["every"])
@@ -161,17 +157,23 @@ static func _roll(m: Surfaces, s: SurfacePatch) -> void:
 	if s.pos.distance_squared_to(to) > 0.0004:
 		m.move(s, to)
 
+## After the brains (sim/abilities.gd calls it), every tick: a dog runs 35 cm in one, and nobody should see it inside.
+static func keep_out(m: Surfaces) -> void:
+	for s: SurfacePatch in m.patches.values():
+		if s.dome and m.patches.has(s.id):
+			_keep_out(m, s)
+
 ## Small and heavy zombies slide off. Those whose snack sits inside hit the dome, a few at a time.
 static func _keep_out(m: Surfaces, s: SurfacePatch) -> void:
 	var sim: Sim = m.sim
 	var c: Dictionary = Data.row("abilities", "dome")
 	var now: float = sim.now
 	for z: Zom in sim.near(s.pos + Vector3.UP * 0.8, s.r + 1.2):
-		if z.big or z.gone or z.outside() or z.state == E.ZS.SPAWN or absf(z.pos.y - s.pos.y) > 2.5:
+		if z.big or z.gone or z.outside() or (z.state == E.ZS.SPAWN and z.ty != "hound") or absf(z.pos.y - s.pos.y) > 2.5:
 			continue
 		var way := Vector3(z.pos.x - s.pos.x, 0.0, z.pos.z - s.pos.z)
 		var d: float = way.length()
-		var rim: float = s.r + minf(z.radius, 0.5)
+		var rim: float = s.r + (minf(z.radius, 0.5) if s.follow != null else float(c["nose"].get(z.ty, c["nose"]["walker"]))) # a ball has to bump into them
 		if d < rim - 0.05:
 			way = way / d if d > 0.05 else Vector3.FORWARD.rotated(Vector3.UP, z.id)
 			z.climb = {}

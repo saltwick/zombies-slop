@@ -2,6 +2,28 @@
 
 Bots play the real headless sim: same messages as a client, same rules, own ammo and mana. Code: `tests/balance/`. Run: `tools/balance.sh`. Raw results: `.shots/balance/*.jsonl` (not needed by anything).
 
+## Ice Cold Take, 0.1.2
+
+Hold a line through a doorway. The ray stops at the first wall, reaches 24 m and adds 34 cm to each side of the aim line. The first three bodies take 100%, 75% and 55% of the cold and damage. The first takes 40 damage per second before bonuses. Two players add their cold together.
+
+A normal zombie freezes in 2.5 s, a Big Lad in 4 s. The slow grows to 82%. Bosses only slow, by up to 40%. Look away for 0.35 s and partial frost starts dropping by 45 percentage points per second. Solid ice lasts 4 s. Any direct hit breaks it. A held beam leaves it intact. Pause for 0.35 s and pull again to break it yourself.
+
+* The box still offers it at Epic with weight 2. One tank lasts 6.5 s at 10 fuel per second. There are six spare tanks, as with the shells. Reload takes 1.8 s. Max Ammo refills the tank and reserve.
+* Each tier above Epic adds 12% of base cooling and the usual damage and reserve bonuses. Absolute Zero multiplies cooling by 1.3 and uses the usual wash bonuses of 2.5× damage, 98 fuel and 585 in reserve at Epic. Smash Hit still bursts when the gun breaks a frozen target, dealing 35% of round health within 3.5 m and chilling survivors for 3 s.
+* Fire rate boosts cooling and damage per second without burning extra fuel. Loud Noises adds 12% to reach and width. Fat Payload adds 20% to both and 35% reserve. One mod slot uses the same pool as Violet Behaviour. Hits, kills and reloads trigger normal hooks. Double Bagged adds 60% to the tank and 20% to reload time. Ammo mods return fuel.
+
+### Solo lab
+
+Run `tools/balance.sh lab guns only=freezer round=10` and repeat at 15 and 25. Average bot, four seeds, 90 measured seconds per seed, 22 enemies, endless reserve. Both builds include Hot Wash, Crowd Pleaser and four perks including Second Helpings. “Native” here means Epic with a wash. The bot pauses after the snap to break the ice. Kills include reactions, burns and melee. Frozen counts distinct zombies that reached solid ice, once each. All figures are rates per minute.
+
+| Round | Shells, kills / frozen at either tier | Ray, Epic kills / frozen | Ray, Unreal kills / frozen |
+|---|---:|---:|---:|
+| 10 | 180.8 / 180.0 | 62.3 / 9.8 | 69.8 / 11.7 |
+| 15 | 164.7 / 162.2 | 49.2 / 10.8 | 56.3 / 13.5 |
+| 25 | 155.8 / 157.2 | 35.0 / 14.7 | 41.8 / 14.5 |
+
+The shell used to freeze almost every kill. Partial slows, time bought for a teammate and the cost of keeping aim under pressure need a human playtest.
+
 ## Map redesign, 0.1.1
 
 Normal, average skill, team plans, no house rules. Mean round reached, with the median in parentheses. The samples share the same seed and loadout schedule. Each solo column has 12 games per map. Four-player columns have three, so a single run moves the mean substantially.

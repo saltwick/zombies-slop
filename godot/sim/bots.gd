@@ -232,7 +232,7 @@ func _spot(p: SimPlayer, it: Dictionary) -> bool:
 		return false
 	var order: Array = [1, 2] if it["kind"] == "bench" else [0, 1] if sim.chance(0.5) else [1, 0]
 	for i: int in order:
-		if i < list.size() and list[i]["ok"]:
+		if i < list.size() and list[i]["ok"] and not list[i].has("swap"):
 			return st.buy(p, it, i, str(list[i]["id"]))
 	return false
 

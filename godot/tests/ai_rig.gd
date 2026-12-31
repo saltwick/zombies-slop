@@ -15,6 +15,7 @@ func _init(map: String = "classic", players: int = 1, seed_: int = 11, grid: Map
 	var opts: Dictionary = {"map": map, "seed": seed_, "dev": true}
 	if grid != null:
 		opts["grid"] = grid
+		grid.map["test"] = true # start() keeps this one instead of rolling a layout of its own
 	sim.setup(opts)
 	for i: int in players:
 		add_player()

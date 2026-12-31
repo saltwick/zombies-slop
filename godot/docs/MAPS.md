@@ -48,13 +48,13 @@ Cells: `x0 z0 x1 z1` are inclusive, `cx cz` or `x z` is one cell, `at: [x, y, z]
 |---|---|
 | `id name size` | `size: [cells x, cells z]`, at least as big as the picture. The rest is rock |
 | `cast` | whose zombies walk here: `resort`, `town` or `pier` (bodies `client/crowd/baked/<kind>_<cast>.res`). Missing or unknown = resort |
-| `rooms` | id -> `{name, theme (look), zone (sound and music), h, ceil, sky, rects: [[x0,z0,x1,z1]], edge, passage, dead_end, apart, oval}`. `sky`: no ceiling, you can shoot over the outer walls. `passage`: no training loop expected. `dead_end`: one exit is intended. `apart`: only reached by teleport (arena, machine room). `oval {cx,cz,rx,rz}` clips the rects |
+| `rooms` | id -> `{name, theme (look), zone (sound and music), h, ceil, sky, rects: [[x0,z0,x1,z1]], edge, access, passage, dead_end, apart, oval}`. `sky`: no ceiling, you can shoot over the outer walls. `passage`: no training loop expected. `dead_end`: one exit is intended. `apart`: only reached by teleport (arena, machine room). `oval {cx,cz,rx,rz}` clips the rects |
 | `plats` | raised floor `{x0,z0,x1,z1,h,room}` (absolute height) |
 | `ramps` | `{x0,z0,x1,z1,room, dir: 1 +x, 2 -x, 3 +z, 4 -z (uphill), lo, hi, stairs: true}` |
 | `props` | one-cell blocks you can stand on `{x,z,h,kind,room}` |
 | `pillars`, `holes` | cells turned back into rock (`x,z` or a rectangle) |
 | `doors` | `{id,a,b,cost,label, line, h: 2.8}` thin, or `{..., x0,z0,x1,z1}` a filled gap through a thick wall. `open: true` starts open |
-| `edges` | `{line, kind: wall, rail, open; y, h}`. `open` with `h` is an arch |
+| `edges` | `{line, kind: wall, rail, open; y, h}`. `open` with `h` is an arch. A rail with `shots_pass: true` stops bodies and lets shots through |
 | `windows` | `{id, x, z, dx, dz, room, y}`: the cell *outside* and the direction into the room. Works in rock and between two open cells |
 | `blockers` | shut until `grid.set_open(id)`: `{id, look, line or x0.., room}` |
 | `links` | extra ways `{kind: ladder, vault, pipe, slide, drop, from, to (metres), secs, both, who: all, zombies, players, needs: door id, cost}` |
@@ -123,10 +123,12 @@ Test a combination: `Layout.roll(map, seed, {"bridge": "broken", "rules": ["fog"
 
 ## What the validator insists on
 Errors: power, a box, a machine, every offered altar, tutor, bench, perks, grenades and wall guns reachable on foot with all doors bought; no needed thing only by Blip; a place to stand before every item, no two in one spot; quest spots on foot or by Blip; nobody can get trapped; every room has two separate exits (or `dead_end`); every window and ground spawn leads to the players; no option that can never be rolled.
-Warnings: no training loop of 25 m, dead end over 12 m, more than two windows in a quarter of the view, places no zombie reaches. Also: every step of the flow field is free for a body, nothing you press F on hangs in a door or window, a machine that moves in a layout blocks no way. Up to 2000 layouts are all tried, above that every pair of options plus about 1000 random ones.
+Warnings: no training loop of 25 m, dead end over 12 m, more than two windows in a quarter of the view, places no zombie reaches. Also: every step of the flow field is free for a body, nothing you press F on hangs in a door or window, a machine that moves in a layout blocks no way. Up to 2,000 layouts are all tried. Above that the validator covers every combination of groups affecting geometry, every pair of options and a sample of other rolls.
 It cannot see fun: walk the map. A room flag `blip: true` says only a Blip goes there.
 
 **Solid things.** `data/bodies.json` gives machines, stalls, altars, benches, the lever, the tutor, the shrine, the goose and crates a body, on every map. Nobody can stand on top. A claw machine's body is the block `body:<id>` and is only there while the machine is (`grid.show_boxes`). `"bodies": false` in a map leaves them all out.
+
+**Access.** A room defaults to its own paid area. Set `access` to the main room id on each part of a free loop, such as the Ballroom Balcony or the Shark Walk. Frame level crossings between main rooms with an arch. The Draughty Tunnel stays with the Crypt because the Docks gate already pays for that corridor. Shark Walk stays with the Flea Circus because the Casino gate controls its far end. The validator checks adjacent spans on every storey for an open route around a door, a hop or drop into another area, a low rail on level floor or an unframed opening. It also checks links between areas. Use the movement tests for angled jumps and Blips.
 
 **Rails** between two areas with their own door need `"h": 2.2` or a wall: 1 m is a hop.
 

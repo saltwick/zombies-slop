@@ -18,7 +18,7 @@ class Timed extends Sim:
 		deep = 0
 		return dead
 
-const SPELLS: Array = [["fireball", "frost_shot", "ward"], ["chain_lightning", "smite", "ice_wall"], ["toon_trouble", "pocket_hole", "halo"], ["firewall", "bubble", "rush"]]
+const SPELLS: Array = [["fireball", "frost_shot", "ward"], ["chain_lightning", "smite", "ice_wall"], ["toon_trouble", "pocket_hole", "halo"], ["firewall", "bubble", "thunder"]]
 
 func test_speed_of_magic() -> void:
 	_run("own mana", false, 2.5) # the goal is 1.5, the rest is for a busy machine

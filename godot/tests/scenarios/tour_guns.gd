@@ -768,17 +768,12 @@ func sig_freezer() -> void:
 	var z: Array[int] = await crowd([Vector2(6.0, 0.0), Vector2(6.0, 2.0)], "walker")
 	await new_round(20)
 	z = await crowd([Vector2(6.0, 0.0), Vector2(6.0, 2.0)], "walker")
-	var burst: bool = false
-	for i: int in 8:
-		dev("status", {"id": "frozen", "secs": 8.0})
-		await wait(0.2)
-		full_mag()
-		mark()
-		aim_at(z[0])
-		await shoot()
-		burst = await boom_seen(1.0)
-		if burst or zed(z[0]) == null:
-			break
+	aim_at(z[0])
+	await shoot(2.25)
+	await wait(0.5)
+	mark()
+	await shoot()
+	var burst: bool = await boom_seen(1.0)
 	await shot(id)
 	verdict(id, burst, "a frozen one broken by the gun burst: %s" % burst)
 

@@ -49,14 +49,14 @@ void vertex() {
 		frames.x = start + mod(frames.x-start,mod(-frames.y,2048.0));
 	}
 	frames = (frames + 0.5) * texel.y;
-	int action = int(INSTANCE_CUSTOM.z);
+	int action = abs(int(INSTANCE_CUSTOM.z));
 	int style = int(INSTANCE_CUSTOM.w);
 	flags = style & 65535;
 	int seed = style >> 16;
 	int variant = seed % max(1, variants);
 	float blend = float(action & 255) / 255.0;
 	float flash = float((action >> 8) & 255) / 255.0;
-	float fade = float((action >> 16) & 255) / 255.0;
+	float fade = float((action >> 16) & 255) / 255.0 * sign(INSTANCE_CUSTOM.z);
 	effects = vec3(flash * flashes, fade, float(seed));
 	position_ms = VERTEX;
 	bool hidden = false;
@@ -174,6 +174,14 @@ void fragment() {
 		vec3 edge = violet ? vec3(0.72,0.05,2.0) : vec3(1.65,0.22,0.018);
 		vec3 cracks = violet ? vec3(1.55,0.26,2.5) : vec3(1.8,0.50,0.05);
 		glow += edge*(0.035 + rim*0.75 + 0.10*max(0.0,fire)) + cracks*vein*(0.22+0.38*max(0.0,fire));
+	}
+	if (effects.y < 0.0) {
+		float cold = -effects.y;
+		float seam = position_ms.y/height + 0.04*sin(position_ms.x*34.0+position_ms.z*21.0);
+		float ice = 1.0-smoothstep(cold-0.12,cold+0.07,seam);
+		c = mix(c,vec3(0.14,0.53,0.92),ice*0.55);
+		glow += vec3(0.18,0.66,1.0)*(ice*(0.14+rim*0.63)+ice*(1.0-ice)*0.6);
+		gloss = mix(gloss,0.27,ice);
 	}
 	if ((flags & 6) != 0) {
 		float ice = (flags & 4) != 0 ? 1.0 : 0.4;

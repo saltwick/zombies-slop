@@ -20,6 +20,7 @@ func run(_c: Ctx) -> void:
 	await shot("cards_" + size_)
 	print("PICK NOW ", ctx.hud.glow.offer)
 	if not Args.has("manual"):
+		await until(func() -> bool: return ctx.hud.glow.dealt())
 		await press("card1")
 	if not await until(func() -> bool: return ctx.me.has("first_spell"), 8.0):
 		check(false, "first spell")
@@ -66,6 +67,7 @@ func _guest() -> void:
 	check(await until(func() -> bool: return ctx.hud.glow.open), "ability first")
 	await wait(1.8)
 	await shot("late")
+	await until(func() -> bool: return ctx.hud.glow.dealt())
 	await press("card2")
 	check(await until(func() -> bool: return ctx.me.has("first_spell") and not ctx.hud.glow._ability), "glow next")
 	print("LATE ", ctx.me.spells, " ", ctx.hud.glow.offer)

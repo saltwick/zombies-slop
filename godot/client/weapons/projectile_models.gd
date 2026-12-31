@@ -28,8 +28,6 @@ static func _build(w: String) -> Node3D:
 			k.ball(Color("080312") if w == "hole" else c, 0, 0, 0, 0.12, 0.12, 0.15)
 			for i: int in 3:
 				k.ring(c, 0, 0, i * 0.09, 0.24 - i * 0.05, 0.019)
-		"freezer":
-			k.tube(Color("63faff"), 0, 0, -0.18, 0.12, 0.36, 0.0, 6).tube(Color("d5feff"), 0, 0, 0.09, 0.0, 0.18, 0.12, 6)
 		"bees":
 			k.ball(Color("ffbe21"), 0, 0, 0, 0.094, 0.094, 0.14).ball(black, 0, 0, 0, 0.101, 0.101, 0.05)
 			for s: float in [-1.0, 1.0]:

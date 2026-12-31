@@ -11,7 +11,8 @@ const SHOCKED := 16
 const ICED := 1 << 11
 const DANCING := 1 << 12
 const PULLED := 1 << 13
-const ANY := BURNING | CHILLED | FROZEN | SHOCKED | ICED | DANCING | PULLED
+const STUNNED := 1 << 14
+const ANY := BURNING | CHILLED | FROZEN | SHOCKED | ICED | DANCING | PULLED | STUNNED
 const REACH := 26.0
 const MOST := 150.0              # bits a second for all of them together
 const CRUSTS := 48
@@ -19,6 +20,7 @@ const CRUSTS := 48
 var ab: SpellCasting
 var vfx: SpellVfx
 var _hurt: Array[ZView] = []
+var _creeping: bool = false
 var _look: float = 0.0
 var _spend: float = 0.0
 var _turn: int = 0
@@ -52,6 +54,8 @@ static func _shell() -> ArrayMesh:
 		var y: float = 0.02 if i < 8 else 0.10 + 0.075 * (i - 8)
 		var out: float = 0.27 if i < 8 else 0.21
 		var high: float = rng.randf_range(0.20, 0.42) if i < 8 else rng.randf_range(0.16, 0.26)
+		# Each crystal's foot and order along the body, for gradual frost.
+		st.set_uv2(Vector2(y, i * 0.058))
 		SpellShapes.shard(st, Vector3(cos(a) * out, y, sin(a) * out), Vector3(cos(a) * (0.16 if i < 8 else 0.05), 1.0, sin(a) * (0.16 if i < 8 else 0.05)).normalized(), high, rng.randf_range(0.055, 0.10), rng.randf())
 	st.generate_normals()
 	return st.commit()
@@ -61,10 +65,14 @@ func tick(dt: float) -> void:
 	if _look <= 0.0:
 		_look = 0.12
 		_hurt.clear()
+		_creeping = false
 		var eye: Vector3 = ab.ctx.camera.global_position
 		for z: ZView in ab.ctx.zombies.values():
-			if z.status & ANY and z.pos.distance_squared_to(eye) < REACH * REACH:
+			if (z.status & ANY or z.cold > 0.0) and z.pos.distance_squared_to(eye) < REACH * REACH:
 				_hurt.append(z)
+				_creeping = _creeping or z.cold > 0.0
+		_crusts()
+	elif _creeping:
 		_crusts()
 	if _hurt.is_empty():
 		return
@@ -92,7 +100,7 @@ func _bit(z: ZView) -> void:
 			vfx.bit(SpellVfx.SPARK, tone, on, Vector3(randf_range(-0.7, 0.7), randf_range(1.5, 3.0), randf_range(-0.7, 0.7)), 0.03, 0.012, randf_range(0.5, 1.0), 0.0, 0.7, 2.6, Color.WHITE, 0.3)
 		else:
 			vfx.bit(SpellVfx.SMOKE, 0, z.pos + Vector3(0, h, 0), Vector3(0, 1.1, 0), h * 0.10, h * 0.32, randf_range(0.8, 1.4), 0.3, 0.7, 1.0, Color(0.06, 0.045, 0.055, 0.30), 1.0)
-	if bits & (CHILLED | FROZEN | ICED) and randf() < 0.45:
+	if (bits & (CHILLED | FROZEN | ICED) or z.cold > 0.0) and randf() < 0.45:
 		if randf() < 0.4:
 			vfx.bit(SpellVfx.FLAKE, 1, on, Vector3(randf_range(-0.3, 0.3), 0.1, randf_range(-0.3, 0.3)), 0.03, 0.04, randf_range(0.7, 1.2), -0.7, 0.8, 1.0, Color(0.85, 0.97, 1.1), 1.0)
 		else: # cold air runs down off it
@@ -103,6 +111,10 @@ func _bit(z: ZView) -> void:
 		vfx.bit(SpellVfx.SPARK, 3, b, SpellVfx._ball() * 2.5, 0.035, 0.012, 0.35, -6.0, 1.0, 2.8, Color.WHITE, 0.3)
 	if bits & DANCING and randf() < 0.3:
 		vfx.bit(SpellVfx.STAR, 4, z.pos + Vector3(cos(a) * r, h * 1.05, sin(a) * r), Vector3(cos(a) * 0.8, 1.2, sin(a) * 0.8), 0.05, 0.10, 0.8, -1.0, 1.0, 1.0, Color.WHITE, 1.0)
+	if bits & STUNNED: # stars that go round its head
+		var turn: float = ab.clock * 5.0 + (_turn % 3) * TAU / 3.0
+		var side := Vector3(cos(turn), 0.0, sin(turn))
+		vfx.bit(SpellVfx.STAR, 2, z.pos + side * (r * 0.7 + 0.1) + Vector3.UP * (h * 1.06), Vector3(-side.z, 0.0, side.x) * 0.9, 0.07, 0.09, 0.32, 0.0, 0.2, 1.0, Color.WHITE, 1.0)
 	if bits & PULLED and randf() < 0.5:
 		vfx.bit(SpellVfx.WISP, 5, z.pos + Vector3(0, h * up, 0), Vector3(0, 0.3, 0), 0.10, 0.28, 0.5, 0.0, 1.0, 1.5, Color.WHITE, 0.4)
 
@@ -111,12 +123,14 @@ func _crusts() -> void:
 	var n: int = 0
 	var seen: Dictionary = {}
 	for z: ZView in _hurt:
-		if z.status & (FROZEN | ICED) == 0 or n >= CRUSTS:
+		var solid: bool = z.status & (FROZEN | ICED) != 0
+		if (not solid and z.cold <= 0.0) or n >= CRUSTS:
 			continue
 		seen[z.id] = _iced.get(z.id, ab.clock)
 		var h: float = z.height * z.scale
 		_crust.set_instance_transform(n, Transform3D(Basis(Vector3.UP, float(z.seed)).scaled(Vector3(maxf(h * 0.9, z.radius * 2.6), h, maxf(h * 0.9, z.radius * 2.6))), z.pos))
-		_crust.set_instance_custom_data(n, Color(seen[z.id], 0.0, float(z.seed % 17) / 17.0, 1.0))
+		# Negative w asks the ice shader for partial coverage from the feet up.
+		_crust.set_instance_custom_data(n, Color(seen[z.id], 0.0, float(z.seed % 17) / 17.0, -z.cold if z.cold > 0.0 else 1.0))
 		n += 1
 	_iced = seen
 	_crust.visible_instance_count = n

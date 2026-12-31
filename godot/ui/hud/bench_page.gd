@@ -9,6 +9,7 @@ var first: Control
 var table: Array = []         # mod ids on offer for the held gun
 var table_gun: String = ""    # the gun they are meant for
 var _asked: String = ""
+var _goes: int = 0            # full gun: the mod that makes room
 
 func _init() -> void:
 	add_theme_constant_override("separation", 0)
@@ -106,7 +107,7 @@ func _detail(w: Dictionary) -> Control:
 	out.add_child(Ui.label(Data.text("bench_mods", {"n": mods.size(), "max": slots}), "Heading", 26))
 	var grid: GridContainer = Ui.grid(2, 12)
 	for i: int in slots:
-		grid.add_child(_slot(str(mods[i]) if i < mods.size() else ""))
+		grid.add_child(_slot(str(mods[i]) if i < mods.size() else "") if mods.size() < slots or i >= mods.size() else _old(i, str(mods[i])))
 	out.add_child(grid)
 	_table(out, w, mods.size() >= slots)
 	if w.get("sig", false):
@@ -143,11 +144,21 @@ func _slot(id: String) -> Control:
 		p.add_child(Ui.row([UiIcon.make(UiData.icon_of("mod", id), 46), Ui.column([Ui.label(UiData.name_of("mod", id), "Display", 22), Ui.para(UiData.desc_of("mod", id), 226, "", 15)], 0)], 10))
 	return p
 
+## Full: a click says that this one goes.
+func _old(i: int, id: String) -> Control:
+	var goes: bool = i == mini(_goes, (_gun()["mods"] as Array).size() - 1)
+	var b: StickerButton = PageTile.make("old%d" % i, UiData.icon_of("mod", id), UiData.name_of("mod", id), Data.text("bench_goes") if goes else UiData.desc_of("mod", id), 46, Color("#ff9d8a") if goes else Pal.PAPER_LIGHT)
+	b.custom_minimum_size.x = (W - 12) * 0.5
+	b.pressed.connect(func() -> void:
+		_goes = i
+		Ui.sound("ui_click")
+		refresh.call_deferred())
+	return b
+
 func _table(out: VBoxContainer, w: Dictionary, full: bool) -> void:
 	if full:
 		out.add_child(Ui.para(Data.text("bench_full"), 0, "Note", 18))
-		return
-	var cost: int = Progress.mod_cost(w, shop.hud.ctx.G, _me())
+	var cost: int = Progress.mod_cost(w, shop.hud.ctx.G, _me(), full)
 	var can: bool = shop.money() >= cost
 	out.add_child(Ui.row([Ui.label(Data.text("bench_table"), "Heading", 26), Ui.spring(), UiIcon.make("points", 34), Ui.label(Data.text("bench_each", {"cost": Ui.num(cost)}), "Display", 25, Pal.INK if can else Pal.RED_DARK),
 		Ui.label("" if can else Data.text("shop_poor", {"n": Ui.num(cost - shop.money())}), "Note", 16, Pal.RED_DARK)], 6))
@@ -171,7 +182,8 @@ func _buy_mod(i: int) -> void:
 	Ui.sound("buy")
 	table_gun = "" # the answer brings new ones; until then nothing can be bought twice
 	_asked = str(_gun().get("id", ""))
-	shop.send({"t": "bench", "what": "mod", "i": i})
+	shop.send({"t": "bench", "what": "mod", "i": i, "slot": clampi(_goes, 0, maxi(0, (_gun().get("mods", []) as Array).size() - 1))})
+	_goes = 0
 	refresh.call_deferred()
 
 ## Price tag button. Too expensive or locked: grey, and the price says so in words and red.

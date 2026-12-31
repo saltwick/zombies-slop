@@ -353,7 +353,7 @@ func _on_message(m: Dictionary) -> void:
 		game.on_message(m)
 	if m["t"] == "e" and (game == null or _g.get("phase") == "over"):
 		lobby_event.emit(m)
-		# where the next game puts me is told just before its first state
+		# Joining an existing game can send a teleport before the first state.
 		var now: int = Time.get_ticks_msec()
 		while game and not _early.is_empty() and now - int(_early[0]["at_ms"]) > EARLY_MS:
 			_early.pop_front()

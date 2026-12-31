@@ -29,7 +29,7 @@ In the table, **row** means an entry in `g.players`. **Join** means the owning s
 | `ice` | Ice ride and trails | Join sends strips with point ages and active riders with time left. Leaving stops a personal ride. | OK |
 | `cast`, `spell`, `ward` | Held spells, shield stance, ward pressure, rolling snowball and sprint | Join sends the active cast, age and spell parameters, including current rolling position, blocks and ward load. No extra payment or cast input. | Fixed |
 | `spell` ball, exit, pop | Lightning ball, Pocket Hole and its way out | The ball has its own catch-up. The patch has the exit and the player row has the time to move it. | OK |
-| `angel`, `spell` Rush | Halo and running shoes | Initialize from row `angel` and `rush` once the roster is present. | Fixed |
+| `angel` | Halo | Initialize from row `angel` once the roster is present. | Fixed |
 | `cd`, `boon`, `blip` | Spell cooldowns, spent charges, buffs and return window | On reconnect send remaining cooldowns and used charges from the ledger. Rows carry buffs. A teleport, including re-entry, cancels the old Blip return. | Fixed |
 | `safe`, `push`, `fling`, `drain` | Host immunity, changed velocity or resources | Immunity is a host damage check. Positions and health come from snapshots and player rows. Never apply an old impulse or mana drain twice. | OK |
 

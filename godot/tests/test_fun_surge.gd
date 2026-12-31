@@ -3,7 +3,7 @@ extends TestCase
 
 const Rig := preload("res://tests/ai_rig.gd")
 const Board := preload("res://tests/test_fun_board.gd")
-const USUAL := {"pool": "drained", "bridge": "whole", "closed": "none", "power": "pump", "cellar": "dry"}
+const USUAL := {"rules": [], "pool": "drained", "bridge": "whole", "closed": "none", "power": "pump", "cellar": "dry"}
 
 func _rig(players: int = 1, picks: Dictionary = {}, ready: bool = true) -> Rig:
 	var r := Rig.new("resort", players, 5, Board.resort(USUAL.merged(picks, true)))

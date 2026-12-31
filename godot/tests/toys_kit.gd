@@ -87,7 +87,7 @@ class Flat extends Nav:
 	func clear(_a: Vector3, _b: Vector3, _r: float) -> bool:
 		return true
 
-const MODULES: Array[String] = ["players", "status", "surfaces", "drops", "cards", "gum", "lid", "flame", "wonder", "ice_ride"]
+const MODULES: Array[String] = ["players", "status", "surfaces", "drops", "cards", "gum", "lid", "flame", "cold_ray", "wonder", "ice_ride"]
 
 var sim: Sim
 var grid: Grid

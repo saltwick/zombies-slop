@@ -15,6 +15,7 @@ const WHEN_DEAD: Array[String] = ["dev", "glow", "reroll"]
 var now: float = 0.0
 var dt: float = 0.05
 var ticks: int = 0
+var _run: int = 0               # position packets can outlive a run, even at the same spawn
 var grid: MapGrid
 var nav: Nav
 var layout: Layout              # what is different about the map this run, null on hand made test grids
@@ -200,15 +201,23 @@ func reset(phase: String) -> void:
 		m.reset(phase)
 	touch_state()
 
-## Lobby or game over -> a new game.
+## Lobby, play again or a live layout change. Finish setup before taking the
+## state, then send it ahead of this run's events so every client queues the
+## spawn teleports for the new world, even when a game is already running.
 func start() -> void:
+	var pending := take_outbox()
 	if game_seed != 0:
 		rng.seed = game_seed
 	load_world(null if not grid.map.has("test") else grid)
 	reset("play")
+	_run += 1
+	G["run"] = _run
 	for m: SimModule in modules:
 		m.on_start()
+	var events := take_outbox()
+	outbox = pending
 	send_state()
+	outbox.append_array(events)
 
 func step(d: float) -> void:
 	dt = d
@@ -309,6 +318,8 @@ func message(p: SimPlayer, m: Dictionary) -> void:
 	if p == null or not p.online or not m.get("t") is String:
 		return
 	var kind: String = m["t"]
+	if kind == "i" and m.has("run") and (not m["run"] is int or m["run"] != _run):
+		return # stale input must not end loading protection or move the new body
 	if kind == "dev" and m.get("panel") == true:
 		DevResult.run(self, p, m)
 		return

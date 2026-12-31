@@ -85,7 +85,9 @@ godot --headless --path . -- --scenario=audio_game --port=8372
 
 `build.py --catalog` keeps existing audio files and renders only missing ones. Run a full bake after changing an instrument or recipe. The checks write `.builds/audio/clips.csv`, `combat.png`, `world.png`, `fight.png` and stereo 24-bit `fight.wav`. The two scenarios cover imported streams and cue IDs, priorities, variation, silent startup, synchronized stems, handle safety, boss changes, real map acoustics and animation triggers.
 
-`spells2.py` renders the sounds of the twelve spells (Fire Wall stream and crackle, Ice Wall rise, crack, break, melt and fall, Ward, Rush, Toon Trouble, ball lightning, the slide) and adds missing rows to `data/sounds.json`; rows that are there stay as they are.
+`spells2.py` renders the sounds of the twelve spells (Fire Wall stream and crackle, Ice Wall rise, crack, break, melt and fall, Ward, ball lightning's sparks (`rush_cast`, `rush_bump`), Toon Trouble, ball lightning, the slide) and adds missing rows to `data/sounds.json`; rows that are there stay as they are.
+
+`thunder.py` renders Thunder (one clap, boom, echo; Sam does not want crackle in it) and the splash of the reaction Splash Zone.
 
 ## Credits
 

@@ -3,6 +3,8 @@ extends RefCounted
 ## Which of the things in front of an altar, the tutor or a bench I mean. Looking does the choosing: the one closest to the crosshair, from side to side only,
 ## and the one I had already gets a little more room so it does not flicker. Reaches further than other things, so it can be used on the run.
 
+const SWAP: Array[String] = ["interact", "cast", "cast2", "cast3"] # which key puts a new mod where
+
 var ctx: Ctx
 var last: String = ""                 # "altar_a#1"
 var _me: Dictionary = {}
@@ -55,7 +57,11 @@ func target(item: Dictionary) -> Dictionary:
 		return {}
 	var s: Dictionary = list[best]
 	var says: Dictionary = SpotText.prompt(s, Rules.quiet(ctx.G) and ShopMenu.has_page(str(item["kind"])))
-	if says.has("keys"):
+	if s.has("swap") and says.has("keys"):
+		says["mods"] = true
+		for i: int in mini(s["swap"].size(), SWAP.size()):
+			says["keys"].append([KeyCap.label_for(SWAP[i]), Data.text("spot_instead", {"name": UiData.name_of("mod", str(s["swap"][i]))})])
+	elif says.has("keys"):
 		for id: String in SpellKeys.known(ctx):
 			says["keys"].append([SpellKeys.key_of(ctx, id), Data.text("spot_instead", {"name": UiData.name_of("spells", id)})])
 	return {"type": "spot", "id": "%s#%d" % [item["id"], best], "item": item, "spot": best, "offer": s, "hold": false,

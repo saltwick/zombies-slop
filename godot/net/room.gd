@@ -60,7 +60,7 @@ func handle(peer: int, m: Dictionary) -> void:
 		if t == "set" and m.get("rules") is Array:
 			_set_rules(p, m["rules"])
 		sim.message(p, m)
-		if paused and t == "dev" and sim.may_dev(p):
+		if paused and (t == "order" or t == "dev" and sim.may_dev(p)):
 			# A paused room has no next tick to publish changes.
 			sim.send_state()
 			sim.ev_to(p, "roster", Snapshot.build(sim))

@@ -23,7 +23,7 @@ func _init(h: Hud) -> void:
 		"chat": _chat, "zdie": _zdie, "down": _down, "revived": _revived, "died": _line.bind("ev_died", "skull"), "respawn": _respawn, "door": _by.bind("ev_door", "door"),
 		"poweron": _power, "buy": _buy, "powerup": _powerup, "round": _round, "roundend": _round_end, "quest": _quest, "rune": _by.bind("ev_rune", "quest"),
 		"duck": _by.bind("ev_duck", "coins"), "goose": _by.bind("ev_goose", "goose"), "toilet": _by.bind("ev_toilet", "wet"), "toast": _toast, "chair": _chair, "join": _join.bind("ev_join"), "leave": _join.bind("ev_leave"),
-		"slam": _slam, "gunbreak": _gunbreak, "llama": _llama, "boss": _boss, "win": _win, "phase": _phase, "unbox": _unbox, "react": _react, "learn": _learn, "slot": _slot, "loot": _loot,
+		"slam": _slam, "gunbreak": _gunbreak, "llama": _llama, "boss": _boss, "win": _win, "phase": _phase, "unbox": _unbox, "case_shared": _shared, "react": _react, "learn": _learn, "slot": _slot, "loot": _loot,
 	}
 	for k: String in map:
 		ctx.on(k, map[k])
@@ -110,7 +110,7 @@ func _loot(e: Dictionary) -> void:
 	if e.get("w") == "cards" and not mine(e.get("pid")):
 		return
 	if str(e.get("kind", "")) == "gun":
-		hud.feed([{"icon": UiData.icon_of("weapon", str(e["w"]))}, who(e.get("pid")), Data.text("ev_floor_gun", {"name": UiData.gun_name({"id": e.w, "pap": e.get("pap", false)})})])
+		hud.feed([{"icon": UiData.icon_of("weapon", str(e["w"]))}, who(e.get("pid")), Data.text("ev_floor_gun", {"name": UiData.gun_name({"id": e.w, "tier": e.get("tier", 0), "pap": e.get("pap", false)})})])
 
 func _buy(e: Dictionary) -> void:
 	if e.get("what") == "cards" and not mine(e.get("pid")):
@@ -192,6 +192,11 @@ func _unbox(e: Dictionary) -> void:
 	if it[1] in ["cards", "heart_cards", "stacked_deck"] and not mine(e.get("pid")):
 		return
 	hud.feed([{"icon": "crate"}, who(e.get("pid")), Data.text("ev_unbox", {"name": UiData.name_of(ReelPanel.kind_of(it), str(it[1]))})])
+
+func _shared(e: Dictionary) -> void:
+	var it: Array = e["item"]
+	var nm: String = Rules.weapon_name(str(it[1]), Data.tables, false, int(it[2])) if it[0] == "gun" else UiData.name_of(ReelPanel.kind_of(it), str(it[1]))
+	hud.feed([{"icon": "crate"}, who(e["pid"]), Data.text("ev_shared", {"name": nm})])
 
 func _react(e: Dictionary) -> void:
 	if mine(e.get("by")) and (e.get("pos", Vector3.ZERO) as Vector3).distance_to(ctx.player.pos) > SpellReactions.REACH: # nearer ones carry their name in the world

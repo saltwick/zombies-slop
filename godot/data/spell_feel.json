@@ -13,7 +13,7 @@
 		"slip_n_slay": {"gadget": "", "aura": "frost", "anim": "stream", "hold": "open", "open": "open", "work": "ride", "secs": 0.62, "arm": "hold"},
 		"ice_wall": {"gadget": "", "aura": "frost", "anim": "raise", "hold": "fist", "open": "open", "aim": "gather", "secs": 0.55, "arm": "up"},
 		"chain_lightning": {"gadget": "", "aura": "shock", "anim": "push", "work": "stream_b", "hold": "open", "open": "open", "secs": 0.42, "arm": "push"},
-		"rush": {"gadget": "", "aura": "shock", "anim": "raise", "hold": "fist", "open": "fist", "secs": 0.55, "arm": "up"},
+		"thunder": {"gadget": "", "anim": "push", "hold": "fist", "open": "open", "secs": 0.5, "arm": "push"},
 		"thunderclap": {"gadget": "clapper", "anim": "slam", "hold": "fist", "open": "fist", "secs": 0.45, "arm": "up"},
 		"lightning_sprint": {"gadget": "ticket", "anim": "lift", "hold": "fist", "open": "fist", "secs": 0.5, "arm": "up"},
 		"smite": {"gadget": "", "aura": "holy", "anim": "slam", "hold": "open", "open": "open", "aim": "raise_b", "secs": 0.5, "arm": "up"},

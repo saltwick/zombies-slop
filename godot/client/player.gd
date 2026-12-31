@@ -93,7 +93,10 @@ func look_dir() -> Vector3:
 
 ## The mouse is ours: shooting and casting are allowed.
 func locked() -> bool:
-	return auto or Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+	return auto or (Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not _picking())
+
+func _picking() -> bool:
+	return ctx.hud != null and ctx.hud.has_method("wants_cursor") and ctx.hud.wants_cursor()
 
 ## Puts the body at the nearest free place. False when there was none.
 func teleport(to: Vector3, new_yaw: float = INF, keep_speed: float = 0.25) -> bool:
@@ -127,7 +130,7 @@ func packet() -> Dictionary:
 		f |= int(E.F["ADS"]) if float(w.get("ads") if w.get("ads") != null else 0.0) > 0.5 else 0
 		f |= int(E.F["RELOAD"]) if w.get("reloading") else 0
 		f |= int(E.F["BLOCK"]) if w.get("blocking") else 0
-	return {"t": "i", "pos": pos.snapped(Vector3.ONE * 0.001), "yaw": snappedf(wrapf(yaw, -PI, PI), 0.001), "pitch": snappedf(pitch, 0.001), "f": f, "mana": snappedf(mana, 0.1)}
+	return {"t": "i", "run": ctx.G.get("run", 0), "pos": pos.snapped(Vector3.ONE * 0.001), "yaw": snappedf(wrapf(yaw, -PI, PI), 0.001), "pitch": snappedf(pitch, 0.001), "f": f, "mana": snappedf(mana, 0.1)}
 
 # ---- events ----
 func _mine(e: Dictionary) -> bool:
@@ -261,7 +264,7 @@ func _emote(what: String) -> void:
 
 ## Raw pixels, not scaled with the window. Applied the moment they arrive; the frame that follows already shows them.
 func _look(event: InputEventMouseMotion) -> void:
-	if not locked() or ctx.menu_open() or (ctx.abilities and ctx.abilities.get("wheel_open")):
+	if not (auto or Input.mouse_mode == Input.MOUSE_MODE_CAPTURED) or ctx.menu_open() or (ctx.abilities and ctx.abilities.get("wheel_open")):
 		return
 	var d: Vector2 = event.screen_relative
 	if absf(d.x) > 1200.0 or absf(d.y) > 1200.0: # the pointer jumped when the window took it
@@ -277,7 +280,7 @@ func _keys_look(dt: float) -> void:
 func _hold_mouse(menu: bool) -> void:
 	if auto or DisplayServer.get_name() == "headless":
 		return
-	var pick: bool = ctx.hud != null and ctx.hud.has_method("wants_cursor") and ctx.hud.wants_cursor() # glow-up cards can be clicked
+	var pick: bool = _picking() and not ctx.hud.glow.turning() # glow-up cards can be clicked
 	var want: bool = _want_mouse and not menu and not pick and ctx.G.get("phase") == "play" and get_window().has_focus()
 	var mode: Input.MouseMode = Input.MOUSE_MODE_CAPTURED if want else Input.MOUSE_MODE_VISIBLE
 	if Input.mouse_mode != mode:
@@ -335,8 +338,10 @@ func _walk(dt: float, menu: bool) -> void:
 	m.guard = w != null and w.get("blocking") == true
 	m.gear = float(w.get("move_gear")) if w and w.get("move_gear") != null else 1.0
 	_drag(dt)
+	if m.grid.carousel:
+		m.extra.sync_carousel(ctx.carousel_angle(), dt)
 	m.step(dt)
-	yaw = wrapf(yaw + m.tube.take_turn(), -PI, PI)
+	yaw = wrapf(m.yaw + m.tube.take_turn(), -PI, PI)
 	_feel(dt, ads)
 
 func _feel(dt: float, ads: float) -> void:

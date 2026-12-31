@@ -237,3 +237,39 @@ func test_menu_chat_pause_and_swaps() -> void:
 		hud.chat.free()
 		hud.free()
 		rig.free()
+
+## "i should be able to cast chain lightning without a target to electrify this water"
+func test_into_water() -> void:
+	var made: Dictionary = preload("res://tests/test_magic_reactions.gd").pool_map()
+	for held: bool in [false, true]:
+		var r := _start()
+		r.sim.grid = MapGrid.compile(made)
+		r.sim.nav.setup(r.sim.grid)
+		r.sim.surfaces.call("reset", "play")
+		r.sim.surfaces.call("on_start")
+		r.p.pos = Vector3(44, 0, 40)
+		var at := Vector3(54, 1, 40)
+		r.cast(r.p, ID, at, {"seek": true})
+		if held:
+			r.hold(r.p, ID, 1.0, Vector3(54, 1, 40))
+		else:
+			r.run(0.1)
+		r.let_go(r.p, ID, at)
+		r.run(0.05)
+		ok(r.surf(at, "live_water") != null, "the water is live")
+		if held:
+			ok(r.magic().ledger(r.p).mana < 50.0, "holding costs as much as on a zombie")
+			ok(_spells(r, "stream")[-1].has("at"), "everybody sees where it goes in")
+		else:
+			near(r.magic().ledger(r.p).mana, 65.0, 0.5, "one tap, one price")
+		ok(r.magic().ledger(r.p).ready.has(ID), "and the wait starts")
+		var z: Zom = r.tank(Vector3(54, 0, 40))
+		r.run(1.0)
+		ok(r.lost(z) > 0.0, "whoever comes in later gets it too")
+		r.done()
+	var r := _start()
+	r.sim.grid = MapGrid.compile(made)
+	r.p.pos = Vector3(44, 0, 40)
+	ok(not AbilityRules.water_aim(r.sim.grid, r.eye(r.p), Vector3(1, 0.1, 0).normalized(), 26.0).is_finite(), "not when I look over it")
+	ok(not AbilityRules.water_aim(r.sim.grid, r.eye(r.p), Vector3(-1, -0.2, 0).normalized(), 26.0).is_finite(), "not on dry floor")
+	r.done()

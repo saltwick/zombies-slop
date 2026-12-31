@@ -566,8 +566,8 @@ func play_with_new_keys() -> void:
 	await wait(1.6)
 	var cards: GlowPicker = ctx.hud.glow
 	await shot("new_keys_glow")
-	verdict("play.prompt_glow", cards.visible and "F8" in cards._later.text, "the glow-up cards' 'not now' button says '%s'" % cards._later.text)
-	await press_for(KEY_F8)
+	verdict("play.prompt_glow", cards.visible and KeyCap.label_for("cards") in cards._later.text, "the button that hides the glow-up cards says '%s'" % cards._later.text)
+	cards.put_away()
 	await wait(0.3)
 
 func _part_keys2() -> void:

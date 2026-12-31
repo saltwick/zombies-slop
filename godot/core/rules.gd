@@ -55,10 +55,15 @@ static func perk_cost(id: String, data: Dictionary) -> int:
 	var row: Dictionary = (data.get("perks", {}) as Dictionary).get(id, {})
 	return int(row.get("cost", 0))
 
-static func weapon_name(id: String, data: Dictionary, packed: bool = false) -> String:
+## `tier_names`: another name for each tier above the first ("Seventy Percent Off").
+static func weapon_name(id: String, data: Dictionary, packed: bool = false, tier: int = -1) -> String:
 	var row: Dictionary = (data.get("weapons", {}) as Dictionary).get(id, {})
 	if packed:
 		return str(row.get("pap_name", row.get("name", id)))
+	var names: Array = row.get("tier_names", [])
+	var up: int = tier - E.TIERS.find(str(row.get("native", "common")))
+	if tier >= 0 and up > 0 and not names.is_empty():
+		return str(names[mini(up, names.size()) - 1])
 	return str(row.get("name", id))
 
 static func _row(data: Dictionary, table: String, id: String) -> Dictionary:
@@ -77,7 +82,7 @@ static func _with_drop(out: Dictionary, me: Dictionary, id: String, data: Dictio
 	if at < 0 or at >= weapons.size():
 		return out
 	out["key"] = str(out["key"]) + "_drop"
-	out["vars"]["drop"] = weapon_name(str(weapons[at]["id"]), data, bool(weapons[at].get("pap", false)))
+	out["vars"]["drop"] = weapon_name(str(weapons[at]["id"]), data, bool(weapons[at].get("pap", false)), Guns.tier_of(weapons[at]))
 	return out
 
 ## The only time a full page may open: between two rounds or with one zombie left at most. The host decides (sim/stations.gd).
@@ -134,7 +139,7 @@ static func prompt(item: Dictionary, G: Dictionary, me: Dictionary, data: Dictio
 				return {}
 			var w: Dictionary = weapons[cur]
 			var packed: bool = bool(w.get("pap", false))
-			var vars := {"name": weapon_name(str(w["id"]), data, packed)}
+			var vars := {"name": weapon_name(str(w["id"]), data, packed, Guns.tier_of(w))}
 			if not packed:
 				return _p(me, "machine", cost_for(float(eco.get("machine", {}).get("cost", 5000)), G, me, "wash"), vars)
 			if str(w.get("el", "")) != "":
@@ -245,6 +250,7 @@ static func _wallbuy(item: Dictionary, G: Dictionary, me: Dictionary, data: Dict
 	if str(_row(data, "weapons", id).get("kind", "")) == "melee":
 		return {} # nothing to refill
 	var ammo: Dictionary = data.get("economy", {}).get("ammo", {})
+	vars["name"] = weapon_name(id, data, bool(weapons[own].get("pap", false)), Guns.tier_of(weapons[own]))
 	var refill: float = float(ammo.get("packed", 2500)) if bool(weapons[own].get("pap", false)) else roundf(base * float(ammo.get("refill", 0.5)))
 	return _p(me, "refill", cost_for(refill, G, me, "gun"), vars)
 
@@ -260,7 +266,7 @@ static func _box(id: String, G: Dictionary, me: Dictionary, data: Dictionary) ->
 	if str(b.get("state", "")) == "ready" and int(b.get("by", -1)) == int(me.get("id", -2)):
 		var weapon: String = str(b.get("weapon", ""))
 		var tier: String = E.TIERS[clampi(int(b.get("tier", 0)), 0, E.TIERS.size() - 1)]
-		var vars := {"name": weapon_name(weapon, data), "tier": str(_row(data, "tiers", tier).get("name", tier.capitalize()))}
+		var vars := {"name": weapon_name(weapon, data, false, E.TIERS.find(tier)), "tier": str(_row(data, "tiers", tier).get("name", tier.capitalize()))}
 		return _with_drop(_p(me, "take", 0, vars), me, weapon, data)
 	if int(b.get("by", -1)) == int(me.get("id", -2)): # so the door next to it does not ask for money meanwhile
 		return _p(me, "box_busy", 0, {}, false)
@@ -272,7 +278,7 @@ static func floor_gun(row: Dictionary, me: Dictionary, data: Dictionary) -> Dict
 		return {}
 	var id: String = str(row["w"])
 	var tier: int = clampi(int(row.get("tier", 0)), 0, E.TIERS.size() - 1)
-	var vars := {"name": weapon_name(id, data), "tier": str(_row(data, "tiers", E.TIERS[tier]).get("name", ""))}
+	var vars := {"name": weapon_name(id, data, row.get("pap", false), tier), "tier": str(_row(data, "tiers", E.TIERS[tier]).get("name", ""))}
 	var weapons: Array = me.get("weapons", [])
 	var own: int = slot_of(weapons, id)
 	if own < 0:
@@ -286,18 +292,27 @@ static func _case(item: Dictionary, G: Dictionary, me: Dictionary, data: Diction
 	var s: String = str(now.get("s", "idle"))
 	if s == "idle":
 		return _p(me, "case", cost_for(float(c.get("cost", 1500)), G, me, "crate"), {"name": str(c.get("name", ""))})
-	if int(now.get("by", 0)) != int(me.get("id", -1)):
+	var mine: bool = int(now.get("by", 0)) == int(me.get("id", -1))
+	if not mine and not now.get("shared", false):
 		return _p(me, "case_busy", 0, {}, false)
 	if s != "wait":
 		return {}
-	var it: Array = now["item"]
+	var out: Dictionary = _case_take(now["item"], c, me, data)
+	if mine:
+		out["also"] = ["no"] if now.get("shared", false) else ["share", "no"] # client/interact.gd puts keys to them
+		out["refund"] = int(c.get("refund", 750))
+	elif out["key"] == "prompt_case_spare" or out["vars"].get("same", false):
+		return _p(me, "case_have", 0, {"name": out["vars"]["name"]}, false)
+	return out
+
+static func _case_take(it: Array, c: Dictionary, me: Dictionary, data: Dictionary) -> Dictionary:
 	if str(it[0]) != "gun":
 		var table: String = "gloves" if str(it[0]) == "gloves" else "knives"
 		var have: String = str(me.get("gloves" if table == "gloves" else "knife", ""))
-		return _p(me, "case_wear", 0, {"name": str(_row(data, table, str(it[1])).get("name", it[1])), "drop": str(_row(data, table, have).get("name", have))})
+		return _p(me, "case_wear", 0, {"name": str(_row(data, table, str(it[1])).get("name", it[1])), "drop": str(_row(data, table, have).get("name", have)), "same": have == str(it[1])})
 	var weapons: Array = me.get("weapons", [])
 	var own: int = slot_of(weapons, str(it[1]))
-	var vars := {"name": weapon_name(str(it[1]), data), "tier": str(_row(data, "tiers", E.TIERS[int(it[2])]).get("name", "")), "n": int(c.get("refund", 750))}
+	var vars := {"name": weapon_name(str(it[1]), data, false, int(it[2])), "tier": str(_row(data, "tiers", E.TIERS[int(it[2])]).get("name", "")), "n": int(c.get("refund", 750))}
 	if own < 0:
 		return _with_drop(_p(me, "take", 0, vars), me, str(it[1]), data)
 	return _p(me, "case_better" if int(it[2]) > int(weapons[own].get("tier", 0)) else "case_spare", 0, vars)

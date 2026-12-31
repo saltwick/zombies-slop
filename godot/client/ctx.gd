@@ -33,6 +33,7 @@ var spell_keys: Node
 var interact: Node
 var crowd: Node
 
+var _carousel_angle: float = 0.0
 var _handlers: Dictionary = {}        # kind -> Array[Callable]
 
 ## Server events by kind ("zdie", "boom", ...), plus "g" (state changed), "phase" (new, old), "welcome", "snapshot", "zspawn", "zgone".
@@ -73,6 +74,12 @@ func row(id: int) -> Dictionary:
 ## True when a menu, chat or picker wants the keyboard and mouse.
 func menu_open() -> bool:
 	return hud != null and hud.has_method("is_menu_open") and hud.is_menu_open()
+
+func carousel_angle() -> float:
+	var now := net.snaps.server_now(net.now()) if net else time
+	if now > 0.0 or not G.get("power", false): # keep the last pose while the clock resyncs after a pause
+		_carousel_angle = grid.carousel.angle(G, now)
+	return _carousel_angle
 
 func playing() -> bool:
 	return G.get("phase") == "play"

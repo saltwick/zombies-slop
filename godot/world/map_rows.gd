@@ -131,7 +131,18 @@ func _window(w: Dictionary) -> Dictionary:
 	r["face"] = r["pos"] + d                            # the boards hang here on the room side
 	r["into"] = r["pos"] + d * 2.0
 	var outer: int = int(w["z"]) * g.width + int(w["x"])
-	r["out"] = r["pos"] - d * (1.2 if g.cell_count[outer] == 0 else 0.0)
+	r["out"] = r["pos"]
+	if g.cell_count[outer] == 0:
+		# Leave room for the zombie's back inside even a one-cell pocket.
+		var depth := 1.5
+		for i: int in [1, 2]:
+			var x := int(w["x"]) - i * int(w["dx"])
+			var z := int(w["z"]) - i * int(w["dz"])
+			if x >= 0 and z >= 0 and x < g.width and z < g.depth and g.cell_count[z * g.width + x] > 0:
+				break
+			depth += 1.0
+		r["pocket"] = depth
+		r["out"] = r["face"] - d * minf(2.2, depth - 0.55)
 	r["node"] = g.node_at(r["into"])
 	return r
 

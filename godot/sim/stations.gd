@@ -3,7 +3,7 @@ extends SimModule
 ## One press, one purchase: the spots in front of altars, the tutor and benches (core/spots.gd says what stands there).
 ## {t: "use", id: item, spot: i, want: what the player saw there, slot: the slot whose key was pressed at a spell, none = F}. The host sells only what stands there right now,
 ## so a second press that was already on its way never buys the next step by accident. A `use` without `spot` goes the old way (bots, tests).
-## Event spot{pid, id, i, what, got}. {t: "plan", up, on} marks an upgrade as wanted next, {t: "order", a, b, spells?} swaps two gun slots or two spells, both only in the quiet.
+## Event spot{pid, id, i, what, got}. {t: "plan", up, on} marks an upgrade as wanted next, {t: "order", a, b, spells?} swaps two gun slots (only in the quiet) or two spells (always).
 ## Also says when it is quiet: G.quiet, the only time a page may open (Rules.quiet).
 
 func reset(_phase: String) -> void:
@@ -93,7 +93,7 @@ func buy(p: SimPlayer, item: Dictionary, i: int, want: String, slot: int = -1) -
 	elif s["what"] == "up":
 		done = sim.module("altars").call("upgrade", p, s["id"])
 	else:
-		done = sim.module("bench").call("take", p, s, i - 2)
+		done = sim.module("bench").call("take", p, s, i - 2, slot)
 	if done:
 		sim.ev("spot", {"pid": p.id, "id": item["id"], "i": i, "what": s["what"], "got": s["id"]})
 	return done
@@ -105,11 +105,11 @@ func on_message(p: SimPlayer, m: Dictionary) -> bool:
 				_mark(p, m["up"], m.get("on") == true)
 			return true
 		"order":
-			if m.get("a") is int and m.get("b") is int and sim.G["quiet"] and p.alive() and sim.bucket(p, "plan", 6.0, 6.0):
+			if m.get("a") is int and m.get("b") is int and p.alive() and sim.bucket(p, "order", 6.0, 40.0): # many at once: a paused game has no clock
 				if m.get("spells") == true:
 					if mini(m["a"], m["b"]) >= 0 and maxi(m["a"], m["b"]) < p.spells.size() and p.spells[m["a"]] != "":
 						Loadout.put(sim, p, p.spells[m["a"]], m["b"])
-				else:
+				elif sim.G["quiet"]:
 					_order(p, m["a"], m["b"])
 			return true
 	return false

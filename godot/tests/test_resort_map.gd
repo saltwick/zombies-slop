@@ -213,3 +213,53 @@ func test_furniture_is_on_its_storey() -> void:
 		seen[g.node_room(g.node_at(p["pos"] + Vector3.UP * float(p["h"]))) + " " + str(p["kind"])] = true
 	for want: String in ["arcade game", "spa vat", "lobby bar", "laundry washer", "buffet bar", "roof bar"]:
 		ok(seen.has(want), "%s, there is %s" % [want, seen.keys()])
+
+func test_staff_and_slide_tickets() -> void:
+	var map := MapLoader.read("resort")
+	for route: Array in [
+		[["d_pool", "d_ball"], "d_balcony", Vector3(73, 4, 21), Vector3(73, 4, 27)],
+		[["d_pool", "d_kitchen"], "d_service", Vector3(63, 4, 39), Vector3(63, 4, 33)],
+		[["d_pool", "d_staff"], "d_roof", Vector3(63, 4, 35), Vector3(77, 8, 35)],
+		[["d_arcade", "d_arc_river"], "d_launch", Vector3(11, 7.5, 27), Vector3(41, 0, 35)]
+	]:
+		var m := Layout.roll(map, 5, {"bridge": "whole", "closed": "none", "slide": "runs", "rules": []}).patched()
+		for d: Dictionary in m.doors:
+			d.open = route[0].has(d.id)
+		var w := MapWalk.new()
+		w.setup(m, false)
+		var gate: String = route[1]
+		ok(w.there[w.grid.node_at(route[2])] == 1, "can approach " + gate)
+		ok(w.there[w.grid.node_at(route[3])] == 0, "no way around " + gate)
+		for d: Dictionary in m.doors:
+			if gate == d.id:
+				d.open = true
+		w.setup(m, false)
+		ok(w.there[w.grid.node_at(route[3])] == 1, "purchase connects both sides of " + gate)
+
+func test_walk_through_bought_junctions() -> void:
+	var sim := _sim({"closed": "none", "chandelier": "up"})
+	var p: SimPlayer = sim.players.values()[0]
+	for id: String in ["d_balcony", "d_service", "d_launch", "d_roof"]:
+		var door: Dictionary = sim.grid.doors[id]
+		var at: Vector3 = door.pos
+		var dir: Vector3 = door.dir
+		p.pos = at - dir
+		p.pos.y = sim.grid.floor_at(p.pos)
+		p.points = 5000
+		sim.now += 1.0
+		ok(sim.grid.blocked(at, 0.4), "closed " + id)
+		sim.module("shop").call("use", p, id)
+		eq(p.points, 5000 - int(door.cost), "charged once at " + id)
+		for side: int in [-1, 1]:
+			var m := Mover.new()
+			m.grid = sim.grid
+			m.stats = Stats.new()
+			var start := at - dir * side * 1.5
+			start.y = sim.grid.floor_at(start)
+			m.place(start)
+			m.yaw = atan2(-dir.x * side, -dir.z * side)
+			m.fwd = 1.0
+			for i: int in 44:
+				m.step(1.0 / 60.0)
+			ok((m.pos - at).dot(dir) * side > 0.5, "walked through %s from %s to %s" % [id, start, m.pos])
+	sim.dispose()

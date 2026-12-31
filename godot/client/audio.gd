@@ -721,7 +721,7 @@ func _event(e: Dictionary, k: String) -> void:
 			if mine:
 				play("crate_"+(E.TIERS[int(e.item[2])] if e.item[0] == "gun" else "bananas"))
 		"case_got":
-			if mine and e.how != "left":
+			if mine and not e.how in ["left", "no"]: # the points for those have their own sound
 				play("equip")
 		"card":
 			var cue := "card"+str(e.c).capitalize()

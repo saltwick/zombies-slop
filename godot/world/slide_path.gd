@@ -172,13 +172,27 @@ static func find(g: MapGrid, want: String) -> SlidePath:
 func is_jammed(g: MapGrid) -> bool:
 	return jam != "" and g.block_ix.has(jam) and not g.is_open(jam)
 
+## Shared by the model and its body. The duck sticks out towards the tower.
+func duck_center() -> Vector3:
+	return at(0.0) - dir(0.0) * 0.25
+
+## Keep a stranded body on its own side of the jam, clear of the beak and lip.
+func outside(g: MapGrid, s: float) -> Vector3:
+	var p := top_at - flat_dir(0.0) * (r + 0.8) if s < length * 0.5 else foot_at + flat_dir(length) * 0.5
+	p.y = g.floor_at(p)
+	return g.free_spot(p, 0.45)
+
 ## A Blip from inside stays inside: it goes along the tube, down when you look down it, else up. Empty when the eye is not in a slide.
+## Up only when the way to the top is paid for, else a slide would be a free lift.
 static func blip(g: MapGrid, eye: Vector3, look: Vector3, reach: float) -> Dictionary:
 	for q: SlidePath in g.slides:
 		var s: float = q.inside(eye, -0.05)
+		for low: float in ([0.9, 1.3, 1.65] if s < 0.0 else []): # high up the wall in a bend the head pokes through the plastic, the feet do not
+			s = maxf(s, q.inside(eye - Vector3.UP * low))
 		if s < 0.0:
 			continue
-		var to: float = clampf(s + reach * (1.0 if look.dot(q.dir(s)) >= -0.2 else -1.0), 0.4, q.length - 0.6)
+		var down: bool = look.dot(q.dir(s)) >= -0.2
+		var to: float = clampf(s + reach * (1.0 if down else -1.0), 0.4, q.length - 0.6)
 		var at: Vector3 = q.floor_at(to)
-		return {"ok": absf(to - s) > 1.0, "pos": at, "climb": false, "hit": at}
+		return {"ok": not q.is_jammed(g) and absf(to - s) > 1.0 and (down or PaidArea.of(g).may_climb(q)), "pos": at, "climb": false, "hit": at}
 	return {}

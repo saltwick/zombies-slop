@@ -84,3 +84,54 @@ func test_no_slit_next_to_a_ramp() -> void:
 		for y: float in [0.4, 0.8, 1.15, 1.4, 2.0, 2.6]:
 			var from := Vector3(63.0, y, 8.2 + z * 0.4)
 			ok(g.ray(from, Vector3(-1, 0, 0), 9.0) < 5.2, "from the ballroom at %s" % from)
+
+## Sweep the seam even when it is several purchases away from spawn. Test a
+## drop, a jump over a low guard and a gate on a floor above a second room.
+func test_paid_boundaries() -> void:
+	var m := {"size": [9, 7], "rooms": {
+		"floor": {"h": 0, "ceil": 4, "rects": [[1, 1, 7, 5]]},
+		"a": {"h": 4, "ceil": 4, "rects": [[1, 1, 3, 5]]},
+		"b": {"h": 4, "ceil": 4, "rects": [[4, 1, 7, 5]]}},
+		"doors": [{"id": "d", "a": "a", "b": "b", "cost": 1000, "line": [4, 2, 4, 3], "y": 4}],
+		"edges": [], "spawns": {"players": [[2, 2, 0]]}}
+	var v := MapValidator.new()
+	v._check_junctions(MapGrid.compile(m))
+	eq(v.errors.keys(), [], "a door with walls either side")
+	for kind: String in ["open", "rail"]:
+		m.edges = [{"kind": kind, "line": [4, 3, 4, 4], "y": 4}]
+		v = MapValidator.new()
+		v._check_junctions(MapGrid.compile(m))
+		ok(str(v.errors.keys()).contains("free crossing"), kind + " beside an upstairs gate")
+		eq(str(v.errors.keys()).contains("rail on level floor"), kind == "rail", "rail on level floor")
+	m.doors.clear()
+	m.rooms.b.access = "a"
+	m.edges[0].kind = "open"
+	v = MapValidator.new()
+	v._check_junctions(MapGrid.compile(m))
+	ok(str(v.errors.keys()).contains("unframed opening"), "a free route still wants an arch")
+	m.edges[0].h = 2.8
+	v = MapValidator.new()
+	v._check_junctions(MapGrid.compile(m))
+	eq(v.errors.keys(), [], "a framed free route")
+	m.rooms.erase("b")
+	m.rooms.floor.ceil = 8
+	v = MapValidator.new()
+	v._check_junctions(MapGrid.compile(m))
+	ok(str(v.errors.keys()).contains("free crossing"), "drop from a into the unpaid room below")
+	m.edges[0].kind = "rail"
+	m.edges[0].h = 1.0
+	v = MapValidator.new()
+	v._check_junctions(MapGrid.compile(m))
+	ok(str(v.errors.keys()).contains("free crossing"), "a low rail still allows a jump into the unpaid room")
+	m.edges[0].h = 3.7
+	v = MapValidator.new()
+	v._check_junctions(MapGrid.compile(m))
+	eq(v.errors.keys(), [], "the tall guard seals the drop")
+
+func test_repair_window_depth() -> void:
+	for id: String in ["classic", "big", "resort"]:
+		var g := MapGrid.compile(MapLoader.read(id))
+		for w: Dictionary in g.windows.values():
+			if w.has("pocket"):
+				var depth: float = (w.face - w.out).dot(w.dir)
+				ok(depth > 0.5 and depth + 0.5 < w.pocket, "%s %s zombie fits inside pocket" % [id, w.id])

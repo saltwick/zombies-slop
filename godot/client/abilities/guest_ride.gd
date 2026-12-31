@@ -1,6 +1,6 @@
 class_name GuestRide
 extends RefCounted
-## Somebody else's Ice Slide carries me: I stand on their ribbon and go where it goes, until I jump, it ends, or they let go. The host says when it starts
+## Somebody else's Ice Slide carries me: I stand on their ribbon and go where it goes, until I jump or it ends, also when they have long hopped off. The host says when it starts
 ## (`ice guest`); where the ribbon lies is what ride.gd has drawn of it.
 
 var ab: SpellCasting
@@ -91,6 +91,9 @@ func _drive(dt: float, _side: float, _fwd: float, can: bool) -> bool:
 		_step(m, way)
 		left -= l
 		var next: int = ride.after(_at, by)
+		if next < 0 and not ride.riders.has(by): # the end of it
+			_off(2.0, true)
+			return false
 		if next < 0: # right behind the rider: wait for more ice
 			_v = minf(_v, 6.0)
 			break

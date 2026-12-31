@@ -23,8 +23,8 @@ func test_start_path_end() -> void:
 	k.send(p, {"t": "ice", "off": true})
 	ok(not ice.riding(p), "hopped off")
 	eq(k.of("ice", "end").size(), 1, "end event")
-	k.run(6.5)
-	eq(ice.strips.size(), 0, "the ice melts after 6 s")
+	k.run(10.5)
+	eq(ice.strips.size(), 0, "the ice melts after 10 s")
 	k.done()
 
 func test_time_and_teleport_end_it() -> void:

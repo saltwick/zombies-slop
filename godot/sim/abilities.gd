@@ -30,9 +30,6 @@ func reset(_phase: String) -> void:
 	for r: SpellRun in runs:
 		if r.busy and r.c.row.get("channel", false):
 			r.c.p.mem.erase("channel")
-		if r is SpellsLightning.Rush:
-			for q: SimPlayer in r.with:
-				q.mem.erase("rush") # each runner also holds the spell
 	runs.clear()
 	flights.clear()
 	chosen.clear()
@@ -265,6 +262,7 @@ func tick(dt: float) -> void:
 		for f: SpellKit.Flight in up:
 			if SpellKit.fly(self, f):
 				flights.append(f)
+	SurfaceWork.keep_out(sim.surfaces as Surfaces)
 	last_usec = Time.get_ticks_usec() - t0
 
 func _stop_all(p: SimPlayer, why: String) -> void:
@@ -308,8 +306,6 @@ func stops(from: Vector3, p: SimPlayer, n: float) -> bool:
 func on_kill(z: Zom, p: SimPlayer, _h: Hit) -> void:
 	if z.status_bits != 0 and z.status.has("iced"):
 		SpellsIce.shatter(self, z)
-	if p != null and p.mem.has("rush"):
-		SpellsLightning.rush_on(self, p)
 
 func on_join(p: SimPlayer, back: bool) -> void:
 	if back and p.mem.has("magic"):
@@ -341,8 +337,6 @@ func player_row(p: SimPlayer, row: Dictionary) -> void:
 	for r: SpellRun in runs:
 		if r.c.p == p:
 			r.row(row)
-	if p.mem.has("rush"):
-		row["rush"] = {"left": snappedf(maxf(0.0, float(p.mem["rush"]["end"]) - sim.now), 0.1), "mul": p.mem["rush"]["mul"]}
 	var angel: float = SpellsHoly.angel_left(self, p)
 	if angel > 0.0:
 		row["angel"] = snappedf(angel, 0.1)

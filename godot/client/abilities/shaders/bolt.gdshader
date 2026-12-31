@@ -10,6 +10,7 @@ varying float v_k;
 varying flat float v_arm;
 varying flat float v_seed;
 varying vec3 v_tint;
+varying flat float v_tip;                            // share of its length over which each end fades: a cut would show the card it is painted on
 varying float v_near;                                // the end in my own hand is gone first: no plank across the view
 vec2 r2(float n) { return fract(sin(vec2(n * 127.1, n * 311.7)) * 43758.5453) * 2.0 - 1.0; }
 float r1(float n) { return fract(sin(n * 91.7) * 43758.5453); }
@@ -52,7 +53,7 @@ void vertex() {
 			w = cross(s, dir);
 			amp *= 0.66 + 0.16 * sin(clock * 11.0 + seed);
 		}
-		float width = INSTANCE_CUSTOM.z;
+		float width = min(INSTANCE_CUSTOM.z, l * 0.045); // a short one is thin too, never wider than it is long
 		vec3 at, next;
 		const float E_ = 1.0 / 48.0;
 		if (UV2.x < 0.5) {
@@ -82,9 +83,10 @@ void vertex() {
 		width *= mix(0.48, 1.0, gain) * mix(0.32, 1.0, smoothstep(0.45, 2.8, far));
 		if (held) {
 			v_near = mix(0.2, 0.85, gain) * smoothstep(0.12, 0.40, far);
-			width = INSTANCE_CUSTOM.z * clamp(far * 0.22, 0.13, 1.45) * mix(0.65, 1.0, gain);
+			width = min(INSTANCE_CUSTOM.z, l * 0.045) * clamp(far * 0.22, 0.13, 1.45) * mix(0.65, 1.0, gain);
 			if (UV2.x > 0.5) width *= 0.46 * (1.0 - UV.y);
 		}
+		v_tip = clamp(width * 4.6 / l, 0.015, 0.3);
 		VERTEX = at + side * v_x * width * 4.6;
 	}
 }
@@ -99,9 +101,10 @@ void fragment() {
 	float breath = g * g * g * (1.0 - die) * (1.0 - die);
 	vec3 c = vec3(0.30, 0.14, 1.05) * breath * 0.38 + v_tint * body * 1.15;
 	c = mix(c, vec3(1.9, 1.85, 1.55), core);
-	float a = max(core * 0.95, body * 0.45) * v_near;
-	c *= v_near;
-	breath *= v_near;
+	float ends = smoothstep(1.0, 1.0 - v_tip, v_u) * (v_arm > 0.5 ? 1.0 : smoothstep(0.0, v_tip, v_u)) * v_near;
+	float a = max(core * 0.95, body * 0.45) * ends;
+	c *= ends;
+	breath *= ends;
 	if (a + breath < 0.01) discard;
 	ALBEDO = c;
 	ALPHA = a;

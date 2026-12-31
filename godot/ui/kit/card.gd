@@ -3,6 +3,8 @@ extends StickerButton
 ## A playing card you can press: coloured top with a big picture, name, text, key cap at the bottom. deal() flips it in.
 ## Used for glow-ups, bench mods and house rules.
 
+const DEAL := 0.8             # seconds until a dealt card lies face up
+
 var face_up: bool = true
 var info: Dictionary = {}
 var _body: VBoxContainer
@@ -91,21 +93,30 @@ func _flip(v: float) -> void:
 	offset_transform_scale.x = maxf(0.04, absf(v))
 	queue_redraw()
 
-## The chosen one hops, the others fall away.
+## The chosen one goes to the middle, shows itself and is off. The others fall away.
 func finish(mine: bool) -> void:
 	disabled = true
 	_picked = mine
 	queue_redraw()
 	if not Ui.motion():
-		modulate.a = 1.0 if mine else 0.25
+		modulate.a = 1.0 if mine else 0.0
 		return
-	var t: Tween = create_tween().set_parallel()
+	var t: Tween = create_tween()
 	if mine:
-		t.tween_property(self, "offset_transform_scale", Vector2(1.12, 1.12), 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		z_index = 5
+		var way := Vector2(get_viewport_rect().size.x * 0.5 - (global_position.x + size.x * 0.5 * get_global_transform().get_scale().x), 0.0) / get_global_transform().get_scale().x
+		t.tween_property(self, "offset_transform_position", way, 0.2).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		t.parallel().tween_property(self, "offset_transform_scale", Vector2(1.16, 1.16), 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		t.parallel().tween_property(self, "offset_transform_rotation", 0.0, 0.2)
+		t.tween_interval(0.2)
+		t.tween_property(self, "offset_transform_position", way + Vector2(0, 340), 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+		t.parallel().tween_property(self, "offset_transform_scale", Vector2(0.12, 0.12), 0.22).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+		t.parallel().tween_property(self, "modulate:a", 0.0, 0.1).set_delay(0.12)
 	else:
-		t.tween_property(self, "offset_transform_position", Vector2(0, 420), 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
-		t.tween_property(self, "offset_transform_rotation", deg_to_rad(rest_tilt * 9.0), 0.4)
-		t.tween_property(self, "modulate:a", 0.0, 0.4)
+		t.set_parallel()
+		t.tween_property(self, "offset_transform_position", Vector2(0, 300), 0.22).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+		t.tween_property(self, "offset_transform_rotation", deg_to_rad(rest_tilt * 6.0), 0.22)
+		t.tween_property(self, "modulate:a", 0.0, 0.2)
 
 func _draw() -> void:
 	var ci: RID = get_canvas_item()

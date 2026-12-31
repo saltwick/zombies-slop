@@ -1,18 +1,13 @@
 extends Toy
-## Wonder guns: the Fart Cannon's cloud, Ice Cold Take's crystals, the Ego Deflator's squeeze, the Hole in a Can and the B Gun's swarms.
+## Wonder guns: the Fart Cannon's cloud, the Ego Deflator's squeeze, the Hole in a Can and the B Gun's swarms.
 ## My own shots show at once (`wonder_local`), the server's word then only names the field. Reheater, goose and plunger go off through fx.
 
 const LIME := Color("a1ef32")
 const PINK := Color("ff4099")
-const ICE := Color("7feaff")
 const VIOLET := Color("ab58ff")
 const ECHO := 1.2                  # seconds in which the server's word about my own shot is old news
 
 class Cloud:
-	var mesh: MeshInstance3D
-	var t: float = 9.0
-
-class Ice:
 	var mesh: MeshInstance3D
 	var t: float = 9.0
 
@@ -49,13 +44,11 @@ class Swarm:
 	var mine: bool = false
 
 var _clouds: Array[Cloud] = []
-var _ice: Array[Ice] = []
 var _squeezes: Array[Squeeze] = []
 var _holes: Array[Hole] = []
 var _swarms: Array[Swarm] = []
 var _gas: ShaderMaterial
 var _cloud_mesh: ArrayMesh
-var _ice_mesh: ArrayMesh
 var _bee_mesh: ArrayMesh
 var _veil := QuadMesh.new()
 var _honey := ShaderMaterial.new()
@@ -68,7 +61,6 @@ func ready_up() -> void:
 	_speed = float((Data.t("wonder")["bees"] as Dictionary)["speed"])
 	_gas = PuffMesh.material(Color("4f9a1e"), Color("d4ff62"), 0.6, Color(0.35, 0.42, 0.12, 0.7))
 	_cloud_mesh = PuffMesh.build(44)
-	_ice_mesh = WonderMeshes.crystals()
 	_bee_mesh = WonderMeshes.bees(56)
 	_honey.shader = preload("res://client/toys/shaders/honey.gdshader")
 	for part: float in [0.0, 1.0]:
@@ -90,9 +82,6 @@ func reset() -> void:
 	for c: Cloud in _clouds:
 		c.t = 9.0
 		c.mesh.visible = false
-	for i: Ice in _ice:
-		i.t = 9.0
-		i.mesh.visible = false
 	for q: Squeeze in _squeezes:
 		q.t = 9.0
 		q.root.visible = false
@@ -169,7 +158,6 @@ func _play(fx: String, e: Dictionary, own: bool) -> void:
 	var r: float = float(e.get("r", 4.0))
 	match fx:
 		"gust": _gust(p, r, e.get("dir", Vector3.FORWARD), own)
-		"freeze": _freeze(p, r)
 		"shrink": _shrink(p, r)
 		"hole": _open(p, r, e, own)
 		"bees": _hive(p, e, own)
@@ -202,39 +190,6 @@ func _gust(p: Vector3, r: float, dir: Vector3, own: bool) -> void:
 	for i: int in 2:
 		toys.fx(&"hoop", [from + dir * (0.8 + 1.1 * i), way * (0.75 - 0.25 * i), minf(3.6, 1.5 + free * 0.2) * (1.0 - 0.3 * i), LIME, 0.55 + 0.1 * i])
 	toys.shake(p, 0.5 if own else 0.25, 14.0)
-
-func _freeze(p: Vector3, r: float) -> void:
-	var c: Ice = null
-	for q: Ice in _ice:
-		if q.t > 2.0:
-			c = q
-	if c == null:
-		if _ice.size() >= 6:
-			c = _ice.reduce(func(a: Ice, b: Ice) -> Ice: return a if a.t > b.t else b)
-		else:
-			c = Ice.new()
-			var m := ShaderMaterial.new()
-			m.shader = preload("res://client/toys/shaders/ice_burst.gdshader")
-			c.mesh = _show(_ice_mesh, m if _ice.is_empty() else _ice[0].mesh.material_override)
-			_ice.append(c)
-	c.t = 0.0
-	var ground: float = toys.floor_under(p)
-	c.mesh.position = Vector3(p.x, ground, p.z)
-	c.mesh.rotation.y = randf() * TAU
-	c.mesh.scale = Vector3(r * 0.62, 1.0, r * 0.62)
-	c.mesh.visible = p.y - ground < 3.0
-	c.mesh.set_instance_shader_parameter(&"age", 0.0)
-	var foot := Vector3(p.x, ground + 0.06, p.z)
-	toys.fx(&"flare", [p, ICE, r * 0.42])
-	toys.fx(&"shine", [p + Vector3.UP, ICE, 7.0, r * 3.0, 0.6])
-	toys.fx(&"shockwave", [foot, r * 1.1, ICE, 0.5])
-	toys.fx(&"ring", [p, r * 0.9, Color("c9fbff"), 0.4]) # at the height it went off, that one shows over their heads
-	toys.fx(&"rubble", [p, r * 0.8, Color("a9f0ff"), 9])
-	toys.fx(&"dust", [foot + Vector3.UP * 0.2, Color("cfeeff"), 5, r * 0.55, 0.4, 0.7])
-	toys.fx(&"sparks", [p, Color("dffcff"), 14])
-	toys.fx(&"scorch", [foot, r * 0.7, ICE, 2.6, false])
-	toys.sound("iceCrack", p, 0.8)
-	toys.shake(p, 0.2, 14.0)
 
 ## Everything gets smaller, so the picture does too: hoops run inwards and vanish in a squeak.
 func _shrink(p: Vector3, r: float) -> void:
@@ -373,12 +328,6 @@ func tick(dt: float) -> void:
 			c.t += dt
 			c.mesh.set_instance_shader_parameter(&"now", ctx.time)
 			if c.t >= 1.1:
-				c.mesh.visible = false
-	for c: Ice in _ice:
-		if c.t < 2.0:
-			c.t += dt
-			c.mesh.set_instance_shader_parameter(&"age", c.t)
-			if c.t >= 1.95:
 				c.mesh.visible = false
 	for c: Squeeze in _squeezes:
 		if c.t < 0.6:

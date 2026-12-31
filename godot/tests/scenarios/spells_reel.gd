@@ -2,7 +2,7 @@ extends "res://tests/scenarios/spells_show.gd"
 ## Moving pictures of the spells: --only=a,b --tag=after --fps=30 [--view=me|side] [--map=..] [--look=dark]. Frames and their times land in
 ## .shots/spells/<tag>/<view>/<spell>/, tools/spell_film.sh makes clips of them. --part=door films the Fire Wall round a door frame.
 
-const SECS := {"firewall": 4.6, "halo": 3.4, "rush": 3.0, "pocket_hole": 4.6, "bubble": 3.4, "frost_shot": 2.4, "ice_wall": 4.0, "toon_trouble": 3.0, "ward": 4.0}
+const SECS := {"firewall": 4.6, "halo": 3.4, "thunder": 2.4, "pocket_hole": 4.6, "bubble": 3.4, "frost_shot": 2.4, "ice_wall": 4.0, "toon_trouble": 3.0, "ward": 4.0}
 
 func run(c: Ctx) -> void:
 	dev("god")

@@ -15,6 +15,15 @@ void vertex() {
 	float k = clamp(age / 0.16, 0.0, 1.0) - 1.0;
 	k = 1.0 + 2.4 * k * k * k + 1.4 * k * k;
 	VERTEX = mix(vec3(VERTEX.x * 0.6, 0.0, VERTEX.z * 0.6), VERTEX, max(k, 0.0));
+	if (INSTANCE_CUSTOM.w < 0.0) {
+		// Each shard has its own threshold. Grow small plates close to the
+		// skin first, leaving the shoulders bare until just before the snap.
+		float level = -INSTANCE_CUSTOM.w;
+		float size = smoothstep(UV2.y, UV2.y + 0.12, level);
+		VERTEX.xz *= 0.74 + 0.10 * size;
+		VERTEX.y = UV2.y + 0.05 + (VERTEX.y - UV2.x) * size * 0.49;
+		if (size == 0.0) { VERTEX = vec3(0.0); }
+	}
 	v_l = VERTEX;
 	v_t = UV.y;
 	v_w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;

@@ -1,7 +1,6 @@
 extends SimModule
-## Rivers take zombies along: whoever stands in flowing water drifts a little every tick, before the brains decide where to walk. Water never stops
-## anybody: the part of the current that works against a zombie's way is only a share of its own speed. Players are carried by their own machine
-## (client/fun/map_motion.gd). The water itself: world/water_flow.gd, numbers: data/attractions.json "current".
+## The carousel and rivers move bodies before the brains decide where to walk.
+## Players ride locally in client/fun/map_motion.gd. Tuning in data/attractions.json.
 
 var flow := WaterFlow.new()
 var on: bool = true                   # tests compare with still water
@@ -19,9 +18,31 @@ func setup() -> void:
 
 func reset(_phase: String) -> void:
 	flow = WaterFlow.read(sim.grid)
+	if sim.grid.carousel and sim.G["power"]:
+		sim.G["power_at"] = sim.now
+
+func on_event(k: String, _data: Dictionary) -> void:
+	if k == "poweron" and sim.grid.carousel:
+		sim.G["power_at"] = sim.now
+
+func _turn(deck: Carousel, dt: float) -> void:
+	var turn: float = deck.angle(sim.G, sim.now) - deck.angle(sim.G, sim.now - dt)
+	for p: SimPlayer in sim.active():
+		if p.bot and not p.dead and deck.holds(p.pos):
+			p.pos = deck.turn(p.pos, turn)
+			p.yaw = wrapf(p.yaw + turn, -PI, PI)
+			p.node = sim.grid.node_at(p.pos)
+	for z: Zom in sim.bodies():
+		if not z.gone and AiCrowd.loose(z) and deck.holds(z.pos):
+			z.pos = deck.turn(z.pos, turn)
+			z.yaw = wrapf(z.yaw + turn, -PI, PI)
+			z.vel = z.vel.rotated(Vector3.UP, turn)
+			z.node = sim.grid.node_at(z.pos)
 
 func tick(dt: float) -> void:
 	moved = 0
+	if sim.grid.carousel and sim.G["power"]:
+		_turn(sim.grid.carousel, dt)
 	if flow.empty() or not on:
 		return
 	_find_ice()

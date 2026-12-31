@@ -4,6 +4,7 @@ extends RefCounted
 ## Loose parts by name: fold (flip), blade / bite / all (butterfly). move() poses them, shared by first and third person.
 
 const RING := 0.078                # from the handle middle to the finger ring
+const CATCH := 0.062               # how far off the open palm a caught knife lies until the fist closes
 const REVERSE: Array[String] = ["karambit", "gold"]
 
 static var _raw: Dictionary = {}
@@ -101,8 +102,9 @@ static func _toss(g: Node3D, u: float, turns: float, height: float, centre: floa
 	var q: float = clampf(u, 0.0, 1.0)
 	var arc: float = 4.0 * q * (1.0 - q)
 	_pivot(g, centre, TAU * turns * lerpf(q, GunMotion.ease3(q), 0.28), 0.061 * GunMotion.windowed(q, 0.0, 1.0, 0.13))
+	g.position.x -= CATCH * GunMotion.windowed(u, 0.02, 1.04, 0.07) # and it comes down on the palm, not through the heel of the hand
 	g.position += Vector3(0.0, height * arc * 0.56, -height * arc * 0.83)
-	return "open" if u > -0.045 and u < 1.045 else "fist"
+	return "open" if u > -0.045 and u < 0.99 else "fist"
 
 static func _part(g: Node3D, part: String) -> Node3D:
 	return g.find_child(part, true, false) as Node3D

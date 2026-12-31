@@ -15,7 +15,7 @@ const WORKERS := 4
 var map: Dictionary
 var errors: Dictionary = {}      # text -> {n, picks}
 var warnings: Dictionary = {}
-var sample: int = SAMPLE          # how many layouts when there are too many for all; 0 = only every pair of options
+var sample: int = SAMPLE          # how many layouts when there are too many for all; 0 = all floor plans and pairs, no extra samples
 var tried: int = 0
 var possible: int = 0
 var _walks: Dictionary = {}      # hash of the solid parts -> MapWalk
@@ -73,7 +73,7 @@ func _solid_groups() -> Array[String]:
 		for o: Dictionary in g["options"]:
 			for e: Dictionary in o.get("do", []):
 				var where: String = str(e.get("to", e.get("in", e.get("from", "")))).get_slice(".", 0)
-				if (SOLID_KEYS.has(where) or e["op"] in ["block", "unblock"] or (e["op"] == "door" and e.get("locked", false))) and not out.has(g["id"]):
+				if (SOLID_KEYS.has(where) or e["op"] in ["block", "unblock", "door"]) and not out.has(g["id"]):
 					out.append(g["id"])
 	return out
 
@@ -131,8 +131,23 @@ func combinations() -> Array[Dictionary]:
 						var both: Dictionary = {"rules": [], groups[a]["id"]: oa["id"], groups[b]["id"]: ob["id"]}
 						if Layout.valid(map, both):
 							wanted.append(both)
+		# Include every combination that changes the floor plan, even when
+		# shop and weather permutations make the full product too large.
+		var plans: Array[Dictionary] = [{"rules": []}]
+		var solid := _solid_groups()
+		for g: Dictionary in groups:
+			if not solid.has(g.id):
+				continue
+			var next: Array[Dictionary] = []
+			for plan: Dictionary in plans:
+				for o: Dictionary in g.options:
+					var pick := _merged(plan, {g.id: o.id})
+					if Layout.valid(map, pick):
+						next.append(pick)
+			plans = next
 		while wanted.size() < sample:
 			wanted.append({"rules": []})
+		wanted.append_array(plans)
 		for i: int in wanted.size():
 			var picks: Dictionary = Layout.roll(map, 1000 + i, wanted[i]).picks
 			var key: int = picks.hash()
@@ -330,7 +345,7 @@ func _check(picks: Dictionary) -> void:
 	for key: String in SOLID_KEYS:
 		var v: Variant = m.get(key)
 		if key == "doors":                    # price and first state do not change where you can go
-			v = v.map(func(d: Dictionary) -> Array: return [d["id"], d.get("x0"), d.get("z0"), d.get("x1"), d.get("z1"), d.get("line")])
+			v = v.map(func(d: Dictionary) -> Array: return [d["id"], d.get("x0"), d.get("z0"), d.get("x1"), d.get("z1"), d.get("line"), d.get("y"), d.get("h"), d.get("a"), d.get("b")])
 		solid.append(v)
 	var hash_: int = solid.hash()
 	var stands: Dictionary = {}
@@ -407,6 +422,7 @@ func _check_floor(w: MapWalk) -> void:
 			_bad("window %s: no room to land behind it" % id)
 		elif not w.nav.reachable(win["node"]):
 			_bad("window %s: zombies cannot reach the players" % id)
+	_check_junctions(g)
 	_check_steps(w)
 	_check_views(g)
 	for s: Dictionary in g.spawns["ground"]:
@@ -420,6 +436,61 @@ func _check_floor(w: MapWalk) -> void:
 	for l: Dictionary in g.links:
 		if l["a"] < 0 or l["b"] < 0:
 			_bad("%s link from %s to %s starts or ends in a wall" % [l["kind"], l["from"], l["to"]])
+
+## A room's access id names the area one purchase buys. Inspect both storeys at a
+## seam, even if a closed door or a one-way drop keeps spawn's flood away from it.
+func _check_junctions(g: MapGrid) -> void:
+	var areas: Dictionary = {}
+	for r: String in g.rooms:
+		areas[r] = g.rooms[r].get("access", r)
+	for d: Dictionary in g.doors.values():
+		if d.has("a") and d.has("b") and areas.get(d.a) == areas.get(d.b):
+			_bad("door %s charges inside one access area" % d.id)
+	for l: Dictionary in g.links:
+		if l.a < 0 or l.b < 0 or l.get("who") == "zombies" or g.block_ix.has(l.get("needs", "")):
+			continue
+		if areas[g.node_room(l.a)] != areas[g.node_room(l.b)]:
+			_bad("free %s link from %s to %s" % [l.kind, g.node_room(l.a), g.node_room(l.b)])
+	for a: int in g.node_count():
+		var cell: int = g.span_cell[a]
+		for i: int in [cell + 1, cell + g.width]:
+			if i >= g.cell_count.size() or (i == cell + 1 and i % g.width == 0):
+				continue
+			for b: int in range(g.cell_first[i], g.cell_first[i] + g.cell_count[i]):
+				if g.span_block[a] >= 0 or g.span_block[b] >= 0:
+					continue
+				var edge: Array = g.pair_edge.get(a * g.node_count() + b, [])
+				if not edge.is_empty() and edge[0] != MapGrid.K_RAIL:
+					continue
+				if edge.is_empty() and g.span_room[a] == g.span_room[b]:
+					continue
+				var mid := (g.node_center(a) + g.node_center(b)) * 0.5
+				var ha := g.node_floor(a, mid.x, mid.z)
+				var hb := g.node_floor(b, mid.x, mid.z)
+				mid.y = maxf(ha, hb)
+				if minf(g.span_ceil[a], g.span_ceil[b]) < mid.y + 1.8:
+					continue
+				var ra := g.node_room(a)
+				var rb := g.node_room(b)
+				var flat := is_equal_approx(ha, hb) and g.span_dir[a] == 0 and g.span_dir[b] == 0
+				# High glazing and the solid slide at its lip are real barriers.
+				if not edge.is_empty():
+					if g.blocked(mid, BODY, 1.8, 1.2):
+						continue
+					if flat:
+						_bad("rail on level floor between %s and %s at %s" % [ra, rb, mid])
+				elif g.blocked(mid, BODY):
+					continue
+				if areas[ra] != areas[rb]:
+					_bad("free crossing between %s and %s at %s" % [ra, rb, mid])
+				elif flat and edge.is_empty() and not g.rooms[ra].get("passage", false) and not g.rooms[rb].get("passage", false):
+					var normal := Vector3.RIGHT if i == cell + 1 else Vector3.BACK
+					var top := minf(g.span_ceil[a], g.span_ceil[b])
+					if is_inf(top):
+						top = minf(g.rooms[ra].h + g.rooms[ra].ceil, g.rooms[rb].h + g.rooms[rb].ceil)
+					var lintel := Vector3(mid.x, top - 0.05, mid.z)
+					if g.ray(lintel - normal * 0.4, normal, 0.8) >= 0.8:
+						_bad("unframed opening between %s and %s at %s" % [ra, rb, mid])
 
 ## What the flow field calls one step has to be one for a body too: no rail or wall in the way that only the collision knows about.
 func _check_steps(w: MapWalk) -> void:

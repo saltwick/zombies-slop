@@ -19,7 +19,7 @@ func test_solid_and_usable() -> void:
 			if b.is_empty() or b.get("shots_only", false):
 				continue
 			n += 1
-			ok(g.blocked(it["pos"], 0.2) and g.blocked(it["pos"] + Vector3.UP * 2.6, 0.3), "%s %s is solid, on top too" % [id, it["id"]])
+			ok(g.blocked(it["pos"], 0.2) and g.blocked(it["pos"] + Vector3.UP * 2.6, 0.3) != b.get("stand", false), "%s %s is solid, on top too unless you may stand there" % [id, it["id"]])
 			var eye: Vector3 = stand + Vector3.UP * minf(1.2, float(b["h"]) - 0.1)
 			ok(g.ray(eye, -it["facing"], 5.0) < stand.distance_to(it["pos"]), "%s %s stops a shot" % [id, it["id"]])
 			if not g.rooms[it["room"]].get("apart", false):

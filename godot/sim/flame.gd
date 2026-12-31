@@ -19,13 +19,22 @@ func on_message(p: SimPlayer, m: Dictionary) -> bool:
 		return false
 	if sim.G["phase"] != "play" or p.dead or p.down:
 		return true
-	var w: Dictionary = p.owned(WEAPON, sim.now)
+	var id: Variant = m.get("w", WEAPON)
+	if not id is String or id not in [WEAPON, "freezer"]:
+		return true
+	var cold: bool = id == "freezer"
+	var w: Dictionary = p.weapon() if cold else p.owned(WEAPON, sim.now)
+	if cold and (w.get("id") != "freezer" or p.kout):
+		return true
 	var d: Variant = m.get("d")
 	if w.is_empty() or not d is Vector3 or not (d as Vector3).is_finite():
 		return true
 	var length: float = (d as Vector3).length()
 	var c: Dictionary = _cfg("stream")
 	if length < 0.5 or length > 2.0 or not sim.bucket(p, "flame", float(c["rate"]), float(c["burst"])):
+		return true
+	if cold:
+		sim.module("cold_ray").aim(p, w, (d as Vector3) / length)
 		return true
 	Hooks.shot(sim, p, w)
 	_burn_cone(p, w, (d as Vector3) / length)

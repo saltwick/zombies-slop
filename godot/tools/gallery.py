@@ -28,7 +28,7 @@ shots = {
  'p90':'Spray bullets from a fifty-round magazine','famas':'Fire a tight rifle burst',
  'm60':'Hold the trigger on a hundred-round belt','awp':'Fire a single high-powered shot',
  'inlaws':'Fire a barrel of twelve pellets','dualies':'Alternate shots between two pistols',
- 'gust':'Blow zombies backwards','freezer':'Freeze a crowd in place','hole':'Pull a crowd into a hole',
+ 'gust':'Blow zombies backwards','freezer':'Hold the ray on a zombie until it freezes','hole':'Pull a crowd into a hole',
  'bees':'Release bees that chase zombies','shrink':'Shrink zombies small enough to step on',
  'yeet':'Reload to throw the gun and blow up the rounds left inside',
  'shield':'Raise the lid and throw it like a boomerang','cards':'Play a card from your hand',
@@ -103,7 +103,7 @@ def table(group,prefix,table_name,whens,dark=()):
 table('Spells','spell','spells',{
     'fireball':'Throw a ball of fire into the crowd','firewall':'Draw a line of fire across the floor',
     'frost_shot':'Freeze the floor ahead','ice_wall':'Aim and raise five blocks of ice',
-    'chain_lightning':'Send a bolt jumping between zombies','rush':'Cast Rush and run through the crowd',
+    'chain_lightning':'Send a bolt jumping between zombies','thunder':'Blow the crowd away with a clap of thunder',
     'smite':'Call down a pillar of light','halo':'Throw a ring that heals friends and burns zombies',
     'toon_trouble':'Roll an anvil and drop it on the crowd','pocket_hole':'Open a hole beneath a crowd',
     'ward':'Hold a wall in front of you and push','bubble':'Keep zombies outside your dome'},True)
@@ -119,8 +119,8 @@ table('Spell glow-ups','glow','glowups',{
     'ice_wall_big':'Raise a thicker wall of ice','ice_wall_shards':'Shoot the ice to break off shards',
     'ice_wall_topple':'Cast again to knock the wall over','chain_more':'Chain Lightning reaches more zombies',
     'chain_bullets':'Fire a bullet that jumps to nearby zombies','chain_ball':'A ball of lightning keeps zapping the crowd',
-    'rush_long':'Cast a longer Rush','rush_bump':'Shock zombies as you run into them',
-    'rush_frenzy':'Shoot during Rush to extend it with each kill','beam_wide':'Call down a wider Holy Beam',
+    'thunder_far':'Throw zombies further with Thunder','thunder_wide':'Cast a wider Thunder',
+    'thunder_stun':'Stun zombies with Thunder','thunder_round':'Cast Thunder in all directions','beam_wide':'Call down a wider Holy Beam',
     'beam_mark':'Mark zombies that survive Holy Beam','beam_walk':'Holy Beam steps across the ground',
     'halo_big':'Throw a larger Healing Halo','halo_choir':'Cast a halo that boosts damage inside it',
     'halo_save':'Cast a halo that can save a fallen friend','toon_big':'Drop a larger surprise on the crowd',
@@ -144,7 +144,7 @@ table('Zombie conditions','status','statuses',{
     'tiny':'A zombie shrinks to the size of a boot','pinned':'A trap holds a zombie in place',
     'blinded':'A blinded zombie wanders away','iced':'Ice closes around a zombie',
     'dancing':'A zombie stops fighting to dance','pulled':'A hole starts pulling a zombie in',
-    'tripped':'A zombie falls on its face'},'burning chilled frozen iced shocked marked dancing pulled'.split())
+    'tripped':'A zombie falls on its face','stunned':'Thunder leaves a zombie dazed'},'burning chilled frozen iced shocked marked dancing pulled stunned'.split())
 add('status_violet','Zombie conditions','Violet fire','Violet Behaviour sets a zombie alight',True)
 for key,name,why in [('gun','Fall','A bullet kills a zombie'),('boom','Flying pieces','A blast tears zombies apart'),
         ('gust','Blown away','A gust sends zombies flying'),('ice','Shattered','A frozen zombie breaks apart'),
@@ -165,7 +165,7 @@ for k,r in data('reactions').items():
     if r['when'] in ('hit','status'):
         when = f'{a} hits a {b.lower()} zombie'
     when = {'shatter':'Fire hits a frozen zombie', 'shatter_cold':'Ice hits a burning zombie',
-            'paper_planes':'A gust hits a flat zombie','fanned_flames':'A gust fans the flames',
+            'paper_planes':'A gust hits a flat zombie','fanned_flames':'A gust fans the flames','splash':'A gust sprays water around',
             'hole_geyser':'Fire enters a hole','tesla_dome':'Lightning hits a bubble',
             'flaming_dome':'Fire hits a bubble','speed_ball':'A rolling bubble crosses ice'}.get(k,when)
     add('react_'+k,'Reactions',r['name'],when,True)
@@ -267,7 +267,7 @@ table('Weapon signatures','signature','signatures',{
     'bigiron':'Fire just after drawing the revolver for extra damage','p90':'A kill leaves a cloud of bug spray',
     'famas':'Every tenth kill leaves a warm loaf that draws zombies','m60':'Kills reduce the cost of your next purchase',
     'awp':'A kill stops nearby zombies in their tracks','inlaws':'Shoot the floor to launch yourself backwards',
-    'dualies':'Switch targets for extra damage','gust':'The blast leaves a cloud of gas','freezer':'Break a frozen zombie to hurt its neighbours',
+    'dualies':'Switch targets for extra damage','gust':'The blast leaves a cloud of gas','freezer':'Fire again to shatter the ice and hurt nearby zombies',
     'hole':'The hole spits out what it swallowed','bees':'A kill can start another swarm',
     'shrink':'Step on a tiny zombie to boost damage','yeet':'Throw the gun for repeated explosions',
     'shield':'Each zombie the lid hits takes more damage','cards':'Play enough cards to repeat one',
@@ -296,10 +296,11 @@ EVENTS = {
     'drop_maxammo':'ammo', 'mate_angel':'angel', 'drink_sea_legs':'bar drink_end',
     'machine_bench0':'bench', 'gun_blade':'blade', 'spell_blip':'blip', 'block':'block lid_block',
     'boards':'board','boom_grenade':'boom','signature_inlaws':'boon push',
-    'boss_scream':'boss drain','card_bill':'card card_local cfx deck','machine_case':'case case_got unbox',
+    'boss_scream':'boss drain','card_bill':'card card_local cfx deck','machine_case':'case case_got case_shared unbox',
     'spell_fireball':'cast spell','chain':'chain','ride_splash':'slide','ride_pump':'crank pump','dial':'dial','hud_hurt':'dmg',
     'glow_spiky':'dome','door':'door','enemy_say':'dummy','mate_dance':'emote',
     'spell_pocket_hole':'fall rain','gun_pistol':'fire zhit','gun_violet':'flame flame_local flame_stop',
+    'gun_freezer':'cold_ray cold_local cold_stop cold_snap',
     'gum_rocket':'fling','hud_level':'glow','gum_gatling':'gum','gunbreak':'gunbreak',
     'glow_ice_slide':'ice','status_violet':'ignite','ride_board':'landed spring',
     'gun_shield':'lid lid_state lid_throw','llama_spit':'llama','machine_pap':'machine pap',

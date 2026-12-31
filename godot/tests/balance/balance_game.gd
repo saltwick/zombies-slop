@@ -7,7 +7,8 @@ const Ways := preload("res://tests/balance/bal_ways.gd")
 const Bot := preload("res://tests/balance/bal_bot.gd")
 const Counter := preload("res://tests/balance/bal_meter.gd")
 
-const UPSTAIRS := {"classic": "ward", "big": "fish"}   # bots do not take the trip down to the machine room
+const UPSTAIRS := {"classic": {"room": "asylum", "cx": 41, "cz": 14, "fx": -1, "fz": 0}, "big": {"room": "fish", "cx": 38, "cz": 10, "fx": 0, "fz": 1},
+	"resort": {"room": "laundry", "cx": 7, "cz": 19, "fx": 0, "fz": 1}} # bots do not take the trip down to the Boiler Room: they alone get a Gun Wash upstairs
 const DT := 0.05
 const TOO_LONG := 420.0          # seconds of one round: something is wrong, stop
 
@@ -22,7 +23,7 @@ func _init(o: Dictionary) -> void:
 	sim = BalSim.new()
 	sim.layout_picks = {"rules": []}
 	if UPSTAIRS.has(o["map"]):
-		sim.layout_picks["gunwash"] = UPSTAIRS[o["map"]]
+		sim.also = {"id": "pap_x", "kind": "machine"}.merged(UPSTAIRS[o["map"]])
 	sim.layout_picks.merge(o.get("picks", {}), true)
 	sim.setup({"map": o["map"], "difficulty": o["difficulty"], "seed": int(o["seed"])})
 	meter = Counter.new()
@@ -129,6 +130,8 @@ func lab() -> Dictionary:
 			p.hp = p.max_hp
 			for w: Dictionary in p.weapons:
 				b.bag(w)["reserve"] = b.reserve_of(w)
+				if w.id == "freezer" and p.mem.has(w.id):
+					p.mem[w.id].reserve = b.reserve_of(w)
 			b.tick(DT)
 		sim.step(DT)
 	var out: Dictionary = {"opts": opts, "ms": Time.get_ticks_msec() - t0, "kills": bots[0].p.kills - int(from["kills"]), "ran": bots[0].legs.ran - float(from["ran"]), "hp": bots[0].p.max_hp, "downs": hurts,

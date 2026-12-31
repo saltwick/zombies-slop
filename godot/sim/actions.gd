@@ -388,4 +388,6 @@ func _boon(sim: Sim, p: SimPlayer, e: Dictionary, what: String, more: Dictionary
 	for k: String in ["n", "frac", "up", "back", "secs"]:
 		if e.has(k):
 			data[k] = e[k]
+	if what == "ammo" and more.get("w") == "freezer":
+		sim.module("cold_ray").gain(p, data.merged(more, true))
 	sim.ev_to(p, "boon", data.merged(more, true))

@@ -98,6 +98,10 @@ func edge(p: Vector3) -> float:
 		d = maxf(d, maxf(maxf(clip.position.x - p.x, p.x - clip.end.x), maxf(clip.position.y - p.z, p.z - clip.end.y)))
 	return d
 
+## The spot of its line (or its middle) that is closest to p.
+func near_point(p: Vector3) -> Vector3:
+	return Geometry3D.get_closest_point_to_segment(p, a, b) if a.distance_squared_to(b) > 0.01 else pos
+
 func holds(p: Vector3, extra: float = 0.0) -> bool:
 	if wall:
 		return touches(p, extra)

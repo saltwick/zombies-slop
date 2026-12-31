@@ -1,13 +1,14 @@
 class_name SpellRide
 extends Node3D
 ## Ice Slide, the ride: moves me by core/ice_rules.gd and draws the ribbon of everybody who rides. A piece of ribbon is one instance of one mesh,
-## written once when somebody passed; growing, cracking and falling is done by shaders/ride.gdshader.
+## written once when somebody passed; growing and melting is done by shaders/ride.gdshader.
 
 const STEP := 0.6                # metres of path per piece
 const TIP := 9                   # pieces that grow ahead of the feet
 const RIDERS := 8
 const PIECES := 1200
 const MESH_FROM := RIDERS * TIP
+const MELT := 1.5                # seconds, as in shaders/ride.gdshader
 const REACH := 0.58              # metres each of them is long
 const TIP_WIDE: Array[float] = [1.0, 1.0, 0.99, 0.96, 0.91, 0.84, 0.72, 0.56, 0.34, 0.05]
 const PROFILE: Array[Vector2] = [Vector2(-1.1, 0.2), Vector2(-0.88, 0.16), Vector2(-0.64, 0.015), Vector2(0, -0.02), Vector2(0.64, 0.015), Vector2(0.88, 0.16),
@@ -29,6 +30,7 @@ class Rider:
 	var aim: Vector3 = Vector3.INF   # where it hits
 	var lamp: SpellVfx.Lamp = null
 	var turn: int = 0
+	var post: float = 2.0            # metres since the last column
 	var mist: float = 0.0
 
 var ab: SpellCasting
@@ -37,6 +39,8 @@ var riders: Dictionary[int, Rider] = {}
 var me: IceRules.Ride = null
 var _mesh: MultiMesh
 var _mat: ShaderMaterial
+var _spikes: Bits
+var _posts: Bits
 var _next: int = 0
 var _pos: PackedVector3Array = []    # end of every piece, for standing on it
 var _born: PackedFloat32Array = []
@@ -49,6 +53,7 @@ var _off_t: float = -9.0             # when I left my own ride
 var _from: Vector3
 var _side: float = 0.0
 var _any_t: float = -99.0            # when the newest piece was laid
+var _wet: int = 0                    # the oldest piece that has not begun to melt
 
 func setup(a: SpellCasting) -> void:
 	ab = a
@@ -70,6 +75,9 @@ func setup(a: SpellCasting) -> void:
 	n.material_override = _mat
 	n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(n)
+	var bit: ShaderMaterial = ab.vfx.material("ride_bit")
+	_spikes = _bits(_turned([Vector2(1.0, 0.0), Vector2(0.0, -1.0)], 5, 0.0), PIECES * 2, bit)
+	_posts = _bits(_turned([Vector2(0.5, 0.0), Vector2(0.3, -0.07), Vector2(0.17, -0.22), Vector2(0.11, -0.5), Vector2(0.15, -0.78), Vector2(0.3, -0.93), Vector2(0.62, -1.0)], 7, 0.22), 320, bit)
 	_pos.resize(PIECES)
 	_born.resize(PIECES)
 	_born.fill(-99.0)
@@ -85,42 +93,94 @@ static func _piece() -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var n: int = PROFILE.size()
+	var out: Array[Vector3] = []
+	for i: int in n: # round, not cut
+		var way: Vector2 = PROFILE[(i + 1) % n] - PROFILE[(i + n - 1) % n]
+		out.append(Vector3(-way.y, way.x, 0.0).normalized())
 	for i: int in n:
-		var a: Vector2 = PROFILE[i]
-		var b: Vector2 = PROFILE[(i + 1) % n]
-		var out := Vector2(-(b.y - a.y), b.x - a.x).normalized() # up on the top side, down below
+		var k: int = (i + 1) % n
 		for z: int in 3:
-			var z0: float = z / 3.0
-			var z1: float = (z + 1) / 3.0
-			for v: Array in [[a, z0], [b, z1], [b, z0], [a, z0], [a, z1], [b, z1]]:
-				st.set_uv(Vector2(0, 0))
-				st.set_normal(Vector3(out.x, out.y, 0))
-				st.add_vertex(Vector3((v[0] as Vector2).x, (v[0] as Vector2).y, v[1]))
-	var spike := func(part: float, foot: Vector3, tip: Vector3, wx: float, wz: float) -> void:
-		var f: Array[Vector3] = [foot + Vector3(wx, 0, -wz), foot + Vector3(wx, 0, wz), foot + Vector3(-wx, 0, wz), foot + Vector3(-wx, 0, -wz)]
-		for s: int in 4:
-			var nn: Vector3 = ((f[s] + f[(s + 1) % 4]) * 0.5 - foot).normalized()
-			for v: Vector3 in [f[s], tip, f[(s + 1) % 4]]:
-				st.set_uv(Vector2(part, 0))
-				st.set_normal(Vector3(nn.x, 0.3, nn.z).normalized())
-				st.add_vertex(v)
-	for s: float in [-1.0, 1.0]:
-		for i: int in 3: # frozen splash on the rim
-			var z: float = (i + 0.5) / 3.0
-			spike.call(1.0, Vector3(s * 1.04, 0.12, z), Vector3(s * (1.16 + 0.05 * (i % 2)), 0.34 + 0.14 * ((i * 2) % 3), z - 0.12), 0.07, 0.07)
-		for i: int in 2:
-			var z: float = (i + 0.3) / 2.0
-			spike.call(2.0, Vector3(s * (0.55 + 0.25 * i), -0.14, z), Vector3(s * (0.55 + 0.25 * i), -0.75 - 0.3 * i, z), 0.09, 0.09)
-	var ring: Array[Vector2] = [Vector2(0.16, 0.0), Vector2(0.16, 1.0), Vector2(-0.16, 1.0), Vector2(-0.16, 0.0)]
-	for s: int in 4:
-		var p: Vector2 = ring[s]
-		var q: Vector2 = ring[(s + 1) % 4]
-		for v: Vector3 in [Vector3(p.x, 0, p.y), Vector3(q.x, -1, q.y), Vector3(q.x, 0, q.y), Vector3(p.x, 0, p.y), Vector3(p.x, -1, p.y), Vector3(q.x, -1, q.y)]:
-			st.set_uv(Vector2(3, 0))
-			st.set_normal(Vector3(signf(p.x + q.x), 0.0, signf(p.y + q.y - 1.0)).normalized())
-			st.add_vertex(v)
+			for v: Array in [[i, z], [k, z + 1], [k, z], [i, z], [i, z + 1], [k, z + 1]]:
+				st.set_uv(Vector2(1.0 if int(v[0]) > 6 else 0.0, 0))
+				st.set_normal(out[v[0]])
+				st.add_vertex(Vector3(PROFILE[v[0]].x, PROFILE[v[0]].y, int(v[1]) / 3.0))
 	st.index()
 	return st.commit()
+
+## Something round that hangs down from its origin: rings = [radius, y], wavy = how far from round.
+static func _turned(rings: Array[Vector2], sides: int, wavy: float) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var at := func(r: Vector2, k: int) -> Vector3:
+		var a: float = TAU * (k % sides) / sides
+		var l: float = r.x * (1.0 + wavy * sin(a * 3.0 + r.y * 9.0))
+		return Vector3(cos(a) * l, r.y, sin(a) * l)
+	for i: int in rings.size() - 1:
+		for k: int in sides:
+			for v: Array in [[i, k], [i, k + 1], [i + 1, k + 1], [i, k], [i + 1, k + 1], [i + 1, k]]:
+				if wavy > 0.0:
+					st.set_smooth_group(0)
+				else:
+					st.set_smooth_group(-1)
+				st.add_vertex(at.call(rings[v[0]], v[1]))
+	st.index()
+	st.generate_normals()
+	return st.commit()
+
+class Bits: # icicles or columns
+	var mesh := MultiMesh.new()
+	var next: int = 0
+
+	func put(t: Transform3D, born: float, life: float, kind: int) -> void:
+		mesh.set_instance_transform(next, t)
+		mesh.set_instance_custom_data(next, Color(born, randf(), life, kind))
+		next = (next + 1) % mesh.instance_count
+		mesh.visible_instance_count = maxi(mesh.visible_instance_count, next if next > 0 else mesh.instance_count)
+
+	func clear() -> void:
+		next = 0
+		mesh.visible_instance_count = 0
+
+func _bits(shape: Mesh, most: int, mat: ShaderMaterial) -> Bits:
+	var b := Bits.new()
+	b.mesh.transform_format = MultiMesh.TRANSFORM_3D
+	b.mesh.use_custom_data = true
+	b.mesh.mesh = shape
+	b.mesh.instance_count = most
+	b.mesh.visible_instance_count = 0
+	b.mesh.custom_aabb = AABB(Vector3.ONE * -512, Vector3.ONE * 1024)
+	var n := MultiMeshInstance3D.new()
+	n.multimesh = b.mesh
+	n.material_override = mat
+	n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(n)
+	return b
+
+## What hangs from this piece, stands on its rim and carries it.
+func _dress(r: Rider, p: Vector3, yaw: float, bank: float, born: float) -> void:
+	var life: float = _life + r.stay
+	var half: float = float(IceRules.cfg()["half"])
+	var high: float = p.y - ctx.grid.floor_at(p + Vector3.UP * 0.3)
+	var side := Vector3(cos(yaw), 0.0, -sin(yaw))
+	var back := Vector3(sin(yaw), 0.0, cos(yaw))
+	for e: float in [-1.0, 1.0]:
+		if high > 0.35 and randf() < 0.75:
+			var l: float = minf(high - 0.1, 0.14 + randf() * randf() * 0.75)
+			var u: float = e * randf_range(0.7, 1.0) * half
+			_spikes.put(_hang(p + side * u + Vector3.UP * (u * sin(bank) - 0.06), Vector3(randf_range(-0.08, 0.08), -1.0, randf_range(-0.08, 0.08)), 0.035 + l * 0.07, l), born, life, 0)
+		if randf() < (0.6 if high < 0.5 else 0.3):
+			var l: float = 0.12 + randf() * randf() * 0.42
+			var u: float = e * randf_range(0.98, 1.1) * half
+			_spikes.put(_hang(p + side * u + Vector3.UP * (u * sin(bank) - 0.03), Vector3.UP + side * e * randf_range(0.55, 0.95) + back * randf_range(0.1, 0.5), 0.05 + l * 0.12, l), born, life, 1)
+	r.post += STEP
+	if high > 0.75 and high < 14.0 and r.post > 2.5:
+		r.post = 0.0
+		_posts.put(_hang(p - Vector3.UP * 0.12, Vector3.DOWN, 0.55 + high * 0.05, high - 0.1), born, life, 2)
+
+static func _hang(at: Vector3, to: Vector3, wide: float, long: float) -> Transform3D:
+	var y: Vector3 = -to.normalized()
+	var x: Vector3 = y.cross(Vector3.FORWARD if absf(y.z) < 0.9 else Vector3.RIGHT).normalized().rotated(y, randf() * TAU)
+	return Transform3D(Basis(x * wide, y * long, x.cross(y) * wide), at)
 
 # ---- laying ice ----
 func _write(i: int, a: Vector3, b: Vector3, yaw_a: float, yaw_b: float, bank_a: float, bank_b: float, wide_a: float, wide_b: float, born_a: float, born_b: float, sd: float) -> void:
@@ -140,6 +200,7 @@ func _lay(r: Rider, to: Vector3, yaw: float, bank: float, age: float = 0.0) -> v
 	_next = (_next + 1) % PIECES
 	_mesh.visible_instance_count = maxi(_mesh.visible_instance_count, MESH_FROM + (_next if _next > 0 else PIECES))
 	_any_t = ab.clock
+	_dress(r, to, yaw, bank, born)
 	r.last = to
 	r.yaw = yaw
 	r.bank = bank
@@ -408,6 +469,24 @@ func _look_near() -> void:
 			if d.x * d.x + d.z * d.z < 4.0 and absf(d.y) < 3.0:
 				_near.append(i)
 
+## What the melting ribbon leaves: drops, a puddle under it, a hiss now and then.
+func _drip() -> void:
+	var v: SpellVfx = ab.vfx
+	for guard: int in 40:
+		if _wet == _next or ab.clock - _born[_wet] < _life + _stay[_wet]:
+			return
+		var at: Vector3 = _pos[_wet]
+		if _born[_wet] > 0.0 and v.near(at, 30.0):
+			v.whose(_who[_wet] == ctx.my_id)
+			var floor_y: float = ctx.grid.floor_at(at + Vector3.UP * 0.3)
+			for i: int in v.count(2.0):
+				v.chip(at + Vector3(randf_range(-0.9, 0.9), -0.1, randf_range(-0.9, 0.9)), Vector3(0, -0.5, 0), randf_range(0.03, 0.06), Color("8fd3f2"), randf_range(0.6, 1.2), floor_y, 1.2, 0.0)
+			if _wet % 4 == 0 and at.y - floor_y < 6.0:
+				v.mark(SpellVfx.Mark.SPLAT, SpellVfx.Pal8.FROST, Vector3(at.x, floor_y, at.z), 1.3, 5.0, Vector3.UP, Color("4f9cc4"))
+			if _wet % 16 == 0:
+				ab.sound("ice_wall_melt", at, 0.45)
+		_wet = (_wet + 1) % PIECES
+
 func tick(dt: float) -> void:
 	for pid: int in riders:
 		var n: int = riders.size()
@@ -420,9 +499,13 @@ func tick(dt: float) -> void:
 		rig.roll = lerpf(rig.roll, -clampf(me.turn * 0.035, -0.11, 0.11) * float(ctx.setting("shake")), SpellSchool.damp(10.0, dt))
 		rig.fov_add = move_toward(rig.fov_add, 7.0, dt * 30.0)
 		ctx.player.mover.step_off = 0.0
-	if ab.clock - _any_t > _life + _most + 1.0 and riders.is_empty() and _mesh.visible_instance_count > 0:
+	_drip()
+	if ab.clock - _any_t > _life + _most + MELT + 0.5 and riders.is_empty() and _mesh.visible_instance_count > 0:
 		_mesh.visible_instance_count = 0
+		_spikes.clear()
+		_posts.clear()
 		_next = 0
+		_wet = 0
 		_most = 0.0
 
 func reset() -> void:
@@ -432,5 +515,8 @@ func reset() -> void:
 		stop(pid)
 	_born.fill(-99.0)
 	_mesh.visible_instance_count = 0
+	_spikes.clear()
+	_posts.clear()
 	_next = 0
+	_wet = 0
 	_near.clear()

@@ -40,6 +40,14 @@ void vertex() {
 #endif
 	if (near > 0.5) Z_CLIP_SCALE = mix(0.12, 1.0, smoothstep(0.7, 2.6, distance(v_pos, CAMERA_POSITION_WORLD)));
 }
+#ifdef GHOST
+// What an arm leaves behind for a moment where it was: see-through, one colour, strongest along its outline. fade = how much of it is left.
+void fragment() {
+	float rim = 1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0);
+	ALBEDO = flash.rgb * (0.75 + 0.6 * rim);
+	ALPHA = fade * (0.35 + 0.65 * rim);
+}
+#else
 float bite(vec2 p) {
 	return fract(52.9829189 * fract(dot(floor(p), vec2(0.06711056, 0.00583715))));
 }
@@ -67,3 +75,4 @@ void fragment() {
 void light() {
 	DIFFUSE_LIGHT += toy_ramp(dot(NORMAL, LIGHT)) * ATTENUATION * LIGHT_COLOR / PI;
 }
+#endif

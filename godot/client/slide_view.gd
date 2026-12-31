@@ -10,6 +10,7 @@ class Tube:
 	var q: SlidePath
 	var node := Node3D.new()
 	var duck: MeshInstance3D
+	var note: Label3D
 	var spill: Vector3                    # where the water lands
 	var rooms: PackedInt32Array = []      # of the shell: from where it can be seen
 	var sound: int = 0
@@ -52,9 +53,9 @@ func _build(q: SlidePath, holes: Array[Dictionary]) -> Tube:
 	var sign_ := WorldText.label(Data.text("slide_sign_" + q.id), 0.62, Color("#fff3d6"), false, 45.0)
 	sign_.transform = m.board
 	t.node.add_child(sign_)
-	var small := WorldText.label(Data.text("slide_note_jam" if q.is_jammed(ctx.grid) else ("slide_note_wax" if wax else "slide_note")), 0.2, Color("#ffd84a"), false, 22.0)
-	small.transform = m.board.translated_local(Vector3(0, -0.45, 0.02))
-	t.node.add_child(small)
+	t.note = WorldText.label(Data.text("slide_note_jam" if q.is_jammed(ctx.grid) else ("slide_note_wax" if wax else "slide_note")), 0.2, Color("#ffd84a"), false, 22.0)
+	t.note.transform = m.board.translated_local(Vector3(0, -0.45, 0.02))
+	t.node.add_child(t.note)
 	_stick(t)
 	if ctx.world:
 		var seen: Dictionary = {}
@@ -92,13 +93,17 @@ func _stick(t: Tube) -> void:
 	var k: float = (t.q.r * 2.0 + 0.1) / maxf(box.size.x, 0.1)
 	var d: Vector3 = t.q.dir(0.0)
 	t.duck.basis = (Basis.looking_at(d) * Basis(Vector3.FORWARD, 0.16) * Basis(Vector3.RIGHT, 0.2)).scaled(Vector3.ONE * k)
-	t.duck.position = t.q.at(0.0) - d * 0.25 - t.duck.basis * box.get_center()
+	t.duck.position = t.q.duck_center() - t.duck.basis * box.get_center()
 	if ctx.world:
 		t.duck.material_override = ctx.world.mats.world
 	t.node.add_child(t.duck)
 
 # ---- running
 func _process(dt: float) -> void:
+	for t: Tube in _tubes:
+		if t.duck and t.duck.visible != t.q.is_jammed(ctx.grid):
+			t.duck.visible = t.q.is_jammed(ctx.grid)
+			t.note.text = Data.text("slide_note_jam" if t.duck.visible else "slide_note")
 	_slow -= dt
 	if _slow <= 0.0:
 		_slow = 0.25
@@ -115,7 +120,7 @@ func _process(dt: float) -> void:
 func _ear() -> Vector3:
 	return ctx.camera.global_position if ctx.camera else Vector3.ZERO
 
-## Four times a second is enough: who sees it, is the duck still there, where the water sounds from.
+## Four times a second is enough: who sees it and where the water sounds from.
 func _check() -> void:
 	var ear: Vector3 = _ear()
 	var from: int = -1
@@ -123,8 +128,6 @@ func _check() -> void:
 		from = ctx.world.shell.room_ix(ctx.grid.room_at(ear - Vector3.UP * 0.8))
 	for t: Tube in _tubes:
 		t.node.visible = _seen(t, from) or t.q.box.grow(6.0).has_point(ear)
-		if t.duck:
-			t.duck.visible = t.q.is_jammed(ctx.grid)
 		if ctx.audio:
 			var at: Vector3 = t.q.at(t.q.nearest(ear).x)
 			var near: bool = at.distance_to(ear) < float(_look["hear"]) and not ctx.player.mover.tube.riding()

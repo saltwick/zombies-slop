@@ -737,13 +737,16 @@
     "id": "gun_freezer",
     "name": "Ice Cold Take",
     "group": "Weapons",
-    "when": "Freeze a crowd in place.",
+    "when": "Hold the ray on a zombie until it freezes.",
     "clip": "gun_freezer.mp4",
     "poster": "gun_freezer.jpg",
     "sounds": [
       "freezer",
+      "freeze_loop",
+      "points",
+      "groan_walker",
       "ice_lance_impact",
-      "groan_walker"
+      "freeze_end"
     ],
     "dark": "gun_freezer_dark.mp4",
     "flash": {
@@ -1446,23 +1449,24 @@
     "clip": "spell_ice_wall.mp4",
     "poster": "spell_ice_wall.jpg",
     "sounds": [
+      "ice_wall_rise",
       "groan_walker",
-      "ice_wall_rise"
+      "ice_wall_crack"
     ],
     "dark": "spell_ice_wall_dark.mp4",
     "flash": {
-      "per_s": 1,
+      "per_s": 0,
       "ok": true,
       "normal": {
-        "general": 1,
+        "general": 0,
         "red": 0,
-        "per_s": 1,
+        "per_s": 0,
         "ok": true
       },
       "dark": {
-        "general": 1,
+        "general": 0,
         "red": 0,
-        "per_s": 1,
+        "per_s": 0,
         "ok": true
       }
     }
@@ -1499,28 +1503,23 @@
     }
   },
   {
-    "id": "spell_rush",
-    "name": "Rush",
+    "id": "spell_thunder",
+    "name": "Thunder",
     "group": "Spells",
-    "when": "Cast Rush and run through the crowd.",
-    "clip": "spell_rush.mp4",
-    "poster": "spell_rush.jpg",
+    "when": "Blow the crowd away with a clap of thunder.",
+    "clip": "spell_thunder.mp4",
+    "poster": "spell_thunder.jpg",
     "sounds": [
-      "rush_cast",
-      "rush_impact",
-      "step_stone",
-      "groan_walker",
-      "land",
-      "pocket_hole_end"
+      "thunder",
+      "points",
+      "groan_walker"
     ],
-    "dark": "spell_rush_dark.mp4",
+    "dark": "spell_thunder_dark.mp4",
     "flash": {
-      "per_s": 0,
-      "ok": true,
       "normal": {
-        "general": 0,
+        "general": 1,
         "red": 0,
-        "per_s": 0,
+        "per_s": 1,
         "ok": true
       },
       "dark": {
@@ -1528,7 +1527,9 @@
         "red": 0,
         "per_s": 0,
         "ok": true
-      }
+      },
+      "per_s": 1,
+      "ok": true
     }
   },
   {
@@ -2098,17 +2099,15 @@
     "clip": "glow_ice_slide.mp4",
     "poster": "glow_ice_slide.jpg",
     "sounds": [
-      "groan_walker",
+      "attack",
       "frost_shot_cast",
       "freeze_cast",
       "frost_shot_impact",
       "surface_ice",
       "slip_n_slay_loop",
       "ice_slide_on",
-      "react_shatter",
-      "death",
-      "kill",
-      "points",
+      "groan_walker",
+      "powerup_maxammo",
       "slip_n_slay_end",
       "ice_lance_impact"
     ],
@@ -2214,16 +2213,16 @@
     "clip": "glow_ice_rink.mp4",
     "poster": "glow_ice_rink.jpg",
     "sounds": [
+      "attack",
       "frost_shot_cast",
       "freeze_cast",
       "frost_shot_impact",
-      "groan_walker",
       "surface_ice",
       "slip_n_slay_loop",
       "ice_slide_on",
+      "groan_walker",
       "slip_n_slay_end",
-      "ice_lance_impact",
-      "step_stone"
+      "ice_lance_impact"
     ],
     "dark": "glow_ice_rink_dark.mp4",
     "flash": {
@@ -2443,20 +2442,78 @@
     }
   },
   {
-    "id": "glow_rush_long",
-    "name": "Longer Rush",
+    "id": "glow_thunder_far",
+    "name": "Louder Thunder",
     "group": "Spell glow-ups",
-    "when": "Cast a longer Rush.",
-    "clip": "glow_rush_long.mp4",
-    "poster": "glow_rush_long.jpg",
+    "when": "Throw zombies further with Thunder.",
+    "clip": "glow_thunder_far.mp4",
+    "poster": "glow_thunder_far.jpg",
     "sounds": [
-      "rush_cast",
-      "rush_impact",
-      "step_stone",
-      "land",
-      "groan_walker"
+      "thunder",
+      "groan_walker",
+      "points"
     ],
-    "dark": "glow_rush_long_dark.mp4",
+    "dark": "glow_thunder_far_dark.mp4",
+    "flash": {
+      "normal": {
+        "general": 0,
+        "red": 0,
+        "per_s": 0,
+        "ok": true
+      },
+      "dark": {
+        "general": 0,
+        "red": 0,
+        "per_s": 0,
+        "ok": true
+      },
+      "per_s": 0,
+      "ok": true
+    }
+  },
+  {
+    "id": "glow_thunder_wide",
+    "name": "Wider Thunder",
+    "group": "Spell glow-ups",
+    "when": "Cast a wider Thunder.",
+    "clip": "glow_thunder_wide.mp4",
+    "poster": "glow_thunder_wide.jpg",
+    "sounds": [
+      "groan_walker",
+      "thunder",
+      "points"
+    ],
+    "dark": "glow_thunder_wide_dark.mp4",
+    "flash": {
+      "normal": {
+        "general": 1,
+        "red": 0,
+        "per_s": 1,
+        "ok": true
+      },
+      "dark": {
+        "general": 1,
+        "red": 0,
+        "per_s": 1,
+        "ok": true
+      },
+      "per_s": 1,
+      "ok": true
+    }
+  },
+  {
+    "id": "glow_thunder_stun",
+    "name": "Ringing Ears",
+    "group": "Spell glow-ups",
+    "when": "Stun zombies with Thunder.",
+    "clip": "glow_thunder_stun.mp4",
+    "poster": "glow_thunder_stun.jpg",
+    "sounds": [
+      "thunder",
+      "groan_walker",
+      "points"
+    ],
+    "dark": "glow_thunder_stun_dark.mp4",
     "flash": {
       "normal": {
         "general": 1,
@@ -2475,64 +2532,23 @@
     }
   },
   {
-    "id": "glow_rush_bump",
-    "name": "Live Wire",
+    "id": "glow_thunder_round",
+    "name": "Surround Sound",
     "group": "Spell glow-ups",
-    "when": "Shock zombies as you run into them.",
-    "clip": "glow_rush_bump.mp4",
-    "poster": "glow_rush_bump.jpg",
+    "when": "Cast Thunder in all directions.",
+    "clip": "glow_thunder_round.mp4",
+    "poster": "glow_thunder_round.jpg",
     "sounds": [
-      "rush_cast",
-      "rush_impact",
-      "groan_walker",
-      "step_stone",
-      "land",
-      "rush_bump",
-      "points"
+      "thunder",
+      "points",
+      "groan_walker"
     ],
-    "dark": "glow_rush_bump_dark.mp4",
+    "dark": "glow_thunder_round_dark.mp4",
     "flash": {
       "normal": {
-        "general": 2,
+        "general": 1,
         "red": 0,
-        "per_s": 2,
-        "ok": true
-      },
-      "dark": {
-        "general": 2,
-        "red": 0,
-        "per_s": 2,
-        "ok": true
-      },
-      "per_s": 2,
-      "ok": true
-    }
-  },
-  {
-    "id": "glow_rush_frenzy",
-    "name": "Nobody Stops",
-    "group": "Spell glow-ups",
-    "when": "Shoot during Rush to extend it with each kill.",
-    "clip": "glow_rush_frenzy.mp4",
-    "poster": "glow_rush_frenzy.jpg",
-    "sounds": [
-      "groan_walker",
-      "rush_cast",
-      "rush_impact",
-      "step_stone",
-      "land",
-      "headshot",
-      "pistol",
-      "points"
-    ],
-    "dark": "glow_rush_frenzy_dark.mp4",
-    "flash": {
-      "per_s": 2,
-      "ok": true,
-      "normal": {
-        "general": 2,
-        "red": 0,
-        "per_s": 2,
+        "per_s": 1,
         "ok": true
       },
       "dark": {
@@ -2540,7 +2556,9 @@
         "red": 0,
         "per_s": 1,
         "ok": true
-      }
+      },
+      "per_s": 1,
+      "ok": true
     }
   },
   {
@@ -3900,6 +3918,34 @@
     }
   },
   {
+    "id": "status_stunned",
+    "name": "Stunned",
+    "group": "Zombie conditions",
+    "when": "Thunder leaves a zombie dazed.",
+    "clip": "status_stunned.mp4",
+    "poster": "status_stunned.jpg",
+    "sounds": [
+      "groan_walker"
+    ],
+    "dark": "status_stunned_dark.mp4",
+    "flash": {
+      "normal": {
+        "general": 0,
+        "red": 0,
+        "per_s": 0,
+        "ok": true
+      },
+      "dark": {
+        "general": 0,
+        "red": 0,
+        "per_s": 0,
+        "ok": true
+      },
+      "per_s": 0,
+      "ok": true
+    }
+  },
+  {
     "id": "status_violet",
     "name": "Violet fire",
     "group": "Zombie conditions",
@@ -4653,6 +4699,35 @@
         "per_s": 0,
         "ok": true
       }
+    }
+  },
+  {
+    "id": "react_splash",
+    "name": "Splash Zone",
+    "group": "Reactions",
+    "when": "A gust sprays water around.",
+    "clip": "react_splash.mp4",
+    "poster": "react_splash.jpg",
+    "sounds": [
+      "react_splash",
+      "groan_walker"
+    ],
+    "dark": "react_splash_dark.mp4",
+    "flash": {
+      "normal": {
+        "general": 0,
+        "red": 0,
+        "per_s": 0,
+        "ok": true
+      },
+      "dark": {
+        "general": 0,
+        "red": 0,
+        "per_s": 0,
+        "ok": true
+      },
+      "per_s": 0,
+      "ok": true
     }
   },
   {
@@ -5816,33 +5891,6 @@
     "clip": "gum_pistol.mp4",
     "poster": "gum_pistol.jpg",
     "sounds": [
-      "gumStretch",
-      "death",
-      "kill",
-      "points",
-      "gumPunch",
-      "gumSnap",
-      "groan_walker"
-    ],
-    "flash": {
-      "normal": {
-        "general": 0,
-        "red": 0,
-        "per_s": 0,
-        "ok": true
-      },
-      "per_s": 0,
-      "ok": true
-    }
-  },
-  {
-    "id": "gum_gatling",
-    "name": "Rapid punches",
-    "group": "Gum",
-    "when": "Hold fire to keep punching.",
-    "clip": "gum_gatling.mp4",
-    "poster": "gum_gatling.jpg",
-    "sounds": [
       "groan_walker",
       "gumStretch",
       "death",
@@ -5863,6 +5911,33 @@
     }
   },
   {
+    "id": "gum_gatling",
+    "name": "Rapid punches",
+    "group": "Gum",
+    "when": "Hold fire to keep punching.",
+    "clip": "gum_gatling.mp4",
+    "poster": "gum_gatling.jpg",
+    "sounds": [
+      "gumStretch",
+      "death",
+      "kill",
+      "points",
+      "gumPunch",
+      "gumSnap",
+      "groan_walker"
+    ],
+    "flash": {
+      "normal": {
+        "general": 0,
+        "red": 0,
+        "per_s": 0,
+        "ok": true
+      },
+      "per_s": 0,
+      "ok": true
+    }
+  },
+  {
     "id": "gum_bazooka",
     "name": "Double punch",
     "group": "Gum",
@@ -5870,13 +5945,13 @@
     "clip": "gum_bazooka.mp4",
     "poster": "gum_bazooka.jpg",
     "sounds": [
-      "groan_walker",
       "gumWind",
       "gumStretch",
       "death",
       "kill",
       "points",
-      "gumPunch"
+      "gumPunch",
+      "groan_walker"
     ],
     "flash": {
       "normal": {
@@ -7559,18 +7634,17 @@
     "dark": "machine_gloves_dark.mp4"
   },
   {
-    "id": "machine_alt_shade",
-    "name": "Fire altar",
+    "id": "machine_altar_a",
+    "name": "Spell altar",
     "group": "Rooms and machines",
     "when": "Buy a spell at the altar.",
-    "clip": "machine_alt_shade.mp4",
-    "poster": "machine_alt_shade.jpg",
+    "clip": "machine_altar_a.mp4",
+    "poster": "machine_altar_a.jpg",
     "sounds": [
       "ui_click"
     ],
+    "dark": "machine_altar_a_dark.mp4",
     "flash": {
-      "per_s": 0,
-      "ok": true,
       "normal": {
         "general": 0,
         "red": 0,
@@ -7582,9 +7656,10 @@
         "red": 0,
         "per_s": 0,
         "ok": true
-      }
-    },
-    "dark": "machine_alt_shade_dark.mp4"
+      },
+      "per_s": 0,
+      "ok": true
+    }
   },
   {
     "id": "machine_bench0",
@@ -9441,16 +9516,19 @@
     "id": "signature_freezer",
     "name": "Smash Hit",
     "group": "Weapon signatures",
-    "when": "Break a frozen zombie to hurt its neighbours.",
+    "when": "Fire again to shatter the ice and hurt nearby zombies.",
     "clip": "signature_freezer.mp4",
     "poster": "signature_freezer.jpg",
     "sounds": [
       "freezer",
+      "freeze_loop",
+      "points",
+      "groan_walker",
       "ice_lance_impact",
+      "freeze_end",
       "death",
       "kill",
-      "boom",
-      "points"
+      "boom"
     ],
     "dark": "signature_freezer_dark.mp4",
     "flash": {

@@ -2,7 +2,7 @@ extends TestCase
 ## The pictures of the twelve spells: every one is drawn through the real keys and gives back what it borrowed (props, orbs, jets, lamps), and the breath of
 ## Ice Patch becomes the ribbon of the slide without a gap.
 
-const TWELVE: Array[String] = ["fireball", "firewall", "frost_shot", "ice_wall", "chain_lightning", "rush", "smite", "halo", "toon_trouble", "pocket_hole", "ward", "bubble"]
+const TWELVE: Array[String] = ["fireball", "firewall", "frost_shot", "ice_wall", "chain_lightning", "thunder", "smite", "halo", "toon_trouble", "pocket_hole", "ward", "bubble"]
 
 var rig: SpellRig
 

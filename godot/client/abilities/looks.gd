@@ -16,7 +16,7 @@ var ctx
 var _bolts: MultiMesh
 var _bolt_next: int = 0
 var _bolt_end: float = 0.0
-var _pools: Dictionary[String, Array] = {"column": [], "burst": [], "spikes": [], "swirl": []}
+var _pools: Dictionary[String, Array] = {"column": [], "burst": [], "spikes": [], "swirl": [], "fan": []}
 var _orbs: Array[MeshInstance3D] = []
 var _jets: Array[MeshInstance3D] = []
 var _clocked: Array[ShaderMaterial] = []
@@ -44,6 +44,9 @@ func setup(a: SpellCasting) -> void:
 	im.shader = load("res://client/toys/shaders/ice_burst.gdshader")
 	_fill("spikes", _spike_mesh(), im, 8)
 	_fill("swirl", BoxMesh.new(), ab.vfx.material("swirl", 0), 3)
+	_fill("fan", _fan_mesh(), ab.vfx.material("thunder", 1), 4)
+	for t: Thing in _pools["fan"]:
+		(t.node as MeshInstance3D).custom_aabb = AABB(Vector3.ONE * -24, Vector3.ONE * 48)
 	var card := QuadMesh.new()
 	var om: ShaderMaterial = ab.vfx.material("orb", 2)
 	for i: int in 14:
@@ -113,6 +116,19 @@ static func _stream_mesh() -> ArrayMesh:
 				st.set_uv(Vector2(q.x, q.y / 20.0))
 				st.set_uv2(Vector2(layer, 0))
 				st.add_vertex(Vector3(q.x, 0, q.y))
+	return st.commit()
+
+## Three walls, one behind the other; the shader bends them. UV2.x = which one.
+static func _fan_mesh() -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for wall: int in [2, 1, 0]:
+		for i: int in 56:
+			for j: int in 5:
+				for q: Vector2 in [Vector2(i, j), Vector2(i + 1, j), Vector2(i + 1, j + 1), Vector2(i, j), Vector2(i + 1, j + 1), Vector2(i, j + 1)]:
+					st.set_uv(Vector2(q.x / 56.0, q.y / 5.0))
+					st.set_uv2(Vector2(wall, 0))
+					st.add_vertex(Vector3(q.x / 56.0 - 0.5, q.y / 5.0, 0.0))
 	return st.commit()
 
 static func _spike_mesh() -> ArrayMesh:
@@ -208,6 +224,16 @@ func swirl(at: Vector3, r: float, life: float, tone: int) -> Thing:
 	n.set_instance_shader_parameter("life", life)
 	n.set_instance_shader_parameter("tone_", float(tone))
 	return t
+
+## Pressed air that races away over the floor in a fan. wide = degrees, 360 = a ring.
+func fan(at: Vector3, yaw: float, wide: float, r: float, life: float = 0.6) -> void:
+	var t: Thing = _start("fan", life)
+	var n: GeometryInstance3D = t.node
+	n.transform = Transform3D(Basis(Vector3.UP, yaw), at)
+	n.set_instance_shader_parameter("life", life)
+	n.set_instance_shader_parameter("reach", r)
+	n.set_instance_shader_parameter("wide_", deg_to_rad(wide))
+	n.set_instance_shader_parameter("gain", ab.vfx.exposure(true))
 
 ## kind 0 fire, 1 snow, 2 pushed air
 func burst(at: Vector3, r: float, kind: int, life: float = 0.45) -> void:

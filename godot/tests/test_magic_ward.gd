@@ -142,7 +142,7 @@ func test_it_ends() -> void:
 		_stand(r, 0.5)
 		r.p.hp = r.p.max_hp
 		t += 0.5
-	ok(t > 5.0 and t < 16.0, "a full crowd: %.1f s" % t)
+	ok(t > 3.0 and t < 12.0, "a full crowd: %.1f s" % t)
 	var ends: Array = SimRig.events(r.log, "spell").filter(func(e: Dictionary) -> bool: return e["a"] in ["burst", "end"])
 	eq(ends.map(func(e: Dictionary) -> String: return e["a"]), ["burst", "end"], "it bursts")
 	near(SimRig.events(r.log, "cd")[-1]["secs"], 8.0, 0.01, "eight seconds until the next")
@@ -153,7 +153,7 @@ func test_it_ends() -> void:
 	while _held(r) != null and t < 60.0:
 		r.hold(r.p, "ward", 0.5)
 		t += 0.5
-	ok(t > 20.0 and t < 32.0, "with nobody there it ends too, nothing comes back meanwhile: %.1f s" % t)
+	ok(t > 9.0 and t < 14.0, "with nobody there it ends too, nothing comes back meanwhile: %.1f s" % t)
 	r.rest(r.p)
 	_up(r, r.at(10, 0))
 	r.hold(r.p, "ward", 0.5)

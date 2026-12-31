@@ -23,6 +23,23 @@ static func touch(m: Surfaces, pos: Vector3, r: float, element: String, by: SimP
 		SurfacePools.touch(m, pos, r, element, by, out)
 	return out
 
+## Is that spot in the cone (`wide` degrees of it, 360 = all round) in front of `from`? body = metres to the side that count as well.
+static func within(from: Vector3, ahead: Vector3, wide: float, spot: Vector3, body: float = 0.0) -> bool:
+	var to := Vector3(spot.x - from.x, 0.0, spot.z - from.z)
+	var l: float = to.length()
+	return wide >= 360.0 or l <= body + 0.4 or rad_to_deg(ahead.angle_to(to)) - rad_to_deg(asin(minf(1.0, body / l))) <= wide * 0.5
+
+## Thunder: wind in a cone. Fire and water that lie there are carried on, away from who cast it; a pool splashes over its edge.
+static func gust(m: Surfaces, from: Vector3, ahead: Vector3, wide: float, r: float, by: SimPlayer) -> void:
+	var row: Dictionary = m.meet.get("wind", {})
+	for kind: String in row:
+		var list: Array = m.patches.values().filter(func(s: SurfacePatch) -> bool:
+			return s.kind == kind and m.sim.now >= s.react_t and absf(s.pos.y - from.y) < (3.0 if s.wall else 2.0) and s.edge(from) <= r and within(from, ahead, wide, s.near_point(from), s.r * 0.7))
+		if not list.is_empty():
+			_run(m, row[kind][0], row[kind][1], list, by, from, ahead)
+	if not m.pools.is_empty() and row.has("water"):
+		SurfacePools.splash(m, from, ahead, wide, r, by, row["water"])
+
 ## A new patch meets those already there. True = nothing of it is left to lay.
 static func laid(m: Surfaces, s: SurfacePatch) -> bool:
 	var row: Dictionary = m.meet.get(s.def["element"], {})
@@ -63,7 +80,7 @@ static func _owners(list: Array, by: SimPlayer) -> Array:
 			out.append(s.by)
 	return out
 
-static func _run(m: Surfaces, id: String, rx: Dictionary, list: Array, by: SimPlayer, from: Vector3) -> void:
+static func _run(m: Surfaces, id: String, rx: Dictionary, list: Array, by: SimPlayer, from: Vector3, ahead: Vector3 = Vector3.ZERO) -> void:
 	if rx.has("conduct"): # water passes it on to the water next to it
 		_flood(m, list, int(m.limits["conduct"]))
 	var owners: Array = _owners(list, by)
@@ -74,7 +91,7 @@ static func _run(m: Surfaces, id: String, rx: Dictionary, list: Array, by: SimPl
 			first = s
 	announce(m, id, _centre(rx, first), maxf(first.r, first.len * 0.5), by, rx, owners)
 	if rx.has("spread"):
-		_spread(m, rx, list, by, from)
+		_spread(m, rx, list, by, from, ahead)
 	var hurt: Dictionary = {}
 	var clouds: int = 0
 	var places: Array[Vector3] = []
@@ -114,8 +131,8 @@ static func _after(m: Surfaces, rx: Dictionary, s: SurfacePatch, by: SimPlayer, 
 		var b: Dictionary = rx["burst"]
 		burst(m, at, float(b["r"]) if b.get("fixed", false) else float(b["r"]) * maxf(s.r, s.len * 0.5), b, by, hurt)
 
-## Fire carried away from the blast: around a single flame, outward from a wall of them.
-static func _spread(m: Surfaces, rx: Dictionary, list: Array, by: SimPlayer, from: Vector3) -> void:
+## Fire and water carried away from the blast: around a single one, outward from a line of them; with `ahead` always onwards, some of it further.
+static func _spread(m: Surfaces, rx: Dictionary, list: Array, by: SimPlayer, from: Vector3, ahead: Vector3 = Vector3.ZERO) -> void:
 	var sp: Dictionary = rx["spread"]
 	var n: int = int(sp["n"]) if list.size() < 2 else mini(int(sp.get("most", 10)), maxi(int(sp["n"]), list.size() * 2))
 	var turn: float = m.sim.rng.randf() * TAU
@@ -124,7 +141,11 @@ static func _spread(m: Surfaces, rx: Dictionary, list: Array, by: SimPlayer, fro
 		var start: Vector3 = _centre({}, s) if s.len <= 0.0 or s.wall else s.a.lerp(s.b, (floorf(float(i) / list.size()) + 0.5) / ceilf(float(n) / list.size()))
 		var away: Vector3 = Hooks.flat_dir(from, start)
 		var dir: Vector3 = Vector3.FORWARD.rotated(Vector3.UP, turn + TAU * i / n) if list.size() < 2 and s.len <= 0.0 or away == Vector3.ZERO else away.rotated(Vector3.UP, m.sim.rng.randf_range(-0.5, 0.5))
-		var to: Vector3 = start + dir * (s.r + float(sp["dist"]))
+		var far: float = float(sp["dist"])
+		if ahead != Vector3.ZERO:
+			dir = (away if away != Vector3.ZERO else ahead).rotated(Vector3.UP, (float(i % 3) - 1.0) * 0.5 + m.sim.rng.randf_range(-0.12, 0.12))
+			far *= 1.0 if i % 2 == 0 else 1.9
+		var to: Vector3 = start + dir * (s.r + far)
 		var l: float = start.distance_to(to)
 		if m.sim.grid.ray(start + Vector3.UP * 0.5, dir, l) < l - 0.05 or m.sim.grid.node_at(to + Vector3.UP * 0.3) < 0:
 			continue

@@ -1,5 +1,5 @@
 extends SimModule
-## The wonder guns: gust, freeze, shrink, black hole and bee clouds. Port of ../server/wonder.js.
+## The wonder guns: gust, shrink, black hole and bee clouds. Port of ../server/wonder.js.
 ## The impact arrives as {t:'boom', w, pos} like any projectile; combat code may also call fire() itself.
 
 var fields: Array = []   # black holes and bee clouds that are still out
@@ -87,8 +87,6 @@ func fire(p: SimPlayer, at: Vector3, w: Dictionary) -> void:
 		sim.ev("wonder", ev)
 		return
 	sim.ev("wonder", ev)
-	if fx == "freeze" and sim.module("surfaces") != null:
-		sim.module("surfaces").call("touch", at, r, "ice", p)
 	var dmg: float = float(def["dmg"])
 	for z: Zom in sim.near(at, r * 1.5 + 1.0):
 		if z.gone:
@@ -101,8 +99,6 @@ func fire(p: SimPlayer, at: Vector3, w: Dictionary) -> void:
 			_gust(z, p, w, at, ev["dir"], h, dmg)
 		elif z.status.has("frozen") or z.tiny:
 			sim.hit(_hit(z, p, w, dmg, "boom"))
-		elif fx == "freeze":
-			_freeze(z, p)
 		elif not z.big and z.ty != "brute" and sim.status != null:
 			sim.status.call("add", z, "tiny", float(_cfg("shrink")["secs"]), 1.0, p)
 			z.atk = {}
@@ -121,17 +117,6 @@ func _end(z: Zom, p: SimPlayer, w: Dictionary, how: String, dir: Vector3) -> voi
 	h.instakill = true
 	h.dir = dir
 	sim.hit(h)
-
-func _freeze(z: Zom, p: SimPlayer) -> void:
-	if sim.status == null:
-		return
-	var c: Dictionary = _cfg("freeze")
-	if z.big:
-		sim.status.call("add", z, "chilled", float(c["heavy_chill"]), 1.0, p)
-		return
-	sim.status.call("add", z, "frozen", float(c["secs"]), 1.0, p)
-	z.atk = {}
-	z.knock_t = 0.0
 
 func _gust(z: Zom, p: SimPlayer, w: Dictionary, at: Vector3, face: Vector3, h: float, dmg: float) -> void:
 	var c: Dictionary = _cfg("gust")

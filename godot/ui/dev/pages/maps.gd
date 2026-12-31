@@ -86,7 +86,10 @@ func detail(id: String) -> Control:
 		var names: Array = g["options"].map(func(o: Dictionary) -> String: return ("* " if fixed.get(g["id"], "") == o["id"] else "") + str(o.get("name", o["id"])))
 		var head: HBoxContainer = UiD.row([UiD.label(str(g.get("name", g["id"])), "Strong")])
 		if live:
-			head.add_child(UiD.button("use this in the game", func() -> void: dev("layout", {"group": g["id"], "option": layout.picks[g["id"]]}), "The run starts again with this one option changed"))
+			var pick: String = layout.picks[g["id"]]
+			var current: bool = ctx.layout.picks.get(g["id"]) == pick
+			head.add_child(UiD.button("In use" if current else "Restart with this option", func() -> void:
+				dev("layout", {"group": g["id"], "option": pick}), "Starts a new run for everyone and resets all progress.", current))
 		right.add_child(head)
 		right.add_child(UiD.choice(ids, layout.picks.get(g["id"], ""), func(v: String) -> void:
 			fixed[g["id"]] = v

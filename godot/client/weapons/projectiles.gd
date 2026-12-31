@@ -18,7 +18,7 @@ class Shot:
 	var attached: int = -1
 	var offset: Vector3
 
-const TRAIL := {"bees": Color("ffbe21"), "hole": Color("ab58ff"), "freezer": Color("63faff"), "gust": Color("a1ef32"), "shrink": Color("ff4099")}
+const TRAIL := {"bees": Color("ffbe21"), "hole": Color("ab58ff"), "gust": Color("a1ef32"), "shrink": Color("ff4099")}
 const FEATHERS := 22
 
 var ctx

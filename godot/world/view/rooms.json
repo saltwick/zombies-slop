@@ -78,6 +78,8 @@
 	"balcony": {"like": "ball"},
 	"kitchen": {"wall": ["wardtile", "#c4c09c"], "floor": ["checker", "#9ca88c"], "light": ["#fff0c4", 2.5, 9, 3.2], "sets": [
 		{"words": "SOUP OF THE DAY\nYESTERDAY'S", "pos": [66, 2.6, 24.3], "yaw": 0, "height": 0.22, "color": "#fff0d0", "board": "board", "pad": 0.16}]},
+	"landing": {"like": "buffet", "bare": true},
+	"skylight": {"like": "buffet", "bare": true},
 	"buffet": {"wall": ["stripes", "#8c9a56"], "floor": ["checker", "#b0a488"], "light": ["#ffd080", 2.8, 9.5, 4.2], "ceil": ["planks", "#7a6a50"], "accent": "#ffb040", "fog": ["#2c2c18", 0.013], "sets": [
 		{"words": "ALL YOU CAN EAT", "pos": [69.5, 5.5, 55.7], "yaw": 180, "height": 0.95, "color": "#ffce43", "code": 3.65, "side": "#7a3a24"},
 		{"part": "forkknife", "pos": [58.35, 5.2, 45], "yaw": 90}]},

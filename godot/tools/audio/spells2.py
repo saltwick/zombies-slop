@@ -1,4 +1,4 @@
-"""Sounds of the reworked spells: rush, toon trouble, ward, vortex, ice wall. Alone:
+"""Sounds of the reworked spells: sparks, toon trouble, ward, vortex, ice wall. Alone:
 OPENBLAS_NUM_THREADS=1 .builds/venv/bin/python tools/audio/spells2.py   renders just these cues, puts just their rows into data/sounds.json
 and prints length, loudness and 4x peak of every file."""
 from bank import *
@@ -20,12 +20,6 @@ def zap(d=.18, lo=900, hi=9000, n=9):
 # ---- rush ----
 def rush_cast():
     return mix(fm(.42,120,640,2.2,1.5,.8,.02), .8*zap(.36,900,9500,16), (.05,.5*noise(.36,700,5200,.6,.18)))
-
-
-def rush_impact():
-    d = .95
-    wind = noise(d,300,3800,1.4,.05)*ramp(d,(0,.3),(.2,1),(1,0))
-    return room(mix(knock(150,.3), blast(.45,120)*.6, wind, .8*zap(.5,800,9000,26), (.06,.8*bells([69,76,81],.045,.5))),.5,.16)
 
 
 def rush_bump():
@@ -195,7 +189,7 @@ def slide_on():
 
 
 def build():
-    for key,fn,n in [('rush_cast',rush_cast,2),('rush_impact',rush_impact,1),('rush_bump',rush_bump,3),
+    for key,fn,n in [('rush_cast',rush_cast,2),('rush_bump',rush_bump,3),
                      ('toon_trouble_cast',die,2),('toon_swing',swing,1),('toon_key',ivory,2),
                      ('ward_cast',ward_cast,1),('ward_block',ward_block,3),('ward_end',ward_end,1),
                      ('ice_wall_crack',crack,3),('ice_wall_melt',melt,2)]:

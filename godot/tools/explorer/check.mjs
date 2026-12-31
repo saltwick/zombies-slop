@@ -109,7 +109,7 @@ const command = async s => { fixture.stdin.write(s+"\n"); if ((await lines.next(
 console.log("Range, Host, Origin, size, JSON and path checks passed");
 const media = async p => {
   const result = await p.evaluate(async () => {
-    if (GAME.sounds.length!==670 || GAME.sounds.some(x=>!x.when || !x.name || !x.files.length) ||
+    if (GAME.sounds.length!==671 || GAME.sounds.some(x=>!x.when || !x.name || !x.files.length) ||
         GAME.effects.some(x=>!x.clip || !x.poster || x.sounds.some(id=>!GAME.sounds.some(sound=>sound.id===id))))
       throw Error("Missing sound, effect, poster or description");
     const images = [...["guns","chars","things"].map(m => "img/"+m+".webp"), ...GAME.rooms.map(r => "room/"+r.map+"_"+r.file+".webp"),
@@ -157,7 +157,7 @@ const media = async p => {
     await ctx.close();
     return {bad,images:images.length,videos:videos.length,audio:audio.length};
   });
-  ok(!result.bad.length && result.audio===903,"Media "+JSON.stringify(result));
+  ok(!result.bad.length && result.audio===907,"Media "+JSON.stringify(result));
   console.log("Chromium media",result);
 };
 async function feedback(p, visit, click, shot) {

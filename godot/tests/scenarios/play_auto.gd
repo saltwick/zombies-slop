@@ -122,7 +122,8 @@ func _cards() -> void:
 	var g: GlowPicker = ctx.hud.glow
 	if not g.wants_cursor():
 		return
-	await wait(1.6)
+	await until(func() -> bool: return g.dealt() or not g.visible, 4.0)
+	await wait(0.3)
 	if not g.wants_cursor():
 		return
 	watch.picture("cards")

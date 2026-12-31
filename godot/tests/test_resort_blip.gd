@@ -76,10 +76,13 @@ func test_glass_and_lift_seal_the_lobby() -> void:
 		var pair := best(g, line, 24.0)
 		ok(pair.is_empty(), "sealed %s: %s" % [line.n, pair])
 
+## Shortcuts between areas that are paid for. With a door in between shut there is none: tests/test_paid_blip.gd.
 func test_every_line() -> void:
 	var free: int = 0
 	for l: Dictionary in LINES:
 		var g: MapGrid = grid(l.get("picks", {}))
+		for d: String in g.doors:
+			g.set_open(d)
 		var reach: float = l.get("reach", 14.0)
 		var b: Array = best(g, l, reach)
 		ok(not b.is_empty(), "%s: no Blip of %d m does it" % [l["n"], int(reach)])

@@ -413,3 +413,88 @@ func test_quit_in_tube() -> void:
 	r.step()
 	ok(not m.in_tube(p), "no rider after leaving")
 	r.done()
+
+func test_duck_stops_body_and_spells() -> void:
+	var g := _grid({"slide": "jammed", "pool": "frozen"})
+	var q: SlidePath = g.slides[0]
+	var start := Vector3(17, 8, 24.2)
+	for mode: String in ["walk", "jump", "slide"]:
+		var m := _mover(g, start)
+		m.fwd = 1.0
+		m.want_sprint = mode != "walk"
+		for i: int in 60:
+			if i == 8:
+				if mode == "jump":
+					m.press_jump()
+				m.hold_slide = mode == "slide"
+			m.step(1.0 / 60.0)
+		ok(m.pos.z > 22.5 and not m.tube.riding(), "%s stops in front of the beak: %s" % [mode, m.pos])
+		m.fwd = -1.0
+		for i: int in 30:
+			m.step(1.0 / 60.0)
+		ok(m.pos.z > 23.5, "%s can back away" % mode)
+	var ice := IceRules.new_ride(start, 0.0)
+	for i: int in 40:
+		IceRules.step(g, ice, 1.0 / 30.0, 0.0, 0.0)
+	ok(ice.pos.z > 22.5, "Ice Slide stops at %s" % ice.pos)
+	var b := AbilityRules.blip_target(g, start + Vector3.UP * 1.65, Vector3.FORWARD, 14.0)
+	ok(not b.ok or b.pos.z > 22.5, "Blip stops before the duck: %s" % b)
+	for s: float in [0.2, q.length - 0.2]:
+		var from := q.at(s)
+		ok(not AbilityRules.blip_target(g, from, q.dir(s) if s < 1.0 else -q.dir(s), 14.0).ok, "no Blip through a jam at %.1f" % s)
+		ok(g.blocked(q.floor_at(s), 0.4), "both ends shut at %.1f" % s)
+	var low := _mover(g, q.floor_at(q.length) + q.flat_dir(q.length) * 1.6)
+	low.yaw = q.yaw(q.length) + PI
+	low.fwd = 1.0
+	for i: int in 90:
+		low.step(1.0 / 60.0)
+		if low.tube.riding():
+			break
+	ok(not low.tube.riding() and q.inside(low.pos) < 0, "cannot enter from below: %s" % low.pos)
+	g.set_open(q.jam)
+	var open := _mover(g, start)
+	open.fwd = 1.0
+	for i: int in 60:
+		open.step(1.0 / 60.0)
+	ok(open.tube.riding(), "clearing the duck opens the same grid")
+
+func test_duck_recovers_stranded_bodies() -> void:
+	var g := _grid({"slide": "jammed"})
+	var q: SlidePath = g.slides[0]
+	for spot: Vector3 in [Vector3(17, 8, 20.87), Vector3(17, 8, 20.01), q.floor_at(12), q.floor_at(q.length - 3)]:
+		var m := _mover(g, spot)
+		m.can = false
+		for i: int in 30:
+			m.step(1.0 / 60.0)
+		ok(not m.tube.riding() and q.inside(m.pos) < 0.0 and not g.blocked(m.pos, 0.4), "rescued from %s to %s" % [spot, m.pos])
+		ok(m.pos.distance_to(q.top_at if spot.y > 6 else q.foot_at) < 4.0, "returned to the same end")
+	g.set_open(q.jam)
+	var stuck := _mover(g, q.floor_at(0.55))
+	stuck.can = false
+	for i: int in 60 * 9:
+		stuck.step(1.0 / 60.0)
+	ok(q.inside(stuck.pos) < 0 and not stuck.tube.riding() and not g.blocked(stuck.pos, 0.4), "a stranded rider gets out without input: %s" % stuck.pos)
+
+func test_duck_recovers_sim_and_reopens() -> void:
+	var r := _rig({"slide": "jammed"})
+	var g := r.sim.grid
+	var q: SlidePath = g.slides[0]
+	var slides: Slides = r.sim.module("slides")
+	var deck := g.node_at(Vector3(15, 8, 21))
+	var beak := g.node_at(Vector3(17, 8, 23.2))
+	var nav := r.sim.nav
+	ok(g.blocked(Vector3(16, 8, 21), 0.4) and not nav.reachable(q.top_node), "no route into the duck across the deck")
+	ok(nav.standing(beak) != beak and nav.dist(beak, deck) < INF, "can still chase somebody standing next to the beak")
+	ok(nav.dist(deck, beak) < INF, "can leave the cell beside the beak")
+	var p := r.player()
+	_put(r, p, q.floor_at(0.6))
+	var z := r.sim.add_zombie("runner", q.floor_at(q.length - 2.0), 0.0)
+	slides.add(z, q, q.length - 2.0, true)
+	r.step()
+	ok(not slides.in_tube(p) and p.pos.z > 22.5 and not g.blocked(p.pos, 0.4), "server rescues stranded player at %s" % p.pos)
+	ok(not slides.runs.has(z.id) and not z.climb.has("tube") and not g.blocked(z.pos, 0.4), "zombie back outside at %s" % z.pos)
+	g.set_open(q.jam)
+	r.sim.nav.refresh()
+	ok(not g.blocked(Vector3(16, 8, 21), 0.4) and nav.next(q.top_node, deck) == q.top_node and nav.standing(beak) == beak, "walking route reopens with the duck")
+	ok(r.until(12.0, func() -> bool: return z.climb.has("tube")), "zombie can use the cleared slide")
+	r.done()

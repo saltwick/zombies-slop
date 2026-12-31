@@ -91,7 +91,7 @@
 		"tent": {"name": "Flea Circus", "theme": "tent", "zone": "tent", "h": 0, "ceil": 11, "sky": false, "rects": [[33, 19, 43, 27]]},
 		"void": {"name": "The Overflow", "theme": "void", "zone": "void", "h": 0, "ceil": 30, "sky": true, "rects": [[12, 78, 31, 92]], "oval": {"cx": 21.5, "cz": 85, "rx": 10, "rz": 7.5}, "apart": true},
 		"forge": {"name": "The Boiler Room", "theme": "void", "zone": "void", "h": 0, "ceil": 30, "sky": true, "rects": [[3, 82, 7, 86]], "apart": true},
-		"walk": {"name": "Shark Walk", "zone": "fish", "theme": "fish", "h": 4, "ceil": 7, "sky": false, "passage": true, "sees": ["fish", "tent", "casino"], "rects": [[40, 10, 41, 18], [38, 15, 39, 17]]}
+		"walk": {"name": "Shark Walk", "zone": "fish", "theme": "fish", "h": 4, "ceil": 7, "sky": false, "passage": true, "sees": ["fish", "tent", "casino"], "access": "tent", "rects": [[40, 10, 41, 18], [38, 15, 39, 17]]}
 	},
 	"quest": {
 		"runes": [
@@ -121,7 +121,7 @@
 		"ducks": [
 			{"id": "duck0", "room": "pier", "cx": 10, "cz": 24, "dy": 0.26},
 			{"id": "duck1", "room": "fish", "cx": 43, "cz": 17, "dy": 0.26},
-			{"id": "duck2", "room": "ride", "cx": 19, "cz": 23, "dy": 0.26}
+			{"id": "duck2", "room": "ride", "cx": 19, "cz": 23, "dy": 0.5}
 		]
 	},
 	"props": [
@@ -135,11 +135,11 @@
 		{"x": 29, "z": 31, "kind": "crate", "h": 1.3, "room": "ticket"},
 		{"x": 4, "z": 26, "kind": "boat", "h": 1, "room": "pier"},
 		{"x": 4, "z": 27, "kind": "boat", "h": 1, "room": "pier"},
-		{"x": 8, "z": 26, "kind": "bar", "h": 1.1, "room": "pier"},
-		{"x": 9, "z": 26, "kind": "bar", "h": 1.1, "room": "pier"},
-		{"x": 10, "z": 26, "kind": "bar", "h": 1.1, "room": "pier"},
-		{"x": 9, "z": 25, "kind": "hob", "h": 1.2, "room": "pier"},
-		{"x": 10, "z": 25, "kind": "hob", "h": 1.2, "room": "pier"},
+		{"x": 8, "z": 27, "kind": "bar", "h": 1.1, "room": "pier"},
+		{"x": 9, "z": 27, "kind": "bar", "h": 1.1, "room": "pier"},
+		{"x": 10, "z": 27, "kind": "bar", "h": 1.1, "room": "pier"},
+		{"x": 9, "z": 25, "kind": "hob", "h": 0.95, "room": "pier"},
+		{"x": 10, "z": 25, "kind": "hob", "h": 0.95, "room": "pier"},
 		{"x": 7, "z": 31, "kind": "crate", "h": 1.5, "room": "pier"},
 		{"x": 8, "z": 31, "kind": "crate", "h": 1.5, "room": "pier"},
 		{"x": 13, "z": 34, "kind": "crate", "h": 1.5, "room": "pier"},
@@ -168,10 +168,6 @@
 		{"x": 16, "z": 23, "kind": "drum", "h": 1.3, "room": "ride"},
 		{"x": 25, "z": 25, "kind": "drum", "h": 1.3, "room": "ride"},
 		{"x": 25, "z": 26, "kind": "drum", "h": 1.3, "room": "ride"},
-		{"x": 20, "z": 23, "kind": "bar", "h": 1.1, "room": "ride"},
-		{"x": 21, "z": 23, "kind": "bar", "h": 1.1, "room": "ride"},
-		{"x": 20, "z": 24, "kind": "bar", "h": 1.1, "room": "ride"},
-		{"x": 21, "z": 24, "kind": "bar", "h": 1.1, "room": "ride"},
 		{"x": 36, "z": 23, "kind": "drum", "h": 1.25, "room": "tent"},
 		{"x": 37, "z": 23, "kind": "drum", "h": 1.25, "room": "tent"},
 		{"x": 38, "z": 23, "kind": "drum", "h": 1.25, "room": "tent"},
@@ -216,7 +212,7 @@
 		{"id": "d_walk", "a": "walk", "b": "casino", "cost": 1250, "label": "House Always Dies", "line": [40, 10, 42, 10], "y": 4}
 	],
 	"edges": [
-		{"line": [40, 19, 42, 19], "y": 4, "kind": "open"},
+		{"line": [40, 19, 42, 19], "y": 4, "kind": "open", "h": 2.8},
 		{"line": [40, 10, 40, 15], "y": 4, "kind": "rail", "look": "gallery", "h": 7},
 		{"line": [40, 15, 38, 15], "y": 4, "kind": "rail", "look": "gallery", "h": 7},
 		{"line": [38, 15, 38, 18], "y": 4, "kind": "rail", "look": "gallery", "h": 7},
@@ -225,7 +221,8 @@
 		{"line": [42, 10, 42, 19], "y": 4, "kind": "rail", "look": "gallery", "h": 7},
 		{"line": [35, 13, 38, 13], "y": 0.5, "kind": "rail", "look": "gallery", "h": 1.6},
 		{"line": [35, 16, 38, 16], "y": 0.5, "kind": "rail", "look": "gallery", "h": 1.6},
-		{"line": [38, 13, 38, 16], "y": 0.5, "kind": "rail", "look": "gallery", "h": 1.6}
+		{"line": [38, 13, 38, 16], "y": 0.5, "kind": "rail", "look": "gallery", "h": 1.6},
+		{"line": [35, 13, 35, 16], "y": 0.5, "kind": "rail", "look": "gallery", "h": 1.6}
 	],
 	"items": [
 		{"id": "pap", "kind": "machine", "cx": 5, "cz": 82, "fx": 0, "fz": 1, "room": "forge"},
@@ -391,29 +388,6 @@
 			]
 		},
 		{
-			"id": "gunwash",
-			"name": "The Gun Wash",
-			"options": [
-				{"id": "boiler", "w": 2},
-				{
-					"id": "fish",
-					"w": 1,
-					"do": [
-						{"op": "add", "to": "items", "rows": [{"id": "pap_x", "kind": "machine", "room": "fish", "cx": 38, "cz": 10, "fx": 0, "fz": 1}]}
-					],
-					"say": "A second Gun Wash opened in Unlicensed Aquarium."
-				},
-				{
-					"id": "casino",
-					"w": 1,
-					"do": [
-						{"op": "add", "to": "items", "rows": [{"id": "pap_x", "kind": "machine", "room": "casino", "cx": 33, "cz": 9, "fx": 0, "fz": -1}]}
-					],
-					"say": "A second Gun Wash opened in House Always Dies."
-				}
-			]
-		},
-		{
 			"id": "banana",
 			"name": "The Emergency Banana",
 			"options": [
@@ -537,6 +511,9 @@
 	],
 	"holes": [],
 	"colliders": [
+		{"at": [42, 0, 48], "r": 4.5, "h": 0.24, "look": "none", "carousel": true},
+		{"at": [42, 0, 48], "r": 0.55, "h": 12, "look": "none"},
+		{"at": [73, 0.5, 29], "size": [5.7, 5.7], "h": 4, "look": "none", "shots_pass": true},
 		{"at": [38, 0, 21], "size": [2.7, 4], "h": 1.15, "look": "planks"},
 		{"at": [50, 0, 21], "size": [2.7, 4], "h": 1.15, "look": "planks"}
 	],

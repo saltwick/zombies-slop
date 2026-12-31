@@ -22,7 +22,7 @@ Guns are the game. A spell is a special grenade: one press, one clear job. Three
 | Ice | Ice Patch (`frost_shot`, keep id) | control | **directional**: a breath of frost from the hand freezes a long strip in front of me, about 3.5 m wide and 11 m long, along the way I look, ragged frozen edge (no circle, no clean rectangle), follows stairs and slopes. Slows zombies, friends run faster on it |
 | Ice | **Ice Wall** (`ice_wall`) | control | raises a solid wall of ice out of the ground, see below |
 | Lightning | Chain Lightning (`chain_lightning`) | damage | tap for one chain, hold to steer a stream |
-| Lightning | Rush (`rush`) | team | everybody within 8 m runs 30% faster and shoots and reloads 25% faster for 7 s |
+| Lightning | Thunder (`thunder`) | control | a clap blows everybody within 9 m in a cone of 80 degrees far back, and spreads fire and water lying in it. A flash and a wall of pushed air, no lightning to see |
 | Holy | Holy Beam (`smite`) | damage | aim at the ground, a circle appears there, then a wide pillar of light comes down in it. An area (r about 3 m), extra on big ones |
 | Holy | Healing Halo (`halo`) | team | ring on the ground that heals friends and burns the dead |
 | Toon | **Toon Trouble** (`toon_trouble`) | damage | the gamble, see below |
@@ -40,6 +40,8 @@ Q aims on press and jumps on release. The base wait lives in `data/blip.json` (2
 
 ### Chain Lightning
 Tap for the original hit (35 mana, 0.30 walker health, six jumps losing 5% each). Keep holding to steer. Every 0.2 s the host finds a visible target under the crosshair, charges 4.4 mana and applies exactly the tap damage per mana. The last hit spends only what is left. Empty air costs nothing so you can sweep through a gap. The hand reaches forward, mana stops regenerating and the opener stays reserved until the first hit. Release without hitting anything returns the reservation with no cooldown or cast effects.
+
+With no zombie under the crosshair but water (`waters` of the map or a puddle, no ice on it), it goes into the water: live water, `water_r` 3.5 m, 5 s, same price. Held, it drains the same mana and can be swept along. A ring shows where it would go in.
 
 Walk and look freely. As with Ward, the gun stays down. Wait 6 s after release or 8 s after emptying the bar. Blip, swapping weapons or spells, losing the slot, melee, reload, grenade, rubber fists, teleport, going down, death, wheel, menus, chat, pause, focus loss and disconnect all end the hold. The host also stops after 0.7 s without a hold message.
 
@@ -84,7 +86,7 @@ Offers follow rounds 3, 6, 10, 14, 18, then every four. One shared roll per offe
 | Ice Patch | wider and longer | **Ice Slide** (weight x2, so it turns up often): keep holding and after .5 s the patch turns into the continuous ribbon I ride on (`slip_n_slay`); friends can ride it too. Or: **freezes solid** instead of slowing, frozen ones take +50% damage | frozen ones shatter when they die and take their neighbours along. Or: the ribbon stays and freezes who steps on it |
 | Ice Wall | longer, thicker | hitting it chills them, and it bursts into shards that hurt when it breaks or ends | press again: it topples away from me and crushes what is behind it |
 | Chain Lightning | more jumps | **while I carry it, my bullets chain** to 2 more | **ball lightning** stays, hops around things in the room and zaps for 8 s |
-| Rush | longer | whom we run through is shocked | kills make it last longer |
+| Thunder | throws further and reaches further (2x); wider cone (140 degrees) | whom it hits is stunned for 2 s after landing | 360 degrees |
 | Holy Beam | wider circle | marks survivors: +30% damage from all | more pillars walk outward from the first |
 | Healing Halo | bigger, longer | friends in it do +25% damage | **saves from going down, and gets everybody in it up** |
 | Toon Trouble | **bigger anvil and mallet** (stacks 3x, really bigger) | fizzles 25% -> 10%, and a fizzle gives the mana back | **piano**: replaces the anvil, huge, the keys fly out and bounce through the room, everybody near dances for 3 s |
@@ -119,12 +121,12 @@ Base costs and damage, 2026-12-30. Damage uses one normal walker's health before
 | Ice Patch | 35 | 8 | 12% and chill |
 | Ice Wall | 50 | 16 | Blocks the path |
 | Chain Lightning | 35 + 22/s | 6 or 8 | 30%, then six jumps losing 5% each. Same damage per mana while held |
-| Rush | 45 | 20 | Run 30% faster and fire 25% faster |
+| Thunder | 40 | 10 | 20%, and a long throw. 30% more against a wall |
 | Holy Beam | 45 | 9 | 60%, double against marked targets |
 | Healing Halo | 55 | 18 | Heals 12/s and burns for 13% per second |
 | Toon Trouble | 45 | 8 | Anvil 140%, mallet 160% or a fizzle |
 | Pocket Hole | 50 | 16 | 60% on landing |
-| Ward | 15 + 4/s + load | 5 or 8 | Blocks attacks and pushes. Each unit of load adds 0.8 mana/s |
+| Ward | 15 + 10/s + load | 5 or 8 | Blocks attacks and pushes. Each unit of load adds 1.2 mana/s. A full bar holds it 8.5 s with nobody at it, 3.5 s against twelve walkers |
 | Bubble Shield | 55 | 18 | Stops 16 hits or lasts 6 s, then the wait starts |
 
 ### Moving crowd
@@ -138,7 +140,6 @@ Each cell gives **spell damage share / spell kill share**, both percentages roun
 | Ice Patch | 4 / 1 | 8 / 3 | 1 / 1 | 5 / 1 |
 | Ice Wall | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 | Chain Lightning | 11 / 2 | 13 / 5 | 5 / 1 | 7 / 1 |
-| Rush | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 | Holy Beam | 16 / 6 | 24 / 13 | 8 / 2 | 12 / 3 |
 | Healing Halo | 11 / 5 | 22 / 14 | 5 / 2 | 12 / 4 |
 | Toon Trouble | 9 / 12 | 23 / 31 | 6 / 8 | 14 / 17 |
@@ -195,8 +196,7 @@ Contract between the rules (sim, this page) and the pictures (`client/abilities/
 | | `spell{a: "ball", pos, secs}` | ball lightning is there, about 0.5 m wide, 1.2 m above the floor |
 | | `spell{a: "hop", from, to, secs, z}` | it hops in an arc to the next thing; `z` = 0 when it is a place, not a zombie. Its zaps are `chain{look: "ball"}` |
 | | `spell{a: "end", pos}` | gone |
-| Rush | `spell{a: "land", pos, r, secs, pids: [ids]}` | who got it. Row of everybody who has it: `rush: {left, mul}`. A longer `left` = kills keep it going |
-| | `spell{a: "bump", z, pos}` | the spicy one: shocked somebody by running through |
+| Thunder | `spell{a: "land", pos, r, wide, yaw}` | the flash and the wall of air, `wide` degrees round `yaw`. My own is shown at once and not again when the host answers |
 | Holy Beam | `spell{a: "tell", pos, r, secs, top, step}` then `spell{a: "land", pos, r, top, step}` | the circle, then the pillar. `step` 0 = the first, 1, 2, 3 = pillars that walk outward (each has an id of its own, no `cast`) |
 | Halo | `spell{a: "land", pos, r}` + `surf` kind `holy` | as before. `save` in the surf row true = unhinged version |
 | | `angel{a: "save", pid, by, secs, pos, from}` / `{a: "up", ...}` | it kept somebody from going down / got somebody up. Same as the old Guardian Angel, so its pictures fit |

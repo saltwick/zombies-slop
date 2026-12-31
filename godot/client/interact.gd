@@ -101,7 +101,7 @@ func _process(dt: float) -> void:
 
 func _show() -> void:
 	var p: Dictionary = target.get("prompt", {})
-	var key: String = "" if target.is_empty() else "%s|%s|%s|%s|%s%s%s%s" % [target["id"], p["key"], p["ok"], p["vars"], p.get("text", ""), p.get("cost", 0), p.get("warn", ""), p.get("page", false)]
+	var key: String = "" if target.is_empty() else "%s|%s|%s|%s|%s|%s%s%s%s" % [target["id"], p.get("keys", []), p["key"], p["ok"], p["vars"], p.get("text", ""), p.get("cost", 0), p.get("warn", ""), p.get("page", false)]
 	if key == _shown:
 		return
 	_shown = key
@@ -152,9 +152,20 @@ func _press() -> void:
 
 ## The key of a spell slot while I look at a spell I could have: it goes into that slot. False = the key casts.
 func take_slot(i: int) -> bool:
-	if not usable() or target.get("type") != "spot":
+	if not usable():
+		return false
+	if (target.get("prompt", {}) as Dictionary).has("also"):
+		return _say_no(i)
+	if target.get("type") != "spot":
 		return false
 	var s: Dictionary = target["offer"]
+	if s.has("swap"): # F is the first mod, the spell keys are the others
+		if not s["ok"] or i + 1 >= s["swap"].size() or not _means_it():
+			return false
+		if ctx.time - _last_use >= 0.12:
+			_last_use = ctx.time
+			_spots.buy(target, i + 1)
+		return true
 	var mine: Array = ctx.me.get("spells", [])
 	if s["what"] != "spell" or not s["ok"] or i >= mine.size() or not (s["full"] or str(mine[i]) == ""):
 		return false
@@ -165,8 +176,31 @@ func take_slot(i: int) -> bool:
 		_spots.buy(target, i)
 	return true
 
+## My find in the crate: E leaves it to the others, Z gives it back for points.
+func _say_no(i: int) -> bool:
+	var also: Array = target["prompt"]["also"]
+	var what: String = ["share", "no"][i] if i < 2 else ""
+	if not also.has(what) or not _means_it():
+		return false
+	if ctx.time - _last_use >= 0.12:
+		_last_use = ctx.time
+		ctx.sound("click")
+		ctx.send({"t": "case", "id": target["id"], "do": what})
+	return true
+
+## Alone there is nobody to share with.
+func _with_keys(p: Dictionary) -> Dictionary:
+	if not p.has("also"):
+		return p
+	if not (ctx.G.get("players", []) as Array).any(func(o: Dictionary) -> bool: return int(o["id"]) != ctx.my_id):
+		p["also"].erase("share")
+	p["keys"] = []
+	for what: String in p["also"]:
+		p["keys"].append([KeyCap.label_for("cast" if what == "share" else "cast2"), Data.text("case_" + what, {"n": p["refund"]})])
+	return p
+
 func _keep_aim() -> void:
-	var now: String = str(target["id"]) if target.get("type") == "spot" else ""
+	var now: String = str(target["id"]) if target.get("type") == "spot" or (target.get("prompt", {}) as Dictionary).has("also") else ""
 	if now != _aimed:
 		_aimed = now
 		_aimed_at = ctx.time
@@ -188,7 +222,7 @@ func _buy(t: Dictionary) -> void:
 	if ctx.time - _last_use < 0.12:
 		return
 	_last_use = ctx.time
-	if t["prompt"]["ok"] and not t["prompt"].has("keys"):
+	if t["prompt"]["ok"] and (not t["prompt"].has("keys") or t["prompt"].has("mods")):
 		_spots.buy(t)
 		return
 	ctx.sound("deny")
@@ -298,7 +332,7 @@ func _find() -> Dictionary:
 			var p: Dictionary = Rules.prompt(it, G, me, Data.tables)
 			if p.get("key") in ["prompt_box_busy", "prompt_take", "prompt_take_drop"]:
 				s -= 1.5 # my own prize first
-			_offer(s, "item", it["id"], _not_when_full(it, p), float(p.get("hold", 0.0)) > 0.0)
+			_offer(s, "item", it["id"], _with_keys(_not_when_full(it, p)), float(p.get("hold", 0.0)) > 0.0)
 	if ctx.get("abilities") and _best.is_empty():
 		var hole: int = ctx.abilities.ground.hole_near(ctx.player.pos)
 		if hole != 0:

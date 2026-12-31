@@ -194,7 +194,7 @@ export class Rooms {
 
   admit(c, bucket, m) {
     const refuse = why => {end(c, why); return c;};
-    if (!m || m.v !== 6) return refuse("version");
+    if (!m || !Number.isSafeInteger(m.v) || m.v < 6) return refuse("version"); // the first one that knew this relay
     const now = Date.now();
     let r;
     if (m.op === "create") {
@@ -206,13 +206,14 @@ export class Rooms {
         this.creators.set(bucket.ip, made);
       }
       if (++made.count > 3) return refuse("busy");
-      r = {id:crypto.randomUUID(), code:this.freshCode(), seats:new Map(), next:0, locked:false,
+      r = {v:m.v, id:crypto.randomUUID(), code:this.freshCode(), seats:new Map(), next:0, locked:false,
            expires:now + 6 * 3600000, empty:now, banned:new Set()};
       this.rooms.set(r.id, r);
     } else if (m.op === "join") {
       if (bucket.misses >= 5) return refuse("busy");
       r = [...this.rooms.values()].find(r => r.code === m.code);
       if (!r) {bucket.misses++; return refuse("code");}
+      if (r.v !== m.v) return refuse("version"); // guests and host need the same game
       if (typeof m.device !== "string" || !/^[a-f0-9]{32}$/.test(m.device)) return refuse("invalid");
       if (r.banned.has(m.device)) return refuse("kicked");
       if (!r.seats.get(0).ws || r.locked) return refuse("locked");

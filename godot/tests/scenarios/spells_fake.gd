@@ -2,7 +2,7 @@ extends "res://tests/scenarios/spells_reel.gd"
 ## The pictures of the spells without the sim's word: plays the events of docs/MAGIC.md "Events for the view" by hand, so a look can be made and checked
 ## however far the rules are. --only=ball,charge,nuke,breath,wall,... --view=me|side --tag=.. --look=dark. Same frames as spells_reel.
 
-const PLAY: Array[String] = ["ball", "charge", "nuke", "breath", "shatter", "wall", "wall_fall", "chain", "spark", "ball_lightning", "rush", "beam", "halo", "save",
+const PLAY: Array[String] = ["ball", "charge", "nuke", "breath", "shatter", "wall", "wall_fall", "chain", "spark", "ball_lightning", "thunder", "beam", "halo", "save",
 	"slide", "anvil", "mallet", "fizzle", "piano", "big_anvil", "hole", "vortex", "ward", "ward_burst", "ward_throw", "bubble", "spiky"]
 
 var _id: int = 900000
@@ -184,15 +184,10 @@ func _play_ball_lightning() -> void:
 	cues.append([4.4, func() -> void: _say({"a": "end", "pos": places[4]})])
 	await film("ball_lightning", 5.0, cues)
 
-func _play_rush() -> void:
-	var cues: Array = [[0.3, func() -> void:
-		_cast_("rush", "lightning")
-		_say({"a": "land", "pos": ctx.player.pos, "r": 8.0, "secs": 2.6, "pids": [ctx.my_id]})],
-		[0.6, func() -> void: hold("move_forward", true)],
-		[2.2, func() -> void: hold("move_forward", false)],
-		[1.6, func() -> void: _say({"a": "bump", "z": 1, "pos": _spot(3.0, 0.5)})]]
-	await film("rush", 3.4, cues)
-	await tp(at, yaw)
+func _play_thunder() -> void:
+	await film("thunder", 2.4, [[0.3, func() -> void:
+		_cast_("thunder", "lightning")
+		_say({"a": "land", "pos": ctx.player.pos, "r": 9.0, "wide": 80.0, "yaw": ctx.player.yaw})]])
 
 func _play_beam() -> void:
 	var cues: Array = [[0.2, func() -> void:

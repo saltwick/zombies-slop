@@ -49,6 +49,10 @@ func _film() -> void:
 				dev("gum", {"n": 1, "v": 60})
 				await _roll(id, 4.6, [[1.0, func() -> void: press("fire")], [1.6, func() -> void: press("ads", 0.1)],
 					[2.7, func() -> void: hold("fire", true)], [4.1, func() -> void: hold("fire", false)]])
+			"freezer":
+				dev("freeze", {"on": true})
+				_aim(6.5, 0.15, 0.95)
+				await _roll(id, 5.6, [[0.3, func() -> void: hold("fire", true)], [3.95, func() -> void: hold("fire", false)], [4.58, func() -> void: press("fire")]])
 			"flame":
 				await _roll(id, 3.0, [[0.3, func() -> void: hold("fire", true)], [2.3, func() -> void: hold("fire", false)]])
 			_:
@@ -98,7 +102,7 @@ func _load() -> void:
 					elif what == "flame":
 						ctx.emit("flame", {"pid": ids[i], "pap": i % 2 == 0, "d": d})
 					elif what == "wonder" and int(t * 10.0) % 8 == i:
-						ctx.emit("wonder", {"pid": ids[i], "pos": _fwd(7.0, i - 3.5) + Vector3(0, 1, 0), "fx": ["gust", "freeze", "shrink", "hole", "bees"][i % 5], "r": 5.0, "dir": d, "dur": 2.0, "f": 9900 + i})
+						ctx.emit("wonder", {"pid": ids[i], "pos": _fwd(7.0, i - 3.5) + Vector3(0, 1, 0), "fx": ["gust", "shrink", "hole", "bees"][i % 4], "r": 5.0, "dir": d, "dur": 2.0, "f": 9900 + i})
 			await get_tree().process_frame
 			spent += toys.last
 			n += 1
@@ -286,4 +290,9 @@ func _wonder() -> void:
 		await _give(id)
 		await _crowd(9)
 		_aim(6.5, 0.0, 0.7)
-		await _snap(id, {"gust": [0.08, 0.2, 0.45], "freezer": [0.2, 0.4, 1.0], "shrink": [0.15, 0.3, 0.8], "hole": [0.3, 0.8, 2.0], "bees": [0.3, 1.0, 1.8], "raygun": [0.12, 0.2], "goose": [0.25, 0.4]}[id], func() -> void: press("fire"))
+		if id == "freezer":
+			_aim(6.5, 0.15, 0.95)
+			await _snap(id, [0.35, 1.6, 2.68, 3.55], func() -> void: hold("fire", true))
+			hold("fire", false)
+			continue
+		await _snap(id, {"gust": [0.08, 0.2, 0.45], "shrink": [0.15, 0.3, 0.8], "hole": [0.3, 0.8, 2.0], "bees": [0.3, 1.0, 1.8], "raygun": [0.12, 0.2], "goose": [0.25, 0.4]}[id], func() -> void: press("fire"))

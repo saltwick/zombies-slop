@@ -2,10 +2,10 @@ extends Scenario
 ## Every spell in the real game, from my own eyes. --only=fireball,ward,... (default all) --part=spells|blip|ground|react|inside|pools|film, --map=...
 ## Frames of one cast land in .shots/spells_show/<spell>_<hundredths>.png.
 
-const ORDER := ["fireball", "firewall", "frost_shot", "ice_wall", "chain_lightning", "rush", "smite", "halo", "toon_trouble", "pocket_hole", "ward", "bubble"]
+const ORDER := ["fireball", "firewall", "frost_shot", "ice_wall", "chain_lightning", "thunder", "smite", "halo", "toon_trouble", "pocket_hole", "ward", "bubble"]
 ## seconds after the press that are worth a picture
 const TIMES := {"fireball": [0.06, 0.18, 0.3, 0.45], "firewall": [0.25, 0.7, 1.5, 2.6], "frost_shot": [0.08, 0.2, 0.32, 0.9], "ice_wall": [0.2, 0.5, 0.65, 0.8, 1.4],
-	"chain_lightning": [0.05, 0.12, 0.2, 0.35], "rush": [0.1, 0.3, 0.8, 1.4], "smite": [0.06, 0.4, 0.62, 0.75], "halo": [0.12, 0.35, 1.2, 3.0], "toon_trouble": [0.1, 0.4, 0.7, 0.95, 1.3],
+	"chain_lightning": [0.05, 0.12, 0.2, 0.35], "thunder": [0.04, 0.1, 0.2, 0.4, 0.8], "smite": [0.06, 0.4, 0.62, 0.75], "halo": [0.12, 0.35, 1.2, 3.0], "toon_trouble": [0.1, 0.4, 0.7, 0.95, 1.3],
 	"pocket_hole": [0.12, 0.5, 1.5], "ward": [0.15, 0.5, 1.2, 2.2, 2.6], "bubble": [0.12, 0.4, 1.5]}
 
 var at: Vector3
@@ -53,9 +53,6 @@ func _fresh(id: String) -> void:
 func _cast(id: String) -> void:
 	hold("cast", true)
 	var secs: float = {"firewall": 1.6, "fireball": 0.06, "ice_wall": 0.55, "smite": 0.12, "halo": 0.12, "pocket_hole": 0.12, "bubble": 0.3, "ward": 2.4}.get(id, 0.06)
-	if id == "rush":
-		hold("move_forward", true)
-		get_tree().create_timer(1.5).timeout.connect(func() -> void: hold("move_forward", false))
 	if id == "firewall":
 		var tw: Tween = create_tween()
 		tw.tween_method(func(k: float) -> void: ctx.player.yaw = yaw + k, 0.4, -0.45, 1.3)

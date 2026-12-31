@@ -96,3 +96,47 @@ func test_bench_and_glowup_commands_arrive() -> void:
 	_dev(rig, "glow", {"id": "thick_skin"})
 	ok(rig.p.glow.has("thick_skin"), "glow-up taken")
 	rig.done()
+
+## A layout change replaces a running scene. The first play state has to reach
+## every seat before its teleport or that teleport goes to the discarded scene.
+func test_layout_restart_spawns() -> void:
+	for map: String in ["classic", "big", "resort"]:
+		var room := Room.new()
+		room.setup({"map": map, "seed": 5, "dev": true})
+		room.handle(1, {"t": "join", "name": "Host"})
+		room.handle(2, {"t": "join", "name": "Guest"})
+		if map == "resort":
+			room.sim.layout_picks = {"pool": "drained", "bridge": "whole"} # frozen and fallen clash
+		room.handle(1, {"t": "start"})
+		room.packets.clear()
+		for group: Dictionary in room.sim.layout.map.variants:
+			# Exercise every option, restoring the original one last.
+			var options: Array = group.options.duplicate()
+			var original := Layout.option(room.sim.layout.map, group.id, room.sim.layout.picks[group.id])
+			options.erase(original)
+			options.append(original)
+			for option: Dictionary in options:
+				room.handle(1, {"t": "dev", "cmd": "layout", "panel": true, "group": group.id, "option": option.id})
+				_check_spawns(room, map + " " + group.id + "." + option.id)
+				eq(room.sim.layout.picks[group.id], option.id, "selected option")
+		room.handle(1, {"t": "dev", "cmd": "over"})
+		room.packets.clear()
+		room.handle(1, {"t": "restart"})
+		_check_spawns(room, map + " play again")
+		room.dispose()
+
+func _check_spawns(room: Room, what: String) -> void:
+	var loaded: Array = []
+	var spawned: Array = []
+	for packet: Array in room.packets:
+		var m: Dictionary = Protocol.decode_server(packet[1])
+		if m.t == "g" and m.phase == "play" and m.layout.picks == room.sim.layout.picks:
+			loaded.assign(packet[0])
+		if m.get("k") == "tp":
+			var peer: int = room.peer_of[m.pid]
+			ok(peer in loaded and peer in packet[0], "%s seat %d got the map before the teleport" % [what, peer])
+			eq(m.pos, room.sim.player_spawn(peer - 1).pos, what)
+			ok(not room.sim.grid.blocked(m.pos, 0.4), "%s free spawn %s" % [what, m.pos])
+			spawned.append(peer)
+	eq(spawned, [1, 2], what)
+	room.packets.clear()

@@ -132,20 +132,12 @@ func _window(id: String, w: Dictionary) -> void:
 	shell.bin.put(kit, "window", face, yaw)
 	_win_ix[id] = _windows.size()
 	_windows.append({"id": id, "pos": face, "basis": Basis(Vector3.UP, yaw), "n": BOARDS})
-	var cell: int = int(w["z"]) * g.width + int(w["x"])
-	if g.cell_count[cell] == 0:
-		_alcove(w, n, face)
+	if w.has("pocket"):
+		_alcove(w["pocket"], n, face)
 
-## What you see behind the boards of a map made of rock: a sealed brick recess behind the repairable boards.
-func _alcove(w: Dictionary, n: Vector3, face: Vector3) -> void:
-	var deep: float = 1.7
-	for k: int in 2:                             # as far as there is rock
-		var x: int = int(w["x"]) - int(w["dx"]) * (k + 1)
-		var z: int = int(w["z"]) - int(w["dz"]) * (k + 1)
-		if x < 0 or z < 0 or x >= g.width or z >= g.depth or g.cell_count[z * g.width + x] == 0:
-			deep += 1.0
-		else:
-			break
+## Drop the baked light to zero behind the jamb. A passing zombie and its
+## eyes should be the first things visible through a gap in the boards.
+func _alcove(deep: float, n: Vector3, face: Vector3) -> void:
 	var side := Vector3(n.z, 0, -n.x)
 	var half: float = 1.0
 	var h: float = 2.5
@@ -153,17 +145,16 @@ func _alcove(w: Dictionary, n: Vector3, face: Vector3) -> void:
 	var b: Vector3 = face + side * half
 	var back: Vector3 = -n * deep
 	var up := Vector3(0, h, 0)
-	var wall := Color("#4a4f6a")
-	var brick: int = WorldMats.layer("brick")
+	var wall := Color("#252636")
+	var layer := WorldMats.layer("concrete")
 	var bin: MeshBin = shell.bin
 	var lane: Array[Vector2] = [Vector2(0, 0), Vector2(deep, 0), Vector2(deep, h), Vector2(0, h)]
-	bin.quad([a, a + back, a + back + up, a + up], side, wall, brick, [0.8, 0.5, 0.5, 0.8], lane)
-	bin.quad([b + back, b, b + up, b + back + up], -side, wall, brick, [0.5, 0.8, 0.8, 0.5], lane)
-	bin.quad([a, b, b + back, a + back], Vector3.UP, Color("#565a70"), WorldMats.layer("cobble"), [0.9, 0.9, 0.6, 0.6], lane)
-	bin.quad([a + up + back, b + up + back, b + up, a + up], Vector3.DOWN, Color("#3a3a50"), WorldMats.layer("concrete"), [0.5, 0.5, 0.6, 0.6], lane)
-	bin.quad([a + back, b + back, b + back + up, a + back + up], n, Color("#323448"), brick,
-		[0.4, 0.4, 0.6, 0.6], [Vector2(0, h), Vector2(2, h), Vector2(2, 0), Vector2.ZERO])
-	bin.put("common", "planks", face + back * 0.76, atan2(n.x, n.z), Vector3(0.68, 0.9, 0.45))
+	var fade: Array[float] = [0.25, 0, 0, 0.25]
+	bin.quad([a, a + back, a + back + up, a + up], side, wall, layer, fade, lane)
+	bin.quad([b + up, b + back + up, b + back, b], -side, wall, layer, fade, lane)
+	bin.quad([b, b + back, a + back, a], Vector3.UP, wall, layer, fade, lane)
+	bin.quad([a + up, a + up + back, b + up + back, b + up], Vector3.DOWN, wall, layer, fade, lane)
+	bin.quad([a + back, b + back, b + back + up, a + back + up], n, Color.BLACK, layer, [0, 0, 0, 0], lane, 1.0)
 
 func _board_meshes() -> void:
 	for b: int in BOARDS:

@@ -176,3 +176,26 @@ func test_washed_tray_and_pickup_selection() -> void:
 	_click(true)
 	eq(rig.w.kind().uid, 0, "cycle around the larger hand")
 	await _done()
+
+func test_ray_fuel_and_remote_tail() -> void:
+	await _start("freezer", {}, 1)
+	var ray: Toy = rig.toys.of("cold_ray")
+	var s := rig.w.slots.active()
+	rig.w.held = true
+	rig.run(6.1)
+	ok(s.mag >= 3 and s.mag <= 5, "still pouring at six seconds")
+	eq(ray._active.size(), 1, "one continuous beam")
+	eq(rig.ctx.heard.count("freezer"), 1, "one start sound")
+	rig.run(0.6)
+	ok(s.mag == 0 and rig.w.reloading, "auto reload after 6.5 seconds")
+	rig.w.held = false
+	eq(ray._active.size(), 0, "cut off on empty")
+	eq(rig.ctx.heard.count("freeze_end"), 1, "one tail")
+	rig.run(2.0)
+	ok(s.full() and s.reserve == 325, "one tank loaded")
+	rig.hear("cold_ray", {"pid": 2, "d": Vector3.FORWARD, "reach": 24.0, "pap": true})
+	rig.run(0.2)
+	ok(ray._active[2].face.visible, "a friend's beam")
+	rig.run(0.2)
+	eq(ray._active.size(), 0, "no stuck beam if the last message goes missing")
+	await _done()

@@ -22,7 +22,7 @@ for name,w in [('small',1.51),('medium',3.45),('large',5.62)]:
         ball(stone if i%2 else ash,x,.29*k,.234*sin(i*2),.458*k,.291*k,.485*k,n=6)
         if i%2:B(iron,x,.187,.46,.41,.201,.335,.061,.412)
     for j in range(2):
-        B(oak if j==0 else wood,0,.444+j*.214,0,w,.196,.281,.043,(-1)**j*.376/max(1,w))
+        B(oak if j==0 else wood,0,.444+j*.214,0,w,.196,.281+.02*j,.043,(-1)**j*.376/max(1,w))
     for s in S:
         B(stone,s*w*.241,.623,0,w*.412,.56,.762,.108,s*.324)
         rod(iron,(s*w*.337,.744,0),(s*w*.386,1.128,.061),.027)

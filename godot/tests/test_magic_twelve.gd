@@ -126,6 +126,31 @@ func test_ice_patch_glow_ups() -> void:
 	eq(_spell(r, "shards").size(), 1, "told")
 	r.done()
 
+func test_a_friend_follows_later() -> void:
+	var r: MagicRig = _bed("ice", "frost_shot", ["slide"], 2)
+	var ride: SimModule = r.sim.module("ice_ride")
+	var from: Vector3 = r.p.pos
+	r.cast(r.p, "frost_shot", r.at(10, 0))
+	r.hold(r.p, "frost_shot", 0.6)
+	for i: int in 12:
+		r.hold(r.p, "frost_shot", 0.1)
+		r.p.pos += Vector3(1.0, 0, 0)
+	r.let_go(r.p, "frost_shot")
+	r.run(4.0)
+	ok(not ride.call("riding", r.p), "the rider is long off")
+	var q: SimPlayer = r.sim.players[2]
+	q.pos = from + Vector3(2, 0, 0)
+	q.flags = int(E.F["SPRINT"])
+	q.yaw = 0.0
+	r.run(0.1)
+	eq((ride.get("guests") as Dictionary).size(), 0, "running across it is only that")
+	q.yaw = -PI * 0.5
+	r.run(0.1)
+	eq((ride.get("guests") as Dictionary).keys(), [2], "running along it takes them with it")
+	r.run(8.0)
+	eq((ride.get("guests") as Dictionary).size(), 0, "until it has melted")
+	r.done()
+
 func test_ice_slide() -> void:
 	var r: MagicRig = _bed("ice", "frost_shot", ["slide", "rink"], 2)
 	var ride: SimModule = r.sim.module("ice_ride")
@@ -178,31 +203,66 @@ func test_ball_lightning() -> void:
 	eq(_spell(r, "end").size(), 1, "gone after eight seconds")
 	r.done()
 
-func test_rush() -> void:
-	var r: MagicRig = _bed("lightning", "rush", ["bump", "frenzy"], 3)
-	var q: SimPlayer = r.sim.players[2]
-	var away: SimPlayer = r.sim.players[3]
-	q.pos = r.at(5, 0)
-	away.pos = r.at(20, 0)
-	r.cast(r.p, "rush", r.at(5, 0))
-	r.run(0.1)
-	eq(_spell(r, "land")[0]["pids"], [1, 2], "everybody near, and me")
-	near(q.stats.value("move_speed", 1.0), 1.3, 0.001, "faster")
-	near(q.stats.value("fire_rate", 1.0), 1.25, 0.001, "shoots faster")
-	near(q.stats.value("reload_time", 1.0), 0.8, 0.001, "loads faster")
-	near(away.stats.value("move_speed", 1.0), 1.0, 0.001, "not from over there")
-	near(WorldState.player_row(r.sim, q)["rush"]["left"], 6.9, 0.11, "seven seconds")
-	var z: Zom = r.tank(q.pos + Vector3(0.8, 0, 0))
-	q.vel = Vector3(6, 0, 0)
-	r.run(0.1)
-	ok(r.st(z, "shocked") and r.lost(z) > 0.15, "whom we run through is shocked")
-	for i: int in 5:
-		r.sim.hit(Hit.make(r.dummy(r.at(9, i), 1.0), q, 100.0, ["gun"], "gun"))
-	r.run(0.05)
-	ok(float(WorldState.player_row(r.sim, r.p)["rush"]["left"]) > 8.0, "kills make it last, for all of us")
-	r.run(12.0)
-	ok(not q.mem.has("rush") and is_equal_approx(q.stats.value("move_speed", 1.0), 1.0), "and then it is over")
+func _way(z: Zom, from: Vector3) -> float:
+	return Vector2(z.pos.x - from.x, z.pos.z - from.z).length()
+
+func test_thunder() -> void:
+	var r: MagicRig = _bed("lightning")
+	var front: Array[Zom] = [r.tank(r.at(3, 0)), r.tank(r.at(6, 3)), r.tank(r.at(8, -4))]
+	var away: Array[Zom] = [r.tank(r.at(-3, 0)), r.tank(r.at(2, 5)), r.tank(r.at(11, 9))]
+	for z: Zom in front + away:
+		z.speed = 0.01 # nailed ones do not fly
+	var was: Array = (front + away).map(func(z: Zom) -> float: return _way(z, r.p.pos))
+	r.cast(r.p, "thunder", r.at(9, 0))
+	r.run(1.2)
+	for i: int in 3:
+		ok(_way(front[i], r.p.pos) > float(was[i]) + 4.0, "in the cone: thrown %.1f m" % (_way(front[i], r.p.pos) - float(was[i])))
+		near(r.lost(front[i]), 0.2, 0.32, "a little hurt")
+		ok(not r.st(front[i], "stunned"), "no stun without the glow-up")
+		near(_way(away[i], r.p.pos), was[3 + i], 0.3, "behind me, beside me, out of reach: stays")
 	r.done()
+
+func test_thunder_glow_ups() -> void:
+	var far: Array[float] = []
+	for up: String in ["", "thunder_far"]:
+		var r: MagicRig = _bed("lightning")
+		if up != "":
+			(r.sim.module("glowups") as Glowups).take(r.p, up)
+		var z: Zom = r.tank(r.at(3, 0))
+		z.speed = 0.01
+		r.cast(r.p, "thunder", r.at(9, 0))
+		r.run(1.0)
+		far.append(_way(z, r.p.pos) - 3.0)
+		r.done()
+	near(far[1] / far[0], 1.4, 0.12, "40 percent further: %s" % [far])
+	var q: MagicRig = _bed("lightning", "thunder", ["round", "stun"])
+	var behind: Zom = q.tank(q.at(-4, 0))
+	behind.speed = 0.01
+	q.cast(q.p, "thunder", q.at(9, 0))
+	q.run(0.7)
+	ok(_way(behind, q.p.pos) > 8.0, "all round")
+	ok(q.st(behind, "stunned"), "stunned after the landing")
+	q.run(1.2)
+	ok(q.st(behind, "stunned"), "still")
+	q.run(0.8)
+	ok(not q.st(behind, "stunned"), "two seconds")
+	q.done()
+
+## Fire and water go on ahead, not back at me, and only what lies in the cone.
+func test_thunder_spreads_fire_and_water() -> void:
+	for kind: String in ["fire", "water"]:
+		var r: MagicRig = _bed("lightning")
+		r.sim.surfaces.call("add", kind, r.at(4, 0), {"by": r.p, "r": 1.2, "ttl": 9.0})
+		r.sim.surfaces.call("add", kind, r.at(-4, 0), {"by": r.p, "r": 1.2, "ttl": 9.0})
+		var z: Zom = r.tank(r.at(5.5, 0.5))
+		r.cast(r.p, "thunder", r.at(9, 0))
+		r.run(0.15)
+		var list: Array = (r.sim.surfaces.get("patches") as Dictionary).values().filter(func(s: SurfacePatch) -> bool: return s.kind == kind)
+		ok(list.size() >= 6, "%s is carried on: %d" % [kind, list.size()])
+		eq(list.filter(func(s: SurfacePatch) -> bool: return s.pos.x < r.p.pos.x + 2.0).size(), 1, "nothing thrown back at me")
+		ok(list.any(func(s: SurfacePatch) -> bool: return s.pos.x > r.p.pos.x + 9.0), "some of it far")
+		ok(r.st(z, "burning" if kind == "fire" else "wet"), "who stands there gets it")
+		r.done()
 
 # ---- holy ----
 func test_beam_glow_ups() -> void:

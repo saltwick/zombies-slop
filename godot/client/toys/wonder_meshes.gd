@@ -56,23 +56,3 @@ static func bees(n: int) -> ArrayMesh:
 		for k: int in 4:
 			custom.append(rng.randf())
 	return merge(kits, custom, alpha)
-
-static func crystals() -> ArrayMesh:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 11
-	var kits: Array = []
-	var custom := PackedFloat32Array()
-	for i: int in 26:
-		var far: float = sqrt((i + 0.5) / 26.0)
-		var a: float = i * 2.4
-		var h: float = lerpf(1.15, 0.45, far) * rng.randf_range(0.7, 1.25)
-		var spike := CylinderMesh.new()
-		spike.top_radius = 0.0
-		spike.bottom_radius = h * 0.17
-		spike.height = h
-		spike.radial_segments = 5
-		spike.rings = 0
-		var lean := Basis(Vector3(sin(a), 0.0, -cos(a)).normalized(), -0.55 * far - 0.1)
-		kits.append(PrimKit.new().add(spike, Color("bff4ff"), Transform3D(lean, Vector3(cos(a) * far, h * 0.42, sin(a) * far))).mesh(null))
-		custom.append_array([far, rng.randf(), 0.0, 0.0])
-	return merge(kits, custom, PackedFloat32Array())

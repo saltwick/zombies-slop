@@ -38,7 +38,7 @@ func run(c: Ctx) -> void:
 		_aim(6.5, 0.0, {"fireball": 0.9, "frost_shot": 0.9, "chain_lightning": 1.1}.get(id, 0.05))
 		dev("freeze", {"on": false})
 		_cast(id)
-		await wait({"firewall": 2.6, "halo": 1.6, "ward": 3.2, "ice_wall": 2.4, "toon_trouble": 2.2, "rush": 2.0, "pocket_hole": 2.2}.get(id, 1.5))
+		await wait({"firewall": 2.6, "halo": 1.6, "ward": 3.2, "ice_wall": 2.4, "toon_trouble": 2.2, "thunder": 2.0, "pocket_hole": 2.2}.get(id, 1.5))
 	await wait(0.5)
 
 ## The host lays something down and says so with its yaw; the guest does the rest.

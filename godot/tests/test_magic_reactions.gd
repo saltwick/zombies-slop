@@ -14,6 +14,8 @@ const PAIRS: Array = [
 	["water", "frost_shot", "big_freeze", "ice"],
 	["live_water", "frost_shot", "freeze_live", "ice"],
 	["fire", "thunderclap", "fanned_flames", "fire"],
+	["fire", "thunder", "fanned_flames", "fire"],
+	["water", "thunder", "splash", "water"],
 	["fire", "boxing_glove", "fanned_flames", "fire"],
 	["fire", "smite", "fire_on_holy", "holy_fire"],
 	["holy", "fireball", "holy_fire", "holy_fire"],
@@ -216,6 +218,18 @@ func test_pool_lightning() -> void:
 	# at the edge it is cut off
 	r.sim.surfaces.call("touch", Vector3(47.5, 0.5, 40), 1.5, "shock", r.p)
 	ok(r.surf(Vector3(48.3, 0, 40), "live_water") != null and r.surf(Vector3(47.7, 0, 40), "live_water") == null, "only in the water")
+	r.done()
+
+func test_thunder_over_the_pool() -> void:
+	var r: MagicRig = _pool()
+	r.p.pos = Vector3(56, 0, 40) # it ends at 60
+	var z: Zom = r.tank(Vector3(58, 0, 40.5))
+	r.cast(r.p, "thunder", Vector3(64, 1.5, 40))
+	r.run(0.1)
+	eq(_kinds(r), ["splash"], "one splash")
+	ok(r.surf(Vector3(61.2, 0, 40), "water") != null or r.surf(Vector3(62.4, 0, 40), "water") != null, "puddles over the edge")
+	ok(r.st(z, "wet"), "wet")
+	ok(r.surf(POOL, "water") != null, "the pool is still full")
 	r.done()
 
 func test_pool_ice_and_fire() -> void:

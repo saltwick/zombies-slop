@@ -41,7 +41,7 @@ func toast(s: String, c: Color) -> void:
 	queue_redraw()
 
 func tick(dt: float) -> void:
-	var hide_: bool = hud.shop.visible or hud.glow.wants_cursor()
+	var hide_: bool = hud.shop.visible or hud.glow.on_top()
 	if hide_ != _hidden:
 		_hidden = hide_
 		queue_redraw()
@@ -81,13 +81,13 @@ func _draw() -> void:
 		Sketch.shape(ci, Sketch.rect(r, 23, 9, 3), Pal.PAPER_LIGHT if ok else Color("#cbbfae"), 3.2, Vector2(4, 6))
 		for i: int in lines.size():
 			Sketch.text(ci, UiTheme.bold, Vector2(r.position.x + kw * 0.5 + 18, r.position.y + 39 + i * 28), lines[i], fs, Pal.INK if ok else Color("#5a4f6e"))
-		if _look.has("keys"): # both slots are full: their keys, one line each
-			icon("glow_ability", Vector2(r.position.x, r.get_center().y), 46)
+		if _look.has("keys") and not _look.has("also"): # both slots are full: their keys, one line each
+			icon("hammer" if _look.has("mods") else "glow_ability", Vector2(r.position.x, r.get_center().y), 46)
 		elif ok or cost > 0:
 			KeyCap.draw_cap(ci, Rect2(r.position.x - kw * 0.55, r.get_center().y - 23, kw, 42), key)
 		else:
 			icon("lock", Vector2(r.position.x, r.get_center().y), 54)
-		if _look.has("small"):
+		if _look.has("small") or _look.has("keys"):
 			_under(ci, Vector2(mid.x, r.end.y + 10))
 		if _ticket:
 			ticket_h = _ticket.height()
@@ -119,8 +119,8 @@ func _under(ci: RID, at: Vector2) -> void:
 		KeyCap.draw_cap(ci, Rect2(line.position + Vector2(8, 4), Vector2(kw, 31)), k[0])
 		Sketch.text(ci, UiTheme.bold, line.position + Vector2(kw + 22, 27), k[1], 21, Pal.INK)
 		at.y += 46
-	for l: Array in [[_look["small"], Pal.NIGHT, Pal.PAPER_LIGHT, 19], [_look["warn"], Pal.GOLD, Pal.INK, 19],
-			[Data.text("spot_page", {"key": KeyCap.label_for("interact")}) if _look["page"] else "", Pal.PAPER, Pal.INK, 17]]:
+	for l: Array in [[_look.get("small", ""), Pal.NIGHT, Pal.PAPER_LIGHT, 19], [_look.get("warn", ""), Pal.GOLD, Pal.INK, 19],
+			[Data.text("spot_page", {"key": KeyCap.label_for("interact")}) if _look.get("page", false) else "", Pal.PAPER, Pal.INK, 17]]:
 		if l[0] == "":
 			continue
 		var w: float = Sketch.width(UiTheme.bold, l[0], l[3])

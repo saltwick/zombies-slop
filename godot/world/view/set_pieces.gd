@@ -1,6 +1,6 @@
 class_name WorldSetPieces
 extends RefCounted
-## The big things of a room: pools, the sea with its ships, hanging fish, carousels, plumbing, the whirlpool. All out of reach or flat, none of it blocks.
+## The big things of a room: pools, the sea with its ships, hanging fish, carousels, plumbing, the whirlpool. The carousel stands on its map collider.
 
 var dress: WorldDressing
 var shell: WorldShell
@@ -102,6 +102,11 @@ func _sets() -> void:
 			var side := Vector3(-dir.z, 0, dir.x) if dir != Vector3.ZERO else Vector3(1, 0, 0)
 			var at: Vector3 = mid + dir * (absf(half.dot(dir)) + float(e.get("out", 0.0))) + side * float(e.get("along", 0.0))
 			at.y += float(e.get("y", 0.0))
+			if e.get("part") == "carousel":
+				if not g.carousel:
+					continue
+				at = g.carousel.center
+				at.y = float(g.rooms[room]["h"])
 			if e.has("pos"):
 				at = MapCompiler.vec(e["pos"])
 			if e.has("wall") and not _closed(e["wall"], at.y):
@@ -122,7 +127,7 @@ func _sets() -> void:
 			if e["part"] == "whirlpool":
 				_whirlpool(at, float(e.get("radius", 20.0)))
 				continue
-			if e.has("spin"):
+			if e.has("spin") or e["part"] == "carousel":
 				_spinner(WorldKit.find(e["part"]), tf, e)
 			else:
 				bin.stamp(WorldKit.find(e["part"]), tf)
@@ -168,7 +173,10 @@ func _spinner(mesh: ArrayMesh, tf: Transform3D, e: Dictionary) -> void:
 	mi.material_override = mats.world
 	mi.transform = tf
 	mi.set_meta("room", bin.room)
-	mi.set_meta("spin", float(e["spin"]))
+	if e["part"] == "carousel":
+		mi.set_meta("carousel", true)
+	else:
+		mi.set_meta("spin", float(e["spin"]))
 	mi.set_meta("axis", Vector3.BACK if str(e.get("axis", "y")) == "z" else Vector3.UP)
 	root.add_child(mi)
 	spinners.append(mi)

@@ -68,6 +68,11 @@ func clear(z: Zom) -> void:
 	z.status.clear()
 	_refresh(z)
 
+## Independent of a spell's chilled status. Thawing must never erase another player's slow.
+func cold(z: Zom, level: float) -> void:
+	z.cold = clampf(level, 0.0, 1.0)
+	_refresh(z)
+
 func _refresh(z: Zom) -> void:
 	z.status_bits = 0
 	z.slow = 1.0
@@ -87,6 +92,9 @@ func _refresh(z: Zom) -> void:
 		size *= float(d.get("scale", 1.0))
 	if z.status_bits & 1 and z.flame_end > sim.now:
 		z.status_bits |= Snapshot.VIOLET
+	if z.cold > 0.0:
+		var ray: Dictionary = Guns.def("freezer")["ray"]
+		z.slow *= 1.0 - z.cold * float(ray["boss_slow" if z.big else "slow"])
 	z.slow = maxf(z.slow, 0.05)
 	if z.held or tiny:
 		z.atk = {}

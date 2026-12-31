@@ -2,7 +2,7 @@ extends "res://tests/scenarios/spells_play.gd"
 ## The glow-ups that spells_play does not have, with real keys: way out, piano, frenzy, halo that saves, hamster ball, falling wall. --only=bubble,.. --far=5
 func _play() -> void:
 	ctx.on("surf", func(e: Dictionary) -> void: if str(e.get("a")) == "add": print("[surf] %s at %s, I am at %s" % [e.get("kind"), e.get("pos"), ctx.player.pos]))
-	for q: Array in [["pocket_hole", [], 3.0], ["toon_trouble", ["piano"], 3.0], ["rush", ["frenzy", "bump"], 3.0], ["halo", ["save", "choir"], 3.0], ["bubble", ["hamster"], 5.0], ["ice_wall", ["topple"], 4.0]]:
+	for q: Array in [["pocket_hole", [], 3.0], ["toon_trouble", ["piano"], 3.0], ["thunder", ["round", "stun"], 3.0], ["halo", ["save", "choir"], 3.0], ["bubble", ["hamster"], 5.0], ["ice_wall", ["topple"], 4.0]]:
 		if Args.text("only", "") != "" and not Args.text("only").split(",").has(q[0]):
 			continue
 		await _crowd(9)

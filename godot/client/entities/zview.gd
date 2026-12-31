@@ -10,6 +10,7 @@ var yaw: float                  # use as rotation.y
 var state: int                  # E.ZS
 var hp: int = 100               # percent
 var status: int = 0             # bits, data/statuses.json
+var cold: float = 0.0
 var act: int = 0
 var seed: int = 0               # look variant
 var scale: float = 1.0

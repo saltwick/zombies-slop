@@ -74,7 +74,7 @@ func _gun_tag(r: Dictionary) -> Label3D:
 	if int(r.get("for", ctx.my_id)) != ctx.my_id:
 		return null
 	var tier: Dictionary = Guns.tier_row(clampi(int(r.get("tier", 0)), 0, E.TIERS.size() - 1))
-	var title: String = Guns.def(r.w).pap_name if r.get("pap", false) else Rules.weapon_name(str(r.w), Data.tables)
+	var title: String = Rules.weapon_name(str(r.w), Data.tables, r.get("pap", false), int(r.get("tier", 0)))
 	var l: Label3D = WorldText.label(title, 0.26, Color.WHITE, true, 14.0)
 	var under: Label3D = WorldText.label(str(tier.get("name", "")), 0.19, Color(str(tier.get("color", "#ffffff"))).lerp(Color.WHITE, 0.15), true, 14.0)
 	under.position.y = -0.24

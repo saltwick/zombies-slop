@@ -20,6 +20,10 @@ func run(ctx: Ctx) -> void:
 		press(one[0], one[1])
 		await wait(maxf(0.12, one[1] * 0.8))
 		await shot("noodle_" + one[2])
+		if one[2] == "flail":
+			for i: int in 2:
+				await get_tree().process_frame
+				await shot("noodle_flail_%d" % i)
 		await wait(one[1] * 0.2 + 1.2)
 		check(_hp(ctx) < hp and ctx.weapons.ammo["mag"] == mag, one[2] + " with the real key hurts zombies and fires no gun")
 		print("NOODLE %s: %s, zombies lost %.0f, gun fired %d" % [one[2], "ok" if _hp(ctx) < hp else "WRONG", hp - _hp(ctx), mag - ctx.weapons.ammo["mag"]])

@@ -10,7 +10,7 @@ const GROUPS := {
 	"magic": ["blip", "cast", "cast2", "cast3", "wheel"],
 	"social": ["interact", "honk", "dance", "help", "score", "chat", "menu"],
 	"look": ["look_left", "look_right", "look_up", "look_down"],
-	"cards": ["card1", "card2", "card3"], # only read while the glow-up picker is open, so they may share keys with the slots
+	"cards": ["card1", "card2", "card3", "cards"], # only read while the glow-up picker is open, so they may share keys with the slots
 	"dev": ["dev_panel"],
 }
 const DEFAULTS := {
@@ -23,7 +23,7 @@ const DEFAULTS := {
 	"interact": ["key:F"], "honk": ["key:H"], "dance": ["key:B"], "help": ["key:Y"],
 	"score": ["key:Tab"], "chat": ["key:Enter"], "menu": ["key:Escape"],
 	"look_left": ["key:Left"], "look_right": ["key:Right"], "look_up": ["key:Up"], "look_down": ["key:Down"],
-	"card1": ["key:1"], "card2": ["key:2"], "card3": ["key:3"],
+	"card1": ["key:1"], "card2": ["key:2"], "card3": ["key:3"], "cards": ["key:N"],
 	"dev_panel": ["key:F2"],
 }
 const MOUSE_NAMES := {1: "LMB", 2: "RMB", 3: "MMB", 4: "Wheel up", 5: "Wheel down", 8: "Mouse 4", 9: "Mouse 5"}

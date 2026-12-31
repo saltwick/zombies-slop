@@ -1,7 +1,7 @@
 extends SimModule
-## Tinker Bench: raises the held gun a tier or puts a mod into a free slot. Prices and rules: core/progress.gd, client and sim compute the same.
+## Tinker Bench: raises the held gun a tier, puts a mod into a free slot or swaps one. Prices and rules: core/progress.gd, client and sim compute the same.
 ## In a round one press on a spot buys (sim/stations.gd calls take()). The page of the quiet: `use` sends the choice as event `bench`, buying is
-## {t: "bench", id, what: "tier" | "mod" | "ammo" | "look", i}. This module takes the points itself, `use` is free.
+## {t: "bench", id, what: "tier" | "mod" | "ammo" | "look", i, slot: which mod goes when the gun is full}. This module takes the points itself, `use` is free.
 
 var _dice := RandomNumberGenerator.new() # what lies on the table goes out with every state: it must not shift the dice of the game
 
@@ -47,7 +47,7 @@ func _show(p: SimPlayer, at: String) -> void:
 		return
 	var me: Dictionary = _me(p)
 	sim.ev_to(p, "bench", {"pid": p.id, "id": at, "gun": w["id"], "next": Progress.next_tier(w, sim.G, me), "bananas": p.bananas,
-		"mods": choices(p, w), "mod_cost": Progress.mod_cost(w, sim.G, me), "used": (w["mods"] as Array).size(), "slots": Guns.slots_of(w, p.stats)})
+		"mods": choices(p, w), "mod_cost": Progress.mod_cost(w, sim.G, me, _full(p, w)), "used": (w["mods"] as Array).size(), "slots": Guns.slots_of(w, p.stats)})
 
 func on_message(p: SimPlayer, m: Dictionary) -> bool:
 	if m["t"] != "bench":
@@ -61,7 +61,7 @@ func on_message(p: SimPlayer, m: Dictionary) -> bool:
 	match m.get("what"):
 		"tier": _buy_tier(p, w)
 		"ammo": _buy_ammo(p, w)
-		"mod": _buy_mod(p, w, int(m["i"]) if m.get("i") is int else -1)
+		"mod": _buy_mod(p, w, int(m["i"]) if m.get("i") is int else -1, int(m["slot"]) if m.get("slot") is int else -1)
 	_show(p, m["id"])
 	return true
 
@@ -91,26 +91,36 @@ func _buy_ammo(p: SimPlayer, w: Dictionary) -> bool:
 	sim.ev("ammo", {"pid": p.id, "slot": p.weapons.find(w)})
 	return true
 
-func _buy_mod(p: SimPlayer, w: Dictionary, i: int) -> bool:
+func _full(p: SimPlayer, w: Dictionary) -> bool:
+	return not (w["mods"] as Array).is_empty() and (w["mods"] as Array).size() >= Guns.slots_of(w, p.stats)
+
+## slot = the mod that goes when there is no room, the first one if nobody says.
+func _buy_mod(p: SimPlayer, w: Dictionary, i: int, slot: int = -1) -> bool:
 	var list: Array = choices(p, w)
-	var cost: int = Progress.mod_cost(w, sim.G, _me(p))
-	if i < 0 or i >= list.size() or (w["mods"] as Array).size() >= Guns.slots_of(w, p.stats) or not _afford(p, cost):
+	var swap: bool = _full(p, w)
+	var cost: int = Progress.mod_cost(w, sim.G, _me(p), swap)
+	if i < 0 or i >= list.size() or (swap and slot >= (w["mods"] as Array).size()) or (not swap and (w["mods"] as Array).size() >= Guns.slots_of(w, p.stats)) or not _afford(p, cost):
 		return false
 	sim.pay(p, cost)
 	_mem(p).erase(w["id"])
 	var luck: float = p.stats.ask("luck", 0.0) # lucky people get the one they left lying there too
+	if swap:
+		(w["mods"] as Array)[maxi(0, slot)] = list[i]
+		sim.refresh_stats(p)
+		sim.ev("mod", {"pid": p.id, "w": w["id"], "mod": list[i], "free": false})
+		return true
 	_add(p, w, list[i])
 	if luck > 0.0 and list.size() > 1 and (w["mods"] as Array).size() < Guns.slots_of(w, p.stats) and sim.chance(luck * float(Progress.cfg("bench")["both_per_luck"])):
 		_add(p, w, list[1 - i], true)
 	return true
 
 ## One press on a spot: what core/spots.gd showed there. i = which mod.
-func take(p: SimPlayer, s: Dictionary, i: int) -> bool:
+func take(p: SimPlayer, s: Dictionary, i: int, slot: int = -1) -> bool:
 	var w: Dictionary = p.weapon()
 	match str(s["what"]):
 		"tier": return _buy_tier(p, w)
 		"ammo": return _buy_ammo(p, w)
-	return _buy_mod(p, w, choices(p, w).find(s["id"]) if i >= 0 else -1)
+	return _buy_mod(p, w, choices(p, w).find(s["id"]) if i >= 0 else -1, slot)
 
 func _add(p: SimPlayer, w: Dictionary, mod: String, free: bool = false) -> void:
 	(w["mods"] as Array).append(mod)

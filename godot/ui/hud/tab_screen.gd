@@ -143,6 +143,8 @@ func _mine(m: Dictionary) -> Control:
 		if v[1] != "":
 			a.add_child(_loot(v[0], v[1]))
 	_title(a, "tab_magic")
+	if m.get("id") == hud.ctx.my_id and SpellSwap.useful(hud.ctx):
+		a.add_child(Ui.label(Data.text("swap_where"), "Note", 16))
 	for id: Variant in m.get("spells", []):
 		a.add_child(_spell(str(id), glows, m))
 	a.add_child(_blip((m.get("schools", {}) as Dictionary).get("blip", {})))
@@ -164,7 +166,7 @@ func _mine(m: Dictionary) -> Control:
 		if tight and not quests.has(id2) and str(UiData.row("glow", id2).get("rarity", "mild")) == "mild":
 			if not chips:
 				chips = HFlowContainer.new()
-			chips.add_child(_chip(Ui.row([UiIcon.make(UiData.icon_of("glow", id2), 26), Ui.label(UiData.name_of("glow", id2) + (" x%d" % glows[id2] if glows[id2] > 1 else ""), "Display", 18)], 5)))
+			chips.add_child(_chip(Ui.row([UiIcon.make(UiData.icon_of("glow", id2), 26), Ui.label(UiData.glow_name(id2, glows[id2]), "Display", 18)], 5)))
 			continue
 		b.add_child(_glow(id2, int(glows[id2]), quests.get(id2, {}), tight))
 	if chips: # the left column has the space
@@ -219,16 +221,16 @@ static func line(icon: String, title: String, text: String, px: float = 40, extr
 func _glow(id: String, n: int, quest: Dictionary, tight: bool) -> Control:
 	var r: Dictionary = UiData.row("glow", id)
 	var rare: String = str(r.get("rarity", "mild"))
-	var tag := RarityTag.make(rare, n)
+	var tag := RarityTag.make(rare)
 	if not quest.is_empty():
 		var need: int = maxi(1, int(quest.get("need", 1)))
 		var at: int = int(quest.get("n", 0))
 		var bar: Meter = Meter.make(Pal.GREEN if at >= need else Pal.GOLD, Vector2(250, 18))
 		bar.put(float(at) / need, "%d/%d" % [mini(at, need), need])
-		var c: Control = line(UiData.icon_of("glow", id), UiData.name_of("glow", id), UiData.fill(r), 40, tag)
+		var c: Control = line(UiData.icon_of("glow", id), UiData.glow_name(id, n), UiData.fill(r), 40, tag)
 		c.get_child(1).add_child(bar)
 		return c
-	return line(UiData.icon_of("glow", id), UiData.name_of("glow", id), "" if tight and rare == "mild" else UiData.fill(r), 40, tag)
+	return line(UiData.icon_of("glow", id), UiData.glow_name(id, n), "" if tight and rare == "mild" else UiData.fill(r), 40, tag)
 
 func _gun(w: Dictionary) -> Control:
 	var mods: PackedStringArray = []
@@ -257,7 +259,7 @@ func _spell(id: String, glows: Dictionary, m: Dictionary) -> Control:
 	var got: PackedStringArray = []
 	for g: String in glows:
 		if str(Data.row("glowups", g).get("spell", "")) == id:
-			got.append(UiData.name_of("glow", g) + (" x%d" % glows[g] if glows[g] > 1 else ""))
+			got.append(UiData.glow_name(g, glows[g]))
 	return line(str(r.get("icon", id)), UiData.name_of("spells", id), UiData.fill(r, "short") + ("\n+ " + ", ".join(got) if not got.is_empty() else ""), 46,
 		KeyCap.make(SpellInput.KEYS[clampi((m.get("spells", []) as Array).find(id), 0, 2)], 28))
 

@@ -840,9 +840,9 @@
     "used": true
   },
   "freeze_end": {
-    "name": "Freeze end",
-    "when": "The game does not use this sound key.",
-    "used": false
+    "name": "Freeze ray stops",
+    "when": "A player lets go of the trigger.",
+    "used": true
   },
   "freeze_impact": {
     "name": "Giant Snowball impact (shared)",
@@ -850,13 +850,13 @@
     "used": true
   },
   "freeze_loop": {
-    "name": "Giant Snowball loop (shared)",
-    "when": "Giant Snowball stays active nearby.",
+    "name": "Freeze ray hum",
+    "when": "A player holds the freeze ray on.",
     "used": true
   },
   "freezer": {
-    "name": "Freeze ray shot",
-    "when": "A player fires Ice Cold Take.",
+    "name": "Freeze ray starts",
+    "when": "A player starts firing Ice Cold Take.",
     "used": true
   },
   "frost_shot": {
@@ -2596,17 +2596,12 @@
   },
   "rush_bump": {
     "name": "Spark hit",
-    "when": "A moving spark or a player using Rush hits something.",
+    "when": "A moving spark hits something.",
     "used": true
   },
   "rush_cast": {
-    "name": "Rush cast",
-    "when": "A player casts Rush.",
-    "used": true
-  },
-  "rush_impact": {
-    "name": "Rush arrival",
-    "when": "A lightning dash reaches its target.",
+    "name": "Ball lightning hop",
+    "when": "Ball lightning jumps to the next target.",
     "used": true
   },
   "scream": {
@@ -3348,5 +3343,15 @@
     "name": "Zombie windup",
     "when": "This unused key shares a recording with Attack warning.",
     "used": false
+  },
+  "thunder": {
+    "name": "Thunder",
+    "when": "A player casts Thunder.",
+    "used": true
+  },
+  "react_splash": {
+    "name": "Splash Zone",
+    "when": "Thunder or a gust throws water around.",
+    "used": true
   }
 }

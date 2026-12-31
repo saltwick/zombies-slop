@@ -109,11 +109,11 @@ func test_no_mana_costs_nothing_and_sends_nothing() -> void:
 
 func test_each_key_its_spell_and_the_left_mouse_what_is_in_hand() -> void:
 	await _start()
-	rig.carry(["fireball", "rush"])
+	rig.carry(["fireball", "thunder"])
 	rig.face(_at(0, -9))
 	rig.tap("cast2")
 	rig.run(0.3)
-	eq(rig.heard("cast").map(func(m: Dictionary) -> String: return m["spell"]), ["rush"], "the second key")
+	eq(rig.heard("cast").map(func(m: Dictionary) -> String: return m["spell"]), ["thunder"], "the second key")
 	rig.tap("cast")
 	rig.run(0.3)
 	eq(rig.heard("cast").size(), 2, "and the first, in the same second")

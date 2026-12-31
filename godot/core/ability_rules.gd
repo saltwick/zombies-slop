@@ -27,7 +27,7 @@ const COUNTS := {
 	"fireball": ["extra", 4], "smite": ["extra", 4], "guardian_angel": ["extra", 2],
 }
 const RUNNING: Array[String] = ["mana_per_m", "mana_more", "slide_mana", "mana_s", "mana_w"] # what a spell costs while it goes on
-const TIMED: Array[String] = ["lightning_sprint", "guardian_angel", "return_to_sender", "slip_n_slay", "rush"] # their `secs` is how long the spell lasts, not a status
+const TIMED: Array[String] = ["lightning_sprint", "guardian_angel", "return_to_sender", "slip_n_slay"] # their `secs` is how long the spell lasts, not a status
 const DELAYED: Array[String] = ["smite", "anvil", "toon_trouble"]
 
 static var _tags: Dictionary[String, PackedStringArray] = {}
@@ -230,6 +230,10 @@ static func through_start_gate(grid: MapGrid, eye: Vector3, feet: Vector3) -> bo
 			return true
 	return not gated
 
+## No jump leads past a door nobody paid for: a Blip cuts corners inside what is open, and that is all it does.
+static func may_cross(grid: MapGrid, eye: Vector3, feet: Vector3) -> bool:
+	return through_start_gate(grid, eye, feet) and PaidArea.of(grid).allows(eye - Vector3.UP * EYE_LOW, feet)
+
 ## A place for the feet under (or a few steps next to) a point in the air. INF = none.
 static func _land(grid: MapGrid, eye: Vector3, at: Vector3) -> Vector3:
 	var cx: int = floori(at.x * 0.5)
@@ -252,7 +256,7 @@ static func _land(grid: MapGrid, eye: Vector3, at: Vector3) -> Vector3:
 			if grid.floor_at(feet) > feet.y + 0.15 or not stands(grid, feet) or not _columns_free(grid, eye, p) or (ring > 0 and not _clear(grid, at, p)):
 				continue # the last one: thin walls are thinner than the steps we try
 			if g > p.y - 0.02 or _clear(grid, p, feet + Vector3(0.0, 0.02, 0.0)):
-				return feet if through_start_gate(grid, eye, feet) else Vector3.INF
+				return feet if may_cross(grid, eye, feet) else Vector3.INF
 	return Vector3.INF
 
 ## Where a Blip along this look direction ends: {ok, pos, climb, hit}. Port of blinkTarget in ../client/powers.js, on every level of the map.
@@ -304,7 +308,7 @@ static func blip_fair(grid: MapGrid, from: Vector3, to: Vector3, reach: float) -
 	if from.distance_to(to) > reach + 1.8 or not stands(grid, to): # the ray starts at the eye, not at the feet
 		return false
 	var eye: Vector3 = from + Vector3.UP * 1.65
-	if not through_start_gate(grid, eye, to):
+	if not may_cross(grid, eye, to):
 		return false
 	for h: float in [0.15, 0.9, 1.7]:
 		var at: Vector3 = to + Vector3.UP * h
@@ -408,3 +412,14 @@ static func altar_prompt(item: Dictionary, _G: Dictionary, _me: Dictionary, _mos
 		return {"key": "prompt_tutor", "vars": {"cost": 0}, "cost": 0, "ok": true}
 	var row: Dictionary = Data.row("schools", str(item.get("school", "")))
 	return {"key": "prompt_altar", "vars": {"name": str(row.get("name", "")), "desc": str(row.get("desc", "")), "cost": 0}, "cost": 0, "ok": true}
+
+## Where a look meets the map's own water, INF = it does not, or something is in the way.
+static func water_aim(grid: MapGrid, o: Vector3, d: Vector3, reach: float) -> Vector3:
+	var best: float = reach
+	if d.y > -0.01:
+		return Vector3.INF
+	for w: Dictionary in grid.waters:
+		var t: float = (float(w["level"]) - o.y) / d.y
+		if t > 0.0 and t < best and grid.water_at(o + d * t) == float(w["level"]):
+			best = t
+	return o + d * best if best < reach and grid.ray(o, d, best) > best - 0.05 else Vector3.INF

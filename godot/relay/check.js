@@ -54,6 +54,7 @@ async function test() {
   const join = {op:"join",code,device:device()};
   await connect({...join,code:"INVALID!"},"code");
   await connect({...join,v:5},"version");
+  await connect({...join,v:7},"version");
   let g = await connect(join);
   send(h,{op:"lock",on:true});
   await wait(()=>h.members.locked,"lock");

@@ -38,7 +38,7 @@ def beachball(m, r):
 def lobby(k):
     G, G2, W = '#2f7f74', '#235f5c', '#8c5a48'
     m = k('reception')                                              # 1.1: the desk, one cell of it
-    m.box(0, .52, 0, 2.0, .96, 1.64, W, 'beam', .02, .002, grain='y', skip='d'); m.box(0, .07, 0, 2.0, .14, 1.8, '#4a3438', 'beam', .02, skip='d'); m.box(0, 1.045, 0, 2.02, .11, 2.0, '#e6d9c4', 'terrazzo', .035); m.box(0, .96, 0, 2.0, .07, 1.86, BRASS, 'paint', .02)
+    m.box(0, .52, 0, 1.99, .96, 1.64, W, 'beam', .02, .002, grain='y', skip='d'); m.box(0, .07, 0, 2.0, .14, 1.8, '#4a3438', 'beam', .02, skip='d'); m.box(0, 1.045, 0, 2.02, .11, 2.0, '#e6d9c4', 'terrazzo', .035); m.box(0, .96, 0, 1.995, .07, 1.86, BRASS, 'paint', .02)
     for z in (-1, 1):
         for i in range(2): m.box(-.5 + i, .54, z * .83, .86, .66, .05, G, 'canvas', .03); m.push(-.5 + i, .54, z * .86, 0, 0 if z > 0 else PI); m.slab(R2(4, .2, 0), 0, .02, BRASS, 'paint', .01); [m.box(s * .41, 0, 0, .03, .66, .03, BRASS, bev=.008) for s in (-1, 1)]; m.pop()
     m = k('reception_top0'); m.lathe([(.26, 0), (.26, .05), (.22, .08), (.23, .1), (.2, .24), (.1, .32), (0, .34)], BRASS, 'paint', 16, 0, 0, .1, cols=[IRON, IRON, None, None, None, None]); m.cyl(0, .37, .1, .035, .08, CREAM, seg=8); m.box(-.55, .03, .2, .62, .06, .44, '#a34a48', bev=.01, ry=.2); m.box(-.55, .065, .2, .56, .02, .4, CREAM, bev=.002, ry=.2)          # the bell nobody answers

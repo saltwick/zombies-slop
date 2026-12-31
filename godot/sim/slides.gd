@@ -84,6 +84,11 @@ func _players(dt: float) -> void:
 			if s >= 0.0:
 				q = each
 				break
+		if q != null and q.is_jammed(sim.grid):
+			riders.erase(p.id)
+			if sim.grid.blocked(p.pos, 0.4):
+				sim.teleport(p, q.outside(sim.grid, s), p.yaw)
+			continue
 		if q == null or p.dead:
 			if r != null:
 				riders.erase(p.id)
@@ -101,10 +106,7 @@ func _players(dt: float) -> void:
 			r.v = lerpf(r.v, (s - r.s) / dt, 0.5)
 		r.s = s
 		# There is no floor to walk to in here. Zombies wait where the rider comes out, and those at the top jump in after it.
-		p.node = _node_for(q)
-
-func _node_for(q: SlidePath) -> int:
-	return q.foot_node if not q.is_jammed(sim.grid) else q.top_node
+		p.node = q.foot_node
 
 func in_tube(p: SimPlayer) -> bool:
 	return riders.has(p.id)
@@ -115,6 +117,8 @@ func enter(z: Zom, b: AiBrain, way: AiMap.Way, from: int, now: float) -> bool:
 	for q: SlidePath in sim.grid.slides:
 		if (q.top_node != from and q.foot_node != from) or way.to.distance_squared_to(q.top_at if q.foot_node == from else q.foot_at) > 9.0:
 			continue
+		if q.is_jammed(sim.grid):
+			return false # a cached route from before the jam
 		var down: bool = q.top_node == from
 		if now < way.busy_t:
 			z.state = E.ZS.CHASE
@@ -148,6 +152,11 @@ func _slick(q: SlidePath) -> float:
 func _move(run: Run, dt: float) -> void:
 	var z: Zom = run.z
 	var q: SlidePath = run.q
+	if q.is_jammed(sim.grid):
+		_free(run)
+		(sim.module("zombies") as ZombiesModule).map.land(z, q.outside(sim.grid, run.s))
+		z.state = E.ZS.CHASE
+		return
 	if run.t > 0.0 and z.pos.distance_squared_to(q.floor_at(run.s, run.ang)) > 9.0: # somebody took it out of here
 		runs.erase(z.id)
 		if z.climb == run.link:
@@ -309,6 +318,6 @@ func carry(p: SimPlayer, next: int, dt: float) -> Vector3:
 		var s: float = r.s + clampf(absf(r.v) + 3.0 * dt, float(_r["start"]), float(_r["max"]) * 0.85) * dt
 		return r.q.floor_at(s) if s < r.q.length - 0.2 else r.q.foot_at + r.q.flat_dir(r.q.length) * 0.6
 	for q: SlidePath in sim.grid.slides:
-		if p.node == q.top_node and next == q.foot_node:
+		if p.node == q.top_node and next == q.foot_node and not q.is_jammed(sim.grid):
 			return q.floor_at(0.4)
 	return Vector3.INF

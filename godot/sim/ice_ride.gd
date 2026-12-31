@@ -1,7 +1,7 @@
 extends SimModule
 ## Ice Slide: who is riding, where the ice lies, what it does to zombies. The path is simply where the rider has been.
 ## Port of ../server/ice.js. sim/abilities_ice.gd calls start() and end(); the client steers with core/ice_rules.gd.
-## A friend who runs or jumps onto the ribbon behind a rider is carried along it (`guests`), until they jump off or the ride is over.
+## A friend who runs or jumps onto the ribbon behind a rider is carried along it (`guests`), until they jump off or the ice ends. It need not be ridden any more.
 
 var rides: Dictionary = {}   # pid -> {strip, end}
 var guests: Dictionary = {}  # pid -> {by, strip}: carried along on somebody else's ribbon
@@ -47,21 +47,27 @@ func _leave(pid: int) -> void:
 		_off[pid] = sim.now + float(_cfg()["guest_again"])
 		sim.ev("ice", {"a": "off", "pid": pid})
 
-## Friends on the ribbon of somebody who still rides: carried along when they came running, sliding or jumping, not when they only cross it.
+## Friends on somebody else's ribbon, ridden or left behind: carried along when they came running, sliding or jumping, not when they only cross it.
 func _guests(now: float) -> void:
 	var c: Dictionary = _cfg()
 	for pid: int in guests.keys():
 		var q: SimPlayer = sim.players.get(pid)
-		if q == null or not q.alive() or not strips.has(guests[pid]["strip"]) or now > float(guests[pid]["end"]) or _seated(q):
+		if q == null or not q.alive() or not strips.has(guests[pid]["strip"]) or _seated(q):
 			_leave(pid)
-	for pid: int in rides:
-		var pts: Array = rides[pid]["strip"]["pts"]
+	var wide: float = pow(float(Data.t("ice_ride")["ride"]["half"]) + 0.15, 2.0)
+	for s: Dictionary in strips:
+		var pid: int = s["pid"]
+		var pts: Array = s["pts"]
+		var ridden: bool = rides.has(pid) and is_same(rides[pid]["strip"], s)
 		for q: SimPlayer in sim.standing():
 			if q.id == pid or q.bot or rides.has(q.id) or guests.has(q.id) or now < float(_off.get(q.id, 0.0)) or q.flags & (int(E.F["SPRINT"]) | int(E.F["AIR"]) | int(E.F["SLIDE"])) == 0 or _seated(q):
 				continue
 			for i: int in maxi(0, pts.size() - 3): # not right behind the rider: they are only standing together
-				if q.pos.distance_squared_to(pts[i][0]) < 1.0:
-					guests[q.id] = {"by": pid, "strip": rides[pid]["strip"], "end": float(rides[pid]["end"]) + 3.0}
+				if q.pos.distance_squared_to(pts[i][0]) < wide:
+					var way: Vector3 = pts[i + 1][0] - pts[i][0]
+					if not ridden and Vector2(way.x, way.z).normalized().dot(Vector2(-sin(q.yaw), -cos(q.yaw))) < 0.5: # they only cross what somebody left
+						break
+					guests[q.id] = {"by": pid, "strip": s}
 					sim.ev("ice", {"a": "guest", "pid": q.id, "by": pid})
 					break
 
@@ -110,7 +116,7 @@ func _track(now: float) -> void:
 func tick(_dt: float) -> void:
 	var now: float = sim.now
 	_track(now)
-	if not rides.is_empty() or not guests.is_empty():
+	if not strips.is_empty() or not guests.is_empty():
 		_guests(now)
 	var c: Dictionary = _cfg()
 	if now < _next or (strips.is_empty() and rides.is_empty()):

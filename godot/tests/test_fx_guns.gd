@@ -122,3 +122,39 @@ func test_dev_commands() -> void:
 	r.sim.message(r.p, {"t": "dev", "cmd": "glow_quest"})
 	ok(Quests.earned(r.p, "double_jump"), "glow_quest is mine")
 	r.done()
+
+func test_absolute_zero() -> void:
+	var w := _start("freezer", ["overtime"])
+	r.perk("dtap")
+	r.glow("fat_payload")
+	ok(w.sig, "washed epic or better wakes Smash Hit")
+	var z := r.dummy(r.at(0, -26), 1e6)
+	var side := r.dummy(r.at(2, -26), 1e6)
+	var msg := {"t": "flame", "w": "freezer", "d": Vector3.FORWARD}
+	for i: int in 13:
+		r.sim.message(r.p, msg)
+		r.run(0.1)
+	ok(z.held and z.status.has("frozen"), "wash, two tiers and Second Helpings freeze in 1.3s, Fat Payload reaches past 24m")
+	var cap: int = roundi(Guns.mag(w) * 1.6)
+	eq(r.p.mem.freezer.mag, cap - 13, "Double Bagged and fixed fuel rate")
+	r.act("ammo", {"n": 3}, {"weapon": w})
+	eq(r.p.mem.freezer.mag, cap - 10, "an ammo mod refills fuel")
+	r.run(0.4)
+	r.sim.message(r.p, msg)
+	r.run(0.1)
+	ok(z.gone and side.hp < 1e6 and side.status.has("chilled"), "shattering makes the signature burst")
+	r.done()
+
+func test_freezer_rejects_forged_projectiles() -> void:
+	_start("freezer")
+	var z := r.dummy(r.at(0, -5), 1e6)
+	r.shoot(z)
+	r.sim.message(r.p, {"t": "boom", "w": "freezer", "pos": z.chest()})
+	r.sim.message(r.p, {"t": "flame", "w": "freezer", "d": Vector3(NAN, 0, 0)})
+	r.sim.message(r.p, {"t": "flame", "w": 4, "d": Vector3.FORWARD})
+	r.p.cur = 0
+	r.sim.message(r.p, {"t": "flame", "w": "freezer", "d": Vector3.FORWARD})
+	r.run(0.4)
+	ok(z.hp == 1e6 and not z.held and z.cold == 0.0, "no shells, hits, bad aim or shooting from the bag")
+	eq(SimRig.events(r.log, "fire").size(), 0, "no false remote tracer")
+	r.done()

@@ -14,6 +14,7 @@ const LIST: Array[GDScript] = [
 	preload("res://client/toys/lid.gd"),
 	preload("res://client/toys/noodle.gd"),
 	preload("res://client/toys/flame.gd"),
+	preload("res://client/toys/cold_ray.gd"),
 	preload("res://client/toys/wonder.gd"),
 ]
 

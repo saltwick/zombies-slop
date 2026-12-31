@@ -16,6 +16,7 @@ var gated: PackedInt32Array
 var gates: PackedInt32Array
 var links: Dictionary = {}
 var alias: PackedInt32Array
+var covered: Dictionary = {}           # node -> [block, neighbour to aim for while shut]
 
 var _n: int
 var _a: PackedInt32Array               # raw edges a -> c
@@ -69,9 +70,22 @@ func _mark_full() -> void:
 	for i: int in grid.width * grid.depth:
 		if grid.cell_prim[i + 1] == grid.cell_prim[i]:
 			continue
+		if not _collider_at(i):
+			continue
 		for s: int in range(grid.cell_first[i], grid.cell_first[i] + grid.cell_count[i]):
-			if _collider_at(i) and grid.blocked(grid.node_center(s), 0.3):
+			var at := grid.node_center(s)
+			if grid.blocked(at, 0.3):
 				_full[s] = 1
+				continue
+			# Removable props are open during construction. They can cover
+			# neighbours beyond their door line, e.g. the duck's beak.
+			for k: int in range(grid.cell_prim[i], grid.cell_prim[i + 1]):
+				var p: int = grid.prim_ix[k]
+				if grid.prim_on[p] or grid.prim_block[p] < 0 or not (grid.prim_flags[p] & MapGrid.PF_FREE and grid.prim_flags[p] & MapGrid.PF_BODY):
+					continue
+				if at.y + STEP < grid.prim_f[p * 8 + 7] and at.y + HEADROOM > grid.prim_f[p * 8 + 6] and grid._prim_gap2(p, at.x, at.z) < 0.4 * 0.4:
+					covered[s] = [grid.prim_block[p], s]
+					break
 
 func _collider_at(i: int) -> bool:
 	for k: int in range(grid.cell_prim[i], grid.cell_prim[i + 1]):
@@ -95,6 +109,8 @@ func _needs(nodes: PackedInt32Array) -> Array:
 		var b: int = grid.span_block[nodes[i]]
 		if b >= 0 and not out.has(b):
 			out.append(b)
+		if covered.has(nodes[i]) and not out.has(covered[nodes[i]][0]):
+			out.append(covered[nodes[i]][0])
 		for j: int in i:
 			var e: Variant = grid.pair_edge.get(nodes[i] * _n + nodes[j])
 			if e != null and e[1] >= 0 and not out.has(e[1]):
@@ -143,7 +159,7 @@ func _straight() -> void:
 						continue
 				if up > STEP and _no_climb[grid.span_room[b]] == 1: # nothing under it to climb on: a springboard
 					continue
-				if edges or grid.span_block[a] >= 0 or grid.span_block[b] >= 0:
+				if edges or not covered.is_empty() or grid.span_block[a] >= 0 or grid.span_block[b] >= 0:
 					need = _needs(PackedInt32Array([a, b]))
 				_add(a, b, 5.0 + up * 2.5 if up > STEP else (1.6 if up < -STEP else 1.0), need)
 				if _side[a * 4 + d] < 0:
@@ -234,7 +250,7 @@ func _make_alias() -> void:
 	alias.resize(_n)
 	for s: int in _n:
 		alias[s] = s
-		if not _full[s]:
+		if not _full[s] and not covered.has(s):
 			continue
 		var i: int = grid.span_cell[s]
 		for d: int in 8:
@@ -242,5 +258,20 @@ func _make_alias() -> void:
 			if j < 0 or j >= grid.cell_count.size():
 				continue
 			for b: int in range(grid.cell_first[j], grid.cell_first[j] + grid.cell_count[j]):
-				if alias[s] == s and not _full[b] and absf(grid.span_floor[b] - grid.span_floor[s]) <= STEP and not grid.pair_edge.has(s * _n + b):
+				if alias[s] == s and not _full[b] and not covered.has(b) and absf(grid.span_floor[b] - grid.span_floor[s]) <= STEP and not grid.pair_edge.has(s * _n + b):
 					alias[s] = b
+		if covered.has(s):
+			covered[s][1] = alias[s]
+			alias[s] = s # Nav.refresh applies this neighbour only while shut
+	for s: int in _n: # the middle of something three cells wide has only blocked neighbours: it goes where they go
+		if not _full[s] or covered.has(s) or alias[s] != s:
+			continue
+		var i: int = grid.span_cell[s]
+		for d: int in 8:
+			var j: int = i + DZ[d] * grid.width + DX[d]
+			if j < 0 or j >= grid.cell_count.size() or alias[s] != s:
+				continue
+			for b: int in range(grid.cell_first[j], grid.cell_first[j] + grid.cell_count[j]):
+				if alias[b] != b and _full[alias[b]] == 0 and absf(grid.span_floor[b] - grid.span_floor[s]) <= STEP:
+					alias[s] = alias[b]
+					break

@@ -348,7 +348,11 @@ func _draw_feed() -> void:
 		else:
 			s.lod = 2
 		var batch := s.model.batches[s.lod if debug_lod < 0 else debug_lod]
-		batch.put(p,s.yaw,scale,s.frame,s.previous,int(s.blend*255.0)+(int(s.flash*255.0)<<8),bits+((z.seed&255)<<16),velocity,roundf(rate*8.0)+tick)
+		var action := int(s.blend*255.0)+(int(s.flash*255.0)<<8)
+		# Living bodies can use the corpse fade byte for creeping frost.
+		if z.cold > 0.0 and not bits & FROZEN:
+			action = -(action + (roundi(z.cold*255.0)<<16))
+		batch.put(p,s.yaw,scale,s.frame,s.previous,action,bits+((z.seed&255)<<16),velocity,roundf(rate*8.0)+tick)
 		if tube:
 			SlidePose.zombie(tube,batch,p,z.height*scale,scale,z.seed,s.clip == FALL)
 		s.flash = maxf(0.0,s.flash-dt*10.0)

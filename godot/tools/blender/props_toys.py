@@ -53,7 +53,6 @@ for i in range(8):
 part('dial',(0,.794,0))
 Z(navy,0,.794,.165,.519,.157,n=12)
 Z(ink,0,.794,.237,.448,.041,n=12)
-arrow(ivory,0,1.343,.254,.127,pi/2)
 save('dial')
 
 start(mint)

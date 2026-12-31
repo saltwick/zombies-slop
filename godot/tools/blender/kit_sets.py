@@ -21,11 +21,34 @@ def sets(k):
     m = k('bigduck'); m.ball(0, 1.3, 0, 1.7, '#f2c230', seg=18, rings=11, sy=.78, sz=1.25); m.ball(0, 3.1, 1.1, 1.05, '#f2c230', seg=16, rings=10); m.ball(0, 2.95, 2.2, .5, '#e8843a', seg=12, rings=6, sy=.42, sx=1.2); m.lathe([(.5, 0), (.2, .7), (0, .9)], '#f2c230', 'paint', 10, 0, 1.7, -1.9, rx=-.9)
     [(m.ball(s * .55, 3.35, 1.95, .22, '#f4efe0', seg=9, rings=6), m.ball(s * .55, 3.35, 2.12, .1, '#20202a', seg=7, rings=5), m.box(s * .5, 3.66, 2.05, .5, .12, .12, '#5a3a20', bev=.03, rz=s * .35), m.ball(s * 1.6, 1.6, -.2, .8, '#e0ad28', seg=10, rings=7, sx=.35, sy=.7, sz=1.3)) for s in (-1, 1)]
     # ---- one reason to look up per room
-    m = k('carousel'); m.lathe([(0, 5.6), (.6, 4.8), (3.4, 3.9), (3.5, 3.6), (3.4, 3.5), (0, 3.6)][::-1], '#c0484a', 'canvas', 16, cols=['#f0e4c8', '#d3a24e', '#c0484a', '#f0e4c8', '#c0484a'], smooth=False); m.cyl(0, 1.9, 0, .5, 3.6, '#f0e4c8', 'stripes', 12, .02); m.cyl(0, .12, 0, 3.3, .24, '#8f7a6c', 'planks', 24, .04); m.ball(0, 5.75, 0, .2, GOLD)
+    m = k('carousel')
+    m.lathe([(4.5, -.02), (4.5, .18), (4.44, .24), (0, .24)], '#ab7953', 'planks', 64, cols=['#b23848', GOLD, None])
+    m.lathe([(4.38, .247), (4.27, .247)], GOLD, seg=64)
+    m.cyl(0, 2.32, 0, .55, 4.32, '#f0e4c8', 'stripes', 24, .02)
+    for y in (.34, 3.98, 4.16):
+        m.cyl(0, y, 0, .6, .14, GOLD, seg=24)
+    m.lathe([(0, 4.44), (4.64, 4.18), (4.78, 4.28), (4.72, 4.7)], '#c0484a', 'canvas', 24, cols=['#f0e4c8', GOLD, None], smooth=False)
+    for i in range(24):
+        q = i * PI / 12
+        m.lathe([(4.72, 4.7), (.65, 5.92), (0, 6.55)], ['#f0e4c8', '#c0484a'][i % 2], 'canvas', 1, a0=q, a1=(i + 1) * PI / 12, smooth=False)
+        light = '#8af0e0' if i % 2 else '#ffd27a'
+        m.ball(math.sin(q) * 4.78, 4.45, math.cos(q) * 4.78, .1, light, seg=8, rings=5, glow=POWER + .6)
+        m.ball(math.sin(q) * 4.48, .11, math.cos(q) * 4.48, .064, light, seg=8, rings=5, glow=POWER + .4)
+    m.ball(0, 6.66, 0, .24, GOLD)
     for i in range(6):
-        q = i * PI / 3; m.push(math.sin(q) * 2.5, 0, math.cos(q) * 2.5, 0, q + PI / 2); y = 1.1 + .3 * math.sin(i * 2.1); m.cyl(0, 1.95, 0, .035, 3.5, GOLD, seg=8)
-        m.ball(0, y, 0, .34, '#f2c230', seg=10, rings=7, sy=.75, sz=1.5); m.ball(0, y + .42, .34, .22, '#f2c230', seg=10, rings=7); m.ball(0, y + .4, .58, .1, '#e8843a', seg=7, rings=4, sy=.5); m.box(0, y + .24, -.05, .34, .08, .4, ['#b8443f', '#3f8f8a', '#6d4a9a'][i % 3], bev=.03); m.pop()
-        a = q + PI / 6; m.ball(math.sin(a) * 3.45, 3.62, math.cos(a) * 3.45, .08, '#ffd27a', seg=7, rings=5, glow=POWER + .6); m.ball(math.sin(q) * 3.45, 3.62, math.cos(q) * 3.45, .08, '#8af0e0', seg=7, rings=5, glow=POWER + .6)
+        q = i * PI / 3
+        m.push(math.sin(q) * 3.75, 0, math.cos(q) * 3.75, 0, q + PI / 2)
+        y = .92 + .15 * math.sin(i * 2.1)
+        m.cyl(0, 2.25, 0, .035, 4.12, GOLD, seg=8)
+        m.cyl(0, .28, 0, .14, .1, GOLD, seg=12)
+        m.ball(0, y, 0, .36, '#f2c230', seg=14, rings=8, sy=.75, sz=1.5)
+        m.ball(0, y + .42, .37, .24, '#f2c230', seg=14, rings=8)
+        m.ball(0, y + .38, .62, .14, '#e8843a', seg=9, rings=5, sy=.45, sx=1.2)
+        for side in (-1, 1):
+            m.ball(side * .155, y + .49, .535, .042, '#271c31', seg=8, rings=5)
+            m.ball(side * .33, y, -.08, .15, '#eda622', seg=9, rings=6, sx=.42, sz=1.65)
+        m.box(0, y + .24, -.06, .42, .11, .4, ['#b8443f', '#3f8f8a', '#6d4a9a'][i % 3], bev=.04)
+        m.pop()
     m = k('bigwheel'); R = 6.5                                       # seen over the wall
     for s in (-.5, .5): m.ring(0, 0, s, R, .1, '#5f7ec0', 'plate', 32, 6); m.ring(0, 0, s, R * .55, .07, '#5f7ec0', 'plate', 24, 5); [m.tube([(0, 0, s), (math.cos(q) * R, math.sin(q) * R, s)], .05, '#c04a62', seg=5) for q in [i * PI / 5 for i in range(10)]]; m.tube([(-3.4, -8, s * 2.4), (0, .2, s * 1.4), (3.4, -8, s * 2.4)], .2, '#c04a62', 'plate', 8)
     for i in range(10): q = i * PI / 5 + .2; x, y = math.cos(q) * R, math.sin(q) * R; c = ['#d8b13c', '#3fa89a', '#c04a62', '#7a5ac0', '#e0843a'][i % 5]; m.tube([(x, y, -.5), (x, y, .5)], .05, GOLD, seg=5); m.box(x, y - .85, 0, 1.0, .5, .8, c, bev=.12); m.lathe([(.7, -.2), (.1, .1), (0, .12)], c, 'canvas', 8, x, y - .1, 0); [m.cyl(x + a * .42, y - .4, 0, .025, .7, GOLD, seg=5) for a in (-1, 1)]; m.ball(x * 1.03, y * 1.03, .5, .13, '#ffd27a' if i % 2 else '#ff9ab0', seg=7, rings=5, glow=POWER + .7); m.ball(math.cos(q + .314) * R, math.sin(q + .314) * R, .5, .11, '#8af0e0', seg=7, rings=5, glow=POWER + .7)

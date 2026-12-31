@@ -5,7 +5,7 @@ extends TestCase
 const CROWD := 10
 const ROUNDS: Array[int] = [5, 15, 30]
 const GUNS := {5: 58.0, 15: 103.0, 30: 55.0}   # kills a minute of the AK people carry by then
-const HARMLESS: Array[String] = ["ice_wall", "rush", "ward", "bubble"]          # their worth is not damage
+const HARMLESS: Array[String] = ["ice_wall", "thunder", "ward", "bubble"]       # their worth is not damage
 
 ## Health lost by the crowd and by the middle one, and what it cost.
 func _measure(spell: String, tricks: Array = [], luck: String = "") -> Dictionary:

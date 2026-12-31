@@ -166,6 +166,8 @@ func _boon(m: Dictionary) -> void:
 			if m.get("pay", false):
 				n = mini(n, int(b["reserve"]))
 				b["reserve"] = int(b["reserve"]) - n
+			if Guns.def(reloading).has("ray"):
+				say({"t": "did", "k": "reload", "w": reloading, "n": n, "empty": int(b.mag) == 0})
 			b["mag"] = int(b["mag"]) + n
 			if reloading == w["id"] and int(b["mag"]) >= most:
 				reloading = ""
@@ -424,7 +426,8 @@ func _reload(w: Dictionary) -> void:
 	var d: Dictionary = Guns.def(w["id"])
 	var secs: float = _own(w, "reload_time", float(d["reload"])) * magic.on_patch("reload")
 	stats["reloads"] = int(stats["reloads"]) + 1
-	say({"t": "did", "k": "reload", "w": w["id"], "n": mag_of(w) - int(b["mag"]), "empty": int(b["mag"]) <= 0})
+	if not d.has("ray"):
+		say({"t": "did", "k": "reload", "w": w["id"], "n": mag_of(w) - int(b["mag"]), "empty": int(b["mag"]) <= 0})
 	if d.has("toss"): # throws it, bullets and all
 		var at: Vector3 = magic.crowd(4.0, 5.0, 16.0)
 		if at.is_finite():
@@ -440,6 +443,8 @@ func _finish_reload() -> void:
 		if w["id"] == reloading:
 			var b: Dictionary = bag(w)
 			var n: int = mini(mag_of(w) - int(b["mag"]), int(b["reserve"]))
+			if Guns.def(reloading).has("ray"):
+				say({"t": "did", "k": "reload", "w": reloading, "n": n, "empty": int(b.mag) == 0})
 			b["mag"] = int(b["mag"]) + n
 			b["reserve"] = int(b["reserve"]) - n
 	reloading = ""
@@ -466,6 +471,11 @@ func _shoot(w: Dictionary) -> void:
 		_reload(w)
 		return
 	var gap: float = 60.0 / (float(d["rpm"]) * _own(w, "fire_rate", 1.0))
+	if d.has("ray"):
+		gap = 60.0 / float(d.rpm)
+		# Pause at the snap, then give it the second hit.
+		if foe.status.has("frozen") and sim.now - float(p.mem.get(w.id, {}).get("last", -INF)) < float(d.ray.grace):
+			return
 	if not d.get("auto", false):
 		gap = maxf(gap, 1.0 / float(skill["click"]))
 	if chance(gap / maxf(gap, 0.9) * (1.0 - float(skill["busy"]))): # looks elsewhere, loses the target, scratches
@@ -479,7 +489,9 @@ func _shoot(w: Dictionary) -> void:
 			"flame":
 				b["mag"] = int(b["mag"]) - 1
 				var o: Vector3 = p.pos + Vector3.UP * 1.45
-				say({"t": "flame", "d": (foe.chest() - o).normalized()})
+				if d.has("ray"):
+					o = SpellKit.eye(p)
+				say({"t": "flame", "w": w.id, "d": (foe.chest() - o).normalized()})
 			"projectile":
 				_launch(w, d, b)
 			_:

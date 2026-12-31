@@ -108,7 +108,7 @@ func spawn_point(ty: String) -> Spot:
 				continue
 			var d: float = map.dist(goal, n)
 			var at: Vector3 = map.center(n)
-			if d > float(_c["hound_min"]) and d < float(_c["hound_max"]) and not _close(at, prey):
+			if d > float(_c["hound_min"]) and d < float(_c["hound_max"]) and not _close(at, prey) and sim.surfaces.call("dome_at", at) == null:
 				var s := Spot.new()
 				s.pos = at
 				s.node = n

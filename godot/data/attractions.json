@@ -11,6 +11,7 @@
 		"toss": {"far": 9.0, "up": 3.2, "secs": 0.9, "most": 6}
 	},
 	"splash": {"min": 5.0, "big": 11.0},
+	"carousel": {"radians_per_second": 0.22},
 	"current": {
 		"ahead": 3.5, "bank": 0.35, "ease": 7.0,
 		"against": 0.25, "big": 0.3,
