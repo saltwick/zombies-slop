@@ -375,7 +375,13 @@ func launch(sim: Sim, p: SimPlayer, _ctx: Dictionary, e: Dictionary) -> void:
 	_boon(sim, p, e, "launch", {"jumps": true})
 
 func cooldown(sim: Sim, p: SimPlayer, _ctx: Dictionary, e: Dictionary) -> void:
-	_boon(sim, p, e, "cooldown:" + str(e.get("what", "spells")))
+	var what: String = str(e.get("what", "spells"))
+	var l := SpellLedger.of(sim, p)
+	for id: String in l.ready:
+		if AbilityRules.cut_applies(what, id):
+			var cut: float = float(e.get("n", 0.0)) + float(e.get("secs", 0.0)) + float(e.get("frac", 0.0)) * AbilityRules.cooldown(p.stats, id)
+			l.ready[id] = maxf(sim.now, float(l.ready[id]) - cut)
+	_boon(sim, p, e, "cooldown:" + what)
 
 func _boon(sim: Sim, p: SimPlayer, e: Dictionary, what: String, more: Dictionary = {}) -> void:
 	var data: Dictionary = {"pid": p.id, "what": what}

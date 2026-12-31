@@ -1,13 +1,14 @@
 extends Control
 ## Feedback out of the game: a picture of what is on screen, drawn on, with a line of text. F6, or the button in the dev panel's header.
 ## Every note is a folder in .feedback/ (user://feedback in an exported game): shot.png, shot_marked.png, note.json.
-## With the thread's address (Feedback page, asked for once) it is also sent there. Without it the text to paste is on the clipboard.
+## The outbox outlives this screen and finishes saving even when the game closes.
 
 const UiD := preload("res://ui/dev/dev_ui.gd")
 const Canvas := preload("res://ui/dev/dev_canvas.gd")
 const CONFIG := "user://dev_feedback.json"
 ## The explorer's server (tools/explorer/serve.py) also takes the pictures, from any computer that reaches it. A bare webhook only gets the folder's name.
 const NOTE_DOOR := "/api/note"
+const Relay := preload("res://net/feedback_relay.gd")
 const COLORS: Array[String] = ["#ff3b30", "#ffd60a", "#32e0ff"]
 
 signal closed
@@ -31,30 +32,44 @@ static func folder() -> String:
 	return ProjectSettings.globalize_path("user://feedback")
 
 static func address() -> String:
+	if not Args.panel() or (Args.has("scenario") and not Args.has("feedback_to")):
+		return ""
 	if Args.has("feedback_to"):
 		return Args.text("feedback_to")
 	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(CONFIG)) if FileAccess.file_exists(CONFIG) else null
 	return str((d as Dictionary).get("url", "")) if d is Dictionary else ""
 
-static func good_address(url: String) -> bool:
-	return url.begins_with("https://") or url.begins_with("http://")
-
-static func set_address(url: String) -> void:
-	var f := FileAccess.open(CONFIG, FileAccess.WRITE)
+static func normalise(url: String) -> String:
 	url = url.strip_edges().trim_suffix("/")
-	if good_address(url) and url.get_slice("://", 1).count("/") == 0: # only the explorer page's address was typed
-		url += NOTE_DOOR
-	f.store_string(JSON.stringify({"url": url}))
+	if url == "" or url.contains(" ") or url.contains("@"):
+		return ""
+	if not url.contains("://"):
+		url = "http://" + url
+	if not (url.begins_with("http://") or url.begins_with("https://")):
+		return ""
+	var rest: String = url.get_slice("://", 1)
+	if rest == "" or rest.begins_with("/"):
+		return ""
+	return url if rest.contains("/") else url + NOTE_DOOR
 
-## Newest first: [{dir, words, map, room, time, sent}].
+static func good_address(url: String) -> bool:
+	return normalise(url) != ""
+
+static func set_address(url: String) -> bool:
+	var f := FileAccess.open(CONFIG, FileAccess.WRITE)
+	return f != null and f.store_string(JSON.stringify({"url": normalise(url)}))
+
+## Newest first: [{path, words, map, room, time, sent}].
 static func notes() -> Array:
 	var out: Array = []
 	var names: PackedStringArray = DirAccess.get_directories_at(folder()) if DirAccess.dir_exists_absolute(folder()) else PackedStringArray()
 	for n: String in names:
+		if n == "explorer":
+			continue
 		var d: Variant = read_note(folder().path_join(n))
 		if d is Dictionary:
-			out.append((d as Dictionary).merged({"dir": folder().path_join(n)}, true))
-	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return str(a["dir"]) > str(b["dir"]))
+			out.append((d as Dictionary).merged({"path": folder().path_join(n)}, true))
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return str(a["path"]) > str(b["path"]))
 	return out
 
 static func read_note(dir: String) -> Variant:
@@ -63,30 +78,6 @@ static func read_note(dir: String) -> Variant:
 
 static func paste_text(note: Dictionary, dir: String) -> String:
 	return "Feedback from the game: \"%s\"\nPicture and details: %s" % [note.get("words", ""), dir]
-
-## Hands the note to the thread. Returns "" or what went wrong.
-static func deliver(owner: Node, dir: String, note: Dictionary, test: bool = false) -> String:
-	var url: String = address()
-	if not good_address(url):
-		return "no address"
-	var req := HTTPRequest.new()
-	req.timeout = 30.0
-	req.max_redirects = 0
-	owner.add_child(req)
-	var body: Dictionary = {"test": test, "folder": dir, "words": note.get("words", ""), "map": note.get("map", ""), "room": note.get("room_name", "")}
-	if url.ends_with(NOTE_DOOR) and not test:
-		body["note"] = note
-		for f: String in ["shot", "shot_marked"]:
-			var img: Image = Image.load_from_file(dir.path_join(f + ".png")) if FileAccess.file_exists(dir.path_join(f + ".png")) else null
-			if img != null:
-				img.convert(Image.FORMAT_RGB8)
-				body[f] = Marshalls.raw_to_base64(img.save_jpg_to_buffer(0.9))
-	var why: String = "cannot reach it"
-	if req.request(url, ["Content-Type: application/json", "X-Dead-Silly: feedback"], HTTPClient.METHOD_POST, JSON.stringify(body)) == OK:
-		var done: Array = await req.request_completed
-		why = "" if done[0] == HTTPRequest.RESULT_SUCCESS and int(done[1]) / 100 == 2 else "answer %d" % done[1] if done[0] == HTTPRequest.RESULT_SUCCESS else "cannot reach it"
-	req.queue_free()
-	return why
 
 # ---- the screen ----
 ## Call right after the frame that should be on the picture has been drawn.
@@ -121,7 +112,7 @@ func _build() -> void:
 	var top: HBoxContainer = UiD.row([UiD.label("Feedback", "Heading", 24, Pal.PAPER), Ui.gap(14, 0), tools, colors, Ui.gap(8, 0),
 		UiD.button("Undo (Ctrl+Z)", canvas.undo), UiD.button("Clear", canvas.clear), Ui.spring(), UiD.button("Cancel (Esc)", close)], 8)
 	words = TextEdit.new()
-	words.placeholder_text = "What do you want to say about this? For example: this railing looks weird."
+	words.placeholder_text = Data.text("feedback_words")
 	words.custom_minimum_size = Vector2(0, 74)
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	words.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
@@ -129,9 +120,8 @@ func _build() -> void:
 	var send: Button = UiD.button("Send (Enter)", submit)
 	send.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	send.custom_minimum_size.x = 150
-	_hint = UiD.label("Draw on the picture with the mouse. Enter sends, Shift+Enter starts a new line." if good_address(address()) else
-		"Draw on the picture with the mouse. The note is saved on this computer and its text copied, ready to paste. To send notes by themselves: F2, Feedback.", "OnNight")
-	var all: VBoxContainer = UiD.col([top, canvas, UiD.row([words, send], 8), _hint], 8)
+	_hint = UiD.label(Data.text("feedback_draw"), "OnNight")
+	var all: VBoxContainer = UiD.col([top, canvas, UiD.row([words, send], 8), UiD.label(Data.text("feedback_privacy"), "OnNight"), _hint], 8)
 	add_child(Ui.full(Ui.pad(all, 14, 10, 14, 10)))
 	words.grab_focus.call_deferred()
 
@@ -178,6 +168,8 @@ func _look_around() -> void:
 		return
 	_eye = c.camera.global_transform
 	_fov = c.camera.fov
+	if c.layout != null:
+		facts.merge({"seed": c.layout.seed, "picks": c.layout.picks.duplicate(true)})
 	var at: Vector3 = _eye.origin
 	var room: String = c.grid.room_at(at - Vector3(0, 1.0, 0))
 	facts.merge({"map": str(c.G.get("map", c.grid.map.get("id", ""))), "round": int(c.G.get("round", 0)), "room": room, "room_name": _room_name(room), "power": bool(c.G.get("power", false)),
@@ -246,21 +238,21 @@ func submit() -> void:
 	if words.text.strip_edges() == "" and canvas.marks.is_empty():
 		_hint.text = "Write something or draw something first."
 		return
+	if words.text.length() > Relay.MAX_WORDS:
+		_hint.text = Data.text("feedback_long")
+		return
 	_busy = true
 	var n: Dictionary = note()
-	var dir: String = _save_in(folder())
-	var marked: Image = await canvas.render(self, shot.get_size())
-	var wrong: bool = shot.save_png(dir.path_join("shot.png")) != OK
-	if marked != null:
-		wrong = marked.save_png(dir.path_join("shot_marked.png")) != OK or wrong
-	wrong = not write_note(dir, n) or wrong
-	if wrong:
-		_busy = false
-		_hint.text = "Could not save in %s" % dir
-		return
+	host.outbox.capture(n, shot, canvas)
+	hide()
 	App.hold("feedback", false)
-	host.feedback_done(dir, n)
 	closed.emit()
+
+func quick(h: CanvasLayer, picture: Image, text: String) -> void:
+	host = h
+	shot = picture
+	_look_around()
+	host.outbox.capture(facts.merged({"words": text, "marks": [], "sent": false}), shot)
 
 static func _save_in(base: String) -> String:
 	var stamp: String = Time.get_datetime_string_from_system().replace("-", "").replace(":", "").replace("T", "-")
@@ -273,8 +265,9 @@ static func _save_in(base: String) -> String:
 	return dir
 
 static func write_note(dir: String, n: Dictionary) -> bool:
-	var f := FileAccess.open(dir.path_join("note.json"), FileAccess.WRITE)
-	if f == null:
+	var path: String = dir.path_join("note.json")
+	var f := FileAccess.open(path + ".tmp", FileAccess.WRITE)
+	if f == null or not f.store_string(JSON.stringify(n, "  ")):
 		return false
-	f.store_string(JSON.stringify(n, "  "))
-	return true
+	f.close()
+	return DirAccess.rename_absolute(path + ".tmp", path) == OK

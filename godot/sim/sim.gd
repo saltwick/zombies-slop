@@ -4,6 +4,7 @@ extends RefCounted
 ## Runs in its own thread at 20 Hz and talks to the world only through message() and take_outbox().
 ## Rules live in modules (sim/modules.gd); damage in sim/damage.gd; the `g` message in sim/world_state.gd.
 
+const DevResult := preload("res://sim/dev_result.gd")
 const MAX_PLAYERS := 8
 const CELL_HASH := 4.0          # metres per bucket of the zombie hash
 const STATE_EVERY := [1.0, 0.2]  # seconds between `g` messages when nothing / little changed
@@ -31,6 +32,7 @@ var map_id: String = "classic"
 var difficulty: String = "normal"
 var game_seed: int = 0          # 0 = a new one every game
 var dev_mode: bool = false
+var calm: bool = false          # do not mix a manual pause in spawns with a boss owning the clock
 var hold_rounds: bool = false   # a boss fight or cutscene owns the pace: no spawning, no round end, no drops
 
 # shortcuts to the core modules
@@ -41,7 +43,6 @@ var outbox: Array = []          # [player id or 0 for all, player id left out or
 var fx_end: Dictionary = {}     # timed team power-ups: kind -> end time, G.fx holds the seconds left
 var errors: int = 0
 var hook_depth := 0
-var host_dev: bool = false      # the host may use the dev panel, see may_dev()
 var unknown_actions: Dictionary = {}
 
 ## Per hook only the modules that override it: asking 25 modules that do nothing is what costs time.
@@ -82,7 +83,6 @@ func setup(opts: Dictionary = {}, scripts: Array[GDScript] = []) -> Sim:
 	difficulty = str(opts.get("difficulty", difficulty))
 	game_seed = int(opts.get("seed", 0))
 	dev_mode = bool(opts.get("dev", false))
-	host_dev = bool(opts.get("host_dev", false))
 	rng.seed = game_seed if game_seed != 0 else int(Time.get_unix_time_from_system() * 1000.0) ^ Time.get_ticks_usec()
 	load_world(opts.get("grid"))
 	for script: GDScript in (SimModules.all() if scripts.is_empty() else scripts):
@@ -189,6 +189,7 @@ func reset(phase: String) -> void:
 	_pts.clear()
 	_zhits.clear()
 	hold_rounds = false
+	calm = false
 	fx_end = {}
 	G = WorldState.fresh(self, phase)
 	for id: int in players.keys():
@@ -308,6 +309,9 @@ func message(p: SimPlayer, m: Dictionary) -> void:
 	if p == null or not p.online or not m.get("t") is String:
 		return
 	var kind: String = m["t"]
+	if kind == "dev" and m.get("panel") == true:
+		DevResult.run(self, p, m)
+		return
 	if not ANY_TIME.has(kind):
 		if G["phase"] != "play" or (kind == "dev" and not may_dev(p)) or (p.dead and not WHEN_DEAD.has(kind)):
 			return
@@ -321,15 +325,18 @@ func message(p: SimPlayer, m: Dictionary) -> void:
 		if mod.on_message(p, m):
 			return
 
-## Started with --dev: everybody. Else only the one who hosts, so a guest cannot cheat in somebody's game.
+## Direct sim tests can opt in. A network room always uses per-connection proof.
 func may_dev(p: SimPlayer) -> bool:
-	return dev_mode or (host_dev and int(module("players").get("host_id")) == p.id)
+	return dev_mode or p.verified
 
-func _dev(p: SimPlayer, m: Dictionary) -> void:
-	touch_state()
+func _dev(p: SimPlayer, m: Dictionary) -> bool:
 	for mod: SimModule in modules:
 		if mod.dev(p, m):
-			return
+			if m.get("cmd") != "inspect":
+				G["tested"] = true
+				touch_state() # Some grants send an intermediate state while equipping.
+			return true
+	return false
 
 # ---- helpers for modules ----
 func module(key: String) -> SimModule:

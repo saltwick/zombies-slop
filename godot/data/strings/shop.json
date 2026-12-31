@@ -2,6 +2,8 @@
 	"prompt_poor": "Not enough points.",
 	"prompt_door": "Open {name}",
 	"prompt_window": "Hold to repair boards ({n}/{max})",
+	"prompt_grenades": "Fill pouch to {n} grenades",
+	"prompt_grenades_full": "Grenade pouch full",
 	"prompt_buy": "Buy {name}",
 	"prompt_box_busy": "The claw is thinking",
 	"prompt_ammo_full": "{name} is full already",

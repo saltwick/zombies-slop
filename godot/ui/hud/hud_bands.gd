@@ -3,6 +3,7 @@ extends HudPart
 ## Top right: everybody wears a resort wristband. Mine is the big one with my points; gains fly off it. Friends below: name, points, health line, what is wrong.
 
 var _rows: Array = []
+var _test: String = ""
 var _pops: Array[Dictionary] = []
 var _buf: int = 0
 var _buf_t: float = 0.0
@@ -58,11 +59,34 @@ func tick(dt: float) -> void:
 	if moving or _bump > 0.0 or animating or _rows.any(func(r: Array) -> bool: return r[4]):
 		queue_redraw()
 
+func _marker(g: Dictionary) -> String:
+	var modes: PackedStringArray = []
+	for row: Dictionary in g.get("players", []):
+		if row.get("god", false) and not modes.has("god"):
+			modes.append("god")
+		if row.get("unlimited", false) and not modes.has("unlimited ammo"):
+			modes.append("unlimited ammo")
+	var dev: Dictionary = g.get("dev", {})
+	if dev.get("calm", false):
+		modes.append("no spawns")
+	if dev.get("freeze", false):
+		modes.append("frozen")
+	var scale: float = float(dev.get("slow", 1.0))
+	if scale != 1.0:
+		modes.append("slow motion")
+	return "TEST: " + ", ".join(modes) if not modes.is_empty() else ("TEST" if g.get("tested", false) else "")
+
 func slow() -> void:
 	var rows: Array = []
 	for p: Dictionary in ctx.G.get("players", []):
 		if int(p["id"]) != ctx.my_id:
 			rows.append([int(p["id"]), str(p.get("name", "?")), int(p.get("color", 0)), int(p.get("points", 0)), bool(p.get("down", false)) and not bool(p.get("dead", false)), bool(p.get("dead", false)), snappedf(float(p.get("hp", 0)) / maxf(1.0, float(p.get("maxHp", 100))), 0.02), ceili(hud.left(p.get("bleed", 0)))])
+	var marker := _marker(ctx.G)
+	if marker != _test:
+		_test = marker
+		# Reserve a line above the whole stack, at the same HUD scale as the bands.
+		offset_top = 36 if marker != "" else 18
+		queue_redraw()
 	if rows != _rows:
 		_rows = rows
 		queue_redraw()
@@ -78,6 +102,8 @@ func _band(r: Rect2, c: Color, seed_: int, tilt: float) -> void:
 	draw_set_transform(Vector2.ZERO)
 
 func _draw() -> void:
+	if _test != "":
+		ink_text(Vector2(size.x, -12), _test, 17, Pal.GOLD, 2, UiTheme.bold)
 	var ci: RID = get_canvas_item()
 	var mine: Color = Pal.player(int(ctx.me.get("color", 0)))
 	var w: float = 268

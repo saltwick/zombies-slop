@@ -89,10 +89,12 @@ func test_knife_gloves() -> void:
 
 ## (400 x (1 + round x .12)) x (1 - .6 d / 5), d measured to the body
 func test_grenade_falloff() -> void:
-	var r := SimRig.new()
+	var r := FxKit.new()
 	r.sim.G["round"] = 4
 	var c: Vector3 = r.at(12, 0)
 	var list: Array[Zom] = [r.dummy(c, 9999.0), r.dummy(c + Vector3(2, 0, 0), 9999.0), r.dummy(c + Vector3(0, 0, 5.2), 9999.0), r.dummy(c + Vector3(0, 0, 5.6), 9999.0)]
+	r.use("grenades", {})
+	r.sim.message(r.p, {"t": "nade", "o": r.p.pos, "d": Vector3.FORWARD})
 	r.sim.message(r.p, {"t": "boom", "w": "grenade", "pos": c + Vector3.UP * 0.1})
 	var full: float = 400.0 * (1.0 + 4 * 0.12)
 	near(9999.0 - list[0].hp, full, 0.1, "centre")
@@ -103,9 +105,11 @@ func test_grenade_falloff() -> void:
 	r.done()
 
 func test_self_damage() -> void:
-	var r := SimRig.new()
+	var r := FxKit.new()
+	r.use("grenades", {})
+	r.sim.message(r.p, {"t": "nade", "o": r.p.pos, "d": Vector3.FORWARD})
 	r.sim.message(r.p, {"t": "boom", "w": "grenade", "pos": r.p.pos + Vector3.UP})
-	near(r.p.hp, 88.0, 0.5, "12 at the centre")
+	near(r.p.max_hp - r.p.hp, 12.0, 0.5, "12 at the centre")
 	r.done()
 
 func test_down_and_revive() -> void:
@@ -134,11 +138,24 @@ func test_down_and_revive() -> void:
 
 func test_regen() -> void:
 	var r := SimRig.new()
-	r.sim.damage_player(r.p, 60.0, r.at(1, 0))
-	r.run(3.9)
+	r.sim.damage_player(r.p, 85.0, r.at(1, 0))
+	r.run(2.9)
 	near(r.p.hp, 40.0, 0.1, "not yet")
 	r.run(1.1)
-	near(r.p.hp, 80.0, 6.0, "40 per second after 4 s")
+	near(r.p.hp, 80.0, 6.0, "40 per second after 3 s")
+	r.done()
+
+## Sam: "can we give solos a bit more hp". Gone again when a friend comes, back when they leave.
+func test_alone_a_bit_more_health() -> void:
+	var r := SimRig.new()
+	near(r.p.hp, 125.0, 0.1, "full from the start")
+	var q: SimPlayer = r.sim.module("players").call("join", {"name": "Friend"})
+	r.run(0.1)
+	near(r.p.max_hp, 100.0, 0.1, "two: the usual health")
+	ok(r.p.hp <= 100.0 and q.max_hp == 100.0, "for both")
+	r.sim.module("players").call("leave", q)
+	r.run(0.1)
+	near(r.p.max_hp, 125.0, 0.1, "alone again")
 	r.done()
 
 func test_solo_self_revive_and_over() -> void:

@@ -54,8 +54,8 @@ func test_roll_speed() -> void:
 
 func test_validator_notices() -> void:
 	var breaks: Dictionary = {
-		"box0 hangs in door": {"op": "set", "in": "items", "id": "box0", "v": {"cx": 21, "cz": 19}},
-		"hangs in window w_lobby_2": {"op": "set", "in": "items", "id": "perk_revive", "v": {"cx": 24, "cz": 27, "fx": 0, "fz": -1}},
+		"box0 hangs in door": {"op": "set", "in": "items", "id": "box0", "v": {"room": "lobby", "cx": 21, "cz": 19, "fx": 0, "fz": 1}},
+		"hangs in window w_lobby_2": {"op": "set", "in": "items", "id": "perk_revive", "v": {"room": "lobby", "cx": 24, "cz": 27, "fx": 0, "fz": -1}},
 		"room sign: ": {"op": "add", "to": "edges", "rows": [{"kind": "wall", "line": [2, 19, 13, 19], "y": 8.4}, {"kind": "wall", "line": [13, 19, 13, 21], "y": 8.4}, {"kind": "wall", "line": [2, 21, 13, 21], "y": 8.4}]},
 	}
 	for want: String in breaks:

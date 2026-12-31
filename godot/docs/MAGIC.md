@@ -8,7 +8,10 @@ Guns are the game. A spell is a special grenade: one press, one clear job. Three
 - **Two slots, any school.** The limit of two schools is gone. A third slot is a rare unhinged glow-up. Blip is separate and always there.
 - **Every slot has its own key:** `cast` = E, `cast2` = Z (also Mouse 4). `cast3` only with the glow-up = 5. Hold-spells work while the key is held.
 - **All six schools on every map**, each altar sells the two spells of its school.
-- Mana 100 is shared as today, plus a cooldown per spell.
+- After round 1, every player chooses one free spell from a private draw of one damage, one control and one team card. Friends can take the same spell. The first empty slot wins. With all slots full, slot 1 changes and the old spell stays paid for.
+- The choice uses the glow-up keys, 25 s break and random timeout. A late player sees this draw before missed glow-ups. The timer waits for map loading. The host sends only the player's own choices and shares the spell they chose.
+- The 100 mana pool is shared. Each spell has its own wait. Held spells start theirs when the hold ends. Quick Study multiplies spell waits by 0.8 and mana costs by 0.85 per pick, with no minimum for either.
+- A fresh run starts with no grenades. Beyond the first room, F at the grenade peg buys a full pouch of four for 250 points. Full Pockets refills purchased pouches so a drop cannot skip the first purchase. Loud Noises still gives a grenade each round.
 - Glow-ups make spells grow, not the altar.
 
 ## The twelve
@@ -18,7 +21,7 @@ Guns are the game. A spell is a special grenade: one press, one clear job. Three
 | Fire | Fire Wall (`firewall`) | control | held flame stream, sticks to floor, walls, door frames |
 | Ice | Ice Patch (`frost_shot`, keep id) | control | **directional**: a breath of frost from the hand freezes a long strip in front of me, about 3.5 m wide and 11 m long, along the way I look, ragged frozen edge (no circle, no clean rectangle), follows stairs and slopes. Slows zombies, friends run faster on it |
 | Ice | **Ice Wall** (`ice_wall`) | control | raises a solid wall of ice out of the ground, see below |
-| Lightning | Chain Lightning (`chain_lightning`) | damage | jumps from zombie to zombie. For spread out ones |
+| Lightning | Chain Lightning (`chain_lightning`) | damage | tap for one chain, hold to steer a stream |
 | Lightning | Rush (`rush`) | team | everybody within 8 m runs 30% faster and shoots and reloads 25% faster for 7 s |
 | Holy | Holy Beam (`smite`) | damage | aim at the ground, a circle appears there, then a wide pillar of light comes down in it. An area (r about 3 m), extra on big ones |
 | Holy | Healing Halo (`halo`) | team | ring on the ground that heals friends and burns the dead |
@@ -28,6 +31,21 @@ Guns are the game. A spell is a special grenade: one press, one clear job. Three
 | Shield | Bubble Shield (`bubble`) | team | put down where I stand or aim, a safe area for a revive |
 
 Out as spells: Fire Blast, Giant Snowball, Ice Lance, Thunderclap, Lightning Sprint, Guardian Angel, Boxing Glove, Shield Charge, Return to Sender, Anvil on its own. What they did comes back in glow-ups where listed. Their code and data stay in the repository, marked `off` like the knives.
+
+### Blip
+Q aims on press and jumps on release. The base wait lives in `data/blip.json` (25 mana, 5 s). The host checks it with one tick of tolerance and carries any early time into the next wait. The client predicts the move and shows the same countdown and refusal as the spell slots. Holding through the countdown still lets you aim.
+
+- Hiccups halves the wait. The airborne kill signature clears it. A mana refund such as House Call leaves the wait in place. Spell-only reductions skip Blip. Ready again clears both books.
+- One for the Road and the Frequent Flyer reward each give a free spare. Spend spares first, regain one every 12 s. The return glow-up lets a quick second tap go back once within 3 s, even while cooling. Hold Q to aim a new jump. The HUD shows Q available while a spare or return is usable.
+
+### Chain Lightning
+Tap for the original hit (35 mana, 0.30 walker health, six jumps losing 5% each). Keep holding to steer. Every 0.2 s the host finds a visible target under the crosshair, charges 4.4 mana and applies exactly the tap damage per mana. The last hit spends only what is left. Empty air costs nothing so you can sweep through a gap. The hand reaches forward, mana stops regenerating and the opener stays reserved until the first hit. Release without hitting anything returns the reservation with no cooldown or cast effects.
+
+Walk and look freely. As with Ward, the gun stays down. Wait 6 s after release or 8 s after emptying the bar. Blip, swapping weapons or spells, losing the slot, melee, reload, grenade, rubber fists, teleport, going down, death, wheel, menus, chat, pause, focus loss and disconnect all end the hold. The host also stops after 0.7 s without a hold message.
+
+One press counts as one cast. Cast effects and the hit point award happen once. An echo repeats the opener and a free cast pays no ongoing cost. All hits still use normal damage hooks, and kills across the stream and its single ball share one counter. Brain Fizz refunds half the amount paid so far on the third kill. Extra jumps apply to every hit. The bullet glow-up still works while carrying the spell.
+
+With a target, 100 mana lasts 3 s. The 35 mana opener leaves 65 for the stream at 22 per second. Including the opener, one target takes 0.86 walker health and seven take 5.17 combined. Each boss takes at most 0.6% per 35 mana, or 1.71% over the bar. At seven targets that burst reaches 1.72 walker health per second before effect scaling. The lab's round 15 gun alone kills 1.74 per second. Refilling 100 mana at seven per second takes a further 14.3 s. Balance bots tap to keep Blip in reserve.
 
 ### Ice Slide is a glow-up of Ice Patch (Sam, later the same day)
 Strong and great fun, so high tier but not rare: spicy, with double weight, and it needs only Ice Patch. Without it, holding the key does nothing extra. With it: a tap gives the patch as before; still holding after .5 s it flows over into the ribbon without a second press, the patch is its start. Riding costs mana per second while the key is held; letting go or jumping ends it. Shooting while riding works.
@@ -53,11 +71,11 @@ Dangerous and very strong. Old chase cartoon logic: nobody knows what comes unti
 Like the ward in Skyrim, but big enough for the team: hold the key and a curved see-through wall, about 5 m wide and 3 m high, stands 2.3 m in front of me (Sam, 2026-12-30: "a little bit further in front") and turns with me (with a little weight). No gun while holding. Friends stand behind it and shoot out through it; spit, thrown things and swings from the front stop at it. The sides and back are open.
 - Walking forward pushes the zombies. Each touching one has a weight: dog .5, normal 1, Big Lad 6, llama 16, boss 30.
 - Load 0: 85% walking speed. It falls evenly to 0 at load 12: I hold them, nobody moves. Above that they push me back, up to 1.5 m/s at load 24. Never through walls or off an edge.
-- Mana: 4 a second, plus .8 a second per weight. At 0 it bursts, 1.5 s stagger-free but no shield, then the cooldown (6 s). Letting go early: 2 s cooldown.
+- Mana: 4 a second, plus .8 a second per weight. At 0 it bursts, 1.5 s stagger-free but no shield, then the 8 s cooldown. Letting go early starts a 5 s cooldown.
 - I must feel it: feet dig in, wall bends and glows where they press, sound strains with the load, a load ring at the crosshair.
 
 ## Glow-ups for spells
-Every offer is one tier, as now. Cards for a spell I carry are much more likely (weight x4), cards for a spell I do not carry are not offered. Still luck, not a guarantee. Every fifth round stays for now, Sam will test it.
+Offers follow rounds 3, 6, 10, 14, 18, then every four. One shared roll per offer starts at 80/18/2 for the first two, then shifts 6 points to Spicy and 4 to Unhinged per offer. The first draw reserves an upgrade for a carried spell. Hounds still arrive every fifth round. The round 10 choice opens after the dogs die. Cards for a spell I carry are much more likely (weight x4), cards for a spell I do not carry are not offered. Still luck, not a guarantee. Every fifth round stays for now, Sam will test it.
 
 | Spell | mild | spicy | unhinged |
 |---|---|---|---|
@@ -90,56 +108,59 @@ Everything I can hold in one place: gun 1, gun 2 (3), grenades, spell 1, spell 2
 Bots use the twelve sensibly. The dev panel gives any spell on any slot and any glow-up, can fix Toon Trouble's next roll. Reactions between grounds stay and must work with the new shapes.
 
 ## Numbers
-Measured 2026-12-30. Magic is a grenade, not the main weapon: a base spell does 0 to 22 % of the damage, an unhinged one up to 36 %, guns and grenades the rest.
 
-**One cast, best case** (`tests/test_magic_balance.gd` prints this): ten walkers packed together, everything hits. Unit: health of one walker of that round; more than dead does not count. "Of a gun" = casting the moment mana and cooldown allow, for ever, against the kills of the AK people carry by then. Nobody plays like that; it is the ceiling.
+Base costs and damage, 2026-12-30. Damage uses one normal walker's health before upgrades, distance falloff and boss caps. A wait is in seconds. Independent cooldown reductions multiply.
 
-| Spell | one target | crowd of 10 | per 100 mana | per second | of a gun: round 5 | 15 | 30 |
-|---|---|---|---|---|---|---|---|
-| Fireball | 0.58 | 5.6 | 18.6 | 1.30 | 135% | 76% | 62% |
-| Fire Wall | 2.02 | 7.8 | 36.5 | 1.56 | 162% | 91% | 74% |
-| Ice Patch | 0.12 | 1.2 | 5.0 | 0.35 | 36% | 20% | 17% |
-| Chain Lightning | 0.30 | 1.8 | 7.0 | 0.49 | 50% | 28% | 23% |
-| Holy Beam | 0.60 | 6.0 | 20.0 | 1.40 | 145% | 82% | 66% |
-| Healing Halo (12 s in it) | 1.55 | 12.0 | 26.7 | 0.86 | 89% | 50% | 41% |
-| Toon Trouble, average roll | 1.19 | 9.2 | 26.9 | 1.88 | 195% | 110% | 89% |
-| Pocket Hole | 0.60 | 4.2 | 10.5 | 0.35 | 36% | 20% | 17% |
-| Fireball, charged | 1.03 | 10.1 | 24.7 | 1.73 | 179% | 101% | 82% |
-| Fireball, nuke | 1.74 | 12.0 | 18.0 | 0.55 | 56% | 32% | 26% |
-| Chain Lightning, ball | 1.02 | 7.0 | 27.0 | 1.89 | 195% | 110% | 89% |
-| Holy Beam, walking | 0.60 | 7.1 | 23.6 | 1.65 | 171% | 96% | 78% |
-| Toon Trouble, piano when it is the anvil | 1.80 | 12.0 | 35.3 | 2.47 | 256% | 144% | 117% |
+| Ability | Mana | Wait | What one use does |
+|---|---:|---:|---|
+| Blip | 25 | 5 | Teleport up to 14 m |
+| Fireball | 45 | 8 | 45% plus 6% burn per second for 4 s |
+| Fire Wall | 20 + 3/m | 10 | 12% per second in fire |
+| Ice Patch | 35 | 8 | 12% and chill |
+| Ice Wall | 50 | 16 | Blocks the path |
+| Chain Lightning | 35 + 22/s | 6 or 8 | 30%, then six jumps losing 5% each. Same damage per mana while held |
+| Rush | 45 | 20 | Run 30% faster and fire 25% faster |
+| Holy Beam | 45 | 9 | 60%, double against marked targets |
+| Healing Halo | 55 | 18 | Heals 12/s and burns for 13% per second |
+| Toon Trouble | 45 | 8 | Anvil 140%, mallet 160% or a fizzle |
+| Pocket Hole | 50 | 16 | 60% on landing |
+| Ward | 15 + 4/s + load | 5 or 8 | Blocks attacks and pushes. Each unit of load adds 0.8 mana/s |
+| Bubble Shield | 55 | 18 | Stops 16 hits or lasts 6 s, then the wait starts |
 
-Ice Wall, Rush, Ward and Bubble Shield do no damage worth a row. Shattering ice hurts when somebody hits the frozen ones, see below. Toon Trouble gives 1.45 times a Fireball per mana.
+### Moving crowd
 
-**With people-like bots** (`tools/balance.sh lab spells round=5|15|30`): a crowd of 22 that never ends, the gun and perks of that round, one spell. Kills a minute against the same build without a spell / share of the damage done by the spell. Solo 2 seeds of 45 s, four players 1 seed of 30 s, so 0.2 up or down is noise. At round 30 even spells without damage come out at 1.2 to 1.4: the run with the gun alone was an unlucky one, read that column low.
+Each cell gives **spell damage share / spell kill share**, both percentages rounded to whole numbers. `tools/balance.sh lab spells round=N skill=average seeds=2 secs=60` runs one bot with the gun of that round against 22 moving targets. Each column pools both runs. A kill belongs to the final hit. The table gives base spells only, so a zero can still mean a block, heal, stun or faster shooting.
 
-| Spell | solo, round 5 | 15 | 30 | four, round 15 |
-|---|---|---|---|---|
-| gun alone, kills a minute | 58.0 | 102.7 | 55.3 | 54.0 |
-| Fireball | x0.97 / 7 % | x1.02 / 3 % | x1.41 / 0 % | x0.96 / 15 % |
-| Fire Wall | x1.02 / 6 % | x1.05 / 4 % | x1.41 / 2 % | x0.93 / 2 % |
-| Ice Patch | x0.89 / 5 % | x1.05 / 2 % | x1.05 / 4 % | x0.70 / 5 % |
-| Ice Wall | x1.05 / 0 % | x0.96 / 0 % | x1.06 / 0 % | x0.93 / 0 % |
-| Chain Lightning | x0.90 / 9 % | x0.91 / 6 % | x1.27 / 7 % | x0.89 / 19 % |
-| Rush | x1.02 / 0 % | x0.88 / 0 % | x1.22 / 0 % | x0.70 / 0 % |
-| Holy Beam | x0.97 / 6 % | x0.94 / 4 % | x1.07 / 4 % | x1.11 / 22 % |
-| Healing Halo | x1.07 / 14 % | x0.90 / 21 % | x1.49 / 10 % | x0.93 / 4 % |
-| Toon Trouble | x1.22 / 15 % | x1.15 / 3 % | x1.30 / 3 % | x0.85 / 15 % |
-| Pocket Hole | x1.28 / 11 % | x1.07 / 9 % | x1.23 / 3 % | x1.04 / 6 % |
-| Ward | x1.03 / 0 % | x0.98 / 0 % | x1.42 / 0 % | x1.07 / 0 % |
-| Bubble Shield | x0.94 / 0 % | x0.92 / 0 % | x1.30 / 5 % | x0.63 / 0 % |
-| Fireball, nuke | x1.39 / 19 % | x0.92 / 5 % | x1.10 / 8 % | x0.96 / 15 % |
-| Ice Patch, shattering | x1.67 / 35 % | x1.29 / 28 % | x1.65 / 22 % | x0.89 / 14 % |
-| Chain Lightning, ball | x1.13 / 18 % | x1.09 / 9 % | x1.57 / 7 % | x0.85 / 36 % |
-| Holy Beam, walking | x1.15 / 26 % | x1.12 / 12 % | x1.39 / 2 % | x1.37 / 27 % |
-| Toon Trouble, piano | x1.32 / 27 % | x1.06 / 11 % | x1.46 / 16 % | x0.89 / 23 % |
-| Pocket Hole, vortex | x1.15 / 14 % | x1.06 / 8 % | x1.29 / 10 % | x0.96 / 7 % |
-| Ward, thrown | x0.98 / 13 % | x0.95 / 8 % | x1.36 / 6 % | x0.96 / 2 % |
+| Spell | Round 3 | Round 5 | Round 10 | Round 15 |
+|---|---:|---:|---:|---:|
+| Fireball | 6 / 4 | 11 / 4 | 4 / 2 | 4 / 1 |
+| Fire Wall | 2 / 0 | 5 / 3 | 1 / 0 | 2 / 2 |
+| Ice Patch | 4 / 1 | 8 / 3 | 1 / 1 | 5 / 1 |
+| Ice Wall | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| Chain Lightning | 11 / 2 | 13 / 5 | 5 / 1 | 7 / 1 |
+| Rush | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| Holy Beam | 16 / 6 | 24 / 13 | 8 / 2 | 12 / 3 |
+| Healing Halo | 11 / 5 | 22 / 14 | 5 / 2 | 12 / 4 |
+| Toon Trouble | 9 / 12 | 23 / 31 | 6 / 8 | 14 / 17 |
+| Pocket Hole | 11 / 9 | 23 / 9 | 9 / 4 | 10 / 3 |
+| Ward | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| Bubble Shield | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 
-Bots cast 3 or 4 times in 45 s and do not combine spells; a person who does gets more. The bots do not press again for the falling wall and nobody goes down in the lab, so Falling Wall and Nobody Goes Down are not in the table. Strongest alone: Shattering Ice, x1.3 to x1.7, but nothing extra with four players. It is one unhinged card; if it feels too much, `shatter` in `data/spells.json` is the number to lower.
+Fireball and Chain Lightning fall short of 10–25% of early finishing blows. The gun finishes many targets. Raising Fireball from 45% to 75% in a separate trial only brought its kill share to about 5% and 7% at rounds 3 and 5, and narrowed the reward for gambling on Toon Trouble. We kept 45%. Toon Trouble itself exceeded 25% in the round 5 sample. Two seeds give a rough comparison, especially for the random spell.
 
-**What it costs the computer**: four casters, 150 zombies, `tests/test_magic_speed.gd`: 0.9 ms of a 50 ms tick on average, 2.5 at 95 %; with free mana for everybody 2.1 and 5.9. A frame (RTX 3070, 1920x1080, `--scenario=magic_tour --only=load`, three bots and me casting all the time, other programs running): 7.9 ms without magic, 9.0 to 10.4 with it.
+Quick Study cuts the wait by 20% and the mana by 15% per pick, both without a limit (at first it cut only the wait, and then the empty mana bar made it nearly worthless: 45 mana take 6.4 s to come back). Fireball: 8 s and 45 mana, after four picks 3.3 s and 23, after eight 1.3 s and 12. Lab, round 15, three seeds: Fireball makes 5% of the damage without it, 9% with four picks, 18% with eight. Kills a minute do not rise (110, 102, 107, within the error): the lab's crowd and the bot's aiming limit them, gun only makes about as many. Whether the all-in build feels strong has to be judged by hand.
+
+### Full games
+
+Normal difficulty, average skill, Classic, seeds 1–12 for each party size. Both runs used exactly the same frozen map files. They predate the grenade pegs, so the second run includes removal of round grenades but no purchases. In four separate games through round 7 on the updated map, all six bots bought grenades. They bought seven pouches and threw eight grenades. A concurrent fix to steering around fire corners also landed between snapshots. Both runs used the same player and zombie damage settings.
+
+| Players | Mean round before | Mean round after | Median before | Median after | Spell damage before → after | Spell kills in rounds 2–5 after |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 17.50 | 16.25 | 16.5 | 17 | 28% → 18% | 11 of 636 |
+| 2 | 20.67 | 17.75 | 20.5 | 17.5 | 28% → 17% | 17 of 876 |
+| 4 | 27.08 | 23.92 | 27 | 24 | 27% → 15% | 25 of 1,392 |
+
+All 84 players took a spell after round 1. All 71 who finished round 14 had picked four glow-ups. The early kill counts include support and control picks. The bots also save spells for groups, which are rare early on. Solo remained inside the goal of rounds 15–20. The larger teams lost about three rounds with less spell damage and fewer grenades. We left the early zombie damage curve alone.
 
 ## Events for the view
 Contract between the rules (sim, this page) and the pictures (`client/abilities/*`). Written before the code; what changes later is marked *(changed)*. A share of something is called `share` in events, because `k` is the name of the event itself *(changed)*. Everything that is not listed here works as in `docs/SIM.md`, "Abilities". Vectors are Vector3, metres, seconds, yaw as for players. `id` is always the one of the spell's `cast`.
@@ -169,6 +190,8 @@ Contract between the rules (sim, this page) and the pictures (`client/abilities/
 | | `wall{a: "fall", id, dir, secs, len}` | unhinged: the whole wall tips over towards `dir` in `secs`, `len` = how far it reaches; then `break` with how `fall` |
 | | `wall{a: "list", list}` | late joiners: `add` rows with `age` |
 | Chain Lightning | `chain{pts, look: "", by}` as before; bullets that chain: `look: "spark"` (thin, small, many) | |
+| | `cast` press with `seek`, then hold with current look every 0.2 s and release | the host sends `spell{a: "stream", targets, spent}` at 5 Hz. Target IDs in jump order drive a continuous mesh from the hand. Empty list means reaching into air. Only the opener sends the usual chain flashes |
+| | `spell{a: "stream_end", hit, how, spent, cd}` | stop the loop and reconcile the local bill. The ball has a separate ID so its end cannot stop the hand |
 | | `spell{a: "ball", pos, secs}` | ball lightning is there, about 0.5 m wide, 1.2 m above the floor |
 | | `spell{a: "hop", from, to, secs, z}` | it hops in an arc to the next thing; `z` = 0 when it is a place, not a zombie. Its zaps are `chain{look: "ball"}` |
 | | `spell{a: "end", pos}` | gone |
@@ -192,4 +215,4 @@ Contract between the rules (sim, this page) and the pictures (`client/abilities/
 | Bubble | `surf` kind `bubble`, `dome{...}`, `spell{a: "end", how}` as before | `spikes` true in the surf row = the spiky shell. `spell{a: "sting", z, pos}` = it gave a blow back |
 | Status bits | `iced` = bit 11: frozen solid, stands still, takes +50%, does **not** break at the first hit. `dancing` = bit 12: piano, dances 3 s. `pulled` = bit 13 | `spell{a: "shards", pos, r}` when an iced one dies and takes its neighbours along (as the old Ice Lance) |
 
-**Late joiners** get `surf{a: "list"}` with the same rows, `ward` rows come by themselves, `ball` is sent again.
+**Late joiners** get `surf{a: "list"}` with the same rows, `ward` rows come by themselves, `ball` is sent again. A live held spell sends its aged `cast` and current `stream` path. Joiners start the loop without replaying the opener.

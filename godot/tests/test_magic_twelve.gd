@@ -19,8 +19,10 @@ func test_fireball_grows_in_the_hand() -> void:
 	near(SimRig.events(r.read(), "cast")[0]["charge"], 1.2, 0.01, "the view knows it is held")
 	r.hold(r.p, "fireball", 0.6, z.chest())
 	eq(r.lost(z), 0.0, "still in the hand")
+	ok(not r.magic().ledger(r.p).ready.has("fireball"), "charging has no cooldown yet")
 	r.let_go(r.p, "fireball", z.chest())
 	r.run(1.0)
+	near(r.magic().ledger(r.p).ready.fireball - r.sim.now, 7.05, 0.06, "cooling after release")
 	var t: Dictionary = _spell(r, "throw")[0]
 	near(t["share"], 0.5, 0.06, "half full")
 	near(t["r"], 3.2 * (1.0 + t["share"]), 0.02, "wider")
@@ -37,7 +39,7 @@ func test_fireball_costs_what_is_in_it() -> void:
 	var r: MagicRig = _bed("fire", "fireball", ["charge"])
 	r.cast(r.p, "fireball", r.at(10, 0))
 	r.hold(r.p, "fireball", 1.3, r.at(10, 0))
-	near(r.magic().ledger(r.p).mana, 100.0 - 30.0 - 20.0 + 7.7 * 1.3, 0.8, "twenty more for a full one")
+	near(r.magic().ledger(r.p).mana, 100.0 - 45.0 - 20.0 + 7.7 * 1.3, 0.8, "twenty more for a full one")
 	r.hold(r.p, "fireball", 3.0, r.at(10, 0))
 	eq(_spell(r, "throw").size(), 1, "nobody can carry it for ever")
 	r.done()
@@ -142,6 +144,7 @@ func test_ice_slide() -> void:
 		r.hold(r.p, "frost_shot", 0.1)
 		r.p.pos += Vector3(1.0, 0, 0)
 	ok(ride.call("riding", r.p), "keep holding: riding")
+	ok(not r.magic().ledger(r.p).ready.has("frost_shot"), "ride still running")
 	var start: Dictionary = SimRig.events(r.log, "ice").filter(func(e: Dictionary) -> bool: return e["a"] == "start")[0]
 	near(start["stay"], 6.0, 0.01, "this ribbon stays")
 	eq((ride.get("guests") as Dictionary).keys(), [2], "a friend who runs onto it comes along")
@@ -151,6 +154,7 @@ func test_ice_slide() -> void:
 	r.let_go(r.p, "frost_shot")
 	r.run(0.1)
 	ok(not ride.call("riding", r.p), "let go: over")
+	near(r.magic().ledger(r.p).ready.frost_shot - r.sim.now, 7.95, 0.06, "wait starts after riding")
 	var z: Zom = r.tank(r.p.pos - Vector3(5, 0, 0))
 	r.run(0.3)
 	ok(r.st(z, "iced"), "who steps on the ribbon is ice")
@@ -289,8 +293,8 @@ func test_toon_trouble() -> void:
 	_trouble(r, "fizzle", r.at(4, 0))
 	r.run(1.2)
 	near(r.lost(b), 1.6, 0.01, "nothing")
-	near(_spell(r, "end")[0]["back"], 34.0, 0.1, "and the mana is back, with the glow-up")
-	eq(SimRig.events(r.log, "boon")[0]["n"], 34.0, "the client hears of it")
+	near(_spell(r, "end")[0]["back"], 45.0, 0.1, "and the mana is back, with the glow-up")
+	eq(SimRig.events(r.log, "boon")[0]["n"], 45.0, "the client hears of it")
 	r.done()
 
 func test_piano() -> void:

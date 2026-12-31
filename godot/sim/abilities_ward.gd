@@ -128,7 +128,7 @@ class Held extends SpellRun:
 		z.knock_t = 0.0
 
 	func _let_go() -> void:
-		var early: float = c.n("cd_early") * AbilityRules.cooldown(c.p.stats, c.spell) / float(Data.row("spells", c.spell)["cd"])
+		var early: float = AbilityRules.cooldown(c.p.stats, c.spell, "cd_early")
 		if not c.row.has("throw_v"):
 			_end("let_go", early)
 			return

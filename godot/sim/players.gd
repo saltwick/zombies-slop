@@ -15,7 +15,10 @@ var _space: RegEx = RegEx.create_from_string("\\s+")
 
 const LOADING := 45.0            # seconds a slow computer gets
 
+var _solo: bool = false          # only one player in the game: _base_hp()
+
 func reset(_phase: String) -> void:
+	_solo = sim.active().size() == 1
 	for p: SimPlayer in sim.players.values():
 		fresh_stats(p)
 
@@ -294,10 +297,15 @@ func refresh_stats(p: SimPlayer) -> void:
 	_refresh_guns(p, ids)
 	Quests.listen(sim)
 	var before: float = p.max_hp
-	p.max_hp = maxf(1.0, p.stats.ask("max_hp", float(Data.t("player")["hp"])))
+	p.max_hp = maxf(1.0, p.stats.ask("max_hp", _base_hp()))
 	if before > 0.0 and p.alive():
 		p.hp = clampf(p.hp + maxf(0.0, p.max_hp - before), 1.0, p.max_hp)
 	sim.touch_state()
+
+## Somebody alone has nobody to pick them up: a bit more health, until a friend or a bot joins.
+func _base_hp() -> float:
+	var row: Dictionary = Data.t("player")
+	return float(row["hp"]) + (float(row["solo_hp"]) if sim.active().size() == 1 else 0.0)
 
 ## What a gun is worth depends on its owner (tiers from glow-ups, early signatures), and one signature belongs to the owner.
 func _refresh_guns(p: SimPlayer, ids: Array[String]) -> void:
@@ -443,6 +451,10 @@ func tick(dt: float) -> void:
 			return
 	var act: Array[SimPlayer] = sim.active()
 	var solo: bool = act.size() == 1
+	if solo != _solo:
+		_solo = solo
+		for p: SimPlayer in act:
+			refresh_stats(p)
 	var helped: Dictionary = {}
 	for p: SimPlayer in act:
 		if p.reviving >= 0:

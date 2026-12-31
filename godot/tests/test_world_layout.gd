@@ -41,26 +41,28 @@ func test_original_stays_clean() -> void:
 	var m: Dictionary = MapLoader.read("classic")
 	var before: String = JSON.stringify(m)
 	var g := MapGrid.compile(m)
-	Layout.roll(m, 3, {"tunnels": "west", "yard": "scaffold", "first_door": "docks", "rules": ["fog"]}).apply(g)
+	Layout.roll(m, 3, {"tunnels": "west", "yard": "scaffold", "rules": ["fog"]}).apply(g)
 	ok(JSON.stringify(m) == before, "the map file's dictionary was changed")
 
 func test_edits() -> void:
 	var m: Dictionary = MapLoader.read("classic")
 	var g := MapGrid.compile(m)
-	var off := {"rules": [], "power": "works", "first_door": "shut", "tunnels": "clear", "yard": "dry", "gunwash": "boiler", "altars": "a", "banana": "catwalk"}
+	var off := {"rules": [], "power": "works", "tunnels": "clear", "yard": "dry", "gunwash": "boiler", "banana": "catwalk"}
 	Layout.roll(m, 1, off).apply(g)
 	eq(g.is_open("d_docks"), false, "door shut")
 	var plain: int = g.items.size()
-	Layout.roll(m, 1, off.merged({"first_door": "docks"}, true)).apply(g)
-	ok(g.is_open("d_docks") and g.node_at(g.door("d_docks")["pos"]) >= 0, "door starts open")
-	Layout.roll(m, 1, off.merged({"first_door": "crypt"}, true)).apply(g)
-	eq(int(g.door("d_crypt")["cost"]), 500, "half price")
+	# Exercise edits on an explicit fixture. Live layouts never waive a first door.
+	var custom: Dictionary = m.duplicate(true)
+	Layout.new()._edit(custom, {"op": "door", "id": "d_crypt", "open": true, "mul": 0.5})
+	var edited := MapGrid.compile(custom)
+	ok(edited.is_open("d_crypt"), "initial state")
+	eq(int(edited.door("d_crypt")["cost"]), 500, "half price")
 	Layout.roll(m, 1, off.merged({"tunnels": "west"}, true)).apply(g)
 	eq(g.door("d_west"), {}, "a locked door is not for sale")
-	ok(g.blockers.has("d_west") and g.blockers.has("bricks_west"), "blockers to draw")
-	ok(g.blocked(Vector3(21, 0, 13), 0.4), "bricks are solid")
-	g.set_open("bricks_west")
-	ok(not g.blocked(Vector3(21, 0, 14), 0.4), "until something opens them")
+	ok(g.blockers.has("d_west"), "west stair blocked")
+	ok(g.blocked(Vector3(26, 4, 18), 0.4), "boards are solid")
+	g.set_open("d_west")
+	ok(g.is_open("d_west"), "until opened")
 	Layout.roll(m, 1, off.merged({"yard": "flooded"}, true)).apply(g)
 	near(g.water_at(Vector3(39, 0, 45)), 0.3, 0.001, "water in the court")
 	eq(g.water_at(Vector3(43, 0, 65)), -INF, "dry in the tavern")
@@ -102,13 +104,16 @@ func test_maps_are_valid() -> void:
 ## A validator that never complains proves nothing: break the map and see.
 func test_validator_notices() -> void:
 	var breaks: Dictionary = {
+		"two altars in docks": {"op": "set", "in": "items", "id": "altar_c", "v": {"room": "docks", "cx": 7, "cz": 34}},
 		"no power can be reached": {"op": "drop", "from": "items", "id": "power"},
 		"cannot be reached on foot": {"op": "door", "id": "d_docks", "locked": true},
-		"alt_ice: nowhere to stand": {"op": "add", "to": "colliders", "rows": [{"at": [21, 0, 44.4], "r": 0.7, "h": 2}]},
-		"power is needed but can only be reached with Blip": {"op": "set", "in": "items", "id": "power", "v": {"cx": 28, "cz": 24, "blip": true}},
-		"are in the same place": {"op": "set", "in": "items", "id": "power", "v": {"cx": 17, "cz": 33, "fx": 1, "fz": 0}},
-		"way out with every door bought": {"op": "door", "id": "d_west", "locked": true},
-		"zombies cannot reach the players": {"op": "add", "to": "blockers", "rows": [{"id": "b", "x0": 9, "z0": 13, "x1": 9, "z1": 13}, {"id": "b2", "x0": 8, "z0": 12, "x1": 8, "z1": 12}, {"id": "b3", "x0": 10, "z0": 12, "x1": 10, "z1": 12}]},
+		"altar_a: nowhere to stand": {"op": "add", "to": "colliders", "rows": [{"at": [17, 0, 68.3], "r": 0.7, "h": 2}]},
+		"power is needed but can only be reached with Blip": {"op": "set", "in": "items", "id": "power", "v": {"cx": 17, "cz": 6, "room": "library", "blip": true}},
+		"are in the same place": {"op": "set", "in": "items", "id": "power", "v": {"cx": 16, "cz": 28, "room": "tavern", "fx": 1, "fz": 0}},
+		"way out with every door bought": {"op": "door", "id": "d_tunnel", "locked": true},
+		"zombies cannot reach the players": {"op": "add", "to": "blockers", "rows": [{"id": "b", "x0": 3, "z0": 8, "x1": 5, "z1": 8}, {"id": "b2", "x0": 3, "z0": 7, "x1": 3, "z1": 7}, {"id": "b3", "x0": 5, "z0": 7, "x1": 5, "z1": 7}]},
+		"free route": {"op": "door", "id": "d_court", "open": true},
+		"only 500 wall guns": {"op": "add", "to": "items", "rows": [{"id": "extra", "kind": "box", "room": "tavern", "cx": 27, "cz": 35, "fx": -1}]},
 	}
 	for want: String in breaks:
 		var m: Dictionary = MapLoader.read("classic")
@@ -120,9 +125,25 @@ func test_validator_notices() -> void:
 		var l := Layout.new()
 		l._edit(m, breaks[want])
 		if want.begins_with("cannot"):
-			for d: String in ["d_works"]:
+			for d: String in ["d_works", "d_tunnel"]:
 				l._edit(m, {"op": "door", "id": d, "locked": true})
 		var v := MapValidator.new()
 		v.sample = 0
 		var r: Dictionary = v.run(m)
 		ok(r["errors"].keys().any(func(e: String) -> bool: return e.contains(want)), "should complain '%s', said %s" % [want, r["errors"].keys()])
+
+func test_opening_checks_every_variant() -> void:
+	var m := MapLoader.read("classic")
+	m.variants.append({"id": "rare", "options": [
+		{"id": "normal", "w": 1000000},
+		{"id": "bad", "w": 1, "do": [
+			{"op": "door", "id": "d_court", "open": true},
+			{"op": "set", "in": "items", "id": "frags_docks", "v": {"room": "tavern", "cx": 27, "cz": 35, "fx": -1, "fz": 0}},
+			{"op": "set", "in": "items", "id": "altar_c", "v": {"room": "docks", "cx": 7, "cz": 34}}
+		]}
+	]})
+	var v := MapValidator.new()
+	v.map = m
+	v._check_openings()
+	for want: String in ["free route", "only 500 wall guns", "two altars in docks"]:
+		ok(v.errors.keys().any(func(e: String) -> bool: return e.contains(want)), "missed " + want)

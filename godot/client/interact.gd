@@ -308,7 +308,7 @@ func _find() -> Dictionary:
 			var near: Vector3 = _door_point(d, ctx.player.pos)
 			var gap: float = Vector2(near.x - ctx.player.pos.x, near.z - ctx.player.pos.z).length()
 			var seen: Vector3 = _door_point(d, ctx.player.pos + Vector3(-sin(ctx.player.yaw), 0.0, -cos(ctx.player.yaw)) * (gap + 0.3)) # the part I look at
-			_offer(minf(_score(near, reach), _score(seen, reach)), "door", d["id"], Rules.door_prompt(d, G, me))
+			_offer(minf(_score(near, reach), _score(seen, reach)), "door", d["id"], Rules.door_prompt(d, G, me, ctx.grid.door_destination(d, ctx.player.pos)))
 	for w: Dictionary in ctx.grid.windows.values():
 		var s: float = _score(w["pos"], reach, 0.2) + 0.4
 		if s < _best_s:

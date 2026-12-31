@@ -78,17 +78,29 @@ func setup(c) -> void:
 		add_child(s)
 		s.setup(self)
 		schools[id] = s
+	if ctx.net:
+		ctx.net.lost.connect(_lost)
 	ctx.on("cast", _on_cast)
 	ctx.on("spell", _on_spell)
 	ctx.on("nocast", _on_no)
 	ctx.on("cd", func(e: Dictionary) -> void:
 		if mine(e):
+			if e.get("reset", false):
+				book.reset()
+				ctx.player.mana = ctx.player.max_mana
+				return
 			book.cool(str(e.get("spell", "")), float(e.get("secs", 0.0)))
 			if e.has("spare"):
 				book.spare[e["spell"]] = e["spare"])
 	ctx.on("boon", _on_boon)
 	ctx.on("phase", func(e: Dictionary) -> void: if str(e.get("now", "")) != "play": reset())
 	ctx.on("welcome", func(_e: Dictionary) -> void: reset())
+
+func _lost() -> void:
+	input.interrupt_channel()
+	for s: SpellShow in _shows.values():
+		if not s.over and s.row.get("channel", false):
+			schools[s.school].heard(s, {"a": "stream_end"})
 
 func _exit_tree() -> void:
 	if is_instance_valid(hand) and hand.get_parent() != self:
@@ -207,14 +219,20 @@ func ready_to_cast() -> bool:
 	var p = ctx.player
 	return ctx.playing() and not p.down and not p.dead and not p.seated and not ctx.me.is_empty() and p.locked() and not wheel_open and not ctx.menu_open()
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and ctx != null:
+		input.interrupt_channel()
+
 func _unhandled_input(event: InputEvent) -> void:
 	if ctx == null or event.is_echo() or event is InputEventMouseMotion:
 		return
 	if event.is_action_pressed("blip"):
 		if ready_to_cast():
+			input.interrupt_channel()
 			input.drop()
 			aim = "blip"
 			_blip_t = 0.0
+			blip.start_aim()
 	elif event.is_action_released("blip"):
 		if aim == "blip":
 			aim = ""
@@ -250,10 +268,13 @@ func _go(id: String, at: Vector3 = Vector3.INF, who: int = 0, more: Dictionary =
 	match str(s.row["target"]):
 		"lock":
 			var z: ZView = pick_zombie(s.n("cone"), s.n("range"))
-			if z == null:
+			if z != null:
+				s.target = z.id
+			if s.row.get("channel", false):
+				more["seek"] = true # the named target may die before the press arrives
+			elif z == null:
 				deny("spells.no_aim", id)
 				return null
-			s.target = z.id
 		"paint":
 			var q: Dictionary = FireRules.land(ctx.grid, s.o, s.d, s.n("range"))
 			if not q["ok"]:
@@ -261,7 +282,11 @@ func _go(id: String, at: Vector3 = Vector3.INF, who: int = 0, more: Dictionary =
 				return null
 			s.at = q["pos"]
 	var price: float = AbilityRules.mana_cost(ctx.stats, id, airborne(), gratis())
-	ctx.player.mana = maxf(0.0, ctx.player.mana - book.pay(ctx.stats, id, ctx.player.mana, price, not s.row.get("cd_from_end", false)))
+	var paid: float = book.pay(ctx.stats, id, ctx.player.mana, price, not s.row.get("cd_from_end", false))
+	ctx.player.mana = maxf(0.0, ctx.player.mana - paid)
+	if s.row.get("channel", false):
+		s.bag["spent"] = paid
+		busy(s, true)
 	_told = id
 	_pending.append(s)
 	_send(s, "press", more)
@@ -430,7 +455,7 @@ func _process(dt: float) -> void:
 	for id: int in _shows:
 		var s: SpellShow = _shows[id]
 		s.t += dt
-		if s.t > FORGET:
+		if s.t > FORGET and not s.row.get("channel", false):
 			s.over = true
 	_sweep()
 	for s: SpellShow in _pending:
@@ -464,6 +489,9 @@ func _sweep() -> void:
 func _mine(dt: float) -> void:
 	if ctx.me.is_empty():
 		return
+	if ctx.me.get("unlimited", false):
+		book.reset()
+		ctx.player.mana = ctx.player.max_mana
 	book.tick(dt, ctx.stats)
 	ctx.player.max_mana = AbilityRules.mana_max(ctx.stats)
 	link = maxf(0.0, link - dt)

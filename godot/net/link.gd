@@ -1,6 +1,6 @@
 class_name Link
 extends RefCounted
-## The client's end of a connection. Two kinds: LocalLink (the host's own game) and WsLink (guests).
+## The client's end of a connection. LocalLink for the host, RelayLink online, WsLink for direct connections.
 
 enum { IDLE, CONNECTING, OPEN, CLOSED }
 

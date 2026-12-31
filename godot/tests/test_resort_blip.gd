@@ -6,11 +6,7 @@ const LINES: Array[Dictionary] = [
 	{"n": "deep end to the Lifeguard Deck", "from": ["hall", 17, 6, 19, 8], "to": ["gal_w", 13, 2, 14, 7]},
 	{"n": "pool deck to the Towel Deck", "from": ["hall", 24, 10, 26, 16], "to": ["gal_e", 27, 5, 28, 16]},
 	{"n": "pool side to the duck's back", "from": ["hall", 13, 8, 16, 12], "fh": 0.0, "to": ["hall", 20, 9, 21, 10], "h": 0.4},
-	{"n": "through the lobby window into the Wave Pool", "from": ["lobby", 14, 19, 18, 21], "fh": 0.0, "to": ["hall", 13, 14, 22, 18]},
 	{"n": "over the hole in the Duck Bridge", "from": ["bridge", 15, 6, 18, 7], "to": ["bridge", 23, 6, 26, 7], "picks": {"bridge": "broken"}},
-	{"n": "lobby floor to the Mezzanine", "from": ["lobby", 15, 21, 20, 26], "to": ["mezz", 13, 19, 28, 24]},
-	{"n": "up the lift: lobby to Spa", "from": ["lobby", 15, 26, 17, 27], "to": ["spa", 9, 25, 12, 27], "picks": {"lift": "open"}},
-	{"n": "back out of the lift shaft", "from": ["shaft", 13, 26, 14, 27], "to": ["lobby", 15, 26, 16, 27], "picks": {"lift": "open"}},
 	{"n": "buffet to Staff Only", "from": ["buffet", 29, 19, 32, 23], "fh": 0.0, "to": ["staff", 29, 16, 32, 17]},
 	{"n": "buffet to the extractor hood", "from": ["buffet", 34, 24, 39, 25], "to": ["buffet", 38, 26, 39, 27], "h": 4.0},
 	{"n": "up through the skylight", "from": ["skylight", 30, 23, 31, 24], "to": ["roof", 29, 22, 32, 25]},
@@ -68,6 +64,17 @@ static func best(g: MapGrid, l: Dictionary, reach: float, every: int = 1) -> Arr
 			if q["ok"] and goals.has(g.node_at(q["pos"])):
 				return [from, q["pos"]]
 	return []
+
+func test_glass_and_lift_seal_the_lobby() -> void:
+	for line: Dictionary in [
+		{"n": "through the lobby window into the Wave Pool", "from": ["lobby", 14, 19, 18, 21], "fh": 0.0, "to": ["hall", 13, 14, 22, 18]},
+		{"n": "lobby floor to the Mezzanine", "from": ["lobby", 15, 21, 20, 26], "to": ["mezz", 13, 19, 28, 24]},
+		{"n": "up the lift: lobby to Spa", "from": ["lobby", 15, 26, 17, 27], "to": ["spa", 9, 25, 12, 27], "picks": {"lift": "open"}},
+		{"n": "back out of the lift shaft", "from": ["shaft", 13, 26, 14, 27], "to": ["lobby", 15, 26, 16, 27], "picks": {"lift": "open"}},
+	]:
+		var g := grid(line.get("picks", {}))
+		var pair := best(g, line, 24.0)
+		ok(pair.is_empty(), "sealed %s: %s" % [line.n, pair])
 
 func test_every_line() -> void:
 	var free: int = 0

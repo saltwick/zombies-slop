@@ -148,6 +148,8 @@ func collect(kind: String, p: SimPlayer) -> void:
 			p.bananas += 1
 		"maxammo":
 			for q: SimPlayer in sim.active():
+				if q.mem.has("pouch"):
+					sim.module("shop").call("refill", q)
 				sim.ev("ammo", {"pid": q.id, "slot": "all"})
 		"carpenter":
 			_carpenter(p)

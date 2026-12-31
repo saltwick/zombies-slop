@@ -220,7 +220,7 @@ for k,name,when in [
     ('poweron','Power switch','Turn the lights back on'),('machine_box','Claw Machine','Pay for a random weapon'),
     ('machine_pap','Gun Wash','Wash your current weapon'),('machine_case','Unattended Luggage','Open a case and win a weapon'),
     ('machine_knife','Knife prize','Open a case and win a knife'),('machine_gloves','Glove prize','Open a case and win gloves'),
-    ('machine_alt_shade','Fire altar','Buy a spell at the altar'),('machine_bench0',data('strings/ui')['bench_title'],'Buy a weapon upgrade'),
+    ('machine_altar_a','Spell altar','Buy a spell at the altar'),('machine_bench0',data('strings/ui')['bench_title'],'Buy a weapon upgrade'),
     ('machine_perk_jug',data('perks')['jug']['name'],'Buy a perk from the machine'),
     ('machine_toilet','Toilet','Flush the toilet'),('machine_goose','Goose','Bribe the goose three times to get a gun')]:
     add(k,'Rooms and machines',name,when,k not in ('boards','door','machine_toilet','machine_goose'))
@@ -306,7 +306,7 @@ EVENTS = {
     'grenade':'nade','hud_deny':'nocast','poweron':'poweron','nuke':'powerup','hud_points':'pts',
     'react_big_freeze':'react','mate_respawn':'respawn','mate_revived':'revived',
     'hud_round':'round','rune':'rune','slam':'slam','swing':'slash','ride_slots':'slot',
-    'quest':'soul','spit':'spit','machine_alt_shade':'spot spot_press',
+    'quest':'soul','spit':'spit','machine_altar_a':'spot spot_press',
     'pet_goose':'pets','blip_decoy':'summon','surface_fire':'surf','ride_wave':'surge','gun_bees':'swarm',
     'mate_tp':'tp','spell_ice_wall':'wall','spell_ward':'ward','win':'win',
     'gun_gust':'wonder wonder_local','death_gun':'zdie zkilled','enemy_walker':'zspawn'

@@ -1,5 +1,5 @@
 extends Node
-## The client module: in a game it only tells the one DevHost about ctx. Only the host's commands count, see Sim.may_dev().
+## The client module: in a game it only tells the one DevHost about ctx. Sim.may_dev checks the owner's proof.
 
 const Host := preload("res://ui/dev/dev_host.gd")
 

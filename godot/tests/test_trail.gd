@@ -26,6 +26,11 @@ func test_rename_and_noop() -> void:
 	var path := Trail.path
 	Trail.count("old")
 	Trail.mark("before")
+	const Address := preload("res://net/online_address.gd")
+	var relay_site := Address.parse("private-zone.example.org:10000/relay")
+	Trail.mark("error while connecting to " + relay_site)
+	ok(not Trail.lasts().contains("private-zone.example.org"), "crash summary hides the endpoint")
+	ok(not FileAccess.get_file_as_string(path).contains("private-zone.example.org"), "run file hides the endpoint")
 	Trail.beat("main", 100)
 	Trail.close()
 	var clean := path.replace(".open.log", ".log")

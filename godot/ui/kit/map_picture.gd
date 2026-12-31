@@ -9,6 +9,13 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	clip_contents = true
 
+func _ready() -> void:
+	add_to_group(WorldLook.GROUP)
+	look_changed()
+
+func look_changed() -> void:
+	material = WorldLook.paper()
+
 func put(id: String) -> void:
 	map_id = id
 	var path: String = "res://assets/icons/maps/%s.png" % id

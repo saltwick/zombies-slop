@@ -4,6 +4,7 @@ extends TestCase
 func _client(sim: Sim, pid: int) -> Game:
 	var net := NetClient.new()
 	net.my_id = pid
+	net.link = Link.new() # feed the encoded welcome without opening a socket
 	var load_game := preload("res://client/game_load.gd").new()
 	load_game.configure(WorldState.build(sim), pid)
 	load_game.context.grid = MapGrid.compile(sim.grid.map)
@@ -160,3 +161,35 @@ func test_join_at_results() -> void:
 	eq(result.stats[0].reactions, 9, "final counts")
 	ok(result.won, "won before joining")
 	sim.dispose()
+
+func test_hold_chain_join_in_the_middle() -> void:
+	await tree.process_frame
+	var r := MagicRig.new()
+	r.p.spells.assign(["chain_lightning", ""])
+	r.sim.refresh_stats(r.p)
+	var z: Zom = r.tank(r.at(6, 0))
+	r.tank(r.at(6, 2))
+	r.at_zom(r.p, "chain_lightning", z)
+	r.hold(r.p, "chain_lightning", 0.8, z.chest())
+	var late: SimPlayer = r.join("Late")
+	var g: Game = _client(r.sim, late.id)
+	var ab: SpellCasting = g.ctx.abilities
+	_deliver(g, r.sim.take_outbox())
+	ab._process(0.016)
+	eq(ab.schools.lightning._arcs.visible_instance_count, 2, "joined during both arcs")
+	eq(ab.schools.lightning._streams.size(), 1, "one loop")
+	ok(ab.running == null, "guest hands free")
+	r.let_go(r.p, "chain_lightning")
+	_deliver(g, r.sim.take_outbox())
+	ab._process(0.016)
+	eq(ab.schools.lightning._streams.size(), 0, "gone on release")
+	eq(ab.schools.lightning._arcs.visible_instance_count, 0, "no arcs left")
+	r.run(6.1)
+	r.at_zom(r.p, "chain_lightning", z)
+	_deliver(g, r.sim.take_outbox())
+	eq(ab.schools.lightning._streams.size(), 1, "new stream")
+	g.ctx.net.lost.emit()
+	eq(ab.schools.lightning._streams.size(), 0, "connection lost")
+	g.ctx.dispose()
+	g.free()
+	r.done()

@@ -1,5 +1,5 @@
 extends CanvasLayer
-## The one dev panel, alive for the whole session so pages keep their state across games. In every copy; --dev adds the button, the other keys and commands for guests.
+## The one dev panel, alive for the whole session so pages keep their state across games. Only the owner sees the panel. Everyone can send feedback.
 ## Opens with F2 or backquote (menu and game). F6 takes feedback (dev_feedback.gd). Other UI may call: get_tree().call_group("dev_panel", "toggle"),
 ## and hide_corner_button() once the main menu has its own entry.
 
@@ -16,8 +16,9 @@ var log: RefCounted = Log.new()
 var window: Control
 var is_open: bool = false
 var free_cam: bool = false
+var outbox := preload("res://ui/dev/feedback_outbox.gd").new()
 var noting: Control                   # the feedback screen while it is up
-var corner_wanted: bool = Args.dev()
+var corner_wanted: bool = Args.panel()
 
 var _corner: Button
 var _logging: bool = false
@@ -43,12 +44,14 @@ func _init() -> void:
 
 func _ready() -> void:
 	add_to_group("dev_panel")
+	add_child(outbox)
 	_root = Control.new()
 	_root.theme = Theme_.get_theme()
 	_root.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(Ui.full(_root))
 	_corner = Button.new()
+	_corner.visible = false
 	_corner.text = "DEV  (F2)"
 	_corner.focus_mode = Control.FOCUS_NONE
 	_corner.pressed.connect(open)
@@ -69,6 +72,9 @@ func hide_corner_button() -> void:
 
 func attach(c: Ctx) -> void:
 	ctx = c
+	c.on("dev_result", _answer)
+	c.on("g", _state)
+	_state(c.G)
 	_logging = false
 	if Args.dev() or window != null:
 		_log_on()
@@ -87,6 +93,7 @@ func detach(c: Ctx) -> void:
 	if _logging:
 		log.detach()
 	_logging = false
+	App.hold("dev", false)
 	ctx = null
 	set_free_cam(false)
 	Engine.time_scale = 1.0
@@ -102,11 +109,11 @@ func toggle() -> void:
 func open(page: String = "") -> void:
 	if not is_inside_tree():
 		return
-	if ctx != null and not Args.dev() and not App.is_leader:
-		say("Only the host can use the developer menu")
+	if not Args.panel():
 		return
 	_log_on()
 	if not is_open:
+		_menu_was_open = ctx != null and ctx.hud != null and bool(ctx.hud.get("pause_open"))
 		is_open = true
 		_mouse_before = Input.mouse_mode
 		if window == null:
@@ -124,9 +131,12 @@ func close() -> void:
 	if not is_open:
 		return
 	is_open = false
+	App.hold("dev", false)
 	window.visible = false
 	window.leave()
 	_let_go()
+	if _menu_was_open and ctx != null:
+		_hold()
 	opened.emit(false)
 
 func _let_go() -> void:
@@ -138,8 +148,19 @@ func _let_go() -> void:
 	if ctx == null:
 		Input.mouse_mode = _mouse_before
 
-## The game runs on; only the mouse and keys are mine. The HUD's pause flag is what everybody already listens to.
+func _answer(e: Dictionary) -> void:
+	if window:
+		window.answer(e.text, e.ok)
+
+func _state(g: Dictionary) -> void:
+	var scale: float = float(g.get("dev", {}).get("slow", 1.0))
+	if Engine.time_scale != scale:
+		Engine.time_scale = scale
+
+## The room stops the clock only when there are no other people.
 func _hold() -> void:
+	if is_open and ctx != null and ctx.playing():
+		App.hold("dev", true)
 	if ctx != null and ctx.hud != null and ctx.hud.get("pause_open") != null:
 		ctx.hud.set("pause_open", true)
 	if Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
@@ -149,7 +170,9 @@ func _input(event: InputEvent) -> void:
 	var k := event as InputEventKey
 	if k == null or not k.pressed or k.echo or noting != null: # the feedback screen has its own keys
 		return
-	if not is_open and not Args.dev() and (not k.keycode in [KEY_F2, KEY_F6] or _taken(k)):
+	if k.keycode != KEY_F6 and not Args.panel():
+		return
+	if not is_open and not Args.dev() and _taken(k):
 		return
 	if k.keycode == KEY_F2 or k.physical_keycode == KEY_QUOTELEFT:
 		toggle()
@@ -190,17 +213,16 @@ func take_feedback() -> void:
 		return
 	if is_open:
 		close()
-		await get_tree().process_frame
+		await RenderingServer.frame_post_draw
 	else:
 		_mouse_before = Input.mouse_mode
 	_menu_was_open = ctx != null and ctx.hud != null and bool(ctx.hud.get("pause_open"))
 	_said_until = 0
 	_said.visible = false
-	await RenderingServer.frame_post_draw
 	if noting != null:
 		return
 	noting = Feedback.new()
-	noting.begin(self, get_viewport().get_texture().get_image())
+	noting.begin(self, await _picture())
 	noting.closed.connect(_feedback_closed)
 	_root.add_child(Ui.full(noting))
 	_hold()
@@ -213,19 +235,24 @@ func _feedback_closed() -> void:
 	if _menu_was_open:
 		_hold()
 
-func feedback_done(dir: String, note: Dictionary) -> void:
-	await send_feedback(dir, note)
+## Keep ordinary chat out of the picture, including the lobby and game over.
+func _picture(redraw: bool = false) -> Image:
+	var chats: Array[Node] = get_tree().get_nodes_in_group("chat_boxes").filter(func(c: Node) -> bool: return c.has_chat())
+	chats.append_array(get_tree().get_nodes_in_group("online_private"))
+	for chat: Node in chats:
+		chat.modulate.a = 0.0
+	if redraw or not chats.is_empty():
+		await RenderingServer.frame_post_draw
+	var image: Image = get_viewport().get_texture().get_image()
+	for chat: Node in chats:
+		if is_instance_valid(chat):
+			chat.modulate.a = 1.0
+	return image
 
-func send_feedback(dir: String, note: Dictionary) -> void:
-	var why: String = await Feedback.deliver(self, dir, note)
-	if why == "":
-		note["sent"] = true
-		note.erase("dir")
-		Feedback.write_note(dir, note)
-		say("Sent to the thread")
-		return
-	DisplayServer.clipboard_set(Feedback.paste_text(note, dir))
-	say("Saved and copied: paste it into the thread" if why == "no address" else "Saved, but the thread did not take it (%s). Copied: paste it there" % why)
+func chat_feedback(text: String) -> void:
+	var note := Feedback.new()
+	note.quick(self, await _picture(true), text)
+	note.free()
 
 func say(text: String) -> void:
 	_said.text = text

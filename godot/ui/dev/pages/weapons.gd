@@ -73,14 +73,19 @@ func detail(id: String) -> Control:
 	box.add_child(UiD.note(UiData.fill(d)))
 	box.add_child(Viewer.gun(id, instance(id), Vector2(0, 170)))
 	var native: int = Guns.native_tier(id)
+	var tier_label: Label = UiD.label(E.TIERS[maxi(tier, native)], "Strong")
 	var controls: HFlowContainer = UiD.flow([
+		win.action_button("Get", func() -> void:
+			var w := instance(id)
+			dev("give", {"w": id, "tier": w.tier, "pap": w.pap, "mods": w.mods}), "Get this tier, wash and mods"),
 		UiD.slider("tier", native, E.TIERS.size() - 1, 1, maxi(tier, native), func(v: float) -> void:
 			tier = int(v)
+			tier_label.text = E.TIERS[tier]
 			_numbers(id), 130.0, "Damage is relative to the native tier: data/tiers.json"),
-		UiD.label(E.TIERS[maxi(tier, native)], "Strong"),
-		UiD.toggle("packed", packed, func(on: bool) -> void:
+		tier_label,
+		UiD.toggle("Washed", packed, func(on: bool) -> void:
 			packed = on
-			win.refresh_detail(), "Through the Gun Wash (old Pack-a-Punch)")], 10)
+			win.refresh_detail(), "Through the Gun Wash")], 10)
 	box.add_child(controls)
 	var fits: HFlowContainer = UiD.flow([], 8)
 	var kind: String = str(d.get("kind", ""))

@@ -5,10 +5,10 @@ extends RefCounted
 
 const ALL_UP_TO := 2000
 const SAMPLE := 1200
-const NEEDED: Array[String] = ["power", "portal", "machine", "box", "altar", "tutor", "bench", "shrine", "dial", "perk", "wallbuy", "case", "goose", "toilet"]
+const NEEDED: Array[String] = ["grenades", "power", "portal", "machine", "box", "altar", "tutor", "bench", "shrine", "dial", "perk", "wallbuy", "case", "goose", "toilet"]
 const MUST_HAVE: Array[String] = ["power", "box", "altar", "tutor", "bench", "machine", "perk", "wallbuy"]
 const SOLID_KEYS: Array[String] = ["rooms", "doors", "blockers", "plats", "ramps", "props", "pillars", "holes", "windows", "edges", "links", "colliders", "slides"]
-const ON_WALL: Array[String] = ["wallbuy", "altar", "box", "machine", "pap", "perk", "case", "bench", "power", "dial", "tutor"]
+const ON_WALL: Array[String] = ["wallbuy", "grenades", "altar", "box", "machine", "pap", "perk", "case", "bench", "power", "dial", "tutor"]
 const BODY := 0.4
 const WORKERS := 4
 
@@ -25,6 +25,7 @@ func run(source: Dictionary) -> Dictionary:
 	map = source
 	MapRows.bodies()                         # read it before the threads start
 	SlideBuild.table()
+	_check_openings()
 	var list: Array[Dictionary] = combinations()
 	var rules: Array = Layout.rule_table().keys()
 	var first: Dictionary = list[0]
@@ -143,6 +144,181 @@ func combinations() -> Array[Dictionary]:
 			if not out.any(func(p: Dictionary) -> bool: return p[g["id"]] == o["id"]):
 				_bad("option %s.%s can never be rolled" % [g["id"], o["id"]])
 	return out
+
+# The normal walk buys everything and samples large products. Check the opening separately.
+# A free route must first cross the start boundary. Project the product onto edits at
+# that boundary, including the cell on the far side. Unknown locations stay in the product.
+# Check each possible shop independently against every resulting start, including through walls.
+func _check_openings() -> void:
+	var base := MapGrid.compile(map)
+	if base.spawn_node < 0:
+		return
+	var start: String = base.node_room(base.spawn_node)
+	var bounds := Rect2()
+	for r: Variant in base.rooms[start].get("rects", [base.rooms[start]]):
+		var rect: Dictionary = MapCompiler.rect(r)
+		var b := Rect2(rect.x0, rect.z0, rect.x1 - rect.x0 + 1, rect.z1 - rect.z0 + 1)
+		bounds = bounds.merge(b) if bounds.has_area() else b
+	var plans: Array[Dictionary] = [{}]
+	var changes: Dictionary = {} # item id -> group -> option -> edits
+	for group: Dictionary in map.get("variants", []):
+		var alters := false
+		for o: Dictionary in group.options:
+			for e: Dictionary in o.get("do", []):
+				var key: String = str(e.get("to", e.get("in", e.get("from", "")))).get_slice(".", 0)
+				if key == "items":
+					for row: Dictionary in e.get("rows", [e]):
+						var by_group: Dictionary = changes.get_or_add(row.id, {})
+						var edits: Dictionary = by_group.get_or_add(group.id, {})
+						edits.get_or_add(o.id, []).append({"op": "add", "rows": [row], "to": "items"} if e.op == "add" else e)
+				elif _near_start(key, e, bounds.grow(1.1)):
+					alters = true
+		if alters:
+			var expanded: Array[Dictionary] = []
+			for picks: Dictionary in plans:
+				for option: Dictionary in group.options:
+					expanded.append(_merged(picks, {group.id: option.id}))
+			plans = expanded
+	_check_altar_rooms(changes)
+	# Compose even options from different groups that change different fields of a single shop.
+	var possible_items: Array = map.get("items", []).duplicate()
+	var editor := Layout.new()
+	for id: String in changes:
+		var tables: Array = [{"items": possible_items.filter(func(it: Dictionary) -> bool: return it.id == id)}]
+		for edits: Dictionary in changes[id].values():
+			var next := tables.duplicate()
+			for option: Array in edits.values():
+				for table: Dictionary in tables:
+					var copy: Dictionary = table.duplicate(true)
+					for e: Dictionary in option:
+						editor._edit(copy, e.duplicate(true))
+					next.append(copy)
+			tables = next
+		for table: Dictionary in tables:
+			for row: Dictionary in table.items:
+				if not possible_items.has(row):
+					possible_items.append(row)
+	for picks: Dictionary in plans:
+		_picks = picks
+		var m: Dictionary = map.duplicate(true)
+		for group: Dictionary in map.get("variants", []):
+			if picks.has(group.id):
+				for e: Dictionary in Layout.option(map, group.id, picks[group.id]).get("do", []):
+					editor._edit(m, e.duplicate(true))
+		var w := MapWalk.new()
+		w.setup(m, false)
+		_check_start(w, start, possible_items)
+
+# Check the joint product of edits that can create, remove or move an altar.
+# A school swap changes its spells only. This needs no geometry or random sample.
+func _check_altar_rooms(changes: Dictionary) -> void:
+	var ids: Dictionary = {}
+	for it: Dictionary in map.get("items", []):
+		if it.kind == "altar":
+			ids[it.id] = true
+	for id: String in changes:
+		for edits: Dictionary in changes[id].values():
+			for option: Array in edits.values():
+				for e: Dictionary in option:
+					if e.get("v", {}).get("kind") == "altar" or (e.op == "add" and e.rows[0].get("kind") == "altar"):
+						ids[id] = true
+	var plans: Array[Dictionary] = [{}]
+	for group: Dictionary in map.get("variants", []):
+		if not ids.keys().any(func(id: String) -> bool: return changes.get(id, {}).has(group.id)):
+			continue
+		var more: Array[Dictionary] = []
+		for plan: Dictionary in plans:
+			for o: Dictionary in group.options:
+				more.append(_merged(plan, {group.id: o.id}))
+		plans = more
+	var editor := Layout.new()
+	for plan: Dictionary in plans:
+		_picks = plan
+		var table := {"items": map.get("items", []).duplicate(true)}
+		for group: String in plan:
+			for id: String in ids:
+				for e: Dictionary in changes.get(id, {}).get(group, {}).get(plan[group], []):
+					editor._edit(table, e.duplicate(true))
+		var occupied: Dictionary = {}
+		for it: Dictionary in table.items:
+			if it.get("kind") != "altar" or it.get("off", false):
+				continue
+			if occupied.has(it.room):
+				_bad("two altars in %s: %s and %s" % [it.room, occupied[it.room], it.id])
+			occupied[it.room] = it.id
+
+func _near_start(key: String, e: Dictionary, bounds: Rect2) -> bool:
+	if e.op == "door":
+		key = "doors"
+	if e.op in ["block", "unblock"]:
+		key = "blockers"
+	if key in ["spawns", "rooms", "links", "slides", "windows"]:
+		return true
+	if not SOLID_KEYS.has(key):
+		return false
+	var rows: Array = e.get("rows", [e])
+	if e.has("id") and e.op != "block":
+		var old: Variant = Layout.new()._row(map, key, e.id)
+		if old == null:
+			return true
+		rows = [old, _merged(old, e.get("v", {}))]
+	for r: Dictionary in rows:
+		var l: Array = r.get("line", [])
+		if r.has("x0"):
+			l = [r.x0, r.z0, r.x1 + 1, r.z1 + 1]
+		if l.is_empty() or Rect2(l[0], l[1], l[2] - l[0], l[3] - l[1]).abs().intersects(bounds, true):
+			return true
+	return false
+
+func _check_start(w: MapWalk, start: String, items: Array) -> void:
+	var g := w.grid
+	for p: Vector3 in g.spawns.players:
+		if g.room_at(p) != start or g.node_at(p) < 0 or not w.there[g.node_at(p)]:
+			_bad("all players must start together in " + start)
+	var cells: Array[Vector3] = []
+	for n: int in g.node_count():
+		if g.node_room(n) == start:
+			cells.append(g.node_center(n))
+		elif w.there[n]:
+			_bad("free route from %s to %s before buying a door" % [start, g.node_room(n)])
+			break
+	var exits: Dictionary = {}
+	for d: Dictionary in g.doors.values():
+		if start not in [d.get("a"), d.get("b")]:
+			continue
+		if d.get("open", false) or int(d.get("cost", 0)) <= 0:
+			_bad("start exit %s must be paid" % d.id)
+		elif int(d.cost) == 750:
+			exits[d.b if d.a == start else d.a] = true
+	if exits.size() < 2:
+		_bad("need two 750 exits to different places from " + start)
+	var rows := MapRows.new()
+	rows.g = g
+	var guns: Dictionary = {}
+	var use: Dictionary = MapLoader.table("res://data/economy.json").use
+	var altar: Dictionary = MapLoader.table("res://data/abilities.json").shop
+	for row: Dictionary in items:
+		if row.get("off", false):
+			continue
+		var it := rows.item(row)
+		var at: Vector3 = it.pos
+		if it.room == start or g.room_at(at) == start or g.room_at(it.stand) == start:
+			if it.kind != "wallbuy" or it.get("weapon") not in ["rifle", "shotgun"] or int(it.get("cost", 0)) != 500:
+				_bad("only 500 wall guns in %s, found %s" % [start, it.id])
+			else:
+				guns[it.weapon] = true
+			continue
+		var cfg := altar if it.kind in ["altar", "tutor"] else use
+		for c: Vector3 in cells:
+			if absf(c.y - at.y) > float(cfg.height):
+				continue
+			var dx := maxf(0.0, absf(c.x - at.x) - 1.0)
+			var dz := maxf(0.0, absf(c.z - at.z) - 1.0)
+			if dx * dx + dz * dz <= float(cfg.reach) * float(cfg.reach):
+				_bad("%s is within purchase range of %s" % [it.id, start])
+				break
+	if guns.size() != 2:
+		_bad("need two different starter guns in " + start)
 
 # ---- one layout
 

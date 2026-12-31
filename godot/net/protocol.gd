@@ -3,12 +3,16 @@ extends RefCounted
 ## Bytes <-> messages. A packet is one format byte, then the message: 0 = var_to_bytes, 1 = u32 plain size + zstd of the same.
 ## Objects are never allowed. Everything from the network goes through decode_client / decode_server, which return {} for anything odd.
 
-const VERSION := 5                    # raise when an old client can no longer play with a new host
+const VERSION := 6                    # raise when an old client can no longer play with a new host
 const PORT := 8190
 const ZIP_OVER := 1024
 const MAX_CLIENT := 16384             # a client never has a reason to send more
 const MAX_SERVER := 4 << 20           # unpacked size of the largest world state we accept
 const MAX_DEPTH := 6
+const MAX_POLL := 8 << 20
+
+static func plain_size(bytes: PackedByteArray) -> int:
+	return bytes.decode_u32(1) if bytes.size() >= 5 and bytes[0] == 1 else bytes.size()
 
 static func encode(m: Dictionary, zip: bool = true) -> PackedByteArray:
 	var body: PackedByteArray = var_to_bytes(m)
@@ -37,12 +41,16 @@ static func _decode(bytes: PackedByteArray, limit: int) -> Dictionary:
 		return {}
 	var body: PackedByteArray
 	if bytes[0] == 0:
+		if bytes.size() - 1 > limit:
+			return {}
 		body = bytes.slice(1)
 	elif bytes[0] == 1:
 		var size: int = bytes.decode_u32(1)
 		if size < 8 or size > limit:
 			return {}
 		body = bytes.slice(5).decompress(size, FileAccess.COMPRESSION_ZSTD)
+		if body.size() != size:
+			return {}
 	else:
 		return {}
 	if body.size() < 8 or body.decode_u32(0) & 0xffff != TYPE_DICTIONARY: # cheap test first: garbage would make the engine print errors
@@ -81,8 +89,7 @@ static func _clean(v: Variant, depth: int) -> bool:
 			return true
 	return false
 
-## Where to connect for what somebody typed: "1.2.3.4", "host:8190", "ws://...", "https://x-y-z.trycloudflare.com", "x-y-z" or "x y z" (tunnel words),
-## each with an optional "/ABCD" room code at the end. Returns {url, code} or {} when it makes no sense.
+## Direct addresses for LAN and headless servers.
 static func parse_address(raw: String) -> Dictionary:
 	var s: String = raw.strip_edges().trim_suffix("/")
 	var scheme: String = ""
@@ -98,14 +105,8 @@ static func parse_address(raw: String) -> Dictionary:
 		code = clean_code(s.substr(slash + 1))
 		s = s.substr(0, slash)
 	s = s.to_lower().strip_edges()
-	if scheme == "" and not s.contains(".") and not s.contains(":"):
-		var words := "-".join(s.replace("-", " ").split(" ", false))
-		if words.count("-") >= 2:
-			s = words + ".trycloudflare.com"
 	if s == "" or s.contains(" ") or s.contains("@") or s.contains("?"):
 		return {}
-	if s.ends_with(".trycloudflare.com"):
-		return {"url": "wss://" + s, "code": code}
 	if scheme == "wss":
 		return {"url": "wss://" + s, "code": code}
 	var has_port: bool = s.rfind(":") > s.rfind("]") and (s.count(":") == 1 or s.begins_with("["))
@@ -119,3 +120,53 @@ static func clean_code(v: Variant) -> String:
 		if c >= "A" and c <= "Z":
 			out += c
 	return out.left(4)
+
+## Validate envelopes and required common state before UI or world dispatch.
+static func server_shape(m: Dictionary) -> bool:
+	match m.get("t"):
+		"g":
+			if m.get("phase") not in ["lobby", "play", "over"] or not m.get("players") is Array or m.players.size() > 8:
+				return false
+			if not m.get("map") is String or not m.map.is_valid_filename() or not FileAccess.file_exists("res://data/maps/%s.json" % m.map):
+				return false
+			if not m.get("difficulty") is String or not m.get("seed") is int or not m.get("host") is int or not m.get("round") is int:
+				return false
+			if not m.get("layout") is Dictionary or not m.layout.get("picks", {}) is Dictionary or not m.get("rules", []) is Array or not m.get("result", {}) is Dictionary:
+				return false
+			for key: String in ["doors", "fx", "boards", "portal"]:
+				if not m.get(key) is Dictionary:
+					return false
+			for p: Variant in m.players:
+				if not p is Dictionary or not p.get("id") is int or not p.get("name") is String or p.name.length() > 32 or not p.get("color") is int or p.color < 0 or p.color >= E.COLORS.size():
+					return false
+				if not p.get("weapons") is Array or not p.get("cur") is int or not p.get("hp") is int or not p.get("points") is int:
+					return false
+				for w: Variant in p.weapons:
+					if not w is Dictionary or not w.get("id") is String:
+						return false
+			return true
+		"s":
+			if not m.get("ts") is float or not is_finite(m.ts) or not m.get("p") is Array or m.p.size() > 8 or not m.get("z") is PackedByteArray or m.z.size() % 18 != 0 or m.z.size() > 18 * 1024:
+				return false
+			for p: Variant in m.p:
+				if not p is Array or p.size() != 8 or not p[0] is int or not p[1] is Vector3 or not p[1].is_finite():
+					return false
+				if not p[2] is float or not p[3] is float or not is_finite(p[2]) or not is_finite(p[3]):
+					return false
+				for i: int in range(4, 8):
+					if not p[i] is int:
+						return false
+			return true
+		"welcome":
+			return m.get("id") is int and m.id > 0 and m.get("token") is String and m.token.length() == 32
+		"e":
+			return m.get("k") is String and m.k.length() <= 64 and (m.k != "chat" or (m.get("pid") is int and m.get("m") is String and m.m.length() <= 140))
+		"feedback":
+			return m.get("a") is String
+		"owner":
+			return m.get("ok") is bool
+		"bye":
+			return m.get("why") is String and m.why.length() <= 32
+		"kicked", "pause", "pong":
+			return true
+	return false

@@ -77,6 +77,8 @@ An effect is a `stat` or a `hook`. Sources: `perk:id`, `glow:id`, `glove:id`, `m
 - **Stacks**: a glow-up taken twice is in the source list twice, so its hooks run twice.
 - A glow-up that belongs to a class is stored as `glow:class_act@smg`: `Effects.of` cuts at `@` and puts that word where the data says `$class`.
 
+A grenade peg uses `{"id":"frags_docks","kind":"grenades","cx":3,"cz":22,"fx":1,"fz":0,"room":"docks"}`. Use a free wall like a gun peg, outside the starting room. The coordinates are an example. Omit `weapon` and `cost`. The price and pouch size come from `data/combat.json` under `grenade` (250 points for 4).
+
 **Tags of a hit.** Gun: `gun`, `bullet` or `explosive` or `melee`, the class (`handgun smg shotgun rifle lmg sniper launcher wonder melee special`), its element, `underdog` when its native tier is common or uncommon. Thrown Dave: `toss`. Knife: `melee knife`. Grenade: `explosive grenade`. Ability: `ability`, school id, spell id, then the spell's `tags`. Patches: `surface`, burning: `dot fire`. Reactions: `ability reaction`. Slams and body checks: `slam`. Stepped on: `stomp`.
 
 ## 4. Stats
@@ -119,7 +121,7 @@ An effect is a `stat` or a `hook`. Sources: `perk:id`, `glow:id`, `glove:id`, `m
 | `sprint_fire` | 0 | switch | client | gun tags | | |
 | `blast_radius` | 1 | x | sim | hit tags | 1.8 | guns and grenades. Abilities use `ability_radius` |
 | `tag_fire`, `tag_ice`, `tag_shock` | 0 | switch | sim | gun tags | | hits count as this element too: damage tags and `touch` on patches |
-| `grenades` | 0 | n | both | | 3 | added to start, per round and most |
+| `grenades` | 0 | n | both | | 3 | extra grenades per round and extra pouch space |
 | `knockback` | 1 | x | sim | hit tags | 3 | |
 | `knife_heal`, `melee_rate`, `melee_range` | 0, 1, knife's | hp, x, m | both | | range 4 | |
 | `knife_floor` | 0 | k | sim | | 1 | a knife hit does at least this many RH, compared after all bonuses |
@@ -138,7 +140,7 @@ An effect is a `stat` or a `hook`. Sources: `perk:id`, `glow:id`, `glove:id`, `m
 | `mana_regen` | 7 | mana/s | client | | 24 | |
 | `mana_cost` | spell's | x | client | `blip`, school, spell | min x0.4 | |
 | `air_mana_cost` | 1 | x | client | school | | only when I start the cast in the air |
-| `cooldown` | spell's | x | client | `blip`, school, spell | min x0.4 | |
+| `cooldown` | spell's | x | client and sim | `blip`, `ability`, school, spell | | |
 | `ability_charges`, `charge_secs` | 0, 0 | n, s | client | `blip`, spell | 2 | spare casts that cost no mana, one comes back every `charge_secs` (two sources: the longer time) |
 | `ability_radius` | spell's | m | sim | school, spell | x2 | |
 | `ability_range` | spell's | m | both | `blip`, spell | 40, blip 26 | |
@@ -282,7 +284,7 @@ A hit made with `power` has all bonuses inside already: it skips tier, wash, `da
 | Glass Ego, Heavy Handed x3, Second Helpings, Big Boned Bullets | 1.6 x 1.73 x 2 x 1.8 = x9.9 | x8 limit |
 | Last Word + Half Past Noon + Get-in-the-air bonuses | 6 x 1.4 x 1.8... on one bullet | `pre` limit x6; the x4 draw is a `damage` buff inside x8. One huge bullet per magazine is fine, big ones have 80 000+ |
 | Doorbuster Deals + Coupon Book x2 + sale | 0.82 x 0.77 x 0.7 = 0.44 | price never under 0.5 |
-| Bubble + Quiet Carriage + Open Plan + Brain Fizz | 6 s cover, then 14 s without | cooldown starts when it ends, 16 to 26 hits, big ones pop it with one slam |
+| Bubble + Quiet Carriage + Open Plan + Brain Fizz | 6 s cover, then 18 s without | cooldown starts when it ends, 16 to 26 hits, big ones pop it with one slam |
 | Fumigation or It Lingers + any fire gun | a 0.8 RH blast every 1.5 s where you kill | `icd` 1.5, gas must exist first, linked |
 | Half of Everything late | two shells take 75% of anything small at any round | 8 m, two shells, nothing on big ones |
 | Full Stop + Smash Hit | two cheap casts, then a hit each, kill any small crowd | radius 2 m, 36 mana, elites only chilled |
@@ -297,8 +299,9 @@ A hit made with `power` has all bonuses inside already: it skips tier, wash, `da
 What changes in how you use the gun: Tetanus wants the middle of a crowd, Burp Gun wants half empty reloads in their faces, Grandpa's Argument wants 8 m, Jobsworth wants only heads, Tea Break reloads *inside* the crowd, Leaf Blower is held down and fans fires, Reheater wants two blasts on the same spot, Royal Plunger sets up its own water, Sleeve Surprise never lands, Mild West is drawn and put away, Bug Sprayer needs a friend with matches, The Apology buys time, The In-Laws fly, Dual Regrets sweep, Sixty Percent Off is what you hold before you shop.
 
 ## 10. Glow-ups
-112: 40 mild, 43 spicy, 29 unhinged. `kind`: stat, passive, quest, weapon, ability.
-- **Offer**: one rarity for the whole team (60/30/10; each later offer moves 4 from Mild to Spicy and 2 from Mild to Unhinged, `luck` counts the best player). Then each player: all entries of that rarity whose `requires` hold and whose `stack` is not used up, drawn by `weight` without repeats, three cards. A `requires` with `school` counts double weight, a glow-up of a spell I carry (`spell`) four times. At most one card of kind `stat` in Spicy and Unhinged (there are none), at most two in Mild. Fewer than three left: fill from the rarity below.
+113: 41 mild, 43 spicy, 29 unhinged. `kind`: stat, passive, quest, weapon, ability.
+- After round 1 everyone gets a private free draw of one spell per job. Glow-ups follow after rounds 3, 6, 10, 14, 18, then every fourth round. Set the list in `progress.glow.rounds`. The last gap repeats.
+- Each offer rolls one rarity for the team (80/18/2 for the first two, then 6 points from Mild to Spicy and 4 from Mild to Unhinged each time, plus the best player's luck). The first offer reserves a card for a carried spell. Then each player: all entries of that rarity whose `requires` hold and whose `stack` is not used up, drawn by `weight` without repeats, three cards. A `requires` with `school` counts double weight, a glow-up of a spell I carry (`spell`) four times. At most one card of kind `stat` in Spicy and Unhinged (there are none), at most two in Mild. Fewer than three left: fill from the rarity below.
 - **spell**: the glow-up belongs to that spell: only offered while it is in a slot, asleep while it is not. `replaces: [ids]`: the stronger version takes their place, they are not offered after it.
 - **requires**: `{school}` = a spell of that school in a slot, `{any_school: true}`, `{class: [..]}` a gun of one of these classes in the hands, `{weapon: id}` this weapon carried (Banned Deck), `{native: [..]}` same for native tier, `{players: n}` n online.
 - **grant**: once, when picked, for the gun in the hand: `mods` n random ones (extra slots are made if needed), `tier` up to `tier_max`, `banana`, `perks` random not owned, `spells` that many cost 0 at an altar, `free_ups` the same for Blip upgrades at the tutor.
@@ -306,8 +309,8 @@ What changes in how you use the gun: Tetanus wants the middle of a crowd, Burp G
 - Undo Button: health comes back only if it was more, and never from downed.
 
 ## 11. Abilities
-Common: `mana` and cooldown are the client's as before, the sim has a rate bucket (`1.4 / cd`, burst 2) and checks range, line of sight from the eye, and ownership. Cast message as in ARCHITECTURE. A spell cannot be cast while downed, seated or in the chair. `edge` = share of damage lost at the rim. FREE REFILLS make mana 0, cooldowns stay. Each spell calls `surfaces.touch(pos, r, touch, by)` where it lands.
-What a player carries: `docs/MAGIC.md`. Keys E, Z (5 for a third slot): tap for `projectile lock strip self luck`, hold to aim and let go for `spot near wall`, hold to work for `paint` and `ward`. The wheel takes a spell in the hand: left mouse casts it.
+The client predicts mana and cooldowns. The sim checks the same rules plus range, sight from the eye, ownership and the message rates in `abilities.net`. Cast message as in ARCHITECTURE. A spell cannot be cast while downed, seated or in the chair. `edge` = share of damage lost at the rim. FREE REFILLS make mana 0, cooldowns stay. Each spell calls `surfaces.touch(pos, r, touch, by)` where it lands.
+What a player carries: `docs/MAGIC.md`. Keys E, Z (5 for a third slot): tap for `projectile lock strip self luck`, hold to aim and let go for `spot near wall`, hold to work for `paint`, `ward` and Chain Lightning. The wheel takes a spell in the hand: left mouse casts it.
 
 **Blip**: exactly the browser's Flicker landing rules (`client/powers.js` blinkTarget), numbers in `blip.json`. `fx`: cut-out stays `cutout` s.
 

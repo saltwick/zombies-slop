@@ -1,0 +1,1 @@
+{"name":"dead-silly-relay","private":true,"type":"module","devDependencies":{"miniflare":"4.20260730.0","wrangler":"4.177.0","ws":"8.23.4"}}

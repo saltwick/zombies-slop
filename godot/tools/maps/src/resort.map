@@ -6,8 +6,8 @@
 	"legend": {"L": "laundry", "P": "pump", "w": "stairs_w", "e": "stairs_e", "V": "shaft", "O": "lobby", "A": "arcade", "R": "river", "H": "hall", "B": "ball", "K": "kitchen", "F": "buffet",
 		"M": "mezz", "S": "spa", "t": "tower1", "c": "catwalk", "h": "chute", "g": "gal_w", "b": "bridge", "G": "gal_e", "C": "balcony", "T": "staff", "u": "roofstairs", "D": "tower2", "y": "skybridge", "Y": "roof", "N": "sign", "X": "skylight"},
 	"rooms": {
-		"lobby":     {"name": "The Lobby",            "theme": "lobby",      "zone": "lobby",   "h": 0,  "ceil": 7.7},
-		"mezz":      {"name": "The Mezzanine",        "theme": "lobby",      "zone": "lobby",   "h": 4,  "ceil": 3.7, "edge": "rail"},
+		"lobby":     {"name": "The Lobby",            "sees": ["hall", "mezz", "gal_w", "gal_e", "bridge", "skybridge"], "theme": "lobby",      "zone": "lobby",   "h": 0,  "ceil": 7.7},
+		"mezz":      {"name": "The Mezzanine",        "sees": ["lobby", "hall", "gal_w", "gal_e", "bridge", "skybridge"], "theme": "lobby",      "zone": "lobby",   "h": 4,  "ceil": 3.7, "edge": "rail"},
 		"arcade":    {"name": "Token Effort",         "theme": "arcade",     "zone": "arcade",  "h": 0,  "ceil": 3.7, "sees": ["laundry"]},
 		"hall":      {"name": "The Wave Pool",        "theme": "pool",       "zone": "pool",    "h": 0,  "ceil": 12},
 		"river":     {"name": "The Lazy River",       "theme": "garden",     "zone": "river",   "h": 0,  "ceil": 9, "sky": true},
@@ -34,7 +34,7 @@
 		"pump":      {"name": "The Pump Room",        "theme": "powerhouse", "zone": "cellar",  "h": -4, "ceil": 3.7},
 		"stairs_w":  {"name": "Laundry Stairs",       "theme": "laundry",    "zone": "cellar",  "h": -4, "ceil": 7.7, "passage": true},
 		"stairs_e":  {"name": "Cellar Stairs",        "theme": "sump",       "zone": "cellar",  "h": -4, "ceil": 11.7, "passage": true},
-		"shaft":     {"name": "The Lift",             "theme": "tunnel",     "zone": "cellar",  "h": -4, "ceil": 11.7, "passage": true, "dead_end": true},
+		"shaft":     {"name": "The Lift",             "sees": ["spa"], "theme": "tunnel",     "zone": "cellar",  "h": -4, "ceil": 11.7, "passage": true, "dead_end": true},
 		"void":      {"name": "The Overflow",         "theme": "void",       "zone": "void",    "h": 0,  "ceil": 30, "sky": true, "apart": true, "rects": [[12, 33, 31, 47]], "oval": {"cx": 21.5, "cz": 40, "rx": 10, "rz": 7.5}},
 		"forge":     {"name": "The Boiler Room",      "theme": "void",       "zone": "void",    "h": 0,  "ceil": 30, "sky": true, "apart": true, "rects": [[3, 37, 7, 41]]}
 	},
@@ -52,7 +52,8 @@
 		{"id": "plunge", "room": "spa", "x0": 5, "z0": 22, "x1": 8, "z1": 24, "h": 3.5},
 		{"id": "roofpool", "room": "roof", "x0": 32, "z0": 21, "x1": 36, "z1": 24, "h": 7.5},
 		{"id": "hood", "room": "buffet", "x0": 38, "z0": 26, "x1": 39, "z1": 27, "h": 4},
-		{"id": "service", "room": "buffet", "x0": 32, "z0": 18, "x1": 32, "z1": 19, "h": 4}
+		{"id": "service", "room": "buffet", "x0": 32, "z0": 18, "x1": 32, "z1": 19, "h": 4},
+		{"id": "laundry_landing", "room": "stairs_w", "x0": 2, "z0": 19, "x1": 3, "z1": 19, "h": 0}
 	],
 	"ramps": [
 		{"id": "beach", "room": "hall", "x0": 17, "z0": 13, "x1": 24, "z1": 15, "dir": 3, "lo": -1.6, "hi": 0},
@@ -68,6 +69,9 @@
 		{"id": "down_pump", "room": "stairs_e", "x0": 29, "z0": 26, "x1": 32, "z1": 27, "dir": 1, "lo": -4, "hi": 0, "stairs": true}
 	],
 	"holes": [
+		// Solid service pockets behind the two north repair windows.
+		{"id": "service_w", "room": "hall", "x0": 15, "z0": 18, "x1": 17, "z1": 18},
+		{"id": "service_e", "room": "hall", "x0": 24, "z0": 18, "x1": 26, "z1": 18},
 		{"id": "chute_foot", "room": "river", "x": 7, "z": 3},
 		{"id": "no_chandelier", "room": "balcony", "x0": 34, "z0": 4, "x1": 35, "z1": 9}
 	],
@@ -109,8 +113,7 @@
 	"doors": [
 		{"id": "d_pool", "a": "lobby", "b": "hall", "cost": 750, "label": "Wave Pool", "line": [20, 19, 22, 19], "y": 0},
 		{"id": "d_arcade", "a": "arcade", "b": "lobby", "cost": 750, "label": "Arcade", "line": [13, 22, 13, 24], "y": 0},
-		{"id": "d_spa", "a": "mezz", "b": "spa", "cost": 1000, "label": "Spa", "line": [13, 19, 13, 21], "y": 4},
-		{"id": "d_front", "a": "lobby", "b": "buffet", "cost": 1250, "label": "Buffet", "line": [29, 19, 29, 21], "y": 0},
+		{"id": "d_mezz", "a": "lobby", "b": "mezz", "cost": 1000, "label": "Mezzanine & Spa", "line": [27, 21, 29, 21], "y": 4},
 		{"id": "d_river", "a": "hall", "b": "river", "cost": 1000, "label": "Lazy River", "line": [13, 16, 13, 18], "y": 0},
 		{"id": "d_arc_river", "a": "arcade", "b": "river", "cost": 1000, "label": "Lazy River", "line": [6, 19, 8, 19], "y": 0},
 		{"id": "d_gal", "a": "gal_w", "b": "catwalk", "cost": 1000, "label": "Slide Tower", "line": [13, 6, 13, 8], "y": 4},
@@ -122,29 +125,34 @@
 		{"id": "d_service", "a": "buffet", "b": "staff", "cost": 1000, "label": "Staff Only", "line": [32, 18, 33, 18], "y": 4},
 		{"id": "d_roof", "a": "staff", "b": "roofstairs", "cost": 1500, "label": "Rooftop", "line": [33, 16, 33, 18], "y": 4},
 		{"id": "d_sky", "a": "skybridge", "b": "roof", "cost": 1500, "label": "Rooftop", "line": [29, 14, 29, 16], "y": 8},
-		{"id": "d_laundry", "a": "arcade", "b": "stairs_w", "cost": 1000, "label": "Laundry", "line": [2, 20, 4, 20], "y": 0},
-		{"id": "d_pump_w", "a": "laundry", "b": "pump", "cost": 1500, "label": "Pump Room", "line": [13, 21, 13, 23], "y": -4},
+		{"id": "d_laundry", "a": "arcade", "b": "stairs_w", "cost": 750, "label": "Laundry", "line": [4, 19, 4, 20], "y": 0},
+		{"id": "d_pump_w", "a": "laundry", "b": "pump", "cost": 1000, "label": "Pump Room", "line": [13, 21, 13, 23], "y": -4},
 		{"id": "d_pump_e", "a": "stairs_e", "b": "pump", "cost": 1500, "label": "Pump Room", "line": [29, 26, 29, 28], "y": -4}
 	],
 	"edges": [
 		// stairs and slides meet their floors
-		{"kind": "open", "line": [15, 2, 15, 4], "y": 4}, {"kind": "open", "line": [27, 21, 29, 21], "y": 4}, {"kind": "open", "line": [8, 10, 10, 10], "y": 4},
+		{"kind": "open", "line": [15, 2, 15, 4], "y": 4}, {"kind": "open", "line": [13, 19, 13, 21], "y": 4}, {"kind": "open", "line": [8, 10, 10, 10], "y": 4},
 		{"kind": "open", "line": [5, 14, 7, 14], "y": 8}, {"kind": "open", "line": [8, 10, 9, 10], "y": 8},
 		{"kind": "open", "line": [7, 6, 8, 6], "y": 4}, {"kind": "open", "line": [7, 3, 8, 3], "y": 1.3}, {"kind": "open", "line": [29, 4, 31, 4], "y": 4},
 		{"kind": "open", "line": [37, 16, 37, 18], "y": 8}, {"kind": "open", "line": [2, 24, 4, 24], "y": -4}, {"kind": "open", "line": [33, 26, 33, 28], "y": 0},
-		{"kind": "rail", "line": [7, 10, 7, 14], "y": 8}, {"kind": "rail", "line": [29, 26, 33, 26], "y": 0}, {"kind": "rail", "line": [4, 20, 4, 24], "y": 0, "h": 2.2}, {"kind": "rail", "line": [2, 24, 4, 24], "y": 0, "h": 2.2},
+		{"kind": "rail", "line": [7, 10, 7, 14], "y": 8}, {"kind": "rail", "line": [29, 26, 33, 26], "y": 0}, {"kind": "rail", "line": [4, 20, 4, 24], "y": 0, "h": 3.7}, {"kind": "rail", "line": [2, 24, 4, 24], "y": 0, "h": 3.7},
 		// decks meet bridges
 		{"kind": "open", "line": [10, 6, 10, 10], "y": 4}, {"kind": "open", "line": [13, 14, 13, 16], "y": 8}, {"kind": "open", "line": [15, 6, 15, 8], "y": 4}, {"kind": "open", "line": [27, 6, 27, 8], "y": 4}, {"kind": "open", "line": [16, 4, 16, 5], "y": 4},
 		// arches inside one area
 		{"kind": "open", "line": [30, 18, 32, 18], "y": 0, "h": 2.8}, {"kind": "open", "line": [37, 18, 39, 18], "y": 0, "h": 2.8},
 		{"id": "arch_w", "kind": "open", "line": [31, 12, 33, 12], "y": 4, "h": 2.8}, {"id": "arch_e", "kind": "open", "line": [38, 12, 40, 12], "y": 4, "h": 2.8},
 		// gaps in the rails: people drop, zombies climb. This is what makes a high spot strong but not safe
-		{"kind": "open", "line": [13, 8, 15, 8], "y": 4}, {"kind": "open", "line": [27, 10, 27, 12], "y": 4}, {"kind": "open", "line": [22, 14, 23, 14], "y": 8}, {"kind": "open", "line": [15, 16, 16, 16], "y": 8}, {"kind": "open", "line": [13, 25, 15, 25], "y": 4},
+		{"kind": "open", "line": [13, 8, 15, 8], "y": 4}, {"kind": "open", "line": [27, 10, 27, 12], "y": 4}, {"kind": "open", "line": [22, 14, 23, 14], "y": 8}, {"kind": "open", "line": [15, 16, 16, 16], "y": 8},
 		{"kind": "open", "line": [32, 10, 34, 10], "y": 4}, {"kind": "open", "line": [38, 8, 38, 9], "y": 4}, {"kind": "open", "line": [30, 18, 32, 18], "y": 4}, {"kind": "rail", "line": [37, 18, 40, 18], "y": 4}, {"kind": "open", "line": [36, 12, 37, 12], "y": 8},
 		// the roof looks at the ballroom, not into the pool hall (the skybridge door would be for nothing)
 		{"kind": "wall", "line": [29, 12, 29, 14], "y": 8}, {"kind": "wall", "line": [29, 16, 29, 19], "y": 8},
 		// between areas with their own door: walls, or bars too high to jump. The Mezzanine still looks at the waves
-		{"kind": "wall", "line": [13, 21, 13, 25], "y": 4}, {"kind": "wall", "line": [29, 19, 29, 21], "y": 4}, {"kind": "rail", "line": [13, 19, 29, 19], "y": 4, "h": 2.2}, {"kind": "wall", "line": [29, 2, 29, 13], "y": 4}, {"kind": "wall", "line": [29, 15, 29, 17], "y": 4}, {"kind": "wall", "line": [29, 4, 29, 8], "y": 1}, {"kind": "wall", "line": [29, 4, 29, 8], "y": 3}, {"kind": "wall", "line": [29, 21, 29, 25], "y": 1}, {"kind": "wall", "line": [29, 21, 29, 25], "y": 3},
+		{"kind": "wall", "line": [13, 21, 13, 25], "y": 4}, {"kind": "wall", "line": [29, 19, 29, 21], "y": 4}, {"kind": "rail", "look": "gallery", "line": [13, 19, 29, 19], "y": 4, "h": 3.7},
+		{"kind": "rail", "look": "gallery", "line": [15, 21, 27, 21], "y": 4, "h": 3.7},
+		{"kind": "rail", "look": "gallery", "line": [15, 21, 15, 25], "y": 4, "h": 3.7},
+		{"kind": "rail", "look": "gallery", "line": [13, 25, 15, 25], "y": 4, "h": 3.7},
+		{"kind": "rail", "look": "gallery", "line": [18, 19, 20, 19], "y": 0, "h": 4},
+		{"kind": "rail", "look": "gallery", "line": [22, 19, 24, 19], "y": 0, "h": 4}, {"kind": "wall", "line": [29, 2, 29, 13], "y": 4}, {"kind": "wall", "line": [29, 15, 29, 17], "y": 4}, {"kind": "wall", "line": [29, 4, 29, 8], "y": 1}, {"kind": "wall", "line": [29, 4, 29, 8], "y": 3}, {"kind": "wall", "line": [29, 21, 29, 25], "y": 1}, {"kind": "wall", "line": [29, 21, 29, 25], "y": 3},
 		// the steam room: glass up to the ceiling, two ways in
 		{"kind": "rail", "look": "glass", "line": [2, 25, 3, 25], "y": 4, "h": 3.4}, {"kind": "rail", "look": "glass", "line": [4, 25, 5, 25], "y": 4, "h": 3.4}, {"kind": "rail", "look": "glass", "line": [5, 25, 5, 26], "y": 4, "h": 3.4}, {"kind": "rail", "look": "glass", "line": [5, 27, 5, 28], "y": 4, "h": 3.4},
 		{"id": "lift_foot", "kind": "open", "line": [15, 26, 15, 28], "y": -4}
@@ -164,7 +172,7 @@
 	"links": [],
 
 	"spawns": {
-		"players": [[18, 21, 0], [20, 21, 0], [22, 21, 0], [24, 21, 0], [18, 25, 0], [20, 25, 0], [22, 25, 0], [24, 25, 0]],
+		"players": [[24, 21, 0], [20, 21, 0], [22, 21, 0], [18, 21, 0], [18, 25, 0], [20, 25, 0], [22, 25, 0], [24, 25, 0]],
 		"arena": [[19, 43], [20, 43], [21, 43], [22, 43], [23, 43], [24, 43], [20, 44], [23, 44]],
 		"forge": [[4, 39], [5, 39], [6, 39], [3, 39], [7, 39], [4, 40], [6, 40], [3, 40]], "boss": [21, 37],
 		"ground": [
@@ -184,32 +192,33 @@
 
 	// ---- things to press F on
 	"items": [
-		{"id": "wb_rifle", "kind": "wallbuy", "weapon": "rifle", "cost": 1200, "room": "lobby", "cx": 18, "cz": 19, "fx": 0, "fz": 1},
-		{"id": "wb_shotgun", "kind": "wallbuy", "weapon": "shotgun", "cost": 1000, "room": "lobby", "cx": 13, "cz": 25, "fx": 1, "fz": 0},
-		{"id": "perk_revive", "kind": "perk", "perk": "revive", "room": "lobby", "cx": 28, "cz": 26, "fx": -1, "fz": 0},
-		{"id": "case0", "kind": "case", "crate": "stash", "room": "spa", "cx": 12, "cz": 27, "fx": 0, "fz": -1},
-		{"id": "box0", "kind": "box", "room": "lobby", "cx": 23, "cz": 19, "fx": 0, "fz": 1},
-		{"id": "tutor", "kind": "tutor", "room": "mezz", "cx": 20, "cz": 19, "fx": 0, "fz": 1},
+		{"id": "frags_arcade", "kind": "grenades", "room": "arcade", "cx": 5, "cz": 19, "fx": 0, "fz": 1},
+		{"id": "frags_hall", "kind": "grenades", "room": "hall", "cx": 13, "cz": 15, "fx": 1, "fz": 0},
+		{"id": "frags_ball", "kind": "grenades", "room": "ball", "cx": 39, "cz": 5, "fx": -1, "fz": 0},
+		{"id": "wb_rifle", "kind": "wallbuy", "weapon": "rifle", "cost": 500, "room": "lobby", "cx": 28, "cz": 26, "fx": -1, "fz": 0},
+		{"id": "wb_shotgun", "kind": "wallbuy", "weapon": "shotgun", "cost": 500, "room": "lobby", "cx": 13, "cz": 25, "fx": 1, "fz": 0},
+		{"id": "perk_revive", "kind": "perk", "perk": "revive", "room": "arcade", "cx": 10, "cz": 27, "fx": 0, "fz": -1},
+		{"id": "case0", "kind": "case", "crate": "stash", "room": "spa", "cx": 2, "cz": 22, "fx": 1, "fz": 0},
+		{"id": "box0", "kind": "box", "room": "laundry", "cx": 10, "cz": 27, "fx": 0, "fz": -1},
+		{"id": "tutor", "kind": "tutor", "room": "spa", "cx": 4, "cz": 19, "fx": 0, "fz": 1},
 
 		{"id": "shrine", "kind": "shrine", "room": "hall", "cx": 22, "cz": 12, "fx": 0, "fz": 1},
 		{"id": "portal", "kind": "portal", "room": "hall", "cx": 23, "cz": 4, "fx": 0, "fz": 1},
-		{"id": "wb_smg", "kind": "wallbuy", "weapon": "smg", "cost": 1200, "room": "hall", "cx": 18, "cz": 18, "fx": 0, "fz": -1},
+		{"id": "wb_smg", "kind": "wallbuy", "weapon": "smg", "cost": 1200, "room": "hall", "cx": 13, "cz": 10, "fx": 1, "fz": 0},
 		{"id": "perk_stam", "kind": "perk", "perk": "stam", "room": "hall", "cx": 28, "cz": 12, "fx": -1, "fz": 0},
 		{"id": "box1", "kind": "box", "room": "hall", "cx": 13, "cz": 13, "fx": 1, "fz": 0},
 
 		{"id": "wave", "kind": "surge", "surge": "wave", "feed": "pump_blue", "room": "gal_w", "cx": 13, "cz": 4, "fx": 1, "fz": 0, "zone": {"room": "hall", "x0": 13, "z0": 2, "x1": 28, "z1": 18, "dir": 3}},
 
-		{"id": "altar_a", "kind": "altar", "school": "ice", "room": "river", "cx": 8, "cz": 9, "fx": 0, "fz": -1},
 		{"id": "wb_ak", "kind": "wallbuy", "weapon": "ak", "cost": 1800, "room": "river", "cx": 2, "cz": 10, "fx": 1, "fz": 0},
 		{"id": "goose", "kind": "goose", "room": "river", "cx": 12, "cz": 12, "fx": -1, "fz": 0},
 		{"id": "perk_mana", "kind": "perk", "perk": "mana", "room": "river", "cx": 2, "cz": 16, "fx": 1, "fz": 0},
 		{"id": "box3", "kind": "box", "room": "river", "cx": 10, "cz": 2, "fx": 0, "fz": 1},
 
 		{"id": "perk_speed", "kind": "perk", "perk": "speed", "room": "arcade", "cx": 10, "cz": 19, "fx": 0, "fz": 1},
-		{"id": "box2", "kind": "box", "room": "arcade", "cx": 12, "cz": 26, "fx": -1, "fz": 0},
-		{"id": "altar_f", "kind": "altar", "school": "shield", "room": "arcade", "cx": 4, "cz": 27, "fx": 0, "fz": -1},
+		{"id": "box2", "kind": "box", "room": "arcade", "cx": 4, "cz": 23, "fx": 1, "fz": 0},
 		{"id": "toilet", "kind": "toilet", "room": "arcade", "cx": 6, "cz": 27, "fx": 0, "fz": -1},
-		{"id": "slots0", "kind": "slots", "room": "arcade", "cx": 11, "cz": 19, "fx": 0, "fz": 1}, {"id": "slots1", "kind": "slots", "room": "arcade", "cx": 12, "cz": 19, "fx": 0, "fz": 1},
+		{"id": "slots0", "kind": "slots", "room": "arcade", "cx": 8, "cz": 19, "fx": 0, "fz": 1}, {"id": "slots1", "kind": "slots", "room": "arcade", "cx": 9, "cz": 19, "fx": 0, "fz": 1},
 		{"id": "slots2", "kind": "slots", "room": "arcade", "cx": 7, "cz": 27, "fx": 0, "fz": -1},
 		{"id": "roof_bar", "kind": "bar", "room": "roof", "at": [71, 8, 39.6], "yaw": 0, "top": 1.2, "back": 0.55},
 
@@ -224,26 +233,22 @@
 		{"id": "wb_smg2", "kind": "wallbuy", "weapon": "smg", "cost": 1200, "room": "laundry", "cx": 4, "cz": 27, "fx": 0, "fz": -1},
 
 		{"id": "power", "kind": "power", "room": "pump", "cx": 21, "cz": 27, "fx": 0, "fz": -1},
-		{"id": "altar_d", "kind": "altar", "school": "lightning", "room": "pump", "cx": 21, "cz": 19, "fx": 0, "fz": 1},
 		{"id": "pump_blue", "kind": "pump", "pump": "blue", "at": [32.5, -4, 47], "yaw": 90, "room": "pump"},
 		{"id": "boiler", "kind": "pump", "pump": "boiler", "room": "pump", "cx": 20, "cz": 23, "fx": 1, "fz": 0},
 		{"id": "bench1", "kind": "bench", "room": "pump", "cx": 28, "cz": 22, "fx": -1, "fz": 0},
 		{"id": "wb_rifle2", "kind": "wallbuy", "weapon": "rifle", "cost": 1200, "room": "pump", "cx": 26, "cz": 19, "fx": 0, "fz": 1},
 
-		{"id": "altar_c", "kind": "altar", "school": "holy", "room": "ball", "cx": 36, "cz": 2, "fx": 0, "fz": 1},
 		{"id": "dial0", "kind": "dial", "dial": 0, "room": "ball", "cx": 31, "cz": 2, "fx": 0, "fz": 1}, {"id": "dial1", "kind": "dial", "dial": 1, "room": "ball", "cx": 32, "cz": 2, "fx": 0, "fz": 1},
 		{"id": "dial2", "kind": "dial", "dial": 2, "room": "ball", "cx": 33, "cz": 2, "fx": 0, "fz": 1}, {"id": "dial3", "kind": "dial", "dial": 3, "room": "ball", "cx": 34, "cz": 2, "fx": 0, "fz": 1},
 		{"id": "perk_jug", "kind": "perk", "perk": "jug", "room": "ball", "cx": 39, "cz": 10, "fx": -1, "fz": 0},
 		{"id": "wb_crossbow", "kind": "wallbuy", "weapon": "crossbow", "cost": 2600, "room": "ball", "cx": 33, "cz": 11, "fx": 0, "fz": -1},
 		{"id": "box5", "kind": "box", "room": "ball", "cx": 29, "cz": 10, "fx": 1, "fz": 0},
 
-		{"id": "altar_e", "kind": "altar", "school": "fire", "room": "kitchen", "cx": 31, "cz": 12, "fx": 0, "fz": 1},
 		{"id": "perk_dtap", "kind": "perk", "perk": "dtap", "room": "kitchen", "cx": 39, "cz": 16, "fx": -1, "fz": 0},
 		{"id": "wb_ak2", "kind": "wallbuy", "weapon": "ak", "cost": 1800, "room": "buffet", "cx": 39, "cz": 22, "fx": -1, "fz": 0},
-		{"id": "box6", "kind": "box", "room": "buffet", "cx": 29, "cz": 22, "fx": 1, "fz": 0},
+		{"id": "box6", "kind": "box", "room": "buffet", "cx": 36, "cz": 18, "fx": 0, "fz": 1},
 		{"id": "bench2", "kind": "bench", "room": "staff", "cx": 39, "cz": 16, "fx": -1, "fz": 0},
 
-		{"id": "altar_b", "kind": "altar", "school": "toon", "room": "roof", "cx": 29, "cz": 19, "fx": 1, "fz": 0},
 		{"id": "perk_luck", "kind": "perk", "perk": "luck", "room": "roof", "cx": 39, "cz": 19, "fx": -1, "fz": 0},
 		{"id": "wb_minigun", "kind": "wallbuy", "weapon": "minigun", "cost": 4500, "room": "roof", "cx": 34, "cz": 27, "fx": 0, "fz": -1},
 		{"id": "box7", "kind": "box", "room": "roof", "cx": 39, "cz": 14, "fx": -1, "fz": 0},
@@ -251,8 +256,12 @@
 		{"id": "pap", "kind": "machine", "room": "forge", "cx": 5, "cz": 37, "fx": 0, "fz": 1}, {"id": "exit", "kind": "exit", "room": "forge", "cx": 5, "cz": 41, "fx": 0, "fz": -1},
 		{"id": "pap2", "kind": "machine", "room": "void", "cx": 21, "cz": 34, "fx": 0, "fz": 1}
 	],
-	"start_boxes": ["box0", "box1", "box2"],
-	"schools": {"offered": ["fire", "holy", "ice", "lightning", "shield", "toon"], "spots": ["altar_a", "altar_b", "altar_c", "altar_d", "altar_e", "altar_f"]},
+	"start_boxes": ["box1", "box2"],
+	// One school at each site, in the order used by altars.json.
+	"altar_sites": [
+		["arcade", 4, 27, "n"], ["hall", 28, 9, "w"], ["pump", 21, 19, "s"],
+		["roof", 29, 19, "e"], ["ball", 36, 2, "s"], ["river", 8, 9, "n"]
+	],
 
 	"quest": {
 		"arena_name": "The Overflow",
@@ -301,21 +310,15 @@
 		{"id": "lift", "name": "The lift", "options": [
 			{"id": "shut", "w": 2},
 			{"id": "open", "w": 1.5, "say": "The lift doors are open. The lift is not there.", "do": [
-				{"op": "add", "to": "edges", "rows": [{"kind": "open", "line": [15, 26, 15, 28], "y": 0}, {"kind": "open", "line": [13, 26, 13, 28], "y": 4}]},
+				{"op": "add", "to": "edges", "rows": [{"kind": "open", "line": [13, 26, 13, 28], "y": 4}]},
 				{"op": "drop", "from": "edges", "id": "lift_foot"},
+				{"op": "add", "to": "links", "rows": [{"id": "lift_ladder", "kind": "ladder", "from": [27, -4, 53], "to": [25, 4, 53], "secs": 1.65}]},
 				{"op": "add", "to": "doors", "rows": [{"id": "d_lift", "a": "shaft", "b": "pump", "cost": 2250, "label": "Pump Room", "line": [15, 26, 15, 28], "y": -4}]}]}
 		]},
 		{"id": "slide", "name": "The Big Slide", "options": [
 			{"id": "runs", "w": 2},
 			{"id": "waxed", "w": 1, "say": "Somebody waxed the Big Slide.", "do": [{"op": "set", "in": "slides", "id": "big_slide", "v": {"waxed": true}}, {"op": "add", "to": "surfaces", "rows": [{"kind": "ice", "at": [17, 8, 23], "r": 1.6}]}]},
 			{"id": "jammed", "w": 1, "say": "Something large and yellow is stuck in the Big Slide.", "do": [{"op": "block", "id": "slide_jam", "look": "slide_duck", "line": [8, 10, 9, 10], "y": 8, "h": 2.9}]}
-		]},
-		{"id": "doors", "name": "Front doors", "options": [
-			{"id": "shut", "w": 3},
-			{"id": "arcade", "w": 1.5, "say": "Somebody left the arcade open.", "do": [{"op": "door", "id": "d_arcade", "open": true}]},
-			{"id": "pool", "w": 1.5, "say": "Somebody left the door to the wave pool open.", "do": [{"op": "door", "id": "d_pool", "open": true}]},
-			{"id": "spa", "w": 1.5, "say": "Spa day: half price entry.", "do": [{"op": "door", "id": "d_spa", "mul": 0.5}]},
-			{"id": "buffet", "w": 1.5, "say": "Kids eat free. The buffet door is half price.", "do": [{"op": "door", "id": "d_front", "mul": 0.5}]}
 		]},
 		{"id": "power", "name": "The power lever", "options": [
 			{"id": "pump", "w": 3},
@@ -364,50 +367,6 @@
 				{"op": "set", "in": "items", "id": "perk_luck", "v": {"perk": "jug"}},
 				{"op": "set", "in": "items", "id": "perk_dtap", "v": {"perk": "mana"}},
 				{"op": "set", "in": "items", "id": "perk_mana", "v": {"perk": "dtap"}}]}
-		]},
-		{"id": "altars", "name": "The altars", "options": [
-			{"id": "a", "w": 1, "do": [
-				{"op": "set", "in": "items", "id": "altar_a", "v": {"school": "ice"}},
-				{"op": "set", "in": "items", "id": "altar_b", "v": {"school": "toon"}},
-				{"op": "set", "in": "items", "id": "altar_c", "v": {"school": "holy"}},
-				{"op": "set", "in": "items", "id": "altar_d", "v": {"school": "lightning"}},
-				{"op": "set", "in": "items", "id": "altar_e", "v": {"school": "fire"}},
-				{"op": "set", "in": "items", "id": "altar_f", "v": {"school": "shield"}}]},
-			{"id": "b", "w": 1, "do": [
-				{"op": "set", "in": "items", "id": "altar_a", "v": {"school": "lightning"}},
-				{"op": "set", "in": "items", "id": "altar_b", "v": {"school": "shield"}},
-				{"op": "set", "in": "items", "id": "altar_c", "v": {"school": "holy"}},
-				{"op": "set", "in": "items", "id": "altar_d", "v": {"school": "fire"}},
-				{"op": "set", "in": "items", "id": "altar_e", "v": {"school": "toon"}},
-				{"op": "set", "in": "items", "id": "altar_f", "v": {"school": "ice"}}]},
-			{"id": "c", "w": 1, "do": [
-				{"op": "set", "in": "items", "id": "altar_a", "v": {"school": "holy"}},
-				{"op": "set", "in": "items", "id": "altar_b", "v": {"school": "ice"}},
-				{"op": "set", "in": "items", "id": "altar_c", "v": {"school": "shield"}},
-				{"op": "set", "in": "items", "id": "altar_d", "v": {"school": "lightning"}},
-				{"op": "set", "in": "items", "id": "altar_e", "v": {"school": "fire"}},
-				{"op": "set", "in": "items", "id": "altar_f", "v": {"school": "toon"}}]},
-			{"id": "d", "w": 1, "do": [
-				{"op": "set", "in": "items", "id": "altar_a", "v": {"school": "shield"}},
-				{"op": "set", "in": "items", "id": "altar_b", "v": {"school": "lightning"}},
-				{"op": "set", "in": "items", "id": "altar_c", "v": {"school": "toon"}},
-				{"op": "set", "in": "items", "id": "altar_d", "v": {"school": "fire"}},
-				{"op": "set", "in": "items", "id": "altar_e", "v": {"school": "ice"}},
-				{"op": "set", "in": "items", "id": "altar_f", "v": {"school": "holy"}}]},
-			{"id": "e", "w": 1, "do": [
-				{"op": "set", "in": "items", "id": "altar_a", "v": {"school": "toon"}},
-				{"op": "set", "in": "items", "id": "altar_b", "v": {"school": "holy"}},
-				{"op": "set", "in": "items", "id": "altar_c", "v": {"school": "ice"}},
-				{"op": "set", "in": "items", "id": "altar_d", "v": {"school": "shield"}},
-				{"op": "set", "in": "items", "id": "altar_e", "v": {"school": "fire"}},
-				{"op": "set", "in": "items", "id": "altar_f", "v": {"school": "lightning"}}]},
-			{"id": "f", "w": 1, "do": [
-				{"op": "set", "in": "items", "id": "altar_a", "v": {"school": "ice"}},
-				{"op": "set", "in": "items", "id": "altar_b", "v": {"school": "shield"}},
-				{"op": "set", "in": "items", "id": "altar_c", "v": {"school": "lightning"}},
-				{"op": "set", "in": "items", "id": "altar_d", "v": {"school": "toon"}},
-				{"op": "set", "in": "items", "id": "altar_e", "v": {"school": "holy"}},
-				{"op": "set", "in": "items", "id": "altar_f", "v": {"school": "fire"}}]}
 		]},
 		{"id": "banana", "name": "The Emergency Banana", "options": [
 			{"id": "duck", "w": 1, "do": [{"op": "add", "to": "items", "rows": [{"id": "banana", "kind": "banana", "blip": true, "room": "hall", "cx": 21, "cz": 9, "fx": 0, "fz": 1}]}]},
@@ -543,7 +502,7 @@
 ##RRRRRRRRRRRHHHHHHHHHHHHHHHHKKKKKKKKKKK##
 ##RRRRRRRRRRRHHHHHHHHHHHHHHHHKKKKKKKKKKK##
 ##RRRRRRRRRRRHHHHHHHHHHHHHHHHFFFFFFFFFFF##
-##AAAAAAAAAAAOOOOOOOOOOOOOOOOFFFFFFFFFFF##
+##wwAAAAAAAAAOOOOOOOOOOOOOOOOFFFFFFFFFFF##
 ####AAAAAAAAAOOOOOOOOOOOOOOOOFFFFFFFFFFF##
 ####AAAAAAAAAOOOOOOOOOOOOOOOOFFFFFFFFFFF##
 ####AAAAAAAAAOOOOOOOOOOOOOOOOFFFFFFFFFFF##

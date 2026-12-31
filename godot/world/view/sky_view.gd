@@ -84,6 +84,11 @@ func apply_look() -> void:
 	for k: String in _today:
 		var to: Variant = Color(str(rows["env"][k])) if _today[k] is Color else float(rows["env"][k])
 		env.set(k, lerp(_today[k], to, a))
+	var v := WorldLook.values()
+	env.tonemap_exposure *= v.exposure
+	env.adjustment_contrast *= v.contrast
+	env.adjustment_saturation *= v.saturation
+	env.glow_intensity *= v.bloom
 	env.ssr_enabled = a > 0.0 and Settings.value("quality") in ["high", "ultra", "custom"]
 	env.ssr_max_steps = int(rows["mirror"]["steps"])
 	env.ssr_fade_in = 0.1
@@ -92,8 +97,8 @@ func apply_look() -> void:
 
 func set_fog(color: Color, density: float, instant: bool = false) -> void:
 	var dark: Array = WorldLook.rows()["fog"]
-	color = color.lerp(Color(str(dark[0])), float(dark[1]) * WorldLook.amount())
-	density *= lerpf(1.0, float(dark[2]), WorldLook.amount())
+	color = color.lerp(Color(str(WorldLook.values().fog)), float(dark[1]) * WorldLook.amount())
+	density *= lerpf(1.0, float(dark[2]), WorldLook.amount()) * float(WorldLook.values().density)
 	_fog = color
 	_density = density
 	if instant:

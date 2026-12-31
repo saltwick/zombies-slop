@@ -4,10 +4,10 @@
 
 - Finished build: [Releases](https://github.com/saltwick/zombies-slop/releases). Own builds: `tools/build.sh`, they land in `.builds/linux/` and `.builds/windows/`.
 - From source: `godot --path .` (Godot 4.7).
-- F2 in any copy: the developer menu (cheats, guns, spells, maps, look). In a game only for the one who hosts. `-- --dev` adds its button, the frame rate display and lets guests use it too.
-- F6 in any copy: take a picture, draw on it, write a line. Saved on the computer; sent with its pictures once the address of the explorer page is typed in under F2, Feedback (docs/EXPLORER.md).
+- F2 opens the developer panel for the owner, including as an online guest. A direct LAN guest has no owner rights. Source builds support local testing with `-- --dev`.
+- F6 or /feedback opens a game picture you can mark and send with a note. Reports use the remembered relay, with a verified owner in the game as a fallback. See [feedback and privacy](docs/ONLINE.md).
 - Alone, Esc pauses. With friends the game runs on.
-- With friends: Host in the main menu. Same network: they type the address the lobby shows. Over the internet: switch the tunnel on in the lobby and send the four words. Cloudflare can take 4 to 16 minutes until they work.
+- With friends, choose **Host a game → Invite friends → Copy**. Send the code privately. Friends use **Join game → Paste → Let me in**. The first host enters the [relay](relay/README.md) address. Guests confirm a new server before joining. Settings can change or forget it. For a trusted LAN, both sides can choose **Local network** and use the address instead.
 - Updates: the game fetches them by itself from GitHub Releases. How to release: docs/UPDATES.md, in short `tools/release.sh VERSION`, then `tools/publish.sh VERSION`.
 - Look things up on a phone or PC: `.builds/explorer/index.html` (rebuild: `python3 tools/explorer/build.py`; new pictures from the game first: see `tests/scenarios/explorer.gd`).
 

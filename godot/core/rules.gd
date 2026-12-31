@@ -84,10 +84,10 @@ static func _with_drop(out: Dictionary, me: Dictionary, id: String, data: Dictio
 static func quiet(G: Dictionary) -> bool:
 	return G.get("phase") == "play" and bool(G.get("quiet", false))
 
-static func door_prompt(door: Dictionary, G: Dictionary, me: Dictionary) -> Dictionary:
+static func door_prompt(door: Dictionary, G: Dictionary, me: Dictionary, destination: String = "") -> Dictionary:
 	if (G.get("doors", {}) as Dictionary).get(str(door.get("id", "")), false):
 		return {}
-	return _p(me, "door", cost_for(float(door.get("cost", 0)), G, me, "door"), {"name": str(door.get("label", door.get("name", "")))})
+	return _p(me, "door", cost_for(float(door.get("cost", 0)), G, me, "door"), {"name": destination if destination != "" else str(door.get("label", door.get("name", "")))})
 
 static func prompt(item: Dictionary, G: Dictionary, me: Dictionary, data: Dictionary) -> Dictionary:
 	var eco: Dictionary = data.get("economy", {})
@@ -103,6 +103,12 @@ static func prompt(item: Dictionary, G: Dictionary, me: Dictionary, data: Dictio
 			var max_boards: int = int(eco.get("board", {}).get("max", 6))
 			var n: int = int((G.get("boards", {}) as Dictionary).get(id, max_boards))
 			return _p(me, "window", 0, {"n": n, "max": max_boards}) if n < max_boards else {}
+		"grenades":
+			var pouch: Dictionary = _row(data, "combat", "grenade")
+			var cap: int = int(me.get("grenade_max", pouch.max))
+			if int(me.get("grenades", 0)) >= cap:
+				return _p(me, "grenades_full", 0, {}, false)
+			return _p(me, "grenades", cost_for(float(pouch.cost), G, me, "gun"), {"n": cap})
 		"wallbuy":
 			return _wallbuy(item, G, me, data)
 		"perk":

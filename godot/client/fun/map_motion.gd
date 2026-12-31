@@ -7,6 +7,7 @@ signal loaded(board: Springboards.Board, share: float)                    # the 
 signal thrown(board: Springboards.Board, share: float, level: int)
 
 var boards: Array[Springboards.Board] = []
+var ladders: Array[Dictionary] = []
 var flow: WaterFlow
 var wash := Vector2.ZERO              # m/s a surge drags me along with, set by client/fun/surge_view.gd
 var level: int = 0                    # jumps in rhythm so far
@@ -24,6 +25,9 @@ var _v := Vector2.ZERO                # current as felt right now
 static func of(grid: MapGrid) -> MapMotion:
 	var m := MapMotion.new()
 	m.boards = Springboards.read(grid)
+	for link: Dictionary in grid.links:
+		if link.kind == "ladder" and link.get("who", "all") != "zombies":
+			m.ladders.append(link)
 	m.flow = WaterFlow.read(grid)
 	m._c = Data.row("attractions", "springboard")
 	m._w = Data.row("attractions", "current")
@@ -36,6 +40,20 @@ func step(m: Mover, dt: float) -> void:
 	if not boards.is_empty():
 		_board(m, dt)
 	_carry(m, dt)
+	# Push against the rungs to ascend. Gravity and collision still run, so
+	# letting go drops the player and the lip stays solid until the top.
+	for link: Dictionary in ladders:
+		var foot: Vector3 = link.from
+		var top: Vector3 = link.to
+		var dir := Vector2(top.x - foot.x, top.z - foot.z).normalized()
+		var delta := Vector2(m.pos.x - foot.x, m.pos.z - foot.z)
+		if m.can and not m.down and m.pos.y >= foot.y - 0.1 and m.pos.y < top.y + 0.06 and absf(delta.cross(dir)) < 0.68 and absf(delta.dot(dir)) < 0.85:
+			var ahead := Vector2(-sin(m.yaw), -cos(m.yaw))
+			if (ahead * m.fwd + Vector2(-ahead.y, ahead.x) * m.side).dot(dir) > 0.3:
+				m.vel.y = (top.y - foot.y) / float(link.secs)
+				m.vel.x = dir.x * 2.6
+				m.vel.z = dir.y * 2.6
+				m.on_ground = false
 
 func _board(m: Mover, dt: float) -> void:
 	_down += dt

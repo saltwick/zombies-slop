@@ -107,9 +107,23 @@ func _open(map_id: String, with_picks: String = Args.text("picks")) -> void:
 		"quest": {"step": 1, "dials": [0, 1, 2, 3], "clues": [1, 4, 2, 5], "placed": 2, "need": 5},
 		"drops": [{"id": 1, "kind": "maxammo", "pos": at[0], "t": 99.0}, {"id": 2, "kind": "insta", "pos": at[1 % at.size()], "t": 99.0}],
 		"runes": (ctx.grid.quest.get("runes", []) as Array).map(func(r: Dictionary) -> Dictionary: return {"id": r["id"], "pos": r["pos"]})}
+	if Args.has("opening"):
+		ctx.G["drops"] = []
+		for id: String in doors:
+			doors[id] = false
 	world = (load("res://world/view/world_view.gd") as GDScript).new()
 	_hold.add_child(world)
 	world.setup(ctx)
+	if Args.has("opening") and map_id == "resort":
+		ctx.world = world
+		ctx.player = Player.new()
+		ctx.player.mover = Mover.new()
+		ctx.player.mover.extra = MapMotion.of(ctx.grid)
+		ctx.player.process_mode = Node.PROCESS_MODE_DISABLED
+		_hold.add_child(ctx.player)
+		var rides := (load("res://client/fun/attractions.gd") as GDScript).new() as Node3D
+		_hold.add_child(rides)
+		rides.call("setup", ctx)
 	ctx.emit("g", ctx.G)
 	_cut(Args.text("cut").split(",", false))
 

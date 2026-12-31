@@ -73,10 +73,10 @@ func test_window_and_boards() -> void:
 func test_corner_crowd_does_not_explode() -> void:
 	var r := Rig.new()
 	r.player().god = true
-	r.put(r.player(), 20, 32)
+	r.put(r.player(), 21, 34)
 	var list: Array[Zom] = []
 	for i: int in 60:
-		var a: Zom = r.sim.add_zombie("runner", r.at(20, 32) + Vector3(sin(i * 1.7) * 3.0, 0, cos(i * 1.3) * 3.0), 0.0)
+		var a: Zom = r.sim.add_zombie("runner", r.at(21, 34) + Vector3(sin(i * 1.7) * 3.0, 0, cos(i * 1.3) * 3.0), 0.0)
 		list.append(a)
 	var jump: float = 0.0
 	var last: Array[Vector3] = []
@@ -165,3 +165,31 @@ func test_throw_does_not_leave_the_map() -> void:
 			bad += 1
 	eq(bad, 0, "zombies inside walls after a throw")
 	r.done()
+
+## Attacks, not just path lengths. Feet at the far end of a ramp, in the
+## cellar bend, on props, the glass overhang and the rooftop bar.
+func test_runners_reach_the_new_landings() -> void:
+	for route: Array in [
+		["classic", "library", Vector3(37, 4, 27), Vector3(43, 0, 43)],
+		["classic", "westhall", Vector3(39, -4, 41), Vector3(17, 0, 45)],
+		["classic", "courtyard", Vector3(49, 2, 29), Vector3(39, 0, 49)],
+		["classic", "tavern", Vector3(39, 1, 63), Vector3(43, 0, 47)],
+		["big", "walk", Vector3(77, 4, 33), Vector3(77, 0, 49)],
+		["big", "powerhouse", Vector3(15, -4, 31), Vector3(21, 0, 47)],
+		["big", "arcade", Vector3(77, 2, 69), Vector3(65, 0, 65)],
+		["big", "wheel", Vector3(31, 0, 17), Vector3(49, 0, 45)],
+		["resort", "roof", Vector3(69, 9.2, 39), Vector3(63, 8, 49)],
+		["resort", "mezz", Vector3(29, 4, 47), Vector3(53, 0, 53)],
+		["resort", "tower2", Vector3(17, 8, 29), Vector3(13, 4, 21)]
+	]:
+		var r := Rig.new(route[0], 1, 12)
+		r.open_all()
+		var p := r.player()
+		p.god = true
+		r.move(p, route[2])
+		var label: String = route[0] + " / " + route[1]
+		eq(r.sim.grid.room_at(p.pos), route[1], label)
+		ok(AbilityRules.stands(r.sim.grid, p.pos), label + " has room to stand at " + str(p.pos))
+		var z := r.sim.add_zombie("runner", route[3], 0.0)
+		ok(r.until(25.0, func() -> bool: return not z.atk.is_empty()), "%s runner stopped at %s before %s" % [label, z.pos, p.pos])
+		r.done()

@@ -10,24 +10,28 @@ func _use(r: Rig, p: SimPlayer, id: String, at: Vector3) -> void:
 	r.sim.message(p, {"t": "use", "id": id})
 	r.step()
 
-func _quest(map: String) -> void:
-	var r := Rig.new(map, 2, 77)
+func _quest(map: String, seed_n: int = 77) -> void:
+	var r := Rig.new(map, 2, seed_n)
 	var p: SimPlayer = r.player()
 	for q: SimPlayer in r.sim.active():
 		q.god = true
 	r.open_all()
 	var quest := r.sim.module("quest") as QuestModule
 	var G: Dictionary = r.sim.G
-	eq(quest.step(), 0, "start")
-	var power: Dictionary = r.sim.grid.items_of("power")[0]
-	_use(r, p, power["id"], power["stand"])
+	if G.power:
+		eq(quest.step(), 1, "the paid-bill rule starts the hunt too")
+	else:
+		eq(quest.step(), 0, "start")
+		var power: Dictionary = r.sim.grid.items_of("power")[0]
+		_use(r, p, power["id"], power["stand"])
 	eq(quest.step(), 1, "power is on")
 	eq((G["runes"] as Array).size(), 5, "pieces on the map")
 	var shrine: Dictionary = r.sim.grid.items_of("shrine")[0]
 	while not (G["runes"] as Array).is_empty() and quest.step() == 1:
 		var piece: Dictionary = G["runes"][0]
+		var before: int = G["quest"]["held"]
 		_use(r, p, piece["id"], piece["pos"])
-		if int(G["quest"]["held"]) == 0:
+		if int(G["quest"]["held"]) == before:
 			ok(false, "could not take piece %s" % piece["id"])
 			break
 	_use(r, p, shrine["id"], shrine["stand"])
@@ -60,6 +64,10 @@ func test_quest_classic() -> void:
 
 func test_quest_big() -> void:
 	_quest("big")
+
+func test_quest_resort() -> void:
+	_quest("resort") # starts with power
+	_quest("resort", 12) # roof lever
 
 func test_machine_room_trip() -> void:
 	var r := Rig.new("classic", 1, 5)
@@ -131,3 +139,24 @@ func test_five_rounds_all_zombies_die() -> void:
 		oldest = maxf(oldest, r.sim.now - z.born)
 	print("      5 rounds in %.0f s of game time" % r.sim.now)
 	r.done()
+
+func test_collectibles_on_every_map() -> void:
+	for id: String in ["classic", "big", "resort"]:
+		var r := Rig.new(id, 1, 12)
+		r.open_all()
+		var p := r.player()
+		p.god = true
+		p.points = 10000
+		for duck: Dictionary in r.sim.grid.quest.ducks:
+			r.sim.message(p, {"t": "duck", "id": duck.id})
+		eq(r.sim.G.ducks.size(), 3, id + " ducks")
+		var fruit: Dictionary = r.sim.grid.items_of("banana")[0]
+		_use(r, p, fruit.id, fruit.stand)
+		eq(p.bananas, 1, id + " banana")
+		var luggage: Dictionary = r.sim.grid.items_of("case")[0]
+		_use(r, p, luggage.id, luggage.stand)
+		eq(r.sim.G.cases[luggage.id].s, "spin", id + " luggage")
+		r.step(120)
+		_use(r, p, luggage.id, luggage.stand)
+		eq(r.sim.G.cases[luggage.id].s, "idle", id + " took prize")
+		r.done()

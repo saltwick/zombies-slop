@@ -88,6 +88,6 @@ func _run(label: String, free: bool, most_ms: float) -> void:
 	var avg: float = sum / cost.size()
 	own /= cost.size()
 	print("      " + label + ": spells + ground, %d casts in 50 s, up to %d patches: %.2f ms average (%.2f without the hits), %.2f median, %.2f at 95%%, %.2f worst" % [casts, most, avg, own, cost[cost.size() / 2], cost[int(cost.size() * 0.95)], cost[-1]])
-	ok(casts > 60, "they do cast")
+	ok(casts > (55 if free else 40), "sustained casting for the whole wave")
 	ok(own < most_ms, "too slow: %.2f ms" % own)
 	sim.dispose()

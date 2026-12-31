@@ -109,6 +109,17 @@ func is_open(id: String) -> bool:
 func door(id: String) -> Dictionary:
 	return doors.get(id, {})
 
+## The source order a/b does not say which side of the plane faces the player.
+## Read the opposite floor, including on a stair landing or under another room.
+func door_destination(d: Dictionary, viewer: Vector3) -> String:
+	var center: Vector3 = d.pos
+	var normal: Vector3 = d.dir
+	var size: Vector3 = d.size
+	var sign_from := 1.0 if normal.dot(viewer - center) >= 0.0 else -1.0
+	var far := center - normal * sign_from * (absf(size.dot(normal)) * 0.5 + 0.6)
+	var room := room_at(far + Vector3.UP * 0.3)
+	return str(rooms.get(room, {}).get("name", d.get("label", "")))
+
 func item(id: String) -> Dictionary:
 	return items.get(id, {})
 

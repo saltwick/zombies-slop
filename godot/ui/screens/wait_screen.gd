@@ -22,7 +22,8 @@ func build() -> void:
 	_picture.offset_transform_pivot_ratio = Vector2(0.5, 0.5)
 	_picture.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	p.body.add_child(_picture)
-	var t: Label = Ui.label(Data.text("wait_again" if again else "wait_title"), "Display", 42)
+	var waiting: bool = again and App.net != null and App.net.relay != null and App.net.relay.waiting
+	var t: Label = Ui.label(Data.text("wait_host" if waiting else ("wait_again" if again else "wait_title")), "Display", 42)
 	var s: Label = Ui.para(Data.text("wait_again_text" if again else "wait_text"), 420, "", 20)
 	_secs = Ui.label("0 s", "Note")
 	for l: Label in [t, s, _secs]:

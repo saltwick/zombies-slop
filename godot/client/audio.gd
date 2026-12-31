@@ -686,6 +686,8 @@ func _event(e: Dictionary, k: String) -> void:
 			if e.get("school") == "blip":
 				_event(e,"blip")
 				return
+			if e.has("age") and e.get("spell") == "chain_lightning":
+				return # mid-stream: the school resumes the loop without a new strike
 			if mine and ctx.get("abilities") and not e.get("free",false): # my own casts sound at the key press
 				return
 			var key := str(e.get("spell",""))

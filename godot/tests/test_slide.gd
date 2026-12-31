@@ -126,6 +126,17 @@ func test_zombie_crawls_up() -> void:
 		r.sim.remove_zombie(z)
 	r.done()
 
+func test_tube_blocks_the_drop_to_the_lower_deck() -> void:
+	for slide: String in ["runs", "jammed"]:
+		var r: Rig = _rig({"slide": slide})
+		var q: SlidePath = r.sim.grid.slides[0]
+		var below: int = r.sim.grid.node_at(Vector3(17, 4, 19))
+		var nav: Nav = r.sim.nav
+		ok(below >= 0 and nav.dist(below, q.top_node) < INF, "walk around the slide")
+		ok(nav.next(below, q.top_node) != below, "no drop through the tube on " + slide)
+		ok(nav.next(q.top_node, below) != q.top_node, "no climb through the tube on " + slide)
+		r.done()
+
 func test_jam_blocks_both() -> void:
 	for down: bool in [true, false]:
 		var r: Rig = _rig({"slide": "jammed"})
@@ -217,6 +228,7 @@ func _crowd(where: String) -> void:
 		ids.append(r.sim.add_zombie(["walker", "runner", "runner", "brute", "hound"][i % 5], at, 0.0))
 	var s: float = 0.0
 	var used: Dictionary = {}
+	var arrived: Dictionary = {}
 	var bad: int = 0
 	for t: int in (80 if where == "top" else 60) * 20: # the slowest ones walk round the whole hotel to the top
 		if where == "tube": # up and down all the time, as long as it can
@@ -229,6 +241,12 @@ func _crowd(where: String) -> void:
 		else:
 			_put(r, p, spot)
 		r.step()
+		# At the desk, the back rows can be moved to a new window once
+		# the lobby fills. Count who reached us during the minute.
+		if where == "far":
+			for z: Zom in ids:
+				if not z.gone and not z.outside() and z.pos.distance_to(p.pos) < 12.0:
+					arrived[z.id] = true
 		for id: int in m.runs:
 			used[id] = true
 			if q.nearest(m.runs[id].z.pos).y > q.r + 0.1 and m.runs[id].t > 0.6:
@@ -242,7 +260,9 @@ func _crowd(where: String) -> void:
 	eq(bad, 0, "%s: outside the tube while in it" % where)
 	eq(stuck, 0, "%s: in a wall" % where)
 	ok(m.longest < 45.0, "%s: %.1f s in the tube" % [where, m.longest])
-	if where != "tube":
+	if where == "far":
+		eq(arrived.size(), ids.size(), "each zombie reached the lobby crowd")
+	elif where != "tube":
 		var near_: int = 0
 		for z: Zom in ids:
 			var here: bool = not z.gone and z.pos.distance_to(p.pos) < 12.0

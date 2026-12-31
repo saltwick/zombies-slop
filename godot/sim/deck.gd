@@ -246,6 +246,10 @@ func again(p: SimPlayer, id: String) -> void:
 func deck_tick(waiting: bool) -> void:
 	if not owner.online:
 		return
+	# The deck keeps its ammunition on the server, outside the weapon slots.
+	if owner.mem.has("unlimited") and left() == 0:
+		refill()
+		return
 	var changed: bool = false
 	if not stacked and owner.glow.has("stacked_deck"):
 		_stack()

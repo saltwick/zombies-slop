@@ -169,6 +169,11 @@ func test_knife() -> void:
 func test_grenade_cooks() -> void:
 	var r: GunsRig = await _rig()
 	r.step(0.3)
+	eq(r.w.grenades, 0, "empty at spawn")
+	r.w.press("grenade")
+	r.w.release("grenade")
+	eq(r.ctx.of("nade").size(), 0, "nothing to throw")
+	r.w.slots.grenades = 4
 	var n: int = r.w.grenades
 	r.w.press("grenade")
 	r.step(0.5)

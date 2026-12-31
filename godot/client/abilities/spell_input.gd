@@ -49,9 +49,16 @@ func key_of(id: String) -> String:
 	var i: int = (ctx.me.get("spells", []) as Array).find(id)
 	return KEYS[i] if i >= 0 and i < KEYS.size() else ""
 
-## Neither gun nor knife: a wall of light, a wall that is being placed, a spell that waits for the left mouse.
+func channeling() -> bool:
+	return ab.running != null and ab.running.row.get("channel", false)
+
+func interrupt_channel() -> void:
+	if channeling():
+		let_go()
+
+## Ward, a channel or a spell waiting for the mouse keeps the gun and knife down.
 func arms_full() -> bool:
-	return in_hand != "" or ab.aim == "ice_wall" or (ab.running != null and ab.running.spell == "ward")
+	return channeling() or in_hand != "" or ab.aim == "ice_wall" or (ab.running != null and ab.running.spell == "ward")
 
 # ---- keys ----
 func event(e: InputEvent) -> bool:
@@ -81,6 +88,7 @@ func event(e: InputEvent) -> bool:
 	return false
 
 func take_in_hand(id: String) -> void:
+	interrupt_channel()
 	in_hand = id if ab.carries(id) else ""
 	if in_hand != "":
 		ab.select("", id)
@@ -92,6 +100,10 @@ func _down(action: String, id: String) -> void:
 	if id == "":
 		ab.deny("spells.no_slot" if not (ctx.me.get("spells", []) as Array).all(func(s: Variant) -> bool: return str(s) == "") else "spells.none")
 		return
+	if _slide != null and _slide.spell == id:
+		return
+	if channeling() and ab.running.spell != id:
+		interrupt_channel()
 	if ab.running:
 		if ab.running.spell == id:
 			ab.schools[ab.running.school].again(ab.running)
@@ -114,7 +126,13 @@ func _down(action: String, id: String) -> void:
 		ab.deny("spells.no_" + why, id)
 		in_hand = ""
 		return
-	var target: String = str(Data.row("spells", id).get("target", ""))
+	var spell: Dictionary = Data.row("spells", id)
+	if spell.get("channel", false) and ctx.weapons is Weapons:
+		if not ctx.weapons.can_channel():
+			ab.deny("spells.no_hands", id)
+			return
+		ctx.weapons.knife.put_away()
+	var target: String = str(spell.get("target", ""))
 	if AIMED.has(target):
 		_aim(action, id)
 		return
@@ -159,7 +177,9 @@ func _up(action: String) -> void:
 		r.bag["held"] = false
 		ab._send(r, "release")
 		ab.schools[r.school].heard(r, {"a": "let_go"})
-		if r.spell == "ward":
+		if r.row.get("channel", false):
+			_finish_channel(r)
+		elif r.spell == "ward":
 			_ward_over(r)
 		_done_with()
 	elif _slide:
@@ -219,9 +239,26 @@ func _ward_over(s: SpellShow) -> void:
 	ab.done(s)
 	_load = 0.0
 
+func _finish_channel(s: SpellShow) -> void:
+	s.t = 0.0 # keep it for the host’s final bill even after a long hold
+	var field: String = "cd_empty" if ctx.player.mana <= 0.0 else "cd"
+	ab.book.cool(s.spell, AbilityRules.cooldown(ctx.stats, s.spell, field))
+	ab.done(s)
+	_done_with()
+
 ## A `spell` event about something of mine: the ones that end what my hands do.
 func heard(s: SpellShow, e: Dictionary) -> void:
-	if s.spell == "ward" and str(e.get("a", "")) in ["end", "burst", "throw"] and ab.running == s:
+	if e.get("a") == "stream_end" and s.bag.has("spent"):
+		if ab.running == s:
+			_finish_channel(s)
+		var spent: float = float(e["spent"]) if e["hit"] else 0.0
+		ctx.player.mana = clampf(ctx.player.mana + float(s.bag["spent"]) - spent, 0.0, ctx.player.max_mana)
+		if not e["hit"]:
+			ab.book.cool(s.spell, 0.0)
+			ab.deny("spells.no_aim", s.spell)
+		elif not ctx.me.get("unlimited", false):
+			ab.book.cool(s.spell, maxf(0.0, float(e.cd) - s.t))
+	elif s.spell == "ward" and str(e.get("a", "")) in ["end", "burst", "throw"] and ab.running == s:
 		if e["a"] == "burst":
 			ctx.player.mana = 0.0
 		s.bag["held"] = false
@@ -253,16 +290,17 @@ func tick(dt: float) -> void:
 		if in_hand != "" and (not ab.ready_to_cast() or not ab.carries(in_hand)):
 			in_hand = ""
 		return
-	if not ab.ready_to_cast():
+	if not ab.ready_to_cast() or (channeling() and (not ab.carries(ab.running.spell) or (ctx.weapons is Weapons and not ctx.weapons.can_channel()))):
 		let_go()
 		return
 	_hold_t += dt
 	var r: SpellShow = ab.running
-	var tell: SpellShow = _slide if _slide else (r if r and r.spell in ["ward", "fireball"] else null)
+	var tell: SpellShow = _slide if _slide else (r if r and (channeling() or r.spell in ["ward", "fireball"]) else null)
 	if tell:
 		_say_t += dt
-		if _say_t >= SAY:
-			_say_t = 0.0
+		var interval: float = tell.n("pulse") if channeling() else SAY
+		if _say_t + 0.0001 >= interval:
+			_say_t = _say_t - interval if channeling() else 0.0
 			ab._send(tell, "hold")
 	if _slide and (_slide.over and _slide.t > 1.5 and ab.moves.mode != SpellMoves.RIDE or p.mana <= 0.0):
 		_slide = null # jumped off, or it never came
@@ -278,7 +316,15 @@ func _pay(dt: float) -> void:
 	var free: bool = ab.gratis()
 	var r: SpellShow = ab.running
 	var regen: float = AbilityRules.mana_regen(ctx.stats)
-	if r and not free:
+	if channeling():
+		regen = 0.0
+		if not free and not ctx.me.get("unlimited", false) and r.t >= r.n("pulse") and r.target != 0:
+			var cost: float = minf(p.mana, r.n("mana_s") * dt)
+			p.mana -= cost
+			r.bag["spent"] += cost
+			if p.mana <= 0.0:
+				let_go()
+	elif r and not free:
 		if r.spell == "ward":
 			regen = 0.0
 			p.mana -= (r.n("mana_s") + r.n("mana_w") * minf(_load, float(WardRules.cfg()["most"]))) * dt

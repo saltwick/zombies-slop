@@ -14,6 +14,7 @@ func run(_ctx: Ctx) -> void:
 	await shot("ui_flow_menu")
 	if Args.dev():
 		await _dev_panel(root, "main menu")
+	await _alone(root)
 	App.join("no-such-place-at-all")
 	await until(func() -> bool: return App.state == "menu" and root.base is MainMenu, 12.0)
 	await wait(0.4)
@@ -44,6 +45,26 @@ func run(_ctx: Ctx) -> void:
 	App.leave()
 	await wait(0.4)
 	check(root.base is MainMenu, "back in the menu")
+
+## Play solo asks for the map first, starts that one and remembers it.
+func _alone(root: UiRoot) -> void:
+	var was: Array = [Settings.value("solo_map"), Settings.value("solo_difficulty")]
+	for id: String in ["big", "resort"]:
+		var m: MainMenu = root.base
+		m._toggle_solo()
+		await wait(0.5)
+		check(m._alone.visible, "Play solo opens the map choice")
+		(m._alone.find_child("map_" + id, true, false) as Button).set_pressed(true)
+		(m._alone.find_child("map_" + id, true, false) as Button).pressed.emit()
+		await shot("ui_flow_solo_" + id)
+		m._alone_go.pressed.emit()
+		check(await until(func() -> bool: return App.state == "game" and App.ctx != null, 40.0), "START starts the game")
+		check(str(App.ctx.G.get("map")) == id, "on the map I picked: " + id)
+		App.leave()
+		await until(func() -> bool: return root.base is MainMenu, 5.0)
+		check((root.base as MainMenu)._map == id, "and it is picked again next time")
+	Settings.put("solo_map", was[0])
+	Settings.put("solo_difficulty", was[1])
 
 ## Loses on purpose, looks at the end screen and starts over: that has to be another evening, not the same one.
 func _again(root: UiRoot) -> void:

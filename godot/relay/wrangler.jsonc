@@ -1,0 +1,10 @@
+{
+  "name": "dead-silly-relay",
+  "main": "worker.js",
+  "compatibility_date": "2026-05-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Rooms" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Rooms"] }]
+}

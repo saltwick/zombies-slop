@@ -89,6 +89,8 @@ func _wishes() -> Array:
 		list.append(["perk", "revive"])
 	var own: Array = Plans.PLANS[plan]
 	list = own.slice(0, 2) + list + own.slice(2) if plan != "pistol" else own.slice(0, 1) + list + own.slice(1)
+	if int(p.mem.get("grenades", 0)) == 0 and p.points >= 1000 and not _all("grenades").is_empty():
+		list.push_front(["grenades"])
 	return list + Plans.TAIL
 
 func _me() -> Dictionary:
@@ -100,6 +102,8 @@ func _need(w: Array) -> Dictionary:
 	var g: Dictionary = gun(main)
 	var power: bool = sim.G["power"]
 	match str(w[0]):
+		"grenades":
+			return {"kind": "grenades", "items": _all("grenades")}
 		"keep":
 			main = "pistol"
 		"gun":
@@ -347,6 +351,9 @@ func _buy() -> void:
 		_after(had, "door", str(place["door"]))
 		return
 	match str(place["kind"]):
+		"grenades":
+			bot.say({"t": "use", "id": id})
+			_after(had, "grenades", id)
 		"gun":
 			_hold_worst()
 			bot.say({"t": "use", "id": id})
@@ -485,9 +492,13 @@ func _cards() -> void:
 		return
 	_hold(main)
 	var pick: int = bot.rng.randi() % list.size()
-	if bot.chance(float(bot.skill["smart"])):
+	if card_row.get("ability", false):
+		for i: int in list.size():
+			if Data.row("spells", list[i]).school == school:
+				pick = i
+	elif bot.chance(float(bot.skill["smart"])):
 		for i: int in list.size():
 			if float(Plans.GLOW.get(list[i], 1.0)) > float(Plans.GLOW.get(list[pick], 1.0)):
 				pick = i
 	bot.say({"t": "glow", "i": pick})
-	_note("glow " + str(list[pick]), 0)
+	_note(("ability " if card_row.get("ability", false) else "glow ") + str(list[pick]), 0)

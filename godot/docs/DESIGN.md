@@ -56,7 +56,7 @@ Same familiar base boost, each with a twist that asks you to *do* something. Nam
 | luck | better box, bench and glow-up rerolls (1 per offer) | 4% of kills are "jackpot": pay ×5 |
 
 ## Glow-ups (the "augments")
-After every 5th round (setting `interval`, first after round 5) the intermission stretches to 25 s and everybody sees three cards. One rarity roll for the whole team: **Mild** 60, **Spicy** 30, **Unhinged** 10, odds shift upward with later offers. Cards differ per player. No pick in time: random. Downed and dead players pick too. Late joiners get one pick per missed offer, one after the other.
+After round 1 everyone gets a private choice of three free spells. Glow-ups come after rounds 3, 6, 10, 14, 18 and every four rounds thereafter (`progress.glow.rounds`). Each offer stretches the break to 25 s. The team rolls one rarity, starting with 80% Mild, 18% Spicy and 2% Unhinged. The odds rise from the third glow-up onward. Cards differ per player. No pick in time: random. Downed and dead players pick too. Late joiners get one pick per missed offer, one after the other.
 - About 60: 20 stats, 20 passives, 8 quests, 6 weapon, and for each of the twelve spells about three that belong to it (only offered while I carry it, weight ×4).
 - **Quests** show progress on Tab and a small tracker; the reward is a verb, not a number: kill 5 while in the air → double jump; hit 3 zombies with one bullet ten times → bullets pierce everything; get downed and revived three times → explode when downed; 30 kills on surfaces somebody else made → your patches last twice as long.
 - Stacking stated on the card. A quest counts for the player, some count for the team.
@@ -82,9 +82,12 @@ Allies' patches never hurt friends. Own mini nuke does not hurt the team.
 
 ## Maps
 - **Soggy Bottom Resort** (new, the flagship). A condemned water park hotel, half flooded, neon at night. Why: pools give water for reactions, slide towers and balconies give Blip its height, the lazy river is a kiting loop, drained pools are arenas, and every room is a joke. Three real levels, walkable bridges *over* other rooms.
-- **Gallows Court** and **Pier Pressure**: ported, renamed where the audit says so, whales gone.
+- **Gallows Court** starts at the Soggy Elbow. Buy into the open yard or out onto the docks. Cross below the gallows through the tunnel or climb to the library above it.
+- **Pier Pressure** starts at the ticket counter. The western pier leads to the power station. The claw arcade leads to the circus and the glass walk above the aquarium. The wheel and carousel mark two distinct circuits.
+- Every run begins in a single room. Only the two starter guns are for sale inside. The two 750 exits lead to different grenade pegs and different schools. The resort also sells an upstairs route for 1,000.
+
 Good zombies space, as rules the validator checks: every room gets a second exit once its doors are bought; no dead end over 12 m; each area has one training loop of at least 25 m; max two spawn entries per 90 degrees of view where you would camp; high spots reachable by Blip are strong but not safe (climb links or spitters answer them within 6 s); start room pays for the first door by round 2.
-**Layouts**: a map has *variants*. Each group picks one option per run from a seed: a bridge is whole or broken, a hallway is blocked by rubble, a door starts open, the machine sits in one of three spots, the pool is drained, flooded or frozen. Plus one or two **house rules** (power on, fog, double boxes, low gravity, all prices up but income up). Adding a variation is one entry in the map file. The validator proves for every combination that power, machine, one box and every altar can be reached.
+**Layouts**: a map has *variants*. Each group picks one option per run from a seed: a bridge is whole or broken, a hallway is blocked by rubble, the machine sits in one of three spots, the pool is drained, flooded or frozen. Plus one or two **house rules** (power on, fog, double boxes, low gravity, all prices up but income up). Adding a variation is one entry in the map file. The validator checks starting boundaries across the variant groups and samples larger layouts for power, machines, boxes and altars.
 
 ## What stays from the browser game
 Rounds, points, windows and boards, doors, wall guns, mystery box, fire sale, power, bench loot crates, knives, gloves, Deck of Bad Ideas, bin lid shield, flamethrower, Elastic Pickle, chair, goose, ducks, toilet, dummy zombie, LLAMAGEDDON, THE ROTFATHER in three stages, the quest, bunny hop, slide, rocket jump, dances, chat, reconnect, kick, leader. Same feel, same numbers unless this file changes them.

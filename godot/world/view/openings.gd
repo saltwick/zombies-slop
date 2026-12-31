@@ -78,7 +78,7 @@ func _door(id: String, d: Dictionary) -> void:
 	_doors[id] = row
 
 func _door_sign(d: Dictionary, foot: Vector3, yaw: float) -> Label3D:
-	var l := WorldText.label("%s\n%d" % [str(d.get("label", "")), Rules.price(float(d.get("cost", 0)), ctx.G)], 0.37, Color("#ffe7b8"), false, 26.0)
+	var l := WorldText.label(str(Rules.price(float(d.get("cost", 0)), ctx.G)), 0.37, Color("#ffe7b8"), false, 26.0)
 	l.position = foot + Vector3(0, 1.9, 0)
 	l.rotation.y = yaw
 	l.set_meta("door", d)
@@ -87,10 +87,9 @@ func _door_sign(d: Dictionary, foot: Vector3, yaw: float) -> Label3D:
 
 ## Over every door, for good: the name of the room behind it. Part of the wall, so it costs nothing.
 func _room_name(d: Dictionary, room: String, foot: Vector3, n: Vector3, yaw: float, wide: float) -> void:
-	var other: String = str(d.get("a", "")) if room == str(d.get("b", "")) or room != str(d.get("a", "")) else str(d.get("b", ""))
-	if not g.rooms.has(other) or room == "" or g.ceil_at(foot + n * 0.6 + Vector3(0, 0.3, 0)) - foot.y < 3.6:
+	if room == "" or g.ceil_at(foot + n * 0.6 + Vector3(0, 0.3, 0)) - foot.y < 3.6:
 		return
-	var text: String = str(g.rooms[other]["name"]).trim_prefix("The ").trim_prefix("the ")
+	var text: String = g.door_destination(d, foot + n * 0.6).trim_prefix("The ").trim_prefix("the ")
 	var size := Vector2(minf(wide, 4.0) - 0.4, 0.46)
 	var at := Transform3D(Basis(Vector3.UP, yaw), foot + n * 0.34 + Vector3(0, 3.33, 0))
 	var h: float = minf(0.3, 0.3 * (size.x - 0.3) / maxf(WorldText.width(text) * 0.3, 0.1))
@@ -137,7 +136,7 @@ func _window(id: String, w: Dictionary) -> void:
 	if g.cell_count[cell] == 0:
 		_alcove(w, n, face)
 
-## What you see behind the boards of a map made of rock: a dark strip of night with the moon on its back wall.
+## What you see behind the boards of a map made of rock: a sealed brick recess behind the repairable boards.
 func _alcove(w: Dictionary, n: Vector3, face: Vector3) -> void:
 	var deep: float = 1.7
 	for k: int in 2:                             # as far as there is rock
@@ -162,15 +161,9 @@ func _alcove(w: Dictionary, n: Vector3, face: Vector3) -> void:
 	bin.quad([b + back, b, b + up, b + back + up], -side, wall, brick, [0.5, 0.8, 0.8, 0.5], lane)
 	bin.quad([a, b, b + back, a + back], Vector3.UP, Color("#565a70"), WorldMats.layer("cobble"), [0.9, 0.9, 0.6, 0.6], lane)
 	bin.quad([a + up + back, b + up + back, b + up, a + up], Vector3.DOWN, Color("#3a3a50"), WorldMats.layer("concrete"), [0.5, 0.5, 0.6, 0.6], lane)
-	var sky := Color("#2b3f86")
-	var low := Color("#5b6fb0")
-	var q: Vector3 = back
-	for band: int in 3:
-		var y0: float = h * band / 3.0
-		var y1: float = h * (band + 1) / 3.0
-		bin.quad([a + q + Vector3(0, y0, 0), b + q + Vector3(0, y0, 0), b + q + Vector3(0, y1, 0), a + q + Vector3(0, y1, 0)], n, low.lerp(sky, band / 2.0), 0, [1, 1, 1, 1], [Vector2.ZERO, Vector2.RIGHT, Vector2.ONE, Vector2.DOWN], 1.0)
-	if WorldShell.hash01(int(w["x"]) * 91, int(w["z"])) < 0.4:
-		bin.halo(face + back * 0.95 + side * 0.35 + Vector3(0, 1.75, 0), 0.7, Color("#dfe8ff"), 0.9, 1.0)
+	bin.quad([a + back, b + back, b + back + up, a + back + up], n, Color("#323448"), brick,
+		[0.4, 0.4, 0.6, 0.6], [Vector2(0, h), Vector2(2, h), Vector2(2, 0), Vector2.ZERO])
+	bin.put("common", "planks", face + back * 0.76, atan2(n.x, n.z), Vector3(0.68, 0.9, 0.45))
 
 func _board_meshes() -> void:
 	for b: int in BOARDS:
@@ -298,7 +291,7 @@ func sync(_e: Dictionary = {}) -> void:
 		elif not _doors[id]["open"]:
 			for s: Label3D in _doors[id]["signs"]:
 				var d: Dictionary = s.get_meta("door")
-				s.text = "%s\n%d" % [str(d.get("label", "")), Rules.price(float(d.get("cost", 0)), ctx.G)]
+				s.text = str(Rules.price(float(d.get("cost", 0)), ctx.G))
 	var boards: Dictionary = ctx.G.get("boards", {})
 	for id: String in _win_ix:
 		var w: int = _win_ix[id]

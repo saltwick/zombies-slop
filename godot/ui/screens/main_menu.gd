@@ -2,12 +2,19 @@ class_name MainMenu
 extends UiScreen
 ## Title, what to do, who you are. App may hand over a live 3D view with set_live(); without one the paper night is shown.
 
+const Relay := preload("res://net/relay_link.gd")
+const OnlineDialog := preload("res://ui/screens/online_address_dialog.gd")
 var _live: Control
 var _join: Control
+var _alone: Control
+var _alone_go: StickerButton
+var _map: String
+var _diff: String
 var _code: LineEdit
 var _error: PanelContainer
 var _error_text: Label
 var _busy: Label
+var _lan: StickerButton
 
 func build() -> void:
 	can_close = false
@@ -25,7 +32,7 @@ func build() -> void:
 	var list := Ui.column([], 11)
 	list.position = Vector2(92, 424)
 	add_child(list)
-	var go: StickerButton = StickerButton.make(Data.text("menu_solo"), _solo, "Go", "play", -1.4)
+	var go: StickerButton = StickerButton.make(Data.text("menu_solo"), _toggle_solo, "Go", "play", -1.4)
 	go.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	go.custom_minimum_size = Vector2(400, 76)
 	go.add_theme_font_size_override("font_size", 42)
@@ -42,7 +49,10 @@ func build() -> void:
 		small.add_child(StickerButton.make(Data.text(v[0]), v[2], "", v[1], v[3]))
 	list.add_child(Ui.gap(0, 2))
 	list.add_child(small)
-	if Args.dev():
+	var feedback := feedback_button()
+	feedback.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	list.add_child(feedback)
+	if Args.panel():
 		var dev: StickerButton = dev_button()
 		dev.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 		dev.grow_horizontal = Control.GROW_DIRECTION_BEGIN
@@ -58,6 +68,7 @@ func build() -> void:
 	add_child(Ui.tilt(me, 2.2))
 	add_child(UpdateNote.make(Updater))
 	_build_join()
+	_build_solo()
 	first = go
 	if app and app.has_signal("join_failed"):
 		app.connect("join_failed", fail)
@@ -73,11 +84,16 @@ func _build_join() -> void:
 	_code = LineEdit.new()
 	_code.placeholder_text = Data.text("join_placeholder")
 	_code.custom_minimum_size.y = 54
-	_code.max_length = 120
+	_code.max_length = 400
+	_code.add_to_group("online_private")
 	_code.text_submitted.connect(func(_t: String) -> void: _go_join())
-	_code.text_changed.connect(func(_t: String) -> void: _error.visible = false)
+	_code.text_changed.connect(func(t: String) -> void:
+		_code.secret = not _lan.button_pressed and (t.contains(".") or t.contains("/"))
+		_error.visible = false)
 	p.body.add_child(Ui.row([Ui.wide(_code), StickerButton.make(Data.text("join_paste"), _paste, "", "copy")]))
-	p.body.add_child(Ui.row([StickerButton.make(Data.text("join_go"), _go_join, "Go", "", -0.8), Ui.spring()]))
+	_lan = StickerButton.make(Data.text("invite_lan"), _toggle_lan, "Choice")
+	_lan.toggle_mode = true
+	p.body.add_child(Ui.row([StickerButton.make(Data.text("join_go"), _go_join, "Go", "", -0.8), Ui.spring(), _lan]))
 	_busy = Ui.label("", "Strong")
 	_busy.visible = false
 	p.body.add_child(_busy)
@@ -86,14 +102,13 @@ func _build_join() -> void:
 	_error.add_theme_stylebox_override("panel", SketchBox.make(Pal.RED_DARK, {"shadow": Vector2.ZERO, "pad": Vector2(16, 9)}))
 	_error.visible = false
 	p.body.add_child(_error)
-	var recent: Variant = Settings.value("recent_games")
-	if recent is Array and not (recent as Array).is_empty():
-		p.body.add_child(Ui.label(Data.text("join_recent"), "Note"))
-		var row := HFlowContainer.new()
-		for r: Variant in (recent as Array).slice(0, 4):
-			var code: String = str(r)
-			row.add_child(StickerButton.make(code if code.length() < 22 else code.left(20) + "..", func() -> void: _code.text = code; _go_join(), "Choice"))
-		p.body.add_child(row)
+
+func _toggle_lan() -> void:
+	_code.clear()
+	_code.secret = false
+	_code.placeholder_text = Data.text("join_address" if _lan.button_pressed else "join_placeholder")
+	_error.visible = false
+	_code.grab_focus()
 
 ## A camera view from App: any Control, usually a SubViewportContainer.
 func set_live(view: Control) -> void:
@@ -108,10 +123,85 @@ func set_live(view: Control) -> void:
 func only_picture(on: bool) -> void:
 	for c: Node in get_children():
 		if c != _live:
-			(c as CanvasItem).visible = not on and c != _join
+			(c as CanvasItem).visible = not on and c != _join and c != _alone
 
 func _solo() -> void:
-	app_call("quick_play")
+	Settings.put("solo_map", _map)
+	Settings.put("solo_difficulty", _diff)
+	app_call("quick_play", [{"map": _map, "difficulty": _diff}])
+
+## Which map and how hard. It opens on what I played last, with START under the cursor keys.
+func _build_solo() -> void:
+	var p: SketchPanel = SketchPanel.make(Data.text("solo_title"), {"color": Pal.GOLD, "tape": Pal.TEAL, "tilt": -0.3})
+	p.position = Vector2(606, 236)
+	_alone = p
+	p.visible = false
+	add_child(p)
+	var maps: Array[Dictionary] = UiData.maps()
+	_map = Args.text("map", str(Settings.value("solo_map")))
+	if not maps.any(func(m: Dictionary) -> bool: return m["id"] == _map):
+		_map = "classic"
+	var cards := Ui.row([], 14)
+	var one := ButtonGroup.new()
+	for m: Dictionary in maps:
+		cards.add_child(_map_card(m, one))
+	p.body.add_child(cards)
+	_diff = Args.text("difficulty", str(Settings.value("solo_difficulty")))
+	if not UiData.difficulties().has(_diff):
+		_diff = "normal"
+	var says: Label = Ui.para(str(Data.row("difficulty", _diff).get("desc", "")), 0, "Note")
+	says.custom_minimum_size.y = 46
+	var row := Ui.row([], 10)
+	var group := ButtonGroup.new()
+	for id: String in UiData.difficulties():
+		var b: StickerButton = StickerButton.make(str(Data.row("difficulty", id).get("name", id)), func() -> void:
+			_diff = id
+			says.text = str(Data.row("difficulty", id).get("desc", "")), "Choice")
+		b.toggle_mode = true
+		b.button_group = group
+		b.button_pressed = id == _diff
+		row.add_child(Ui.wide(b))
+	_alone_go = StickerButton.make(Data.text("solo_start"), _solo, "Go", "play", -0.8)
+	_alone_go.custom_minimum_size = Vector2(240, 72)
+	p.body.add_child(Ui.row([Ui.wide(Ui.column([row, says], 6)), _alone_go], 22))
+
+## Postcard, name and one line, all one button.
+func _map_card(m: Dictionary, one: ButtonGroup) -> Button:
+	var b: StickerButton = StickerButton.make("", func() -> void: _map = m["id"], "Choice")
+	b.name = "map_" + str(m["id"])
+	b.toggle_mode = true
+	b.button_group = one
+	b.button_pressed = m["id"] == _map
+	b.custom_minimum_size = Vector2(282, 268)
+	var pic := MapPicture.new()
+	pic.custom_minimum_size = Vector2(0, 116)
+	pic.put(m["id"])
+	var title: Label = Ui.label(m["name"], "Display", 25)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var words: Label = Ui.para(m["desc"], 0, "", 17)
+	words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var inside: Control = Ui.full(Ui.pad(Ui.column([pic, title, words], 6), 12, 12, 12, 8))
+	b.add_child(inside)
+	for c: Node in inside.find_children("*", "Control", true, false) + [inside]:
+		(c as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return b
+
+func _toggle_solo() -> void:
+	show_solo(not _alone.visible)
+
+func show_solo(on: bool) -> void:
+	_alone.visible = on
+	if on:
+		_join.visible = false
+		_pop(_alone)
+		Ui.focus(_alone_go)
+
+## A panel jumps out of the button that opened it.
+func _pop(p: Control) -> void:
+	if Ui.motion():
+		p.pivot_offset = Vector2(0, 80)
+		p.scale = Vector2(0.8, 0.8)
+		create_tween().tween_property(p, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func _host() -> void:
 	app_call("host", [{}])
@@ -129,14 +219,17 @@ func _toggle_join() -> void:
 func show_join(on: bool) -> void:
 	_join.visible = on
 	if on:
+		_alone.visible = false
 		_code.grab_focus()
-		if Ui.motion():
-			_join.pivot_offset = Vector2(0, 80)
-			_join.scale = Vector2(0.8, 0.8)
-			create_tween().tween_property(_join, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		_pop(_join)
 
 func _paste() -> void:
-	_code.text = DisplayServer.clipboard_get().strip_edges().left(120)
+	var text := DisplayServer.clipboard_get().strip_edges()
+	if text.length() > 200:
+		fail(Data.text("online_invalid"))
+		return
+	_code.text = text
+	_code.secret = not _lan.button_pressed and (text.contains(".") or text.contains("/"))
 	_code.caret_column = _code.text.length()
 	_error.visible = false
 
@@ -145,17 +238,21 @@ func _go_join() -> void:
 	if code == "":
 		fail("empty")
 		return
-	var recent: Array = [code]
-	var old: Variant = Settings.value("recent_games")
-	if old is Array:
-		for r: Variant in old:
-			if r != code and recent.size() < 5:
-				recent.append(r)
-	Settings.put("recent_games", recent)
+	if not _lan.button_pressed:
+		var line := Relay.invitation(code)
+		if line.is_empty():
+			fail(Data.text("net_code"))
+			return
+		if line.url != "" and line.url != Relay.endpoint():
+			OnlineDialog.show_for(self, func(url: String) -> void: _connect_game(code, false, url), line.url)
+			return
+	_connect_game(code, _lan.button_pressed, "")
+
+func _connect_game(code: String, lan: bool, approved: String) -> void:
 	_error.visible = false
 	_busy.text = Data.text("join_busy")
 	_busy.visible = true
-	app_call("join", [code])
+	app_call("join", [code, {"lan":lan, "online":not lan, "approved":approved}])
 
 ## App sends ready text plus a code word in App.last_why; ours is used when we have one for that code.
 func _why(text: String) -> String:

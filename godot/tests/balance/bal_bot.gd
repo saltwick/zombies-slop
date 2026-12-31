@@ -50,7 +50,6 @@ var reload_t: float = 0.0    # hands are busy until
 var reloading: String = ""
 var knife_t: float = 0.0
 var idle_t: float = 0.0      # does not feel like shooting until
-var nades: int = 2
 var air: Array = []          # what is flying: [time, message, zombie or null, spread]
 var lid_n: int = 0
 var held_fire: bool = false  # leaves the last one alive to go shopping
@@ -85,8 +84,6 @@ func heard(k: String, m: Dictionary) -> void:
 			for i: int in p.weapons.size():
 				if not m.get("slot") is int or int(m["slot"]) == i:
 					_fill(p.weapons[i])
-			if m.get("slot") is String:
-				nades = 4 + int(p.stats.ask("grenades", 0.0))
 		"boon":
 			_boon(m)
 		"tp":
@@ -201,7 +198,6 @@ func _send() -> void:
 
 func round_start() -> void:
 	known.clear()
-	nades = mini(nades + 2 + int(p.stats.ask("grenades", 0.0)), 4 + int(p.stats.ask("grenades", 0.0)))
 	hold_from = -1.0
 	held_fire = false
 
@@ -387,12 +383,11 @@ func _stab() -> void:
 	say({"t": "melee", "ids": ids})
 
 func _grenade() -> void:
-	if nades <= 0 or threats.size() < 5 or foe == null or not chance(0.02 * float(skill["busy"])) or p.down:
+	if int(p.mem.get("grenades", 0)) <= 0 or threats.size() < 5 or foe == null or not chance(0.02 * float(skill["busy"])) or p.down:
 		return
 	var at: Vector3 = magic.crowd(4.5, 7.0, 22.0)
 	if not at.is_finite() or magic.crowd_n < 4:
 		return
-	nades -= 1
 	shot_t = sim.now + 0.5
 	say({"t": "nade", "o": eye(), "d": Vector3.FORWARD})
 	air.append([sim.now + 1.2, {"t": "boom", "w": "grenade"}, null, at + Vector3(rng.randfn(0, 1.2), 0.2, rng.randfn(0, 1.2))])

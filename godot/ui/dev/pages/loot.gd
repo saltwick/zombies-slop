@@ -17,11 +17,16 @@ func columns() -> Array:
 	return [{"key": "name", "title": "Name"}, {"key": "type", "title": "type", "width": 74}]
 
 func rows() -> Array:
-	var out: Array = [{"id": "box:", "cells": {"name": "Mystery box odds", "type": "odds"}, "icon": UiIcon.tex("box")},
+	var out: Array = [{"id": "grenades:", "cells": {"name": "Grenades", "type": "ammo"}, "icon": UiIcon.tex("grenade")},
+		{"id": "box:", "cells": {"name": "Mystery box odds", "type": "odds"}, "icon": UiIcon.tex("box")},
 		{"id": "drops:", "cells": {"name": "Drop chances", "type": "odds"}, "icon": UiIcon.tex("crate")}]
 	for id: String in Data.t("powerups"):
 		var r: Dictionary = Data.row("powerups", id)
 		out.append({"id": "power:" + id, "icon": UiIcon.tex(str(r.get("icon", "powerup_" + id))), "cells": {"name": str(r.get("name", id)), "type": "power-up"}})
+	for id: String in Data.t("drinks"):
+		out.append({"id": "drink:" + id, "cells": {"name": Data.row("drinks", id).name, "type": "drink"}})
+	for id: String in Actions.PALS:
+		out.append({"id": "pal:" + id, "cells": {"name": id.capitalize(), "type": "summon"}})
 	for id: String in Data.t("cards"):
 		var r: Dictionary = Data.row("cards", id)
 		out.append({"id": "card:" + id, "icon": UiIcon.tex(str(r.get("icon", "card_" + id))), "cells": {"name": str(r.get("name", id)), "type": "card"}})
@@ -31,6 +36,17 @@ func detail(key: String) -> Control:
 	var type: String = key.get_slice(":", 0)
 	var id: String = key.get_slice(":", 1)
 	match type:
+		"grenades":
+			var pouch: Dictionary = Data.row("combat", "grenade")
+			var info := UiD.col([UiD.heading("Grenades"), UiD.para("%d points for %d on the wall." % [pouch.cost, pouch.max])])
+			if in_game():
+				info.add_child(UiD.button("Fill pouch", func() -> void: dev("grenades")))
+			return info
+		"drink":
+			var drink: Dictionary = Data.row("drinks", id)
+			return UiD.col([UiD.heading(drink.name), UiD.para(UiData.fill(drink)), UiD.effects(drink.get("effects", []))])
+		"pal":
+			return UiD.col([UiD.heading(id.capitalize()), UiD.para("Spawn beside you for 10 seconds.")])
 		"box":
 			return _box()
 		"drops":

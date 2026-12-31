@@ -19,6 +19,27 @@ static var _beats: Dictionary = {}    # thread name -> [msec, most ms of silence
 static var _counts: Dictionary = {}   # what happens too often for a line each, told once a second
 static var _errors: Dictionary = {}   # text -> times
 static var _logger: Logger
+static var _private_hosts: PackedStringArray = []
+
+## Engine and diagnostic errors can contain a URL. Redact it before saving a line or a crash breadcrumb.
+static func protect_host(hostname: String) -> void:
+	if hostname.is_empty():
+		return
+	_lock.lock()
+	if not _private_hosts.has(hostname):
+		_private_hosts.append(hostname)
+	_lock.unlock()
+
+static func _redact(text: String) -> String:
+	for hostname: String in _private_hosts:
+		text = text.replacen(hostname, "[private]")
+	return text
+
+static func redact(text: String) -> String:
+	_lock.lock()
+	var safe := _redact(text)
+	_lock.unlock()
+	return safe
 
 class Ear:
 	extends Logger
@@ -83,6 +104,7 @@ static func mark(text: String) -> void:
 static func write(kind: String, text: String) -> void:
 	_lock.lock()
 	if _file:
+		text = _redact(text)
 		var ms: int = Time.get_ticks_msec()
 		var who: String = _names.get(OS.get_thread_caller_id(), "t%d" % OS.get_thread_caller_id())
 		if kind == "*":

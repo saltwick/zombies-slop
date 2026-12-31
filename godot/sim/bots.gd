@@ -103,6 +103,12 @@ func _attack(p: SimPlayer, b: Brain, foe: Zom, d: float) -> void:
 	if b.gun != w["id"]:
 		b.gun = w["id"]
 		b.mag = Guns.mag(w)
+	if d > 6.0 and d < 18.0 and sim.now >= b.shot_t and int(p.mem.get("grenades", 0)) > 0 and sim.near(foe.pos, 4.0).size() >= 4:
+		var target: Vector3 = foe.pos
+		sim.message(p, {"t": "nade", "o": p.pos, "d": p.pos.direction_to(target)})
+		sim.later(float(Data.row("combat", "grenade").fuse), func() -> void: sim.message(p, {"t": "boom", "w": "grenade", "pos": target}))
+		b.shot_t = sim.now + 0.6
+		return
 	if d < 2.6 and sim.now > b.stab_t:
 		b.stab_t = sim.now + 0.7
 		sim.message(p, {"t": "melee", "ids": [foe.id]})
@@ -210,7 +216,7 @@ func _shop(p: SimPlayer) -> void:
 		for id: String in table:
 			var it: Dictionary = table[id]
 			var at: Vector3 = WorldState.vec(it.get("pos", it))
-			if _flat(at, p.pos) < 4.0 and absf(at.y - p.pos.y) < 3.0 and str(it.get("kind", "door")) in ["door", "wallbuy", "perk", "box", "power", "machine", "pap"]:
+			if _flat(at, p.pos) < 4.0 and absf(at.y - p.pos.y) < 3.0 and str(it.get("kind", "door")) in ["door", "wallbuy", "grenades", "perk", "box", "power", "machine", "pap"]:
 				sim.message(p, {"t": "use", "id": id})
 				return
 			if Spots.sells(it) and it["kind"] in ["bench", "altar"] and _spot(p, it):

@@ -1,9 +1,14 @@
 class_name GameServer
 extends Node
 ## Connections on one side, rooms on the other. Two uses:
-## - a player hosts: one room, the host sits on a LocalLink, guests come in over the port (when it is open)
+## - a player hosts: one room, the host sits on a LocalLink, guests come in through an outbound relay or explicit LAN port
 ## - `--server`: no local player, up to 12 rooms, guests create one or join by its 4 letter code
 
+const Relay := preload("res://net/relay_link.gd")
+signal invite_changed
+var relay: Relay
+var _online: Array[int] = []
+var _inviting := false
 const LOCAL := 1
 const MAX_ROOMS := 12
 const EMPTY_ROOM_MS := 120000
@@ -52,22 +57,53 @@ func listen(want: int, strict: bool = false) -> bool:
 	_ws.closed.connect(_on_closed)
 	return true
 
+func invite(url: String) -> void:
+	if port or public_rooms or (relay and relay.state != Link.CLOSED):
+		return
+	_inviting = true
+	relay = Relay.new()
+	relay.hosting = true
+	relay.received.connect(_on_message)
+	relay.members_changed.connect(_members)
+	relay.open(url)
+
+func _members() -> void:
+	var present: Array[int] = []
+	if relay.state != Link.CLOSED:
+		for id: int in relay.seats:
+			if id:
+				present.append(Relay.PEER_BASE + id)
+	for peer: int in _online:
+		if not present.has(peer):
+			_on_closed(peer)
+	_online = present
+	invite_changed.emit()
+
 func stats() -> Dictionary:
 	return {} if rooms.is_empty() else rooms.values()[0].stats()
 
 func guests() -> int:
-	return _ws.count() if _ws else 0
+	return _ws.count() if _ws else _online.size()
 
 func _process(dt: float) -> void:
 	if _ws:
 		_ws.poll()
+	if relay and relay.state != Link.CLOSED:
+		relay.poll()
 	for h: SimHost in rooms.values():
 		for row: Array in h.take():
 			if row[0] is String:
 				_left(row[1], row[2])
 			else:
+				if relay:
+					relay.distribute(row[0], row[1], row[2], row.size() > 3 and row[3])
 				for peer: int in row[0]:
 					_send(peer, row[1], row[2])
+	if relay:
+		relay.flush()
+		if _inviting and relay.state == Link.CLOSED:
+			_inviting = false
+			_members()
 	_clean_t += dt
 	if public_rooms and _clean_t > 5.0:
 		_clean_t = 0.0
@@ -81,10 +117,13 @@ func _send(peer: int, bytes: PackedByteArray, light: bool = false) -> void:
 		_ws.send(peer, bytes, light)
 
 func _on_message(peer: int, m: Dictionary) -> void:
+	if relay and (not _online.has(peer) or relay.state != Link.OPEN):
+		return
 	if (m["t"] as String).begins_with("@"): # our own signals to the room, never from outside
 		return
 	if _room_of.has(peer):
-		_room_of[peer].push(peer, m)
+		if not _room_of[peer].push(peer, m):
+			_refuse(peer, "rate")
 		return
 	match m["t"]:
 		"ping":
@@ -115,9 +154,12 @@ func _enter(peer: int, m: Dictionary) -> void:
 		_refuse(peer, "code")
 		return
 	_room_of[peer] = h
+	if relay:
+		h.push(peer, {"t":"@relay", "room":relay.context(), "seat":peer - Relay.PEER_BASE})
 	if peer != LOCAL:
 		print("[server] somebody joined")
-	h.push(peer, m)
+	if not h.push(peer, m):
+		_refuse(peer, "rate")
 
 func _open_room(opts: Dictionary) -> SimHost:
 	var code: String = ""
@@ -139,6 +181,9 @@ func _close_empty(older_than: int) -> void:
 			print("[server] room closed ", code)
 
 func _refuse(peer: int, why: String) -> void:
+	if relay:
+		relay.drop(peer, why)
+		return
 	_send(peer, Protocol.encode({"t": "bye", "why": why, "v": Protocol.VERSION}))
 	if _ws:
 		_ws.close(peer, why)
@@ -155,10 +200,14 @@ func _on_closed(peer: int) -> void:
 	var h: SimHost = _room_of.get(peer)
 	if h:
 		_room_of.erase(peer)
-		h.push(peer, {"t": "@gone"})
+		h.push(peer, {"t": "@gone", "expired":peer >= Relay.PEER_BASE})
 
 ## Tells everybody why it is over, then stops the threads.
 func shutdown(why: String = "host_left") -> void:
+	if relay:
+		relay.close()
+		relay = null
+		_online.clear()
 	if _ws:
 		for peer: int in _room_of:
 			_refuse(peer, why)

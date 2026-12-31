@@ -41,3 +41,77 @@ func test_note_on_disk() -> void:
 	DirAccess.remove_absolute(a.path_join("note.json"))
 	for d: String in [a, b, base]:
 		DirAccess.remove_absolute(d)
+
+const Relay := preload("res://net/feedback_relay.gd")
+const Store := preload("res://ui/dev/feedback_store.gd")
+
+func test_feedback_address() -> void:
+	eq(Feedback.normalise(" my-computer:8398/ "), "http://my-computer:8398/api/note", "bare address")
+	eq(Feedback.normalise("https://example.org/api/note"), "https://example.org/api/note", "no double suffix")
+	eq(Feedback.normalise("file:///x"), "", "only HTTP")
+
+func test_friend_picture_bounds() -> void:
+	var img := Image.create(1600, 900, false, Image.FORMAT_RGB8)
+	var bytes := img.save_jpg_to_buffer()
+	ok(Store.bounded(bytes), "normal picture")
+	ok(not Store.bounded(img.save_png_to_buffer()), "JPEG only")
+	ok(not Store.bounded(bytes.slice(0, 40)), "incomplete")
+	ok(not Store.bounded(Image.create(1601, 1, false, Image.FORMAT_RGB8).save_jpg_to_buffer()), "width checked before decoding")
+	var packet: Dictionary = Relay.metadata({"words": "ok"})
+	packet.merge({"id": "a".repeat(32), "data": PackedByteArray([1]), "size": 1, "at": 0})
+	ok(Relay.valid_piece(packet), "piece shape")
+	for bad: Dictionary in [{"size": Relay.MAX_BYTES + 1}, {"at": -1}, {"id": "../bad"}, {"words": "x".repeat(1501)}, {"map": []}, {"data": "JPEG"}]:
+		ok(not Relay.valid_piece(packet.merged(bad, true)), "invalid fields dropped")
+
+func test_feedback_route() -> void:
+	var room := Room.new()
+	room.setup({"map": "classic", "seed": 4})
+	for peer: int in [1, 2, 3]:
+		room.handle(peer, {"t": "join", "name": "Player%d" % peer})
+	room.packets.clear()
+	var listen := {"t": "feedback", "a": "listen", "on": true}
+	room.handle(1, listen)
+	eq(room.packets.size(), 0, "host without proof cannot collect")
+	room.sim.players[room.pid_of[2]].verified = true
+	room.handle(2, listen)
+	eq(room.packets.size(), 2, "owner advertises to the other two")
+	room.packets.clear()
+	var piece: Dictionary = Relay.metadata({"words": "[b]text"})
+	piece.merge({"t": "feedback", "a": "piece", "id": "a".repeat(32), "at": 0, "size": 1,
+		"data": PackedByteArray([1]), "name": "Salt", "path": "../bad", "pid": 2})
+	room.handle(3, piece)
+	room.handle(3, piece)
+	eq(room.packets.size(), 1, "one note per ten seconds")
+	eq(room.packets[0][0], PackedInt32Array([2]), "private to guest owner")
+	var forwarded := Protocol.decode_server(room.packets[0][1])
+	eq(forwarded["name"], "Player3", "sender from connection")
+	ok(not forwarded.has("path"), "no paths")
+	room.dispose()
+
+func test_feedback_receipt_survives_restart() -> void:
+	var base: String = OS.get_cache_dir().path_join("dead_silly_receipt_%d" % OS.get_process_id())
+	var old: Variant = Args.all.get("feedback_dir")
+	Args.all["feedback_dir"] = base
+	var n := {"id": "b".repeat(32), "from": "Guest", "words": "[b]literal", "sent": false}
+	var image := Image.create(64, 48, false, Image.FORMAT_RGB8)
+	var jpeg := image.save_jpg_to_buffer()
+	var first: Dictionary = Store.receive(n, jpeg)
+	ok(not first.is_empty(), "received on disk")
+	eq(Store.receive(n, jpeg), {"duplicate": true}, "lost receipt cannot create another copy")
+	eq(Store.unsent().size(), 1, "only one upload remains")
+	var local: Dictionary = Store.save({"dir": [0, 1, 0], "sent": false}, image, null)
+	ok(not Store.picture(local).is_empty(), "a camera direction is not a path")
+	local["sent"] = true
+	ok(Store.update(local), "delivery persists")
+	eq(Feedback.read_note(local["path"])["dir"], [0.0, 1.0, 0.0], "keep camera direction")
+	eq(Store.unsent().size(), 1, "do not send again")
+	for saved: Dictionary in Feedback.notes():
+		var dir: String = saved["path"]
+		for file: String in DirAccess.get_files_at(dir):
+			DirAccess.remove_absolute(dir.path_join(file))
+		DirAccess.remove_absolute(dir)
+	DirAccess.remove_absolute(base)
+	if old == null:
+		Args.all.erase("feedback_dir")
+	else:
+		Args.all["feedback_dir"] = old

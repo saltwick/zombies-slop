@@ -39,10 +39,14 @@ func stop() -> void:
 func running() -> bool:
 	return _thread.is_alive()
 
-func push(peer: int, m: Dictionary) -> void:
+func push(peer: int, m: Dictionary) -> bool:
 	_mutex.lock()
+	if _inbox.size() >= 2048 and peer != GameServer.LOCAL and m.t not in ["@gone", "@relay"]:
+		_mutex.unlock()
+		return false
 	_inbox.append([peer, m]) # LocalLink owns a deep copy, WsServer hands over its decoded packet
 	_mutex.unlock()
+	return true
 
 func take() -> Array:
 	_mutex.lock()
@@ -93,7 +97,13 @@ func _run(opts: Dictionary) -> void:
 			_publish(room, ticks, late)
 		if not room.packets.is_empty():
 			_mutex.lock()
-			_outbox.append_array(room.packets)
+			if _outbox.size() + room.packets.size() <= 8192:
+				_outbox.append_array(room.packets)
+			else:
+				# The main thread stalled. Preserve departures and let the next state resync.
+				for row: Array in room.packets:
+					if row[0] is String and _outbox.size() < 8448:
+						_outbox.append(row)
 			_mutex.unlock()
 			room.packets = []
 		OS.delay_usec(NAP_USEC)

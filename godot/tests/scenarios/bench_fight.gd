@@ -51,6 +51,14 @@ func _prepare() -> void:
 		dev("learn", {"school": "fire"})
 	ctx.on("cast", func(_e: Dictionary) -> void: _casts += 1)
 	ctx.on("zdie", func(_e: Dictionary) -> void: _kills += 1)
+	# Optional arena sample. Use a known clear floor position so rebuilds compare the same encounter.
+	if Args.has("fight-at"):
+		var point := Args.text("fight-at").split_floats(",")
+		dev("doors")
+		await wait(0.5)
+		await tp(Vector3(point[0], point[1], point[2]))
+		await wait(0.3)
+		print("[fight] arena ", ctx.grid.room_at(ctx.player.eye_pos() - Vector3.UP), " ", ctx.player.eye_pos())
 	var eye := ctx.player.eye_pos()
 	for i in ctx.grid.node_count():
 		var p := ctx.grid.node_center(i)

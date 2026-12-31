@@ -19,6 +19,7 @@ var stats: Dictionary = {}                # build times and triangle counts, for
 var _themes: Dictionary
 var _room: String = ""
 var _look: float = 0.0
+var _film: ColorRect
 var _eye_was: Vector3
 var _waters: Array[MeshInstance3D] = []
 var _statics := Node3D.new()
@@ -51,7 +52,16 @@ func setup(c: Ctx) -> void:
 	ctx.on("g", _state)
 	ctx.on("poweron", func(_e: Dictionary) -> void: lights.set_power(true))
 	Settings.changed.connect(_setting)
-	mats.set_light(WorldLook.light_params())
+	var layer := CanvasLayer.new()
+	layer.layer = 1 # between the world and HUD
+	add_child(layer)
+	_film = ColorRect.new()
+	_film.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("res://assets/shaders/film.gdshader")
+	_film.material = mat
+	layer.add_child(Ui.full(_film))
+	_grade()
 	_setting("quality")
 	_state({})
 	openings.sync()
@@ -70,6 +80,9 @@ func _build(density: float, foliage: bool) -> void:
 	shell.build(g, bin, _themes)
 	trims = WorldTrims.new()
 	trims.build(shell)
+	var frames := FunBlocks.new()
+	if SteamView.panes(_statics, mats, frames, g.map.get("edges", []), "gallery"):
+		_statics.add_child(frames.commit(mats))
 	openings = WorldOpenings.new()
 	openings.name = "openings"
 	add_child(openings)
@@ -154,10 +167,18 @@ func _setting(key: String) -> void:
 		sky.moon.directional_shadow_max_distance = maxf(float(Settings.value("shadow_distance")), 8.0)
 
 ## The dev panel picked the other look: nothing is rebuilt, shaders, sky and lamps just read it again.
-func look_changed() -> void:
+func _grade() -> void:
 	mats.set_light(WorldLook.light_params())
+	var v := WorldLook.values()
+	_film.visible = v.vignette > 0.0 or v.grain > 0.0
+	for key: String in ["grain", "vignette"]:
+		(_film.material as ShaderMaterial).set_shader_parameter(key, v[key])
+
+func look_changed() -> void:
+	_grade()
 	sky.apply_look()
 	lights.apply_look()
+	lights.tick(0.0, _eye()) # the game can be paused while editing
 	_enter(_room, true)
 
 func _eye() -> Vector3:

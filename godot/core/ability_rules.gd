@@ -8,7 +8,6 @@ const RADIUS := 0.42            # a little fatter than the body, so you never la
 const HEIGHT := 1.8
 const EYE_LOW := 0.9
 const EYE_HIGH := 1.75
-const COST_MIN := 0.4           # mana and cooldown never go under this share
 
 ## field of a spell -> [stat, lowest and highest as a share of the base, highest value]
 const NUMBERS := {
@@ -75,6 +74,8 @@ static func numbers(st: Stats, id: String) -> Dictionary:
 			var base: float = float(d[f])
 			var most: float = 26.0 if id == "blip" and f == "range" else float(n[3])
 			d[f] = minf(clampf(st.value(n[0], base, tg), base * float(n[1]), base * float(n[2])), maxf(most, base))
+	if d.has("slide_after") or (id == "fireball" and d.has("charge")):
+		d["cd_from_end"] = true
 	if d.has("charge"):
 		d["charge"] = maxf(1.0, float(d["charge"]))
 	if TIMED.has(id):
@@ -103,22 +104,27 @@ static func cost_factor(st: Stats, id: String, airborne: bool = false) -> float:
 	var k: float = st.value("mana_cost", 1.0, tg)
 	if airborne:
 		k *= st.value("air_mana_cost", 1.0, tg)
-	return maxf(COST_MIN, k)
+	return maxf(0.0, k)
 
 ## Mana to start this spell now. `free` = the FREE REFILLS power-up runs.
 static func mana_cost(st: Stats, id: String, airborne: bool = false, free: bool = false) -> float:
 	var d: Dictionary = Data.row("blip", "base") if id == "blip" else Data.row("spells", id)
 	return 0.0 if free else float(d.get("mana", 0.0)) * cost_factor(st, id, airborne)
 
-static func cooldown(st: Stats, id: String) -> float:
+static func cooldown(st: Stats, id: String, field: String = "cd") -> float:
 	var d: Dictionary = Data.row("blip", "base") if id == "blip" else Data.row("spells", id)
-	var base: float = float(d.get("cd", 0.0))
-	return maxf(base * COST_MIN, _v(st, "cooldown", base, tags(id)))
+	var base: float = float(d.get(field, 0.0))
+	return maxf(0.0, _v(st, "cooldown", base, tags(id))) if base > 0.0 else 0.0
+
+static func cut_applies(what: String, id: String) -> bool:
+	return what == id or what == "all" or (id != "blip" and (what == "spells" or str(Data.row("spells", id).get("school", "")) == what))
 
 ## Spare casts and the seconds until one is back.
 static func charges(st: Stats, id: String) -> Dictionary:
 	var tg: PackedStringArray = tags(id)
-	return {"n": clampi(int(_v(st, "ability_charges", 0.0, tg)), 0, 2), "secs": maxf(1.0, _v(st, "charge_secs", 0.0, tg))}
+	var n: int = clampi(int(_v(st, "ability_charges", 0.0, tg)), 0, 2)
+	# Both spare Blips add their recharge time. Recover one at a time.
+	return {"n": n, "secs": maxf(1.0, _v(st, "charge_secs", 0.0, tg) / maxi(1, n))}
 
 static func mana_max(st: Stats) -> float:
 	return clampf(_v(st, "mana_max", float(Data.t("player").get("mana", 100.0)), []), 10.0, 200.0)
@@ -163,8 +169,26 @@ static func stands(grid: MapGrid, pos: Vector3) -> bool:
 ## No solid column between two points, whatever their height: open sky does not make walls blippable.
 static func _columns_free(grid: MapGrid, a: Vector3, b: Vector3) -> bool:
 	var n: int = maxi(1, ceili(Vector2(b.x - a.x, b.z - a.z).length() / 0.1))
+	var prev := a
 	for i: int in n + 1:
-		if grid.node_at(a.lerp(b, float(i) / n)) < 0:
+		var p := a.lerp(b, float(i) / n)
+		if grid.node_at(p) < 0:
+			return false
+		# An exact diagonal can touch a grid corner without sampling the rock
+		# or closed wall on either side. Require one real crossing.
+		if floori(prev.x * 0.5) != floori(p.x * 0.5) and floori(prev.z * 0.5) != floori(p.z * 0.5):
+			if not _corner_free(grid, prev, p, Vector3(prev.x, p.y, p.z)) and not _corner_free(grid, prev, p, Vector3(p.x, p.y, prev.z)):
+				return false
+		prev = p
+	return true
+
+static func _corner_free(grid: MapGrid, a: Vector3, b: Vector3, middle: Vector3) -> bool:
+	var m := grid.node_at(middle)
+	if m < 0:
+		return false
+	for p: Vector3 in [a, b]:
+		var edge: Array = grid.pair_edge.get(grid.node_at(p) * grid.node_count() + m, [])
+		if not edge.is_empty() and (edge[0] == MapGrid.K_WALL or (edge[0] == MapGrid.K_DOOR and not grid.is_open(grid.block_ids[edge[1]]))):
 			return false
 	return true
 
@@ -172,6 +196,39 @@ static func _clear(grid: MapGrid, a: Vector3, b: Vector3) -> bool:
 	var way: Vector3 = b - a
 	var l: float = way.length()
 	return l < 0.01 or grid.ray(a, way / l, l) >= l - 0.001
+
+## Aiming just under an upper floor can put the climb probe on the other side
+## of its glass. The paid starting room has no free ledges or drops. Both the
+## preview and the server require the crossing to pass through a bought opening.
+static func through_start_gate(grid: MapGrid, eye: Vector3, feet: Vector3) -> bool:
+	if grid.spawn_node < 0 or grid.doors.is_empty():
+		return true
+	var start := grid.node_room(grid.spawn_node)
+	# The camera on a tall prop can sample the floor above with STEP.
+	var origin := eye - Vector3.UP * EYE_LOW
+	if (grid.room_at(origin) == start) == (grid.room_at(feet) == start):
+		return true
+	var gated := false
+	var way := feet - eye
+	for d: Dictionary in grid.doors.values():
+		if not d.thin or start not in [d.get("a"), d.get("b")]:
+			continue
+		gated = true
+		if not grid.is_open(d.id):
+			continue
+		var normal: Vector3 = d.dir
+		var speed := way.dot(normal)
+		if absf(speed) < 0.001:
+			continue
+		var centre: Vector3 = d.pos
+		var t := (centre - eye).dot(normal) / speed
+		if t < 0.0 or t > 1.0:
+			continue
+		var delta := eye + way * t - centre
+		var size: Vector3 = d.size
+		if absf(delta.x) <= size.x * 0.5 + 0.01 and absf(delta.z) <= size.z * 0.5 + 0.01 and delta.y >= -0.5 and delta.y <= size.y + 0.5:
+			return true
+	return not gated
 
 ## A place for the feet under (or a few steps next to) a point in the air. INF = none.
 static func _land(grid: MapGrid, eye: Vector3, at: Vector3) -> Vector3:
@@ -188,10 +245,14 @@ static func _land(grid: MapGrid, eye: Vector3, at: Vector3) -> Vector3:
 			if g == -INF:
 				continue
 			var feet := Vector3(p.x, g, p.z)
-			if not stands(grid, feet) or not _columns_free(grid, eye, p) or (ring > 0 and not _clear(grid, at, p)):
+			# An uphill sample can be just above the ray probe's step limit. Use the
+			# same support the next movement tick would find from these feet.
+			g = grid.ground_at(feet, 0.4, 0.15)
+			feet.y = g
+			if grid.floor_at(feet) > feet.y + 0.15 or not stands(grid, feet) or not _columns_free(grid, eye, p) or (ring > 0 and not _clear(grid, at, p)):
 				continue # the last one: thin walls are thinner than the steps we try
 			if g > p.y - 0.02 or _clear(grid, p, feet + Vector3(0.0, 0.02, 0.0)):
-				return feet
+				return feet if through_start_gate(grid, eye, feet) else Vector3.INF
 	return Vector3.INF
 
 ## Where a Blip along this look direction ends: {ok, pos, climb, hit}. Port of blinkTarget in ../client/powers.js, on every level of the map.
@@ -243,6 +304,8 @@ static func blip_fair(grid: MapGrid, from: Vector3, to: Vector3, reach: float) -
 	if from.distance_to(to) > reach + 1.8 or not stands(grid, to): # the ray starts at the eye, not at the feet
 		return false
 	var eye: Vector3 = from + Vector3.UP * 1.65
+	if not through_start_gate(grid, eye, to):
+		return false
 	for h: float in [0.15, 0.9, 1.7]:
 		var at: Vector3 = to + Vector3.UP * h
 		if _clear(grid, eye, at) and _columns_free(grid, eye, at):

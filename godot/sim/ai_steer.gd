@@ -298,6 +298,12 @@ func _around(from: int, past: int, g: Goal, now: float) -> int:
 				continue
 			if k >= cost.get(n, INF):
 				continue
+			# A diagonal past a burning corner cuts into one of the two
+			# neighbouring cells as soon as a runner is off centre.
+			var a := map.center(c)
+			var b := map.center(n)
+			if a.x != b.x and a.z != b.z and (map.burn(fire, map.node_from(c, Vector3(a.x, a.y, b.z))) > 0.0 or map.burn(fire, map.node_from(c, Vector3(b.x, a.y, a.z))) > 0.0):
+				continue
 			var f: float = k + g.dist[n]
 			if f > most:
 				continue

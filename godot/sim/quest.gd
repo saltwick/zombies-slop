@@ -21,6 +21,12 @@ func reset(_phase: String) -> void:
 	}
 	sim.G["runes"] = [] # the collectibles lying around; the wire keeps the old key
 
+func on_start() -> void:
+	# The house rule powers every machine before the first round. There
+	# will be no poweron event from the lever in this game.
+	if sim.G.get("power", false) and step() == 0:
+		set_step(1)
+
 ## Only the keys we know: the block also holds spots. Dictionaries merge, so a map may change just a name.
 func _map_story() -> Dictionary:
 	var own: Dictionary = sim.grid.map.get("quest", {})

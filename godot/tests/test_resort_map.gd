@@ -24,7 +24,7 @@ func test_everything_is_there() -> void:
 		kinds[it["kind"]] = kinds.get(it["kind"], 0) + 1
 	for k: String in ["wallbuy", "perk", "altar", "box", "bench", "tutor", "machine", "power", "portal", "shrine", "dial", "goose", "toilet", "case", "banana", "exit", "bar", "slots"]:
 		ok(kinds.has(k), "no " + k)
-	eq(kinds["altar"], 6, "altars")
+	eq(kinds["altar"], 6, "six school altars")
 	eq(kinds["dial"], 4, "dials")
 	eq(kinds["perk"], 9, "snack stalls")
 	eq((g.quest["clues"] as Array).size(), 4, "clues")
@@ -51,14 +51,39 @@ func test_variants() -> void:
 ## First door by round 2: 500 to start with, a solo player earned 735 to 910 in round 1 (tools/maps/playtest.gd --poor).
 func test_first_door_is_cheap() -> void:
 	var g: MapGrid = _roll(1)
-	var out: Array = g.doors.values().filter(func(d: Dictionary) -> bool: return d["a"] in ["lobby", "mezz"] or d["b"] in ["lobby", "mezz"])
-	ok(out.size() >= 4, "%d doors out of the lobby" % out.size())
+	var out: Array = g.doors.values().filter(func(d: Dictionary) -> bool: return "lobby" in [d.a, d.b])
+	eq(out.size(), 3, "arcade, pool and paid gallery")
 	ok(out.filter(func(d: Dictionary) -> bool: return int(d["cost"]) <= 750).size() >= 2, "two of them cheap")
+
+## The Laundry gate used to be at the end of a two-cell blind spur. Close the
+## entrance to the spur and leave the collectible below its landing accessible.
+func test_laundry_gate_guards_the_landing() -> void:
+	var g := _roll(1, {"rules": [], "power": "pump"})
+	var nav := Nav.new()
+	nav.setup(g)
+	var top := g.node_at(Vector3(5, 0, 39))
+	var below := g.node_at(Vector3(5, -4, 39))
+	eq(g.node_room(top), "stairs_w", "paid landing")
+	eq(g.node_room(below), "laundry", "room for the rune below")
+	g.set_open("d_arcade")
+	nav.refresh()
+	ok(not nav.reachable(top), "no dead end before buying the stairs")
+	var cabinet := Vector3(13, 1.9, 43)
+	var landing := Vector3(5, 0, 39)
+	ok(not AbilityRules.blip_fair(g, cabinet, landing, 14.0), "no free Blip from a cabinet to the stairs")
+	ok(not AbilityRules.blip_fair(g, landing, cabinet, 14.0), "no free Blip out of the Laundry")
+	g.set_open("d_laundry")
+	nav.refresh()
+	ok(nav.reachable(top) and nav.reachable(below), "stairs reach both floors")
+	g.set_open("d_pump_w")
+	nav.refresh()
+	ok(nav.reachable(nav.standing(g.items["power"].node)), "pump reached on the west route")
+	eq(int(g.doors.d_arcade.cost + g.doors.d_laundry.cost + g.doors.d_pump_w.cost), 2500, "west route price")
 
 ## Nothing in this map is a way to the power for free, not even the lift shaft.
 func test_power_has_a_price() -> void:
 	for picks: Dictionary in [{"power": "pump", "lift": "open"}, {"power": "pump", "lift": "shut"}, {"power": "roof"}, {"power": "stage"}]:
-		var g: MapGrid = _roll(3, picks.merged({"doors": "shut"}))
+		var g: MapGrid = _roll(3, picks)
 		var nav := Nav.new()
 		nav.setup(g)
 		var power: int = nav.standing(g.items["power"]["node"])
@@ -144,17 +169,30 @@ func test_lightning_in_the_river() -> void:
 	ok(sim.surfaces.call("kind_at", Vector3(7, -0.5, 9), "live_water") == null, "not the whole river")
 	sim.dispose()
 
-## With every door shut there is one way into the next area without paying: a Blip through the lobby windows. No rail to hop over, no slit.
+## With every door shut even the open lift stays behind the paid gallery.
 func test_doors_are_worth_their_money() -> void:
-	var m: Dictionary = Layout.roll(MapLoader.read("resort"), 1, {"lift": "open", "bridge": "broken", "doors": "shut"}).patched()
+	var m: Dictionary = Layout.roll(MapLoader.read("resort"), 1, {"lift": "open", "bridge": "broken"}).patched()
 	var ways: PackedStringArray = load("res://tools/maps/leaks.gd").find(m, 5.0)    # the tool itself looks at the whole 14 m, that takes half a minute
-	ok(ways.size() <= 2, "there and back: %s" % ways)
-	for w: String in ways:
-		ok(w.begins_with("Blip") and w.contains("hall") and w.contains("lobby"), w)
+	ok(ways.is_empty(), "no free doorway or Blip: %s" % ways)
+
+func test_lift_ladder() -> void:
+	var g := _roll(5, {"lift": "open"})
+	var m := Mover.new()
+	m.grid = g
+	m.stats = Stats.new()
+	m.extra = MapMotion.of(g)
+	m.place(Vector3(27, -4, 53))
+	m.yaw = PI * 0.5
+	m.fwd = 1.0
+	for i: int in 140:
+		m.step(1.0 / 60.0)
+	eq(g.room_at(m.pos), "spa", "return to the spa without money or mana, at %s" % m.pos)
+	ok(not g.is_open("d_lift"), "the Pump Room is still paid")
+	eq(MapMotion.of(_roll(5, {"lift": "shut"})).ladders.size(), 0, "no ladder into a sealed ceiling")
 
 ## Somebody who gets in there anyway is not safe: the windows of that area wake up.
 func test_no_hiding_behind_a_shut_door() -> void:
-	var sim := Sim.new().setup({"map": "resort", "seed": 3, "dev": true, "layout": {"doors": "shut"}})
+	var sim := Sim.new().setup({"map": "resort", "seed": 3, "dev": true})
 	var p: SimPlayer = sim.join({"t": "join", "name": "Astray", "color": 0, "token": ""})
 	sim.start()
 	var spawner: Variant = sim.module("spawner")

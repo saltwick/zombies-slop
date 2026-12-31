@@ -88,7 +88,7 @@ func _build() -> void:
 	for id: String in g.doors:
 		var d: Dictionary = g.doors[id]
 		var size: Vector3 = d["size"] if d.get("size") is Vector3 else Vector3(2, 3, 2)
-		_doors[id] = _box(d["pos"] + Vector3(0, size.y * 0.5, 0), size, Color("7a4a2a"), "%s\n%s" % [d.get("label", id), d.get("cost", "")])
+		_doors[id] = _box(d["pos"] + Vector3(0, size.y * 0.5, 0), size, Color("7a4a2a"), str(d.get("cost", "")))
 	for id: String in g.windows:
 		_box(g.windows[id]["pos"] + Vector3(0, 1.2, 0), Vector3(1.0, 0.2, 1.0), Color("3f6f9f"), "")
 	for it: Dictionary in g.items.values():

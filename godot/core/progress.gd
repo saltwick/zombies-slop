@@ -42,12 +42,26 @@ static func mod_pool(w: Dictionary) -> Dictionary:
 	return out
 
 # ---- glow-ups ----
+static func offers_after(n: int) -> bool:
+	var rounds: Array = cfg("glow").rounds
+	return n in PackedInt32Array(rounds) or (n > int(rounds[-1]) and (n - int(rounds[-1])) % _interval(rounds) == 0)
+
+static func _interval(rounds: Array) -> int:
+	return int(rounds[-1]) - int(rounds[-2])
+
+## Round that just ended, counting glow-up offers from one.
+static func offer_round(n: int) -> int:
+	var rounds: Array = cfg("glow").rounds
+	if n <= rounds.size():
+		return int(rounds[n - 1])
+	return int(rounds[-1]) + (n - rounds.size()) * _interval(rounds)
+
 ## Chance of each rarity for the nth offer (0 = the first).
 static func odds(nth: int, luck: float) -> Dictionary:
 	var c: Dictionary = cfg("glow")
 	var out: Dictionary = {}
 	for r: String in RARITIES:
-		out[r] = maxf(0.0, float(c["odds"][r]) + nth * float(c["per_offer"][r]) + luck * float(c["per_luck"][r]))
+		out[r] = maxf(0.0, float(c["odds"][r]) + maxi(0, nth - 1) * float(c["per_offer"][r]) + luck * float(c["per_luck"][r]))
 	return out
 
 ## The spell a glow-up belongs to, "" = it stands on its own.

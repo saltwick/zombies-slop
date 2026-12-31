@@ -5,6 +5,13 @@ extends SimModule
 ## and that the way was open, and puts a cheater or a badly lagged player back. {t:'blip', back: true} undoes the last one (glow-up `blip_return`).
 ## Event blip{pid, from, to, n, back}. Refused: `nocast{spell: "blip"}` and, when the client is somewhere it cannot be, `tp`.
 
+# A position packet can overtake the cast. Keep the last feet we saw before
+# the jump so Undo Button and landing effects still know where it began.
+func before_message(p: SimPlayer, m: Dictionary) -> bool:
+	if m.get("t") == "i" and m.get("pos") is Vector3 and p.pos.distance_to(m["pos"]) > float(SpellLedger.net()["blip_from"]):
+		p.mem["blip_step"] = {"pos": p.pos, "t": sim.now}
+	return false
+
 func on_message(p: SimPlayer, m: Dictionary) -> bool:
 	if str(m.get("t", "")) != "blip":
 		return false
@@ -23,14 +30,19 @@ func _go(p: SimPlayer, m: Dictionary) -> void:
 	if not SpellKit.ok(to):
 		return
 	var net: Dictionary = SpellLedger.net()
-	var from: Vector3 = p.pos
-	if SpellKit.ok(m.get("from")) and (m["from"] as Vector3).distance_to(p.pos) <= float(net["blip_from"]) and _reach(p.pos, m["from"]):
+	var origin: Vector3 = p.pos
+	var step: Dictionary = p.mem.get("blip_step", {})
+	p.mem.erase("blip_step")
+	if not step.is_empty() and sim.now - step.t <= float(net["cd_slack"]) and p.pos.distance_to(to) <= float(net["blip_fix"]):
+		origin = step.pos
+	var from: Vector3 = origin
+	if SpellKit.ok(m.get("from")) and (m["from"] as Vector3).distance_to(from) <= float(net["blip_from"]) and _reach(from, m["from"]):
 		from = m["from"]
 	var tags: PackedStringArray = AbilityRules.tags("blip")
 	var cost: float = AbilityRules.mana_cost(p.stats, "blip", p.airborne(), sim.fx_on("zoomies"))
 	var why: String = "busy" if _held(p) else _magic().ledger(p).refuses(sim, p, "blip", cost)
 	if why != "":
-		_no(p, why)
+		_no(p, why, origin)
 		return
 	var row: Dictionary = AbilityRules.numbers(p.stats, "blip")
 	var reach: float = float(row["range"])
@@ -38,7 +50,7 @@ func _go(p: SimPlayer, m: Dictionary) -> void:
 	if not at.is_finite():
 		at = land(from, to, reach, float(net["blip_fix"]))
 	if not at.is_finite():
-		_no(p, "aim")
+		_no(p, "aim", origin)
 		return
 	var l: SpellLedger = _magic().ledger(p)
 	var bill: Dictionary = {"spell": "blip", "mana": l.charge(sim, p, "blip", cost), "back": 0.0, "kills": 0}
@@ -79,12 +91,13 @@ func _held(p: SimPlayer) -> bool:
 	var silly: SimModule = sim.module("silly")
 	return silly != null and bool(silly.call("seated", p))
 
-func _no(p: SimPlayer, why: String) -> void:
+func _no(p: SimPlayer, why: String, origin: Vector3) -> void:
 	sim.ev_to(p, "nocast", {"pid": p.id, "spell": "blip", "why": why, "mana": snappedf(_magic().ledger(p).mana, 0.1)})
-	sim.teleport(p, p.pos, p.yaw)
+	sim.teleport(p, origin, p.yaw)
 
 ## fix = the client stands somewhere else than it thinks.
 func _arrive(p: SimPlayer, from: Vector3, at: Vector3, fix: bool, back: bool = false) -> void:
+	_magic().interrupt_channel(p)
 	if fix or back:
 		sim.teleport(p, at, p.yaw)
 	else:
@@ -110,6 +123,7 @@ func on_down(p: SimPlayer) -> void:
 	p.mem.erase("blip_back")
 
 func on_teleport(p: SimPlayer, _to: Vector3) -> void:
+	p.mem.erase("blip_step")
 	p.mem.erase("blip_back")
 
 func player_row(p: SimPlayer, row: Dictionary) -> void:

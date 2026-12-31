@@ -636,6 +636,7 @@ function commentsPage() {
       <div class="meta">${esc(cap(n.state))} · ${new Date(n.at).toLocaleString()}</div>
       <h3>${esc(n.title)}${n.clip_time != null ? " · " + num(n.clip_time) + " s" : ""}</h3>
       <small>${esc(n.ref)} · ${esc(n.page)}</small>
+      ${n.from ? `<p><strong>From ${esc(n.from)}</strong></p>` : ""}
       ${/^(effect|sound|copy):/.test(n.ref) ? `<button class="jump" data-jump="${esc(n.id)}">View item</button>` : ""}<p>${esc(n.words)}</p>
       ${n.reply ? `<blockquote><b>Reply</b> ${esc(n.reply)}</blockquote>` : ""}
       ${n.state === "draft" ? `<button data-edit="${esc(n.id)}">Edit draft</button>` : ""}</article>`).join("") || "<p>No comments yet.</p>"}</div>`;

@@ -213,7 +213,7 @@ func tick(dt: float, eye: Vector3) -> void:
 		mats.set_power(level)
 	_clock += dt
 	var dark: float = WorldLook.amount()
-	var gain: float = lerpf(1.0, float(_look["energy"]), dark)
+	var gain: float = lerpf(1.0, float(_look["energy"]), dark) * float(WorldLook.values().lamps)
 	var shy: float = dark * clampf(float(Settings.value("flashes")), 0.0, 1.0)
 	_scan -= dt
 	if _scan <= 0.0:

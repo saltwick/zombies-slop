@@ -104,16 +104,14 @@ func test_who_may_cast() -> void:
 	eq(why.call(), "", "learned")
 	r.run(0.5)
 	r.cast(r.p, "fireball", r.at(9, 0))
-	eq(why.call(), "cooldown", "1.5 s")
-	r.run(0.75)
+	eq(why.call(), "cooldown", "8 s")
+	r.run(7.25)
 	r.cast(r.p, "fireball", r.at(9, 0))
 	eq(why.call(), "", "a little early is the network")
-	for i: int in 3:
-		r.run(1.5)
-		r.cast(r.p, "fireball", r.at(9, 0))
-	r.run(1.5)
+	r.run(8.25)
+	r.magic().ledger(r.p).mana = 10.0
 	r.cast(r.p, "fireball", r.at(9, 0))
-	eq(why.call(), "mana", "five in seven seconds is more than there is")
+	eq(why.call(), "mana", "a full cast needs 45")
 	r.sim.start_fx("zoomies", 5.0)
 	r.cast(r.p, "fireball", r.at(9, 0))
 	eq(why.call(), "", "FREE REFILLS")
@@ -133,7 +131,7 @@ func test_steady_cheater() -> void:
 		r.cast(r.p, "fireball", r.at(9, 0))
 		r.run(0.05)
 	var n: int = SimRig.events(r.log, "cast").size()
-	ok(n <= 15, "%d casts in 20 s, 14 are right" % n)
+	ok(n == 3, "%d casts in 20 s, three are right" % n)
 	r.done()
 
 func test_nonsense() -> void:

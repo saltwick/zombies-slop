@@ -10,7 +10,7 @@ func test_hot_potato() -> void:
 	r.at_zom(r.p, "fireball", a)
 	var got: Array = r.read()
 	eq(SimRig.events(got, "cast").size(), 1, "everybody hears of it")
-	near(r.magic().ledger(r.p).mana, 70.0, 0.1, "30 mana")
+	near(r.magic().ledger(r.p).mana, 55.0, 0.1, "45 mana")
 	r.run(0.4)
 	near(r.lost(a), 0.45, 0.02, "k on the one it hits")
 	ok(r.st(a, "burning"), "burns")
@@ -88,7 +88,7 @@ func test_hot_line() -> void:
 	for x: float in [-6.0, -3.0, 0.0, 3.5]:
 		ok(r.surf(r.at(4, x), "fire") != null, "burns at %s" % x)
 	ok(r.surf(r.at(4, 7), "fire") == null, "and ends")
-	near(r.magic().ledger(r.p).mana, 100.0 - 10.0 - 30.0 + 2.1 * 7.7, 1.6, "10 and 3 a metre")
+	near(r.magic().ledger(r.p).mana, 100.0 - 20.0 - 30.0 + 2.1 * 7.7, 1.6, "20 and 3 a metre")
 	ok((r.sim.surfaces.get("patches") as Dictionary).size() <= 4, "few patches: %d" % (r.sim.surfaces.get("patches") as Dictionary).size())
 	ok(float(r.sim.surfaces.call("avoid_cost", r.sim.grid.node_at(r.at(4, 0)))) > 0.0, "zombies will not cross it on purpose")
 	var z: Zom = r.tank(r.at(4, 0))
@@ -108,7 +108,9 @@ func test_hot_line_stops() -> void:
 	var r := MagicRig.new()
 	r.learn(r.p, "fire")
 	r.cast(r.p, "firewall", r.at(4, -6))
+	ok(not r.magic().ledger(r.p).ready.has("firewall"), "painting")
 	r.run(2.0)
+	near(SimRig.events(r.log, "cd")[-1].secs, 10.0, 0.01, "wait after painting")
 	ok(r.magic().run_of(r.p, "firewall") == null, "no more words from the client: it ends by itself")
 	r.rest(r.p)
 	r.magic().ledger(r.p).mana = 0.0 # slack only

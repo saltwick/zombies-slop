@@ -12,7 +12,7 @@ static func leaves(m: Abilities, c: SpellCast) -> Array:
 		return []
 	return [[id, c.n("secs", 3.0), Hooks.rh(m.sim) * c.n("dot") * c.mul if id == "burning" else c.n("power", 1.0)]]
 
-## One zombie takes k walker healths. opts: dir, knock, knock_time, statuses (default: the spell's own), how, tags (more), boss. True = dead.
+## One zombie takes k walker healths. opts: dir, knock, knock_time, statuses (default: the spell's own), how, tags (more), boss, no_points. True = dead.
 static func strike(m: Abilities, c: SpellCast, z: Zom, k: float, opts: Dictionary = {}) -> bool:
 	if z.gone:
 		return true
@@ -21,7 +21,7 @@ static func strike(m: Abilities, c: SpellCast, z: Zom, k: float, opts: Dictionar
 		tags = c.tags + PackedStringArray(opts["tags"])
 	var h: Hit = Hooks.hit_k(m.sim, z, c.p, k * c.mul, tags, float(opts.get("boss", c.n("boss", 0.01))), str(opts.get("how", how_of(c))))
 	h.linked = c.linked
-	h.no_points = c.linked
+	h.no_points = c.linked or opts.get("no_points", false)
 	h.dir = opts.get("dir", Vector3.ZERO)
 	h.knock = float(opts.get("knock", 0.0))
 	h.knock_time = float(opts.get("knock_time", 0.3))

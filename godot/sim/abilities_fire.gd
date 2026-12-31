@@ -15,7 +15,6 @@ static func check(m: Abilities, c: SpellCast) -> String:
 		if c.linked: # nobody holds it
 			c.row.erase("charge")
 		else:
-			c.row["cd_from_end"] = true
 			c.row["late"] = true
 	return ""
 
@@ -195,6 +194,8 @@ class Paint extends SpellRun:
 		_end()
 
 	func _end() -> void:
+		if not c.linked:
+			m.cool(c.p, c.spell)
 		m.sim.ev("spell", {"a": "end", "id": c.id, "pid": c.p.id, "spell": c.spell, "len": snappedf(done, 0.1)})
 		if not laid.is_empty():
 			var l := Leap.new(m, c)

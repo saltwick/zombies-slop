@@ -33,7 +33,7 @@ func _init() -> void:
 		if row.size() > 3:
 			item.merge(row[3])
 		grid.items[id] = item
-	grid.doors = {"d_court": {"id": "d_court", "cost": 750, "label": "Court", "pos": Vector3(100, 0, 0), "size": Vector3(4, 2.8, 4)}}
+	grid.doors = {"d_court": {"id": "d_court", "cost": 750, "label": "Court", "pos": Vector3(100, 0, 0), "dir": Vector3.FORWARD, "size": Vector3(4, 2.8, 4)}}
 	grid.windows = {"w1": {"id": "w1", "pos": Vector3(120, 0, 0)}, "w2": {"id": "w2", "pos": Vector3(130, 0, 0)}}
 	grid.map = {"start_boxes": ["box0"]}
 	grid.quest = {"ducks": [{"id": "duck0"}, {"id": "duck1"}, {"id": "duck2"}]}

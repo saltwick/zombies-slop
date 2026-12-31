@@ -74,7 +74,7 @@ func test_the_thread_stands_still() -> void:
 	h.stop()
 
 func test_who_may_use_dev_commands() -> void:
-	for row: Array in [[{"dev": true}, true, true], [{"host_dev": true}, true, false], [{}, false, false]]:
+	for row: Array in [[{"dev": true}, true, false], [{"host_dev": true}, false, false], [{}, false, false]]:
 		var r := _room(row[0])
 		r.handle(2, {"t": "join", "name": "Ben"})
 		for i: int in 2:

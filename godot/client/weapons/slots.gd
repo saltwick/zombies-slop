@@ -7,8 +7,7 @@ signal refilled(slot: WeaponSlot)
 
 var list: Array[WeaponSlot] = []
 var index: int = 0
-var grenades: int = 2
-var extra: int = 0                 # more grenades from glow-ups
+var grenades: int = 0
 var _server_index: int = -1
 
 func active() -> WeaponSlot:
@@ -18,7 +17,7 @@ func reset() -> void:
 	list.clear()
 	index = 0
 	_server_index = -1
-	grenades = int(Data.row("combat", "grenade").get("start", 2))
+	grenades = 0
 
 ## Everything that changes my numbers, as effect sources. The row carries them ready made.
 static func sources_of(me: Dictionary) -> Array[String]:
@@ -37,9 +36,7 @@ func sync(me: Dictionary, down: bool) -> bool:
 	var old: WeaponSlot = active()
 	var src: Array[String] = sources_of(me)
 	var fresh: Array[WeaponSlot] = []
-	var mine := Stats.new()
-	mine.rebuild(src)
-	extra = roundi(mine.value("grenades", 0.0))
+	grenades = int(me.get("grenades", 0))
 	for row: Dictionary in me.get("weapons", []):
 		var s: WeaponSlot = _find(str(row["id"]), bool(row.get("pap", false))) # by id: slots shift when a gun breaks
 		if s != null:
@@ -84,10 +81,3 @@ func on_ammo(slot: Variant) -> void:
 		if (slot is String and slot == "all") or (not slot is String and int(slot) == i):
 			list[i].fill()
 			refilled.emit(list[i])
-	if slot is String and slot == "all":
-		grenades = maxi(grenades, int(Data.row("combat", "grenade").get("max", 4)) + extra)
-
-func on_round(n: int) -> void:
-	if n > 1:
-		var g: Dictionary = Data.row("combat", "grenade")
-		grenades = mini(int(g.get("max", 4)) + extra, grenades + int(g.get("perRound", g.get("per_round", 2))) + extra)

@@ -8,7 +8,7 @@ var app: Node            # the App API, or ui/mock/mock_app.gd
 var ui: Node             # UiRoot, null in the gallery
 var first: Control
 var can_close: bool = true
-var talk: LineEdit       # where the chat key goes, on screens with a chat
+var talk: ChatBox
 
 func _init() -> void:
 	Ui.full(self)
@@ -32,7 +32,7 @@ func build() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if talk and is_visible_in_tree() and event.is_action_pressed("chat") and not event.is_echo():
 		get_viewport().set_input_as_handled()
-		talk.grab_focus()
+		talk.open(true)
 		return
 	if can_close and visible and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
@@ -68,9 +68,12 @@ func lobby() -> Dictionary:
 	var l: Variant = app.get("lobby") if app else null
 	return l if l is Dictionary else {}
 
-## The door to the developer panel (F2), only with --dev. With an entry in the menus its own corner button can go.
+## The door to the developer panel (F2), only for the owner. With an entry in the menus its own corner button can go.
 func dev_button() -> StickerButton:
 	get_tree().call_group.call_deferred("dev_panel", "hide_corner_button")
 	var b: StickerButton = StickerButton.make(Data.text("dev_panel_button", {"key": KeyCap.label_for("dev_panel")}), func() -> void: get_tree().call_group("dev_panel", "toggle"), "Night", "hammer", 0.8)
 	b.name = "dev"
 	return b
+
+func feedback_button() -> StickerButton:
+	return StickerButton.make(Data.text("feedback_button"), func() -> void: get_tree().call_group("dev_panel", "take_feedback"), "Teal", "copy", 0.5)

@@ -86,7 +86,6 @@ func setup(ctx_) -> void:
 	ctx.on("ammo", _on_ammo)
 	ctx.on("boon", _on_boon)
 	ctx.on("landed", _on_landed)
-	ctx.on("round", func(e: Dictionary) -> void: slots.on_round(int(e.get("n", 1))))
 	ctx.on("respawn", _on_respawn)
 	ctx.on("zhit", _on_zhit)
 	ctx.on("zspawn", _watch_boss)
@@ -127,8 +126,14 @@ func kind() -> WeaponKind:
 func set_hands_full(fn: Callable) -> void:
 	_hands_full = fn
 
+func other_hands_busy() -> bool:
+	return _hands_full.is_valid() and bool(_hands_full.call())
+
+func can_channel() -> bool:
+	return not other_hands_busy() and not reloading and _cook < 0.0 and throw_t <= 0.0 and knife.slash <= 0.0
+
 func hands_full() -> bool:
-	return (_hands_full.is_valid() and bool(_hands_full.call())) or (ctx.abilities != null and ctx.abilities.input.arms_full())
+	return other_hands_busy() or (ctx.abilities != null and ctx.abilities.input.arms_full())
 
 # ---- shared helpers for kinds ----
 func eye() -> Vector3:
@@ -385,9 +390,6 @@ func reload_k() -> float:
 
 # ---- grenades: tap to throw, hold to let the fuse burn ----
 func _pull_pin() -> void:
-	if slots.grenades <= 0:
-		sound("empty")
-		return
 	if _cook >= 0.0:
 		return
 	_cook = float(Data.row("combat", "grenade")["fuse"])
@@ -398,7 +400,8 @@ func _pull_pin() -> void:
 func _throw_grenade() -> void:
 	var fuse: float = _cook
 	_cook = -1.0
-	slots.grenades -= 1
+	if not ctx.me.get("unlimited", false):
+		slots.grenades -= 1
 	throw_t = THROW_TIME
 	var o: Vector3 = hand_point(Vector3(0.18, -0.17, -0.28))
 	var d: Vector3 = (aim() + Vector3(0.0, 0.19, 0.0)).normalized()
@@ -449,6 +452,10 @@ func release(action: String) -> void:
 
 ## The one entrance for keys, scenarios and bots.
 func press(action: String) -> void:
+	if action == "grenade" and slots.grenades <= 0 and not ctx.me.get("unlimited", false):
+		return
+	if action in ["slot1", "slot2", "slot3", "slot4", "next_weapon", "prev_weapon", "melee", "grenade", "reload"] and ctx.abilities is SpellCasting:
+		ctx.abilities.input.interrupt_channel()
 	if not enabled() or (action in ["fire", "ads"] and ctx.abilities != null and ctx.abilities.input.arms_full()): # rubber fists do punch with these two
 		return
 	match action:
@@ -503,6 +510,9 @@ func _process(dt: float) -> void:
 func update(dt: float) -> void:
 	if _phase != str(ctx.G.get("phase", "")):
 		sync()
+	if ctx.me.get("unlimited", false) and slots.active() != null:
+		slots.active().fill()
+		_stop_reload()
 	_stomp_watch()
 	var is_down: bool = _down()
 	if is_down:

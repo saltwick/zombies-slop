@@ -108,6 +108,7 @@ class Slide extends SpellRun:
 			ride.call("start", c.p, c.n("slide_secs"), {"id": c.id, "stay": c.n("ribbon_stay"), "ice": c.n("ribbon_ice")})
 			return true
 		if not ride.call("riding", c.p):
+			_off()
 			return false
 		if not m.sim.fx_on("zoomies") and not m.ledger(c.p).take(c.n("slide_mana") * dt):
 			_off()
@@ -118,6 +119,7 @@ class Slide extends SpellRun:
 		return true
 
 	func _off() -> void:
+		m.cool(c.p, c.spell)
 		if on:
 			m.sim.module("ice_ride").call("end", c.p)
 

@@ -1,40 +1,74 @@
 extends "res://ui/dev/dev_page.gd"
-## Today's look or the darker one: picked before a game starts or in the middle of one. Kept for the next start with --dev.
-
-const TODAY := "res://ui/dev/look_today.webp"
-const DARK := "res://ui/dev/look_dark.webp"
+## A narrow dock keeps the scene in view. The game clock may be paused while the shaders update.
+const SLIDERS := {
+	"strength": ["Strength", 0.0, 1.0], "exposure": ["Exposure", 0.4, 1.8],
+	"contrast": ["Contrast", 0.5, 1.8], "saturation": ["Saturation", 0.0, 2.0],
+	"density": ["Fog density", 0.0, 3.0], "lamps": ["Lamp brightness", 0.0, 2.5],
+	"bloom": ["Bloom", 0.0, 3.0], "outline": ["Outline strength", 0.0, 3.0],
+	"vignette": ["Vignette", 0.0, 1.0], "grain": ["Film grain", 0.0, 0.5],
+}
+var _name: Label
 
 func title() -> String:
-	return "Look"
+	return "Shaders"
 
 func rows() -> Array:
-	return [{"id": "today", "cells": {"name": "Today's look"}}, {"id": "dark", "cells": {"name": "Darker look"}}]
+	var out: Array = []
+	for id: String in WorldLook.PRESETS:
+		out.append({"id": id, "cells": {"name": id}})
+	return out
 
-func detail(_id: String) -> Control:
-	return UiD.para("Open the Look page to pick one.")
+func detail(id: String) -> Control:
+	return UiD.row([UiD.button("Use " + id, _pick.bind(id))])
+
+func _pick(id: String) -> void:
+	WorldLook.apply(WorldLook.PRESETS[id])
+	win.answer("Using " + id)
+	win.rebuild.call_deferred()
+
+func _change(value: Variant, key: String) -> void:
+	var settings := WorldLook.values().duplicate()
+	settings[key] = "#" + value.to_html(false) if value is Color else value
+	WorldLook.apply(settings)
+	_name.text = "Custom"
+
+func _copy() -> void:
+	DisplayServer.clipboard_set("Dead Silly shaders " + JSON.stringify(WorldLook.values(), "", true, false))
+	win.answer("Copied shader values")
 
 func full() -> Control:
-	var now: float = WorldLook.amount()
-	var cards: HBoxContainer = UiD.row([_card("Today", "Bright and colourful, as it was.", TODAY, 0.0, now <= 0.0), _card("Darker", "Wet floors, peeling walls, pools of light, hollow eyes.", DARK, 1.0, now > 0.0)], 14)
-	var kids: Array = [UiD.label("Which look?", "Heading", 24, Pal.PAPER), cards]
-	if now > 0.0:
-		kids.append(UiD.card(UiD.slider("How dark", 0.1, 1.0, 0.05, now, func(v: float) -> void: WorldLook.choose(v), 320.0, "1 is the full darker look"), ""))
+	var v := WorldLook.values()
+	_name = UiD.label("Custom", "Big")
+	var choices: Array = []
+	for id: String in WorldLook.PRESETS:
+		if WorldLook.DEFAULTS.merged(WorldLook.PRESETS[id], true) == v:
+			_name.text = id
+		choices.append(UiD.button(id, _pick.bind(id)))
+	var box := UiD.col([_name, UiD.flow(choices), UiD.row([UiD.button("Back to default", _pick.bind("Darker")),
+		UiD.button("Copy these values", _copy)])], 8)
+	for key: String in SLIDERS:
+		var row: Array = SLIDERS[key]
+		var line := UiD.slider(row[0], row[1], row[2], 0.01, v[key], _change.bind(key), 188)
+		line.get_child(0).custom_minimum_size.x = 124
+		box.add_child(line)
+	var colors := UiD.row([], 12)
+	for key: String in ["shadows", "lights", "fog"]:
+		var picker := ColorPickerButton.new()
+		picker.edit_alpha = false
+		picker.color = Color(str(v[key]))
+		picker.custom_minimum_size = Vector2(115, 35)
+		picker.color_changed.connect(_change.bind(key))
+		colors.add_child(UiD.col([UiD.label(key.capitalize(), "Strong"), picker]))
+	box.add_child(colors)
+	if not Settings.value("glow"):
+		box.add_child(UiD.note("Bloom is off in picture settings."))
+	box.add_child(UiD.note("Saved on this computer." if Args.identity != null else "Preview only in this session."))
 	if ctx == null and App.state == "menu":
-		kids.append(UiD.label("Start alone with this look", "OnNight"))
-		kids.append(UiD.row(MapLoader.ids().map(func(id: String) -> Control: return UiD.button(str(Data.map(id).get("name", id)), func() -> void:
+		box.add_child(UiD.label("Start alone with this look", "Strong"))
+		box.add_child(UiD.flow(MapLoader.ids().map(func(id: String) -> Button: return UiD.button(str(Data.map(id).get("name", id)), func() -> void:
 			win.host.close()
 			App.quick_play({"map": id})))))
-	kids.append(UiD.label("Changes at once, also in a running game. Only your own screen: friends pick for themselves.", "OnNight"))
-	return Ui.scroll(UiD.col(kids, 12))
-
-func _card(name: String, what: String, picture: String, amount: float, on: bool) -> Control:
-	var pic := TextureRect.new()
-	pic.custom_minimum_size = Vector2(480, 270)
-	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	if ResourceLoader.exists(picture):
-		pic.texture = load(picture)
-	var b: Button = UiD.button("In use" if on else "Use this", func() -> void:
-		WorldLook.choose(amount)
-		win.rebuild.call_deferred(), "", on)
-	return UiD.card(UiD.col([pic, UiD.label(name, "Big"), UiD.note(what, 460.0), b], 8), "")
+	var dock := Ui.scroll(UiD.card(box, ""))
+	dock.custom_minimum_size.x = 424
+	dock.size_flags_horizontal = Control.SIZE_FILL
+	return UiD.row([dock, Ui.spring()])

@@ -37,7 +37,7 @@ func test_parity_big_lunch_fills_up() -> void:
 	var p: SimPlayer = r.player()
 	p.hp = 12.0
 	r.sim.module("perks").call("on_use", p, {"kind": "perk", "perk": "jug"})
-	near(p.max_hp, 250.0, 0.1, "bigger")
+	near(p.max_hp, 275.0, 0.1, "bigger")
 	near(p.hp, p.max_hp, 0.1, "and full, not 12 + 150")
 	p.hp = 20.0
 	r.sim.module("perks").call("on_use", p, {"kind": "perk", "perk": "speed"})
@@ -148,7 +148,7 @@ func test_parity_quest_says_where() -> void:
 	for room: String in ["Middle Management Crypt", "The Gravy Works", "The Waiting Room", "Wet Sock Docks"]:
 		ok(line.contains(room), "%s in: %s" % [room, line])
 	c.G["quest"]["step"] = 4
-	eq(HudScoreboard.quest_lines(c)[1], "library balcony, portal", "where the way down is")
+	eq(HudScoreboard.quest_lines(c)[1], "the reading gallery", "where the way down is")
 
 func test_parity_blade_hint_three_times() -> void:
 	await tree.process_frame

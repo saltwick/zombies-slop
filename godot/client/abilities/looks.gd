@@ -25,19 +25,7 @@ func setup(a: SpellCasting) -> void:
 	ab = a
 	ctx = a.ctx
 	name = "Looks"
-	_bolts = MultiMesh.new()
-	_bolts.transform_format = MultiMesh.TRANSFORM_3D
-	_bolts.use_custom_data = true
-	_bolts.use_colors = true
-	_bolts.mesh = _bolt_mesh()
-	_bolts.instance_count = BOLTS
-	_bolts.visible_instance_count = 0
-	_bolts.custom_aabb = AABB(Vector3.ONE * -512, Vector3.ONE * 1024)
-	var bn := MultiMeshInstance3D.new()
-	bn.multimesh = _bolts
-	bn.material_override = ab.vfx.material("bolt", 4)
-	bn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(bn)
+	_bolts = bolt_pool(BOLTS)
 	var tube := CylinderMesh.new()
 	tube.top_radius = 1.0
 	tube.bottom_radius = 1.0
@@ -151,6 +139,22 @@ static func _spike_mesh() -> ArrayMesh:
 	return st.commit()
 
 # ---- showing things ----
+func bolt_pool(count: int) -> MultiMesh:
+	var pool := MultiMesh.new()
+	pool.transform_format = MultiMesh.TRANSFORM_3D
+	pool.use_custom_data = true
+	pool.use_colors = true
+	pool.mesh = _bolts.mesh if _bolts else _bolt_mesh()
+	pool.instance_count = count
+	pool.visible_instance_count = 0
+	pool.custom_aabb = AABB(Vector3.ONE * -512, Vector3.ONE * 1024)
+	var bn := MultiMeshInstance3D.new()
+	bn.multimesh = pool
+	bn.material_override = ab.vfx.material("bolt", 4)
+	bn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(bn)
+	return pool
+
 ## arms: 0..1 how much it branches.
 func bolt(a: Vector3, b: Vector3, c: Color = Color("ffd22e"), width: float = 0.075, life: float = 0.26, arms: float = 0.0) -> void:
 	var way: Vector3 = b - a

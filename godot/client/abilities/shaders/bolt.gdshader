@@ -24,7 +24,8 @@ vec2 way(float u, float seed, float jitter) {
 void vertex() {
 	float age = clock - INSTANCE_CUSTOM.x;
 	float gain = MODEL_MATRIX[0].x;
-	float k = age / INSTANCE_CUSTOM.w;
+	bool held = INSTANCE_CUSTOM.w < 0.0;
+	float k = held ? 0.0 : age / INSTANCE_CUSTOM.w;
 	v_k = k;
 	v_near = 1.0;
 	v_arm = UV2.x;
@@ -43,6 +44,14 @@ void vertex() {
 		float seed = floor(INSTANCE_CUSTOM.y * 997.0) + (k > 0.30 && gain > 0.5 ? 13.0 : 0.0);
 		float jitter = floor(clock * 14.0) * 7.0 * step(0.5, gain);
 		float amp = clamp(l * 0.075, 0.03, 0.42);
+		if (held) {
+			// Move the bends continuously. No retrigger of the strike or its brightness.
+			jitter = 0.0;
+			float angle = sin(clock * 8.0 + seed) * 0.85 + clock * 3.0;
+			s = s * cos(angle) + w * sin(angle);
+			w = cross(s, dir);
+			amp *= 0.66 + 0.16 * sin(clock * 11.0 + seed);
+		}
 		float width = INSTANCE_CUSTOM.z;
 		vec3 at, next;
 		const float E_ = 1.0 / 48.0;
@@ -71,6 +80,11 @@ void vertex() {
 		v_near *= smoothstep(0.45, 2.1, far) * mix(0.16, 1.0, gain);
 		width *= (1.0 + 0.02 * far) * min(far * 0.20, 1.0) * mix(1.15, 0.6, k);
 		width *= mix(0.48, 1.0, gain) * mix(0.32, 1.0, smoothstep(0.45, 2.8, far));
+		if (held) {
+			v_near = mix(0.2, 0.85, gain) * smoothstep(0.12, 0.40, far);
+			width = INSTANCE_CUSTOM.z * clamp(far * 0.22, 0.13, 1.45) * mix(0.65, 1.0, gain);
+			if (UV2.x > 0.5) width *= 0.46 * (1.0 - UV.y);
+		}
 		VERTEX = at + side * v_x * width * 4.6;
 	}
 }

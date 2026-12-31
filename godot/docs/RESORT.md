@@ -2,9 +2,11 @@
 
 The flagship map: a bankrupt water park hotel, three storeys and a cellar, folded round one big hall. Source `tools/maps/src/resort.map`, data `data/maps/resort.json` (generated), pictures `docs/maps/resort*.png`.
 
-Idea: **you see where you want to go long before you can get there.** The hall is 12 m high. From the lobby you see the Mezzanine, from there the waves, from the pool the Duck Bridge, the Skybridge and the slide. A door buys the way round, a Blip takes the short way. Nothing needs a Blip, it is always the faster or safer way.
+From the lobby you can see the Mezzanine through the glass. The hall beyond is 12 m high. From the pool you can see the Duck Bridge, the Skybridge and the slide. The first doors buy access to places you have already seen.
 
-Numbers: 42 x 28 cells of 2 m, about 2100 nav nodes, 18 doors, 18 windows, 30 other ways in, 13 variant groups (4.7 million combinations before house rules, 223 different floor plans in the validator's sample).
+The lobby has two 500-point wall guns and four repair windows. The pool and arcade each cost 750. Upstairs the 1,000 gate buys the Mezzanine and the walk into the Spa. The shaft has no lobby stop. When the lift is open, step off the Spa into the shaft or push forward against the ladder to climb back up. The 2,250 door at the bottom connects to the Pump Room.
+
+The main footprint is 42 × 28 cells of 2 m, with about 2,100 navigation nodes. There are 17 doors plus the optional lift door, 18 repair windows and 34 ground spawns. The 13 variant groups give 3,779,136 combinations before constraints and house rules. The validator sampled 324 distinct floor plans in the redesign run.
 
 **Roof, 8 m**: D slide tower with the way into the Big Slide · y skybridge · Y rooftop bar · N neon sign · X skylight
 
@@ -60,7 +62,7 @@ Numbers: 42 x 28 cells of 2 m, about 2100 nav nodes, 18 doors, 18 windows, 30 ot
 ##SSSSSSSSSSS#############################
 ```
 
-**Ground, 0 m**: O lobby · A arcade · H wave pool · R lazy river · B ballroom · K kitchen · F buffet
+**Ground, 0 m**: O lobby · A arcade · w laundry landing · H wave pool · R lazy river · B ballroom · K kitchen · F buffet
 
 ```
 ##RRRRRRRRRRRHHHHHHHHHHHHHHHHBBBBBBBBBBB##
@@ -80,7 +82,7 @@ Numbers: 42 x 28 cells of 2 m, about 2100 nav nodes, 18 doors, 18 windows, 30 ot
 ##RRRRRRRRRRRHHHHHHHHHHHHHHHHKKKKKKKKKKK##
 ##RRRRRRRRRRRHHHHHHHHHHHHHHHHKKKKKKKKKKK##
 ##RRRRRRRRRRRHHHHHHHHHHHHHHHHFFFFFFFFFFF##
-##AAAAAAAAAAAOOOOOOOOOOOOOOOOFFFFFFFFFFF##
+##wwAAAAAAAAAOOOOOOOOOOOOOOOOFFFFFFFFFFF##
 ####AAAAAAAAAOOOOOOOOOOOOOOOOFFFFFFFFFFF##
 ####AAAAAAAAAOOOOOOOOOOOOOOOOFFFFFFFFFFF##
 ####AAAAAAAAAOOOOOOOOOOOOOOOOFFFFFFFFFFF##
@@ -111,7 +113,7 @@ Numbers: 42 x 28 cells of 2 m, about 2100 nav nodes, 18 doors, 18 windows, 30 ot
 
 | Area | Landmark, accent | Loop | Camp, but | Why come back late |
 |---|---|---|---|---|
-| Lobby + Mezzanine | reception desk, WELCOME on the Mezzanine, key rack, red runners; peacock green and brass | round the bar (28 m), or up the stairs and down over the gap | Mezzanine end over the stairs, but stairs and gap both lead up there | start gun, boxes, chair, tutor |
+| Lobby | reception desk, gallery glass and key rack | around the counter | four repair windows cover both sides | starter ammunition and stairs to the Spa |
 | Wave Pool | giant duck, Duck Bridge, mushroom shower; blue | pool edge (80 m), or deck, bridge, deck, stairs | Duck Bridge, but both ends are open and the rails have gaps they climb | portal, shrine, sprint perk |
 | Lazy River | the ring of water, slide tower with its bulb arrow, flamingo behind the wall; green | the river itself (80 m) | slide tower, but stairs and Towel Run meet there, and they crawl up the slide | altar, goose, mana |
 | Arcade | giant joystick, two rows of cabinets; purple | round both rows (40 m) | cabinet tops, but zombies climb up | speed perk, box, toilet, three slot machines, altar |
@@ -124,16 +126,14 @@ Numbers: 42 x 28 cells of 2 m, about 2100 nav nodes, 18 doors, 18 windows, 30 ot
 
 **What the resort sells**: the counter on the roof (`roof_bar`) pours one of eight drinks and turns to another after each sale. Token Effort has two slot machines by the lobby corner and one next to the toilet; five points a pull for nothing, one in 500 breaks and throws loot across the carpet. Numbers and rules: CONTENT.md, section 13.
 
-Order of a normal game: first door in round 1 or 2 (750 to 1000; a player has 500 and earns 500 to 900 in round 1), power meant for round 5 to 7 (the way to the lever costs 2750 or 3250, less on a half price day), Gun Wash behind power.
+For power behind the wedding stage, go via the Wave Pool and Ballroom for 2,000. For the pumps, the Arcade, Laundry and west pump doors cost 750, 750 and 1,000. The west gate encloses the entire stair landing, including the old blind corner. The Wave Pool, Kitchen and east pump route costs 3,250. The gun wash needs power. Revive has moved to the Arcade, the tutor to the Spa and the first box site to the Laundry. Grenade pegs are in the Arcade, Wave Pool and Ballroom.
 
 ## Blip lines
 
-All of them are checked by `tests/test_resort_blip.gd` with the client's own aiming. 14 m is what everybody has.
+The following shortcuts and the closed lobby boundaries are checked by `tests/test_resort_blip.gd` with the client's own aiming. 14 m is what everybody has.
 
 | Line | Shortest | Needs |
 |---|---|---|
-| Lobby window into the Wave Pool: the one way past a door, on purpose | 2 m | |
-| Lobby floor to the Mezzanine | 5 m | |
 | Pool deck to the Towel Deck | 5 m | |
 | Towel Deck to the Skybridge | 5 m | |
 | Dance floor to the Balcony | 5 m | |
@@ -146,7 +146,6 @@ All of them are checked by `tests/test_resort_blip.gd` with the client's own aim
 | Pool side to the duck's back | 9 m | |
 | Deep end to the Lifeguard Deck | 14 m | |
 | Dance floor to the chandelier | 4 m | chandelier: bridge |
-| Up the lift, lobby to Spa; back out of the shaft | 7 m | lift: open |
 | Over the hole in the Duck Bridge | 11 m | bridge: broken |
 | Over the hole in the Skybridge | 11 m | closed: skybridge |
 | Duck Bridge to the Skybridge | 14.4 m | Longer Legs, 18 m |
@@ -192,7 +191,7 @@ Numbers: `data/attractions.json`, `data/surges.json`, `data/pumps.json`. All of 
 | Holy | crowds in the open: ballroom, hall |
 | Shield | wide floors with claws from all sides: lobby, roof. The Ward pushes them down stairs and back through doors |
 
-All six schools have an altar in every layout; which one stands where changes (group `altars`). Fire keeps to the warm places: kitchen, pump room, once the arcade.
+All six schools have an altar in every layout; which one stands where changes (group `altars`). The Wave Pool and Arcade each have one altar. The other four sit in the Pump Room, on the roof, in the Ballroom and along the river.
 
 ## Variants
 
@@ -202,19 +201,20 @@ All six schools have an altar in every layout; which one stands where changes (g
 | bridge | whole · broken (8 m hole) · fallen (a ramp out of the pool) |
 | lift | shut · open (a shaft from Spa to cellar, with its own paid door below) |
 | slide | runs · waxed (4.4 s, up to 21 m/s, soap in front of it) · jammed (a giant duck sits in the entry: closed for everybody, both ways) |
-| doors | shut · arcade open · pool open · spa half price · buffet half price |
 | power | pump room · roof · behind the wedding stage |
 | gunwash | laundry · kitchen · roof |
 | chandelier | up · bridge · crashed (cover below, a hole in the balcony) |
 | cellar | dry · flooded · fire |
 | closed | none · kitchen to ballroom · river door · skybridge broken |
 | snacks | 3 ways to place the perks |
-| altars | 6 ways to place the six schools: river, roof, ballroom, pump room, kitchen, arcade |
+| altars | 6 ways to place the six schools: river, roof, ballroom, pump room, wave pool, arcade |
 | banana | on the duck · on the sign · on the hood |
 | luggage | spa · laundry · roof · river: where the weapon case stands, always a corner, nothing points to it |
 | house rules | 0 to 2 of the shared list |
 
-## Measured
+## Measurements before the lobby redesign
+
+For the new lobby and Laundry gate, see [the paired games](BALANCE.md) and [last-down records](MAP_RUNS.md).
 
 Bots and tools only. Ten bot games (4 bots to round 12, three of them mortal; 8 bots from round 12 and from round 25 with all doors open; one without gifts), layouts of seeds 1 to 10.
 

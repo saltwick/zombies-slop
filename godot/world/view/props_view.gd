@@ -6,7 +6,7 @@ extends Node3D
 const REACH := 46.0                       # models beyond this are not drawn
 const TAG_REACH := 18.0
 ## kind -> prop name. %s takes the field behind the bar.
-const MODELS := {"wallbuy": "wallbuy", "perk": "perk_%s|perk", "altar": "altar_%s|school", "tutor": "tutor", "bench": "bench", "machine": "machine", "pap": "machine", "power": "power", "box": "box_spot",
+const MODELS := {"wallbuy": "wallbuy", "grenades": "wallbuy", "perk": "perk_%s|perk", "altar": "altar_%s|school", "tutor": "tutor", "bench": "bench", "machine": "machine", "pap": "machine", "power": "power",
 	"portal": "portal", "exit": "exit", "goose": "goose_stand", "shrine": "shrine", "dial": "dial", "chair": "chair", "toilet": "toilet", "case": "case_stash", "banana": "banana", "bar": "bar_wheel", "slots": "slots", "surge": "surge_%s|surge", "pump": "pump_%s|pump"}
 const NEEDS_POWER: Array[String] = ["perk", "machine", "pap", "bench", "portal"]
 
@@ -48,24 +48,39 @@ static func model_of(it: Dictionary) -> String:
 		return cut[0] % str(it.get(cut[1], ""))
 	return m
 
+## The painted footprint and the machine that covers it need the same centre.
+static func position_of(it: Dictionary) -> Vector3:
+	var kind: String = it["kind"]
+	var f: Vector3 = it["facing"]
+	var pos: Vector3 = it["pos"]
+	if kind in ["wallbuy", "grenades", "dial"]:
+		pos += Vector3(0, 1.0 if kind != "dial" else 0.0, 0) - f * (0.40 if not it.has("at") else 0.0)
+	elif not it.has("at"):
+		pos -= f * (0.1 if kind in ["portal", "exit", "shrine"] else -0.12)
+	if kind == "bar": # the turntable stands on the counter, the item in front of it
+		pos += Vector3.UP * float(it.get("top", 1.2)) - f * float(it.get("back", 0.55))
+	return pos
+
 func _place(it: Dictionary) -> void:
 	var kind: String = it["kind"]
-	var node: Node3D = model(model_of(it), kind)
+	var node: Node3D = Node3D.new() if kind == "box" else model(model_of(it), kind)
 	node.name = str(it["id"]).validate_node_name()
-	var f: Vector3 = it["facing"]
-	node.position = it["pos"]
+	node.position = position_of(it)
 	node.rotation.y = it["yaw"]
-	if kind == "wallbuy" or kind == "dial":
-		node.position += Vector3(0, 1.0 if kind == "wallbuy" else 0.0, 0) - f * (0.40 if not it.has("at") else 0.0)
-	elif not it.has("at"):
-		node.position -= f * (0.1 if kind in ["portal", "exit", "shrine"] else -0.12)
-	if kind == "bar": # the turntable stands on the counter, the item in front of it
-		node.position += Vector3.UP * float(it.get("top", 1.2)) - f * float(it.get("back", 0.55))
 	add_child(node)
 	var row: Dictionary = _row(it, node)
 	rows.append(row)
 	by_id[str(it["id"])] = row
 	match kind:
+		"grenades":
+			var count: int = int(Data.row("combat", "grenade").max)
+			for i: int in count:
+				var mesh: Node3D = (load(Data.t("assets").arms.proj_grenade) as PackedScene).instantiate()
+				mats.adopt(mesh)
+				var frag: Node3D = _centered(mesh, 0.65)
+				frag.position = Vector3((i - (count - 1) * 0.5) * 1.48 / count, 0.62, 0.2)
+				node.add_child(frag)
+			_tag(row, Data.text("grenade_peg"), float(Data.row("combat", "grenade").cost), Vector3(0, 1.36, 0.12))
 		"wallbuy":
 			_wall_gun(row, str(it["weapon"]))
 			_tag(row, Rules.weapon_name(str(it["weapon"]), Data.tables), float(it.get("cost", 0)), Vector3(0, 1.36, 0.12))
@@ -141,8 +156,10 @@ func _wall_gun(row: Dictionary, id: String) -> void:
 
 ## A gun `long` metres in size, centred on its own middle, barrel along -z.
 func gun_model(id: String, long: float, inst: Dictionary = {}) -> Node3D:
+	return _centered(GunModels.make(id, inst), long)
+
+func _centered(gun: Node3D, long: float) -> Node3D:
 	var holder := Node3D.new()
-	var gun: Node3D = GunModels.make(id, inst)
 	holder.add_child(gun)
 	var box := AABB()
 	for n: MeshInstance3D in gun.find_children("*", "MeshInstance3D", true, false):

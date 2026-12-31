@@ -2,6 +2,7 @@ class_name LobbyScreen
 extends UiScreen
 ## Who is in, what we play, how friends get in. Shows App.lobby and changes it only through the App API.
 
+const OnlineDialog := preload("res://ui/screens/online_address_dialog.gd")
 const SEATS := 8
 const COUNTDOWN := 3.0
 var _slots: Array[PlayerSlot] = []
@@ -18,7 +19,9 @@ var _diff: Dictionary[String, StickerButton] = {}
 var _diff_desc: Label
 var _code: Label
 var _code_note: Label
-var _tunnel: StickerButton
+var _invite: StickerButton
+var _lan: StickerButton
+var _lock: StickerButton
 var _copy_btn: StickerButton
 var _go: StickerButton
 var _wait: Label
@@ -66,7 +69,7 @@ func _left() -> Control:
 	Ui.tilt(_me, -1.0)
 	_chat = ChatBox.make(false)
 	_chat.sent.connect(func(t: String) -> void: app_call("send", [{"t": "chat", "m": t}]))
-	talk = _chat.edit
+	talk = _chat
 	if app and app.has_signal("lobby_event"):
 		app.connect("lobby_event", hear.bind(_chat))
 	var low := Ui.row([_me, Ui.tall(Ui.wide(_chat))], 18)
@@ -119,8 +122,11 @@ func _right() -> Control:
 	_code.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_code_note = Ui.para("", 0, "Note", 18)
 	_copy_btn = StickerButton.make(Data.text("lobby_copy"), _copy, "", "copy", 1.0)
-	_tunnel = StickerButton.make(Data.text("lobby_tunnel"), func() -> void: app_call("open_tunnel"), "", "tunnel", -1.0)
-	var ticket := Ui.panel("", Ui.row([Ui.wide(Ui.column([Ui.label(Data.text("lobby_invite"), "Note"), _code, _code_note], 0)), Ui.column([_copy_btn, _tunnel], 8)], 14))
+	_invite = StickerButton.make(Data.text("invite_friends"), _invite_online, "", "join", -1.0)
+	_lan = StickerButton.make(Data.text("invite_lan"), func() -> void: app_call("open_lan"), "Choice")
+	_lock = StickerButton.make(Data.text("invite_lock"), func() -> void: app_call("lock_invites"), "Choice")
+	_lock.toggle_mode = true
+	var ticket := Ui.panel("", Ui.row([Ui.wide(Ui.column([Ui.label(Data.text("lobby_invite"), "Note"), _code, _code_note], 0)), Ui.column([_invite, _lan, _copy_btn, _lock], 8)], 14))
 	ticket.add_theme_stylebox_override("panel", SketchBox.make(Color("#ffd98a"), {"seed": 17, "corner": 16.0, "ink": 3.5, "shadow": Vector2(5, 7), "pad": Vector2(22, 12)}))
 	_go = StickerButton.make(Data.text("lobby_start"), _press_go, "Go", "", -1.0)
 	_go.add_theme_font_size_override("font_size", 50)
@@ -178,14 +184,25 @@ func refresh() -> void:
 		_diff[id].set_pressed_no_signal(id == diff)
 		_diff[id].disabled = not lead
 	_diff_desc.text = str(Data.row("difficulty", diff).get("desc", ""))
-	var tunnel: String = str(l.get("tunnel", "off"))
-	_code.text = str(l["invite"]) if str(l.get("invite", "")) != "" else str(l.get("address", l.get("code", "")))
-	var shut: bool = _code.text == ""
-	_copy_btn.visible = not shut
-	if shut:
-		_code.text = Data.text("lobby_closed")
-	_code_note.text = Data.text("lobby_closed_note") if shut and tunnel == "off" else Ui.tr_or("tunnel_" + tunnel, "", {"address": str(l.get("address", ""))})
-	_tunnel.visible = lead and tunnel in ["off", "failed"]
+	var status := str(l.get("invite_status", ""))
+	var local_host := bool(l.get("local_host", false))
+	var code := str(l.get("invite", ""))
+	var address := str(l.get("address", ""))
+	var idle := local_host and code == "" and address == "" and status != "invite_starting"
+	_invite.visible = idle
+	_invite.add_theme_font_size_override("font_size", 24)
+	_lan.visible = idle
+	_code.text = code if code != "" else address
+	_copy_btn.visible = _code.text != ""
+	_lock.visible = code != ""
+	_lock.set_pressed_no_signal(l.get("locked", false))
+	if _code.text == "":
+		_code.text = Data.text("invite_starting" if status == "invite_starting" else ("lobby_closed" if local_host else "invite_joined"))
+	_code_note.text = Data.text("invite_private" if local_host else "invite_guest")
+	if address != "":
+		_code_note.text = Data.text("invite_lan_note")
+	elif status != "" and status != "invite_starting":
+		_code_note.text = Data.text("invite_locked" if l.get("locked", false) else status)
 	_go.text = Data.text("lobby_start" if lead else ("lobby_unready" if i_am_ready else "lobby_ready_up"))
 	_wait.text = _idle + "\n" + Data.text("lobby_wait_leader" if not lead else ("lobby_all_ready" if waiting == 0 else "lobby_some_wait"), {"n": waiting, "name": _host_name(l)})
 
@@ -236,8 +253,15 @@ static func new_seed() -> int:
 func _reroll() -> void:
 	app_call("set_lobby", ["seed", new_seed()])
 
+func _invite_online() -> void:
+	if app == App and OnlineDialog.Address.endpoint() == "":
+		OnlineDialog.show_for(self, func(_url: String) -> void: app_call("invite_friends"))
+	else:
+		app_call("invite_friends")
+
 func _copy() -> void:
-	DisplayServer.clipboard_set(_code.text)
+	var online := _lock.visible and app.has_method("invite_line")
+	DisplayServer.clipboard_set(app.call("invite_line") if online else _code.text)
 	_code_note.text = Data.text("lobby_copied")
 
 func _press_go() -> void:

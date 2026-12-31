@@ -160,7 +160,7 @@ static func restart_args(engine: PackedStringArray, user: PackedStringArray) -> 
 	var out: PackedStringArray = engine.duplicate()
 	var own: PackedStringArray = []
 	for a: String in user:
-		if not a.trim_prefix("--").get_slice("=", 0) in ["quick", "host", "join", "tunnel"]:
+		if not a.trim_prefix("--").get_slice("=", 0) in ["quick", "host", "join", "relay"]:
 			own.append(a)
 	if not own.is_empty():
 		out.append("--")

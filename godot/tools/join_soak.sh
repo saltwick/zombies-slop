@@ -5,7 +5,7 @@ source "$(dirname "$0")/_env.sh"; cd "${SOAK_BUILD:-.builds}" || exit 1; mkdir -
 secs="${1:-100}"; base=${SOAK_PORT:-$((21000 + RANDOM % 8000))}
 host() { # name port args
 	# (libc_malloc_debug with MALLOC_CHECK_=3 is no use with a window: it aborts even an empty Godot project)
-	GLIBC_TUNABLES=glibc.malloc.tcache_count=0:glibc.malloc.perturb=165:glibc.malloc.mxfast=0 timeout "$secs" "$exe" "${@:3}" -- --host --port="$2" --map="$1" --seed=5 --dev --bots=2 > "host_$1.log" 2>&1
+	GLIBC_TUNABLES=glibc.malloc.tcache_count=0:glibc.malloc.perturb=165:glibc.malloc.mxfast=0 timeout "$secs" "$exe" "${@:3}" -- --host --port="$2" --map="$1" --seed=5 --bots=2 > "host_$1.log" 2>&1
 	echo "host $1: exit $? (124 = still running at the end), $(grep -c 'somebody joined' "host_$1.log") joins, $(grep -cE 'SCRIPT ERROR' "host_$1.log") script errors"
 	grep -hE 'free\(\)|malloc|corrupt|signal' "host_$1.log" | head -5
 }

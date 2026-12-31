@@ -26,6 +26,9 @@ func on_round_start(_n: int) -> void:
 	_reprice()
 	for p: SimPlayer in sim.players.values():
 		_mem(p)["board_pts"] = 0
+		var bonus: int = int(p.stats.ask("grenades", 0.0))
+		if bonus > 0:
+			p.mem.grenades = mini(_max(p), int(p.mem.get("grenades", 0)) + bonus)
 
 func _reprice() -> void:
 	var mul: float = float(sim.diff.call("price", maxi(1, int(sim.G.get("round", 1))))) if sim.diff != null else 1.0
@@ -66,6 +69,7 @@ func use(p: SimPlayer, id: String) -> bool:
 	it["id"] = id
 	if door:
 		it["kind"] = "door"
+		it["label"] = sim.grid.door_destination(item, p.pos)
 		if _far_from_door(p, item):
 			return true
 	elif _far(p, WorldState.vec(item.get("pos", item)), float(_cfg("use").get("reach", 4.2))):
@@ -88,11 +92,30 @@ func use(p: SimPlayer, id: String) -> bool:
 
 ## The player as Rules sees it: the same fields the client gets in its `g` row.
 func row_of(p: SimPlayer) -> Dictionary:
-	return {
+	var row: Dictionary = {
 		"id": p.id, "points": p.points, "weapons": p.weapons, "cur": p.cur, "lately": p.lately, "perks": p.perks,
 		"schools": p.schools, "spells": p.spells, "bought": p.bought, "knife": p.knife, "gloves": p.gloves, "slots": p.slots(),
 		"price": p.prices(), "perk_slots": int(p.stats.ask("perk_slots", 5)), "spell_slots": AbilityRules.slots(p.stats), "glow": p.glow, "bananas": p.bananas,
 	}
+	player_row(p, row)
+	return row
+
+func player_row(p: SimPlayer, row: Dictionary) -> void:
+	row.grenades = int(p.mem.get("grenades", 0))
+	row.grenade_max = _max(p)
+
+func _max(p: SimPlayer) -> int:
+	return int(Data.row("combat", "grenade").max) + int(p.stats.ask("grenades", 0.0))
+
+func refill(p: SimPlayer) -> void:
+	p.mem.grenades = _max(p)
+	sim.touch_state()
+
+func dev(p: SimPlayer, m: Dictionary) -> bool:
+	if m.get("cmd") != "grenades":
+		return false
+	refill(p)
+	return true
 
 func _far(p: SimPlayer, at: Vector3, reach: float) -> bool:
 	return Vector2(at.x - p.pos.x, at.z - p.pos.z).length() > reach or absf(at.y - p.pos.y) > float(_cfg("use").get("height", 3.2))
@@ -130,6 +153,10 @@ func on_use(p: SimPlayer, item: Dictionary) -> bool:
 			sim.grid.set_open(id)
 			sim.nav.refresh()
 			sim.ev("door", {"id": id, "by": p.id})
+		"grenades":
+			p.mem.pouch = true
+			refill(p)
+			sim.ev("buy", {"pid": p.id, "what": "grenades", "kind": "grenades"})
 		"wallbuy":
 			var weapon: String = str(item["weapon"])
 			var own: int = Rules.slot_of(p.weapons, weapon)

@@ -16,29 +16,51 @@ static func make(in_game: bool) -> ChatBox:
 	c.live = in_game
 	c.custom_minimum_size = Vector2(260, 120)
 	c.edit = LineEdit.new()
-	c.edit.placeholder_text = Data.text("chat_hint")
+	c.edit.placeholder_text = Data.text("chat_hint_short")
 	c.edit.max_length = 120
 	c.edit.visible = not in_game
-	c.edit.add_theme_font_size_override("font_size", 19)
+	c.edit.add_theme_font_size_override("font_size", 15)
+	c.edit.text_changed.connect(func(s: String) -> void: c.edit.add_theme_font_size_override("font_size", 15 if s == "" else 19))
 	c.edit.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	c.edit.offset_top = -44
 	c.edit.offset_bottom = -4 if in_game else -10
 	c.edit.offset_left = 0 if in_game else 12
 	c.edit.offset_right = 0 if in_game else -12
 	c.edit.text_submitted.connect(c._submit)
-	c.edit.gui_input.connect(c._keys)
 	c.add_child(c.edit)
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return c
+
+func _ready() -> void:
+	add_to_group("chat_boxes")
+
+func has_chat() -> bool:
+	return is_visible_in_tree() and (edit.visible or (not _lines.is_empty() and _t - _lines[-1]["t"] < 9.0))
+
+## The focused Play Again or Start button would otherwise take Enter before unhandled input.
+func _input(event: InputEvent) -> void:
+	if edit == null or not is_visible_in_tree() or event.is_echo():
+		return
+	if edit.has_focus() and (event.is_action_pressed("ui_cancel") or event is InputEventKey and event.pressed and event.keycode == KEY_TAB):
+		get_viewport().set_input_as_handled()
+		open(false)
+	elif not live and event is InputEventKey and event.is_action_pressed("chat"):
+		var focus: Control = get_viewport().gui_get_focus_owner()
+		if focus is LineEdit or focus is TextEdit or (focus and focus.get_canvas_layer_node() != get_canvas_layer_node()):
+			return
+		get_viewport().set_input_as_handled()
+		open(true)
 
 func open(on: bool) -> void:
 	typing = on
 	if live:
 		edit.visible = on
 	if on:
-		edit.text = ""
 		edit.grab_focus()
+		edit.edit()
 	else:
+		edit.text = ""
+		edit.add_theme_font_size_override("font_size", 15)
 		edit.release_focus()
 		closed.emit()
 	queue_redraw()
@@ -51,16 +73,16 @@ func line(who: String, color: Color, text: String) -> void:
 
 func _submit(t: String) -> void:
 	t = t.strip_edges()
-	if t != "":
+	open(false)
+	var command := t.get_slice(" ", 0).to_lower()
+	if command in ["/feedback", "/f"]:
+		var words := t.substr(command.length()).strip_edges()
+		if words == "":
+			get_tree().call_group("dev_panel", "take_feedback")
+		else:
+			get_tree().call_group("dev_panel", "chat_feedback", words)
+	elif t != "":
 		sent.emit(t)
-	edit.text = ""
-	if live:
-		open(false)
-
-func _keys(event: InputEvent) -> void:
-	if live and (event.is_action_pressed("ui_cancel") or event is InputEventKey and event.pressed and event.keycode == KEY_TAB):
-		edit.accept_event()
-		open(false)
 
 func _process(dt: float) -> void:
 	_t += dt

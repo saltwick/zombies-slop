@@ -205,8 +205,8 @@ func test_personal_space() -> void:
 	ok(q.hp < hp, "and then it is over")
 	r.p.mem["magic"].mana = 100.0
 	eq(r.magic().refuses(r.p, "bubble"), "cooldown", "the wait starts at the end")
-	r.run(14.0)
-	eq(r.magic().refuses(r.p, "bubble"), "", "14 s")
+	r.run(18.0)
+	eq(r.magic().refuses(r.p, "bubble"), "", "18 s")
 	r.done()
 
 func test_zombies_hit_the_dome() -> void:

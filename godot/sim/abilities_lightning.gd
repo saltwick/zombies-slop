@@ -7,16 +7,19 @@ static func check(m: Abilities, c: SpellCast) -> String:
 	if c.spell == "chain_lightning":
 		var z: Zom = lock(m, c)
 		if z == null:
-			return "aim"
+			c.target = 0
+			return "" if c.row.get("seek", false) else "aim"
 		c.target = z.id
 	return ""
 
 static func begin(m: Abilities, c: SpellCast) -> void:
 	match c.spell:
 		"chain_lightning":
-			pass_on(m, c)
-			if c.row.has("ball_secs") and not c.linked and not _has_ball(m, c.p):
-				m.start(Ball.new(m, c))
+			if c.linked:
+				pass_on(m, c)
+			else:
+				c.row["late"] = true
+				m.start(Stream.new(m, c))
 		"rush":
 			rush(m, c)
 		"thunderclap":
@@ -43,15 +46,20 @@ static func lock(m: Abilities, c: SpellCast) -> Zom:
 			best = q
 	return best
 
-static func pass_on(m: Abilities, c: SpellCast) -> void:
+static func pass_on(m: Abilities, c: SpellCast, targets: Array[int] = []) -> void:
 	var z: Zom = m.sim.zombies[c.target]
 	var at: Vector3 = z.chest()
 	var pos: Vector3 = z.pos
 	var stun: Array = [["shocked", c.n("stun"), 1.0]]
-	m.sim.ev("chain", {"pts": [c.o, at], "look": "", "by": c.p.id})
-	SpellKit.strike(m, c, z, c.n("k"), {"statuses": stun, "dir": c.flat()})
+	var sustained: bool = not targets.is_empty()
+	if not sustained:
+		m.sim.ev("chain", {"pts": [c.o, at], "look": "", "by": c.p.id})
+	var cap: float = c.n("boss") * (c.mul if sustained else 1.0)
+	SpellKit.strike(m, c, z, c.n("k"), {"statuses": stun, "dir": c.flat(), "boss": cap, "no_points": sustained})
 	SpellKit.touch(m, c, pos, c.n("touch_r"))
-	var opts: Dictionary = {"tags": c.tags, "skip": [z], "fade": c.n("fade"), "statuses": stun, "how": "power", "no_tier": true, "boss_cap": c.n("boss"), "linked": c.linked, "cast": null if c.linked else c.bill}
+	var opts: Dictionary = {"tags": c.tags, "skip": [z], "fade": c.n("fade"), "statuses": stun, "how": "power", "no_tier": true, "boss_cap": cap, "linked": c.linked, "cast": null if c.linked else c.bill}
+	if sustained:
+		opts["targets"] = targets
 	m.sim.module("combat").call("chain", c.p, at, int(c.n("n")), c.n("jump"), Hooks.rh(m.sim) * c.n("k") * c.mul * c.n("fade"), opts)
 
 static func _has_ball(m: Abilities, p: SimPlayer) -> bool:
@@ -59,6 +67,106 @@ static func _has_ball(m: Abilities, p: SimPlayer) -> bool:
 		if r is Ball and r.c.p == p:
 			return true
 	return false
+
+## One press, one bill (including the ball). Only the opener makes a flash or triggers cast effects.
+class Stream extends SpellRun:
+	var heard: float
+	var due: float
+	var held: bool = false
+	var struck: bool = false
+	var targets: Array[int] = []
+	var slot: int
+
+	func _init(m_: Abilities, c_: SpellCast) -> void:
+		super(m_, c_)
+		busy = true
+		heard = born
+		due = born + c.n("pulse")
+		slot = c.p.cur
+		c.p.mem["channel"] = c.spell
+		if c.target != 0:
+			_open()
+
+	func _open() -> void:
+		struck = true
+		c.at = m.sim.zombies[c.target].pos # an echo aims at the same spot
+		SpellsLightning.pass_on(m, c)
+		if c.row.has("ball_secs") and not SpellsLightning._has_ball(m, c.p):
+			var ball := c.part(1.0)
+			ball.target = c.target
+			ball.id = m.sim.new_id() # its end cannot close the stream
+			m.start(Ball.new(m, ball))
+		m.paid(c)
+
+	func hold(_msg: Dictionary) -> void:
+		held = true
+		heard = m.sim.now
+
+	func tick(_dt: float) -> bool:
+		var p: SimPlayer = c.p
+		var gum: Dictionary = p.mem.get("gum", {})
+		if not p.alive() or p.cur != slot or p.kout or (float(gum.get("t", 0.0)) > m.sim.now and gum["fists"]):
+			stop("hands")
+			return false
+		if m.sim.now > heard + float(m.net()["hold_lost"]):
+			stop("lost")
+			return false
+		var l: SpellLedger = m.ledger(p)
+		var free: bool = m.sim.fx_on("zoomies") or p.mem.has("unlimited")
+		if struck and not free and l.mana <= 0.001:
+			stop("empty")
+			return false
+		if not held or m.sim.now + 0.001 < due:
+			return true
+		due = m.sim.now + c.n("pulse")
+		c.o = SpellKit.eye(p)
+		c.target = 0 # reacquire in the current cone, without the press's latency allowance
+		var z: Zom = SpellsLightning.lock(m, c)
+		targets = []
+		if z != null:
+			c.target = z.id
+			targets.append(z.id)
+			if not struck:
+				_open()
+			else:
+				var full: float = c.n("mana_s") * c.n("pulse")
+				var cost: float = full if free else minf(full, maxf(0.0, l.mana))
+				if not free:
+					l.take(cost)
+					c.bill["mana"] += cost
+				var part := c.part(cost / c.n("mana"))
+				part.target = z.id
+				SpellsLightning.pass_on(m, part, targets)
+		m.sim.ev("spell", _path())
+		if not free and l.mana <= 0.001:
+			stop("empty")
+			return false
+		return true
+
+	func _path() -> Dictionary:
+		return {"a": "stream", "spell": c.spell, "id": c.id, "pid": c.p.id, "targets": targets, "spent": c.bill["mana"]}
+
+	func catch_up(p: SimPlayer) -> void:
+		m.sim.ev_to(p, "spell", _path())
+
+	func release(_msg: Dictionary) -> void:
+		m.runs.erase(self)
+		stop("release")
+
+	func stop(why: String) -> void:
+		var l: SpellLedger = m.ledger(c.p)
+		c.p.mem.erase("channel")
+		if struck:
+			var field: String = "cd_empty" if why == "empty" or l.mana <= 0.001 else "cd"
+			l.cool(m.sim, c.p, c.spell, AbilityRules.cooldown(c.p.stats, c.spell, field))
+		else: # only reserved the opener while looking for a target
+			l.give(c.p, c.bill["mana"])
+		var e: Dictionary = _path()
+		e.merge({"a": "stream_end", "how": why, "hit": struck, "cd": float(l.ready.get(c.spell, m.sim.now)) - m.sim.now}, true)
+		m.sim.ev("spell", e)
+
+	func row(out: Dictionary) -> void:
+		out["casting"] = {"spell": c.spell, "id": c.id}
 
 ## Ball lightning: stays where the bolt hit, hops around things in the room and zaps whoever is near.
 class Ball extends SpellRun:

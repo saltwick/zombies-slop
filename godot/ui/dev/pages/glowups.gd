@@ -73,7 +73,7 @@ func odds_table() -> Control:
 	var rows_: Array = []
 	for n: int in [1, 2, 3, 4, 5, 6, 8]:
 		var o: Dictionary = offer_odds(n, luck)
-		rows_.append(["offer %d (after round %d)" % [n, n * int(Progress.cfg("glow")["every"])], Calc.pct(o["mild"]), Calc.pct(o["spicy"]), Calc.pct(o["unhinged"])])
+		rows_.append(["offer %d (after round %d)" % [n, Progress.offer_round(n)], Calc.pct(o["mild"]), Calc.pct(o["spicy"]), Calc.pct(o["unhinged"])])
 	return UiD.card(UiD.table(["rarity odds", "mild", "spicy", "unhinged"], rows_, ["data/progress.json, core/progress.gd"]), "SunkPanel")
 
 func detail(id: String) -> Control:

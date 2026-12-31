@@ -47,7 +47,7 @@ func pay(st: Stats, id: String, mana: float, cost: float, start_cd: bool = true)
 		paid[id] = [0.0, true]
 		return 0.0
 	if start_cd:
-		cds[id] = AbilityRules.cooldown(st, id)
+		cool(id, AbilityRules.cooldown(st, id))
 	paid[id] = [cost, false]
 	return cost
 
@@ -71,6 +71,5 @@ func hurry(what: String, n: float, frac: float, st: Stats) -> void:
 	for id: String in cds:
 		if cds[id] <= 0.0:
 			continue
-		var fits: bool = what == id or what == "all" or (id != "blip" and (what == "spells" or str(Data.row("spells", id).get("school", "")) == what))
-		if fits:
+		if AbilityRules.cut_applies(what, id):
 			cds[id] = maxf(0.0, cds[id] - n - frac * AbilityRules.cooldown(st, id))

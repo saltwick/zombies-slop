@@ -25,9 +25,4 @@ func detail(id: String) -> Control:
 				spots.append([m, str(it.get("id", ""))])
 	box.add_child(UiD.label("Vending spots in the maps (before the layout roll)", "Big"))
 	box.add_child(UiD.table(["map", "item"], spots) if not spots.is_empty() else UiD.note("none"))
-	if in_game():
-		var has: bool = (ctx.me.get("perks", []) as Array).has(id)
-		box.add_child(UiD.row([UiD.button("Take it away" if has else "Give it to me", func() -> void:
-			dev("unperk" if has else "perk", {"id": id})
-			win.get_tree().create_timer(0.25).timeout.connect(win.refresh_detail))]))
 	return box

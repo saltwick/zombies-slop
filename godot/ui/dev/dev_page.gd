@@ -1,10 +1,12 @@
 extends RefCounted
 ## One page of the dev panel. A list page returns columns, rows and a detail view; a full page returns full().
 
+const Actions := preload("res://ui/dev/dev_actions.gd")
 const UiD := preload("res://ui/dev/dev_ui.gd")
 const Glossary := preload("res://ui/dev/dev_glossary.gd")
 
 var win: Control           # dev_window.gd
+var page_id: String
 var selected: String = ""
 
 func title() -> String:
@@ -48,8 +50,13 @@ func in_game() -> bool:
 	return ctx != null and ctx.playing() and not ctx.me.is_empty()
 
 func dev(cmd: String, opts: Dictionary = {}) -> void:
-	if in_game():
-		ctx.send(opts.merged({"t": "dev", "cmd": cmd}, true))
+	win.send(Actions.action("", cmd, opts).message)
+
+func actions(id: String) -> Array:
+	var buttons: Array = []
+	for a: Dictionary in Actions.for_row(page_id, id):
+		buttons.append(win.action_button(a.label, win.send.bind(a.message), a.tip, a.message.cmd == "start_test"))
+	return buttons
 
 ## Rows of a plain table of named things: {id: {name, ...}}.
 static func named_rows(table: Dictionary, icon_family: String, extra: Callable = Callable()) -> Array:

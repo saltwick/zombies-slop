@@ -15,12 +15,14 @@ var prop_cells: Dictionary = {}           # cell -> prop row
 var under_prop: Dictionary = {}           # span -> true: the floor below a prop, in its own storey only
 var pillars: Dictionary = {}              # cell -> true
 var machines: Dictionary = {}             # room -> {cell: true}: pillars that rooms.json puts a whole machine in front of ("own_pillars"), no wall there
-var windows: Dictionary = {}              # Vector3i(cell, dir, 0) -> window id
+var windows: Dictionary = {}              # Vector3i(cell, dir, room) -> window id, even when stacked
 var edge_prims: Dictionary = {}           # Vector3i(axis, x, z) -> Array[[y0, y1, kind, block]]
 ## {pos: foot of the wall face in the middle of the cell side, n: into the room, yaw, lo, hi, top (ceiling), floor, room, cell, span, dir, kind, level, thin, window, sea}
 var walls: Array[Dictionary] = []
 var storeys: bool = false                 # rooms above rooms
 var sea: Dictionary = {}                  # room -> side (0..3) that is open water instead of a wall. Bodies still stop there
+var _quay: Dictionary[String, PackedInt32Array] = {}  # only cells on the chosen edge, never a passage extending from the room
+var _door_top: Dictionary[String, float] = {}
 var wall_at: Dictionary = {}              # Vector2i(span, dir) -> true when that side is closed at body height
 
 func build(grid: MapGrid, mesh_bin: MeshBin, theme_table: Dictionary) -> void:
@@ -79,7 +81,7 @@ func top_of(s: int) -> float:
 	var room: Dictionary = g.rooms[g.room_ids[g.span_room[s]]]
 	var c: float = g.span_ceil[s] if g.span_ceil[s] < 900.0 else float(room["h"]) + minf(float(room["ceil"]), 5.2 if _indoors(s) else 999.0)
 	c = maxf(c, base[s] + 2.2)
-	return minf(c, base[s] + DOOR_TOP) if is_door(s) else c
+	return minf(c, _door_top[g.block_ids[g.span_block[s]]]) if is_door(s) else c
 
 func is_door(s: int) -> bool:
 	return g.span_block[s] >= 0 and g.doors.has(g.block_ids[g.span_block[s]])
@@ -95,6 +97,20 @@ func floor_y(s: int, u: float, v: float) -> float:
 
 func _prepare() -> void:
 	base = g.span_floor.duplicate()
+	# A stair can end partway up a doorway. Leave headroom at both jambs when stepping off it.
+	for door: Dictionary in g.doors.values():
+		if door["thin"]:
+			continue
+		var pos: Vector3 = door["pos"]
+		var d: Vector3 = door["dir"]
+		var side := Vector3(d.z, 0, d.x)
+		var half: Vector3 = door["size"] * 0.5
+		var top := pos.y + DOOR_TOP
+		for end: int in [-1, 1]:
+			for jamb: int in [-1, 1]:
+				var p := pos + d * end * (half.dot(d) + 0.01) + side * jamb * (half.dot(side) - 0.01)
+				top = maxf(top, g.floor_at(p) + 2.2)
+		_door_top[door["id"]] = top
 	for p: Dictionary in g.props:
 		var i: int = floori(p["pos"].z * 0.5) * g.width + floori(p["pos"].x * 0.5)
 		for s: int in range(g.cell_first[i], g.cell_first[i] + g.cell_count[i]):
@@ -112,7 +128,7 @@ func _prepare() -> void:
 	for id: String in g.windows:
 		var w: Dictionary = g.windows[id]
 		var cell: int = (int(w["z"]) + int(w["dz"])) * g.width + int(w["x"]) + int(w["dx"])
-		windows[Vector2i(cell, DIRS.find(Vector2i(-int(w["dx"]), -int(w["dz"]))))] = id
+		windows[Vector3i(cell, DIRS.find(Vector2i(-int(w["dx"]), -int(w["dz"]))), room_ix(w["room"]))] = id
 	for p: int in g.prim_type.size():
 		if g.prim_type[p] != MapGrid.P_BOX or g.prim_flags[p] & MapGrid.PF_FREE:
 			continue
@@ -134,9 +150,11 @@ func _find_sea() -> void:
 		var best: int = 99
 		for d: int in 4:
 			var score: int = 0
+			var cells: PackedInt32Array = []
 			for k: int in range(int(r["z0"] if d < 2 else r["x0"]), int(r["z1"] if d < 2 else r["x1"]) + 1):
 				var c := Vector2i([int(r["x1"]), int(r["x0"]), k, k][d], [k, k, int(r["z1"]), int(r["z0"])][d])
-				score += 1 if windows.has(Vector2i(c.y * g.width + c.x, d)) else 0
+				cells.append(c.y * g.width + c.x)
+				score += 1 if windows.has(Vector3i(c.y * g.width + c.x, d, room_ix(room))) else 0
 				c += DIRS[d]
 				while c.x >= 0 and c.y >= 0 and c.x < g.width and c.y < g.depth:
 					score += 9 if g.cell_count[c.y * g.width + c.x] > 0 else 0
@@ -144,6 +162,7 @@ func _find_sea() -> void:
 			if score < best and score < 9:
 				best = score
 				sea[room] = d
+				_quay[room] = cells
 
 static func edge_key(x: int, z: int, d: int) -> Vector3i:
 	return [Vector3i(0, x + 1, z), Vector3i(0, x, z), Vector3i(1, x, z + 1), Vector3i(1, x, z)][d]
@@ -162,7 +181,7 @@ func _scan_sides(s: int) -> void:
 		var fa: float = floor_y(s, ends[0].x, ends[0].y)
 		var fb: float = floor_y(s, ends[1].x, ends[1].y)
 		var level: bool = absf(fa - fb) < 0.01
-		var row := {"n": Vector3(-n.x, 0, -n.y), "yaw": atan2(-n.x, -n.y), "pos": Vector3(x * 2.0 + 1.0 + n.x, minf(fa, fb), z * 2.0 + 1.0 + n.y), "room": room, "cell": i, "span": s, "dir": d, "top": top, "floor": minf(fa, fb), "level": level, "thin": false, "window": windows.get(Vector2i(i, d), ""), "sea": sea.get(room, -1) == d}
+		var row := {"n": Vector3(-n.x, 0, -n.y), "yaw": atan2(-n.x, -n.y), "pos": Vector3(x * 2.0 + 1.0 + n.x, minf(fa, fb), z * 2.0 + 1.0 + n.y), "room": room, "cell": i, "span": s, "dir": d, "top": top, "floor": minf(fa, fb), "level": level, "thin": false, "window": windows.get(Vector3i(i, d, g.span_room[s]), ""), "sea": sea.get(room, -1) == d and _quay[room].has(i)}
 		var nx: int = x + n.x
 		var nz: int = z + n.y
 		var j: int = nz * g.width + nx if nx >= 0 and nz >= 0 and nx < g.width and nz < g.depth else -1
@@ -299,6 +318,11 @@ func _steps(s: int, x: float, z: float, th: Dictionary, color: Color, layer: int
 		var r: Vector3 = b * Vector3(1, 0, 0)
 		var p: Array[Vector3] = [at + f - r - Vector3(0, h, 0), at + f + r - Vector3(0, h, 0), at + f + r, at + f - r]
 		bin.quad(p, b * Vector3.BACK, color * 0.85, layer, [0.45, 0.45, 0.9, 0.9], [Vector2(0, k), Vector2(2, k), Vector2(2, k - h), Vector2(0, k - h)])
+		# The treads have no outer cheeks. Fill the exposed sawtooth above the ramp wall.
+		var down := Vector3.UP * (h + 0.14)
+		for sign_: int in [-1, 1]:
+			bin.panel(at + r * (0.997 * sign_) - down * 0.51, -b.z * dep * sign_, down, color * 0.82, layer)
+		bin.panel(at - down, r * 2, b.z * dep, color * 0.75, layer)
 
 func _ceiling(s: int) -> void:
 	if is_sky(s) or s + 1 < g.node_count() and g.span_cell[s + 1] == g.span_cell[s] and bare(s + 1):
@@ -379,11 +403,20 @@ func _posts() -> void:
 		var top: float = minf(f[o + 7], f[o + 6] + 14.0)
 		for d: Vector2i in DIRS:
 			var n := Vector3(d.x, 0, d.y)
-			var room: String = g.room_at(c + n * 0.6 + Vector3(0, f[o + 6] + 0.1, 0))
-			if room == "":
+			# At a stair corner one post can face two floors. Each piece must follow its own room.
+			var lo: float = f[o + 6]
+			var first := g.node_at(c + n * 0.6 + Vector3.UP * lo)
+			if first < 0:
 				continue
-			bin.room = room_ix(room)
-			var th: Dictionary = theme_of(room)
-			var side := Vector3(n.z, 0, -n.x) * 0.15
-			var q: Vector3 = c + n * 0.151
-			bin.quad([q - side + Vector3(0, f[o + 6], 0), q + side + Vector3(0, f[o + 6], 0), q + side + Vector3(0, top, 0), q - side + Vector3(0, top, 0)], n, _color(th["wall"], p), WorldMats.layer(th["wall"][0]), [0.5, 0.5, 0.9, 0.9], [Vector2(0, -f[o + 6]), Vector2(0.3, -f[o + 6]), Vector2(0.3, -top), Vector2(0, -top)])
+			var cell := g.span_cell[first]
+			var end := g.cell_first[cell] + g.cell_count[cell]
+			for s: int in range(first, end):
+				var hi := minf(top, g.span_ceil[s]) if s + 1 < end else top
+				if hi <= lo:
+					continue
+				bin.room = g.span_room[s]
+				var th: Dictionary = theme_of(g.node_room(s))
+				var side := Vector3(n.z, 0, -n.x) * 0.15
+				var q: Vector3 = c + n * 0.151
+				bin.quad([q - side + Vector3.UP * lo, q + side + Vector3.UP * lo, q + side + Vector3.UP * hi, q - side + Vector3.UP * hi], n, _color(th["wall"], p), WorldMats.layer(th["wall"][0]), [0.5, 0.5, 0.9, 0.9], [Vector2(0, -lo), Vector2(0.3, -lo), Vector2(0.3, -hi), Vector2(0, -hi)])
+				lo = hi

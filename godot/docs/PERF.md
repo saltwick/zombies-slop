@@ -21,6 +21,18 @@ The real client hosts a private game on port 8783 with a 20 Hz simulation thread
 - GPU pass means use the engine's periodic `--gpu-profile` reports during sampling. A report can straddle the boundary. The independent viewport GPU timer covers each measured frame. Shader counters show canvas, mesh, surface, draw and specialization deltas separately for loading, combat warm-up and measured play. A counter increment alone gives no duration.
 - Avoid launching another graphical client during an acceptance run. The stopwatch includes CPU scheduling delays and GPU waits. `[fight] slowest` gives the main-thread and module timings for the worst interval.
 
+### Redesign stress views, 0.1.1
+
+The map pass used a local snapshot of the pre-redesign game and the working game on the same RTX 3070. The camera stays in the main arena with the doors open. High, 1920 × 1080, seed 5, dark look 0.6, 200 actors, 7 s warm-up and 8 s sampling. Use `tools/fight.sh classic high 200 --look=0.6 --fight-at=44,0,47 --warm=7 --bench-secs=8`. Substitute the map and three coordinates below. Entries give old → redesigned.
+
+| View | Feet in metres | FPS | 1% low | Main ms | GPU ms | Draws |
+|---|---|---:|---:|---:|---:|---:|
+| Gallows yard | 44,0,47 | 114.1 → 99.1 | 53.5 → 42.6 | 5.39 → 6.04 | 4.08 → 3.83 | 578 → 679 |
+| Wheel | 48,0,83 → 44,0,33 | 98.1 → 107.0 | 35.0 → 55.5 | 6.28 → 5.74 | 4.20 → 3.60 | 558 → 585 |
+| Pool | 42,0,33 | 92.9 → 97.3 | 30.3 → 45.7 | 6.62 → 6.54 | 3.87 → 3.64 | 510 → 540 |
+
+The first yard run lost 13.1% while the validator and bot batches shared the CPU. The more detailed yard and visible library added 101 draws. WorldView CPU time went from 0.41 to 0.35 ms while the host tick rose from 10.0 to 13.0 ms. Repeating the same new view after validation gave **109.9 FPS**, 41.9 low, 5.41 ms main and 3.74 ms GPU with 697 draws, 3.7% below the old mean. The low remained worse. These are stress measurements of the whole game. Concurrent gameplay changes affected kill rate and casts, and visible crowd submissions differed. None of these arena runs met 160 FPS.
+
 ### Alternating measurements
 
 Godot 4.7 stable, Forward+, RTX 3070, Ryzen 7 3700X, Linux, output at 1080p. Each cell reads **before → after**. The baseline is a local copy from before this work with the same fight driver. High used consecutive runs in old/new order per map, matching map and AI updates, 10 s warm-up and 8 s sampling. No second graphical test of ours ran during those High 200 samples. Other work continued on the machine.
@@ -205,3 +217,9 @@ The first cast of a spell compiled pipelines in play (about 23 over the twelve).
 | resort | Ultra | 134 | 120 | 119 | 8.5 ms | |
 
 Ultra stays below 160 with this many zombies: the GPU is the limit (7.4 ms). The hitches of earlier runs came from other jobs on the machine.
+
+## Docks passage (2026-12-30)
+
+An RTX 3070 at 1920×1080 Ultra rendered the reported close-up in 3.73 ms GPU before and 4.22 ms after the wall repair (+0.49 ms per frame). The visible pass usually took 35 draws before and 33 after, including the change from separate chicken tracks to painted floor signs. The wall covers much of this particular view. Room culling is unchanged.
+
+This was an environment-only comparison using the camera and GPU timer from `tests/scenarios/art_cost.gd`, alternating the two builds in one process on a busy machine. The figures are medians of 12 batches of 11 frames per build after six settling frames on each switch. Classic, Gravy Works door open, power off, look 0.6, eye (15.68, 1.65, 49.74), direction (-0.85, -0.03, -0.53), vertical FOV 77.55°. Live fight FPS was outside this measurement.

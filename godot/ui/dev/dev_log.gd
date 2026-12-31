@@ -58,7 +58,7 @@ func note(dir: String, key: String, m: Dictionary) -> void:
 	row["bytes"] += size
 	row["last_size"] = size
 	row["recent"].append([time, size])
-	if key != "s (snapshot)" and key != "i" and key != "ping":
+	if key not in ["s (snapshot)", "i", "ping", "chat", "e chat", "feedback", "owner", "welcome"]:
 		lines.append([time, dir, key, size, str(m).left(150)])
 		if lines.size() > KEEP:
 			lines.pop_front()

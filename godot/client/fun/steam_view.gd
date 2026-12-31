@@ -26,7 +26,7 @@ static func of(c: Ctx, z: SurgeZone) -> SteamView:
 func _build() -> void:
 	var bits := FunBlocks.new()
 	_furnish(bits)
-	_panes(bits)
+	_glass = panes(self, ctx.world.mats, bits, ctx.grid.map.get("edges", []), "glass", zone.rect.grow(0.2))
 	add_child(bits.commit(ctx.world.mats))
 	_cloud = MultiMeshInstance3D.new()
 	var mm := MultiMesh.new()
@@ -77,21 +77,20 @@ func _stove(b: FunBlocks) -> void:
 		b.box(Vector3.ONE * (0.15 + 0.05 * (i % 3)), stove + Vector3(((i % 3) - 1) * 0.18, 0.75 + (0.09 if i == 4 else 0.0), (i / 3 - 1) * 0.18), Color("#8d8a92"), Basis(Vector3(0.3, 1, 0.2).normalized(), i * 1.3))
 	b.pipe(stove + Vector3(0, 0.7, 0), stove + Vector3(0, 3.3, 0), 0.07, Color("#ff6a4a"))
 
-## Every pane of the map that looks like glass and touches this room.
-func _panes(b: FunBlocks) -> void:
+## A steam room gets its own material for condensation. Static galleries share one batch.
+static func panes(parent: Node3D, mats: WorldMats, b: FunBlocks, edges: Array, look: String, near := Rect2()) -> ShaderMaterial:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var near: Rect2 = zone.rect.grow(0.2)
 	var any: bool = false
-	for e: Dictionary in ctx.grid.map.get("edges", []):
-		if str(e.get("look", "")) != "glass":
+	for e: Dictionary in edges:
+		if str(e.get("look", "")) != look:
 			continue
 		var l: Array = e["line"]
 		var y: float = float(e["y"])
 		var h: float = float(e["h"])
 		var p := Vector3(float(l[0]) * 2.0, y, float(l[1]) * 2.0)
 		var q := Vector3(float(l[2]) * 2.0, y, float(l[3]) * 2.0)
-		if not near.has_point(Vector2(p.x, p.z)) or not near.has_point(Vector2(q.x, q.z)):
+		if near.has_area() and (not near.has_point(Vector2(p.x, p.z)) or not near.has_point(Vector2(q.x, q.z))):
 			continue
 		any = true
 		var d: Vector3 = (q - p).normalized()
@@ -102,18 +101,21 @@ func _panes(b: FunBlocks) -> void:
 			st.add_vertex(p + d * k.x * long + Vector3.UP * k.y * h)
 		var turn := Basis(Vector3.UP, atan2(-d.z, d.x))
 		var mid: Vector3 = (p + q) * 0.5
-		for o: Vector3 in [p, q]:
+		var divisions: int = ceili(long / 4.0)
+		for i: int in divisions + 1:
+			var o: Vector3 = p.lerp(q, float(i) / divisions)
 			b.box(Vector3(0.12, h, 0.12), o + Vector3.UP * h * 0.5, DARK)
 		b.box(Vector3(long, 0.12, 0.1), mid + Vector3.UP * 0.06, DARK, turn)
 		b.box(Vector3(long, 0.12, 0.1), mid + Vector3.UP * (h - 0.06), DARK, turn)
 	if not any:
-		return
+		return null
 	var mi := MeshInstance3D.new()
 	mi.mesh = st.commit()
-	_glass = ctx.world.mats.make("steam_glass")
-	mi.material_override = _glass
+	var glass := mats.make("steam_glass")
+	mi.material_override = glass
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(mi)
+	parent.add_child(mi)
+	return glass
 
 ## a: what the surge does, t: seconds since then.
 func steam(a: String, t: float, dt: float) -> void:

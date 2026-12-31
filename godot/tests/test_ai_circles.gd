@@ -8,11 +8,11 @@ func test_nobody_circles_a_crate_forever() -> void:
 	r.open_all()
 	var p: SimPlayer = r.player()
 	p.god = true
-	r.move(p, Vector3(7.0, 2.6, 31.6))
-	p.pos.y = 2.6
+	r.move(p, Vector3(30.0, 4.0, 18.0))
+	p.pos.y = 4.0
 	p.node = r.sim.grid.node_at(p.pos)
 	var all: Array[Zom] = []
-	for at: Vector3 in [Vector3(20.0, 0.0, 53.5), Vector3(20.1, 0.0, 54.3), Vector3(19.2, 0.0, 53.6)]:
+	for at: Vector3 in [Vector3(18.0, 0.0, 58.75), Vector3(19.2, 0.0, 58.8), Vector3(20.7, 0.0, 58.9)]:
 		all.append(r.sim.add_zombie("walker", at, 0.0))
 	var there: bool = r.until(60.0, func() -> bool: return all.all(func(z: Zom) -> bool: return z.pos.y > 2.0))
 	ok(there, "walkers never got upstairs: %s" % [all.map(func(z: Zom) -> Vector3: return z.pos)])

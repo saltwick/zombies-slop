@@ -7,6 +7,7 @@ var _hp: Meter
 var _mana: float = -1.0
 var _meters := Vector2i(-1, -1)
 var _free := false
+var _extra := false
 var _timed: Array = []
 var _full: Dictionary = {}
 
@@ -26,7 +27,9 @@ func tick(_dt: float) -> void:
 	var mana: float = float(ctx.player.mana) / maxf(1.0, float(ctx.player.max_mana)) if ctx.player else 1.0
 	var meters := Vector2i(roundi(mana * 100), roundi(cooldown("blip") * 100))
 	var free_cast := no_cost()
-	if meters != _meters or free_cast != _free:
+	var extra: bool = ctx.abilities is SpellCasting and (ctx.abilities.blip.can_return() or ctx.abilities.book.spares(ctx.stats, "blip") > 0)
+	if meters != _meters or free_cast != _free or extra != _extra:
+		_extra = extra
 		_meters = meters
 		_free = free_cast
 		_mana = mana
@@ -74,7 +77,7 @@ func _draw() -> void:
 			draw_rect(Rect2(c - Vector2(20, 5), Vector2(maxf(0.0, 42 * k), 2.5)), Color(1, 1, 1, 0.5))
 		Sketch.line(ci, pill, Pal.INK, 3.0)
 	var blip: Dictionary = (Data.row("blip", "base"))
-	_ability(self, Vector2(122, 134), "blip", "blip", cooldown("blip"), float(blip.get("cd", 0.25)), f or _pays("blip", float(blip.get("mana", 22))), Pal.SCHOOL["blip"])
+	_ability(self, Vector2(122, 134), "blip", "blip", 0.0 if _extra else cooldown("blip"), AbilityRules.cooldown(ctx.stats, "blip"), _extra or f or _pays("blip", float(blip.get("mana", 22))), Pal.SCHOOL["blip"])
 	var x: float = 350 - (_timed.size() - 1) * 78
 	for t: Array in _timed:
 		_timer(ci, Vector2(x, 78), t)

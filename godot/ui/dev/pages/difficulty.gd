@@ -23,12 +23,16 @@ func title() -> String:
 ## For the search field: every curve.
 func rows() -> Array:
 	var out: Array = []
+	for p: Dictionary in Difficulty.presets():
+		out.append({"id": "preset:" + str(p.id), "cells": {"name": p.name}})
 	var meta: Dictionary = edited(preset_a).meta.get("curves", {})
 	for n: String in Difficulty.NAMES:
 		out.append({"id": n, "cells": {"name": str(meta.get(_key(n), {}).get("label", n.capitalize())), "key": n}})
 	return out
 
 func detail(id: String) -> Control:
+	if id.begins_with("preset:"):
+		return UiD.heading(_name(id.get_slice(":", 1)))
 	return UiD.col([UiD.heading(_label(id)), _make_chart(id, false, Vector2(600, 320)), UiD.para(edited(preset_a).explain(id), 600)])
 
 static func _key(n: String) -> String:
@@ -71,6 +75,8 @@ func full() -> Control:
 		UiD.label("against", "OnNight"), UiD.pick([""] + ids, ["nothing"] + names, preset_b, func(v: String) -> void:
 			preset_b = v
 			win.rebuild.call_deferred())], 8)
+	for p: Dictionary in presets:
+		top.add_child(win.action_button("Use " + str(p.name), dev.bind("diff", {"preset": p.id}), "Use this preset in the current game"))
 	var sliders: HBoxContainer = UiD.row([
 		UiD.card(UiD.slider("players", 1, 8, 1, players, func(v: float) -> void:
 			players = int(v)
@@ -166,10 +172,8 @@ func _actions() -> Control:
 				_edit.erase(preset_a)
 				message = ""
 				win.rebuild.call_deferred(), "Back to what the file says"),
-			UiD.button("Apply to running game", func() -> void:
-				dev("diff", {"preset": preset_a, "set": changes(preset_a)})
-				message = "Sent to the game."
-				win.rebuild.call_deferred(), "Sends a dev message, the sim takes it between two ticks", not in_game())]),
+			win.action_button("Use edited preset", func() -> void:
+				dev("diff", {"preset": preset_a, "set": changes(preset_a)}), "Apply these changes to the current game")]),
 		note], 4)
 
 ## The editor is generated from describe(): masters always, then the knobs of the curve on screen.

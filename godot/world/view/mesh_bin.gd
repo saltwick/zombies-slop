@@ -90,6 +90,16 @@ func quad(p: Array[Vector3], n: Vector3, color: Color, layer: int, shade: Array[
 		st.add_vertex(p[i])
 	tris += 2
 
+## Rectangle oriented by two full side vectors. Used for the backs of skyline houses
+## and the short vertical faces under stair treads.
+func panel(mid: Vector3, along: Vector3, up: Vector3, color: Color, layer: int) -> void:
+	var a := along * 0.5
+	var b := up * 0.5
+	var w := along.length()
+	var h := up.length()
+	quad([mid - a - b, mid + a - b, mid + a + b, mid - a + b], along.cross(up).normalized(), color, layer,
+		[0.6, 0.6, 0.85, 0.85], [Vector2(0, h), Vector2(w, h), Vector2(w, 0), Vector2.ZERO])
+
 ## A soft light card that always faces you.
 func halo(pos: Vector3, size: float, color: Color, strength: float, code: float) -> void:
 	var glow: SurfaceTool = self.glow

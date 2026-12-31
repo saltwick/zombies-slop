@@ -25,6 +25,8 @@ const BLIP := SpellVfx.Pal8.BLIP      # the ball is cold blue: yellow and round 
 const BLUE := Color("a9c4ff")
 const HANG := 1.2                # metres over the floor
 
+var _streams: Array[SpellShow] = []
+var _arcs: MultiMesh
 var _balls: Dictionary[int, Ball] = {}
 var _rush: Dictionary[int, Dictionary] = {}   # player -> {end, foot, last, t}
 var _runs: Array[SpellShow] = []      # who runs for the bus
@@ -37,6 +39,7 @@ var _lock_z: ZView = null
 var _lock_t: float = 0.0
 
 func ready_up() -> void:
+	_arcs = ab.looks.bolt_pool(60) # four hands, up to fourteen jumps each
 	ctx.on("chain", _on_chain)
 	ctx.on("roster", func(_e: Dictionary) -> void:
 		for row: Dictionary in ctx.G["players"]:
@@ -57,7 +60,11 @@ func begin(s: SpellShow) -> void:
 					_mine_t = ab.clock
 					var to: Vector3 = z.pos + Vector3.UP * z.height * 0.6
 					ab.vfx.later(0.05, func() -> void: _hop(ab.hand.tip(), to, 1.15)) # the hand has to be up
-			s.over = true
+			if s.free:
+				s.over = true
+			else:
+				s.bag["targets"] = [s.target] if s.target != 0 else []
+				_streams.append(s)
 		"rush":
 			if s.mine and not s.free:
 				ab.sound("rush_cast")
@@ -91,6 +98,14 @@ func heard(s: SpellShow, e: Dictionary) -> void:
 				_clap(e["pos"], float(e.get("r", 8.0)), s, ab.mine(e))
 		"chain_lightning":
 			match str(e.get("a", "")):
+				"stream":
+					if s and not s.over:
+						var ids: Array = e["targets"]
+						s.bag["targets"] = ids
+						s.target = int(ids[0]) if not ids.is_empty() else 0
+				"stream_end", "let_go":
+					if s:
+						_end_stream(s)
 				"ball": _ball_comes(e)
 				"hop": _ball_hops(e)
 				"end": _ball_goes(int(e.get("id", 0)))
@@ -108,6 +123,66 @@ func refused(s: SpellShow, why: String) -> void:
 	if _slam == s:
 		_slam = null
 		ab.moves.mode = SpellMoves.NONE
+
+# ---- the held arc ----
+func _end_stream(s: SpellShow) -> void:
+	_streams.erase(s)
+	s.over = true
+	if s.bag.get("loop", 0):
+		ab.loop_end(s.bag["loop"])
+		s.bag.erase("loop")
+		ab.sound("chain_lightning_end", Vector3.INF if s.mine else ab.hand_at(s.pid), 0.55)
+
+func _draw_streams() -> void:
+	if _streams.is_empty() and _arcs.visible_instance_count == 0:
+		return
+	var count: int = 0
+	for i: int in range(_streams.size() - 1, -1, -1):
+		var s: SpellShow = _streams[i]
+		if s.over:
+			_end_stream(s)
+			continue
+		if s.t < s.n("pulse"):
+			continue
+		var q: PView = ctx.players.get(s.pid)
+		if not s.mine and q == null:
+			continue
+		if not s.mine:
+			q.cast = "hold"
+			q.cast_t = 0.25
+		var a: Vector3 = ab.hand_at(s.pid)
+		if not a.is_finite():
+			continue
+		if ctx.audio and s.t >= float(s.bag.get("listen", 0.0)):
+			# A guest may walk into earshot after the cast or lose a voice to a louder sound.
+			s.bag["listen"] = s.t + 0.25
+			if not ctx.audio.level(int(s.bag.get("loop", 0)), 0.8):
+				s.bag["loop"] = ab.loop("chain_lightning_loop", Vector3.INF if s.mine else a, 0.8)
+		if not s.mine:
+			ab.loop_at(int(s.bag.get("loop", 0)), a)
+		if not ab.vfx.near(a, 70.0):
+			continue
+		var first: int = count
+		for id: int in s.bag["targets"]:
+			var z: ZView = ctx.zombies.get(id)
+			if z != null:
+				var b: Vector3 = z.pos + Vector3.UP * z.height * 0.6
+				count = _arc(count, a, b, 0.040 if count == first else 0.024)
+				a = b
+		if count == first:
+			var d: Vector3 = ab.look() if s.mine else AbilityRules.look(q.yaw, q.pitch)
+			var search: Vector3 = (d + Vector3(sin(ab.clock * 7.0), cos(ab.clock * 9.0), sin(ab.clock * 5.0)) * 0.09).normalized()
+			count = _arc(count, a, a + search * ctx.grid.ray(a, search, 2.8 + sin(ab.clock * 8.0) * 0.6), 0.03)
+	_arcs.visible_instance_count = count
+
+func _arc(i: int, a: Vector3, b: Vector3, width: float) -> int:
+	if i >= _arcs.instance_count or a.distance_squared_to(b) < 0.01:
+		return i
+	var gain: float = float(ctx.setting("flashes"))
+	_arcs.set_instance_transform(i, Transform3D(Basis(Vector3.RIGHT * maxf(0.001, gain), Vector3.UP, b - a), a))
+	_arcs.set_instance_custom_data(i, Color(0.0, (i + 1) * 0.027, width, -1.0))
+	_arcs.set_instance_color(i, Color(YELLOW.srgb_to_linear(), 0.75))
+	return i + 1
 
 # ---- bolts ----
 ## Tears itself out of a hand.
@@ -494,6 +569,7 @@ func _show_lock(dt: float) -> void:
 		_lock = null
 
 func tick(dt: float) -> void:
+	_draw_streams()
 	for id: int in _balls.keys():
 		_run_ball(id, _balls[id], dt)
 	_run_rush(dt)
@@ -510,6 +586,10 @@ func tick(dt: float) -> void:
 		_slam = null
 
 func reset() -> void:
+	for s: SpellShow in _streams:
+		ab.loop_end(int(s.bag.get("loop", 0)))
+	_streams.clear()
+	_arcs.visible_instance_count = 0
 	for b: Ball in _balls.values():
 		ab.looks.orb_back(b.orb)
 		ab.loop_end(b.loop)

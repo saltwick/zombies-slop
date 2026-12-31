@@ -3,7 +3,10 @@ extends Node
 ## Run after every change of a map: tools/maps/sight.sh. Many points in every room, several layouts of the map, all doors open. A single free line is enough.
 const POINTS := 40
 const LAYOUTS := 6              # together they show every option of every group, sight grows only
-const BY_HAND := {"resort": ["pump spa", "lobby pump"]}   # straight down the lift shaft: true, but no ray finds the angle
+# The lift shaft and doors looking through the glazed gallery need oblique
+# views which the centre-to-centre rays miss. See tools/maps/door_views.sh.
+const BY_HAND := {"resort": ["pump spa", "hall spa", "kitchen mezz", "mezz staff", "mezz roof", "lobby roof", "kitchen lobby", "lobby staff", "ball skybridge", "balcony lobby",
+	"arcade balcony", "arcade laundry", "hall stairs_e", "lobby spa", "pump roof"]}
 var g: MapGrid
 var _points: Array[PackedVector3Array] = []
 var _pairs: Array[Vector2i] = []

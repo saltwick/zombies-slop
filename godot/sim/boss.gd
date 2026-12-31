@@ -325,6 +325,8 @@ func _company(now: float) -> void:
 
 ## One of his lads, weaker than outside.
 func helper(ty: String, share: float) -> Zom:
+	if sim.calm:
+		return null
 	var z: Zom = sim.spawn_one(ty)
 	if z != null:
 		z.max_hp = maxf(1.0, roundf(z.max_hp * share))

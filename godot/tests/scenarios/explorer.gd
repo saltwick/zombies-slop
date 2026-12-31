@@ -213,11 +213,12 @@ func _part_rooms() -> void:
 		if Args.has("resume") and FileAccess.file_exists(_dir + "dark_" + str(v[0]) + ".png"):
 			list.back()["dark"] = true
 		elif v[0] in ["02_lobby_to_mezzanine", "04_hall_from_the_door", "13_arcade", "16_pump_room", "23_rooftop_bar", "17_ballroom"]:
+			var before := WorldLook.values()
 			WorldLook.choose(1.0, false)
 			await wait(0.45)
 			await shot("dark_" + str(v[0]))
 			list.back()["dark"] = true
-			WorldLook.choose(0.0, false)
+			WorldLook.apply(before, false)
 			await wait(0.45)
 	for id: String in ["classic", "big"]:
 		_open(id, "")

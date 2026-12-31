@@ -15,10 +15,11 @@ var stands: Dictionary = {}      # the machines this was walked with, see MapVal
 var _blip: PackedByteArray
 var _out: Array[PackedInt32Array] = []
 
-func setup(map: Dictionary) -> void:
+func setup(map: Dictionary, buy_doors := true) -> void:
 	grid = MapGrid.compile(map)
-	for id: String in grid.doors:
-		grid.set_open(id)
+	if buy_doors:
+		for id: String in grid.doors:
+			grid.set_open(id)
 	nav = Nav.new()
 	nav.setup(grid)
 	var n: int = grid.node_count()

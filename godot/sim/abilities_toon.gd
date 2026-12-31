@@ -104,7 +104,7 @@ static func jump_in(m: Abilities, p: SimPlayer, id: int) -> void:
 	if s == null or s.kind != "hole" or not s.exit.is_finite() or absf(p.pos.y - s.pos.y) > 2.0 or s.edge(p.pos) > float(h["reach"]) or m.sim.now < float(p.cds.get("hole", -1.0)):
 		return
 	var to: Vector3 = m.sim.grid.free_spot(s.exit, AbilityRules.RADIUS)
-	if not AbilityRules.stands(m.sim.grid, to):
+	if not AbilityRules.stands(m.sim.grid, to) or not AbilityRules.through_start_gate(m.sim.grid, p.pos + Vector3.UP * 1.65, to):
 		return
 	p.cds["hole"] = m.sim.now + float(h["gap"])
 	var from: Vector3 = p.pos

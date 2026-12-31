@@ -20,6 +20,21 @@ func build(s: WorldShell) -> void:
 	_rails()
 	_beams()
 	_facades()
+	for link: Dictionary in g.links:
+		if link.kind != "ladder":
+			continue
+		var start: Vector3 = link.from
+		var top: Vector3 = link.to
+		var h: float = top.y - start.y
+		var face := Vector3(top.x - start.x, 0, top.z - start.z).normalized()
+		var side := face.cross(Vector3.UP)
+		var foot := start + face * 0.78
+		bin.room = shell.room_ix(g.room_at(start))
+		for sign_: float in [-1.0, 1.0]:
+			bin.put("common", "rod", foot + side * 0.52 * sign_, 0.0, Vector3(5, h + 0.6, 5))
+		var turn := Basis(face, PI / 2.0) * Basis.from_scale(Vector3(3.0, 1.04, 3.0))
+		for i: int in range(1, ceili(h / 0.32)):
+			bin.stamp(WorldKit.find("rod"), Transform3D(turn, foot - side * 0.52 + Vector3.UP * (0.32 * i)))
 
 func _mark(pos: Vector3, facing: Vector3) -> void:
 	var d: int = WorldShell.DIRS.find(Vector2i(-roundi(facing.x), -roundi(facing.z)))
@@ -170,9 +185,11 @@ func _columns() -> void:
 func _rails() -> void:
 	var glass: Dictionary = {}                                       # panes of a steam room: client/fun/steam_view.gd
 	for e: Dictionary in g.map.get("edges", []):
-		if str(e.get("look", "")) == "glass":
+		if str(e.get("look", "")) in ["glass", "gallery"]:
 			var l: Array = e["line"]
-			glass[Vector3i(0 if l[0] == l[2] else 1, mini(l[0], l[2]), mini(l[1], l[3]))] = true
+			var axis: int = 0 if l[0] == l[2] else 1
+			for i: int in maxi(absi(l[2] - l[0]), absi(l[3] - l[1])):
+				glass[Vector3i(axis, mini(l[0], l[2]) + axis * i, mini(l[1], l[3]) + (1 - axis) * i)] = true
 	for key: Vector3i in shell.edge_prims:
 		if glass.has(key):
 			continue
@@ -215,6 +232,17 @@ func _beams() -> void:
 				bin.put(th["kit"], "bracket", at - n * 1.0, atan2(n.x, n.z) - PI * 0.5)
 
 ## Crooked houses look over the walls of rooms under the sky.
+# A kit spans three cells and extends five metres behind its front. A
+# lower roof or open courtyard can expose the underside, so use solid backing.
+func _overhang(at: Vector3, normal: Vector3, side: Vector3) -> bool:
+	for offset: int in [-2, 0, 2]:
+		for depth: int in [1, 3, 5]:
+			var p := at + side * offset - normal * depth
+			var n := g.node_at(p)
+			if n >= 0:
+				return true
+	return false
+
 func _facades() -> void:
 	for w: Dictionary in shell.walls:
 		var th: Dictionary = shell.theme_of(w["room"])
@@ -222,12 +250,33 @@ func _facades() -> void:
 			continue
 		var side := Vector3(w["n"].z, 0, -w["n"].x)
 		var line: int = roundi((w["pos"].x if absf(side.x) > 0.5 else w["pos"].z) * 0.5 - 0.5)
-		if line % 3 != 1:
+		if line % 3 != 1 or not _runs_on(w, -1) or not _runs_on(w, 1):
 			continue
 		bin.room = shell.room_ix(w["room"])
 		var seed_a: int = int(w["cell"]) * 4 + int(w["dir"])
+		if _overhang(w.pos, w.n, side):
+			continue
 		var n: int = 1 + int(WorldShell.hash01(seed_a, 21) * 2.6)
-		var at: Vector3 = Vector3(w["pos"].x, w["hi"], w["pos"].z) - w["n"] * (0.75 + WorldShell.hash01(seed_a, 8) * 0.5)
+		var at: Vector3 = Vector3(w["pos"].x, w["hi"], w["pos"].z) - w["n"] * 0.03
 		for k: int in n:
 			bin.put("outside", "storey%d" % (int(WorldShell.hash01(seed_a, 31 + k) * 2.99)), at + Vector3(0, k * 3.0, 0), w["yaw"])
-		bin.put("outside", ["roof", "roof2", "roof", "roof3"][int(WorldShell.hash01(seed_a, 41) * 3.99)], at + Vector3(0, n * 3.0, 0), w["yaw"])
+		# A storey kit is just a front. Across a lower roof, or from a neighbouring
+		# gallery, the back, gable and underside can all be seen.
+		var front: Vector3 = w["n"]
+		var up := Vector3.UP * (3.0 * n)
+		var depth := -front * 5.0
+		var back := at + depth
+		var middle := at + (up + depth) * 0.5
+		var brick := WorldMats.layer("brick")
+		var col := Color("#80777d")
+		bin.panel(back + up * 0.5, -side * 6, up, col, brick)
+		bin.panel(middle + side * 3, depth, up, col, brick)
+		bin.panel(middle - side * 3, -depth, up, col, brick)
+		bin.panel(at + depth * 0.5, -side * 6.0, depth, col, brick)
+		var roof: String = ["roof", "roof2", "roof", "roof3"][int(WorldShell.hash01(seed_a, 41) * 3.99)]
+		bin.put("outside", roof, at + up, w["yaw"])
+		if roof != "roof3":
+			var ridge := Vector3.UP * (2.7 if roof == "roof" else 3.5)
+			var peak := back + up + ridge
+			bin.quad([back + up + side * 3, back + up - side * 3, peak - side * 0.02, peak + side * 0.02],
+				-front, col, brick, [0.75, 0.75, 0.7, 0.7], [Vector2(6, 0), Vector2(0, 0), Vector2(3, 3), Vector2(3, 3)])

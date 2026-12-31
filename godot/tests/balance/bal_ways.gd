@@ -127,6 +127,15 @@ func around(pos: Vector3, reach: float = 3.0) -> Dictionary:
 
 ## The most open place everybody can reach: many cells within 8 steps, few dead ends.
 func _find_camp() -> void:
+	# Nav.reachable checks the opposite direction and allows zombie-only
+	# drops. The slide tower can reach spawn long before a player can enter.
+	var seen: Dictionary = {sim.grid.spawn_node: true}
+	var queue: Array[int] = [sim.grid.spawn_node]
+	for node: int in queue:
+		for next: int in open_now[node]:
+			if not seen.has(next):
+				seen[next] = true
+				queue.append(next)
 	wide.clear()
 	var best: float = -1.0
 	var i: int = 0
@@ -134,7 +143,7 @@ func _find_camp() -> void:
 		if sim.nav.reachable(i) and sim.nav.standing(i) == i and not sim.grid.in_arena(mid[i]):
 			var room: float = _room_at(i)
 			wide[i] = room
-			if room > best:
+			if room > best and seen.has(i):
 				best = room
 				camp = i
 		i += 3

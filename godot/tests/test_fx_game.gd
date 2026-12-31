@@ -52,9 +52,10 @@ func _play(map: String, seed_: int) -> void:
 	print("      %s: round %d after %d s of game time, slowest tick %.1f ms" % [map, sim.G["round"], sim.now, worst / 1000.0])
 	eq(sim.G["phase"], "play", "still going")
 	ok(int(sim.G["round"]) >= 12, "reached round %d, %s left" % [sim.G["round"], sim.G["left"]])
-	eq((sim.module("glowups") as Glowups).history.size(), 2, "two offers")
+	eq((sim.module("glowups") as Glowups).history.size(), 4, "first spell and three glow-ups")
 	for p: SimPlayer in sim.players.values():
-		eq(p.glow.size(), 2, "%s chose two glow-ups: %s" % [p.name, p.glow])
+		ok(Glowups.mem(p).has("first_spell"), "bot picked a spell")
+		eq(p.glow.size(), 3, "%s chose three glow-ups: %s" % [p.name, p.glow])
 		ok(p.pos.is_finite() and is_finite(p.hp) and p.kills > 0 and p.points >= 0, "%s killed %d" % [p.name, p.kills])
 		print("        %s: %d kills, %s with %s, %s" % [p.name, p.kills, p.weapon()["id"], p.weapon()["mods"], p.glow])
 	sim.dispose()
@@ -65,13 +66,13 @@ func test_random_builds_classic() -> void:
 func test_random_builds_other_seed() -> void:
 	_play("classic", 77)
 
-## Round 50: ten offers taken, five snacks, a finished gun with five mods. That is as far as a build gets while 150 zombies are alive.
+## Round 50: twelve offers taken, five snacks, a finished gun with five mods. That is as far as a build gets while 150 zombies are alive.
 func test_late_builds_speed() -> void:
 	var sim: Sim = _arena(50)
 	for p: SimPlayer in sim.players.values():
 		for id: String in ["jug", "dtap", "speed", "magnet", "luck"]:
 			sim.module("perks").call("give", p, id)
-		for i: int in 10:
+		for i: int in 12:
 			var rarity: String = str(sim.weighted(Progress.odds(i, 1.0)))
 			(sim.module("glowups") as Glowups).take(p, (sim.module("glowups") as Glowups).deal(p, rarity)[0])
 	var ms: float = _measure(sim, "round 50, late builds")

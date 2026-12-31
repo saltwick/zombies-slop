@@ -1,11 +1,14 @@
 extends SimModule
 ## Dev commands that no feature module has. Registered last, so a module that grows its own handler wins.
-## Only reachable with sim.dev_mode (Sim.message checks it). Commands: give learn spell unperk forget power doors
+## Only reachable with developer access (Sim.message checks it). Commands: give learn spell unperk forget power doors
 ## freeze slow killall offer box diff layout inspect story. Glow-ups and the bench have their own modules.
 
 var scale: float = 1.0
 var frozen: bool = false
 var _stash: Array[SimModule] = []     # the real tickers while I drive them myself
+
+func dispose() -> void:
+	_stash.clear() # Includes this module if a room closes during freeze or slow motion.
 
 func reset(_phase: String) -> void:
 	_drive(false)
@@ -34,15 +37,21 @@ func tick(dt: float) -> void:
 	sim.dt = d
 	var brains: SimModule = sim.module("zombies")
 	for m: SimModule in _stash:
-		if m == self or (frozen and m == brains):
+		if m == self or (frozen and (m == brains or m is BossModule)):
 			continue
 		m.tick(d)
 		if sim.G["phase"] != "play":
 			break
 
 func world_state(g: Dictionary) -> void:
-	if frozen or scale != 1.0:
-		g["dev"] = {"freeze": frozen, "slow": scale}
+	if frozen or scale != 1.0 or sim.calm:
+		g["dev"] = {"freeze": frozen, "slow": scale, "calm": sim.calm}
+
+func player_row(p: SimPlayer, row: Dictionary) -> void:
+	if p.god:
+		row["god"] = true
+	if p.mem.has("unlimited"):
+		row["unlimited"] = true
 
 # ---- commands ----
 func dev(p: SimPlayer, m: Dictionary) -> bool:
@@ -54,7 +63,37 @@ func dev(p: SimPlayer, m: Dictionary) -> bool:
 				_spell(q, m)
 		"story": _story(p, int(m.get("n", 1)))
 		"unperk": _unperk(p, str(m.get("id", "")))
-		"rest": p.mem.erase("magic") # spells ready again
+		"unlimited":
+			if m.get("on", not p.mem.has("unlimited")):
+				p.mem["unlimited"] = true
+				sim.ev_to(p, "ammo", {"pid": p.id, "slot": "all"})
+			else:
+				p.mem.erase("unlimited")
+			dev(p, {"cmd": "rest"})
+		"heal":
+			if p.dead:
+				p.dead = false
+				sim.module("players").call("respawn_spot", p, p.id)
+				sim.touch_standing()
+				sim.ev("respawn", {"pid": p.id, "pos": p.pos})
+			elif p.down:
+				sim.get_up(p, p)
+			p.hp = p.max_hp
+		"crate":
+			var crate: Dictionary = Data.row("crates", str(m.get("id", "")))
+			if not crate.is_empty():
+				var item: Array = sim.module("crates").call("draw", p, crate)
+				if item[0] == "gun":
+					_give(p, {"w": item[1], "tier": item[2]})
+					m["prize"] = "Got: " + Guns.display_name(p.weapon())
+				else:
+					p.set(item[0], item[1])
+					sim.refresh_stats(p)
+					var table: String = "knives" if item[0] == "knife" else "gloves"
+					m["prize"] = "Got: " + str(Data.row(table, item[1]).name)
+		"rest":
+			p.mem.erase("magic")
+			sim.ev_to(p, "cd", {"pid": p.id, "reset": true})
 		"forget":
 			p.glow.clear()
 			p.perks.clear()
@@ -86,7 +125,7 @@ func dev(p: SimPlayer, m: Dictionary) -> bool:
 			scale = clampf(float(m.get("v", 1.0)), 0.05, 2.0)
 			_drive(frozen or scale != 1.0)
 		"calm": # nothing spawns and the round does not end, until turned off or the next game
-			sim.hold_rounds = m.get("on", not sim.hold_rounds) == true
+			sim.calm = m.get("on", not sim.calm) == true
 		"killall":
 			for z: Zom in sim.zombies.values().duplicate():
 				sim.kill(z, p, Hit.make(z, p, z.hp, [], "dev"))
@@ -199,6 +238,7 @@ func _difficulty(m: Dictionary) -> void:
 	var preset: String = str(m.get("preset", ""))
 	if preset != "" and Data.t("difficulty").has(preset):
 		sim.difficulty = preset
+		sim.G["difficulty"] = preset
 		sim.load_difficulty()
 	var knobs: Dictionary = m.get("set", {}) if m.get("set") is Dictionary else {}
 	for path: Variant in knobs:
@@ -233,7 +273,7 @@ func _inspect(p: SimPlayer, kind: String, id: int) -> void:
 static func fields(what: Object) -> Dictionary:
 	var out: Dictionary = {}
 	for prop: Dictionary in what.get_property_list():
-		if int(prop["usage"]) & PROPERTY_USAGE_SCRIPT_VARIABLE:
+		if prop.name != "token" and int(prop["usage"]) & PROPERTY_USAGE_SCRIPT_VARIABLE:
 			out[str(prop["name"])] = plain(what.get(prop["name"]), 0)
 	return out
 

@@ -8,7 +8,9 @@ func _host() -> CanvasLayer:
 	await tree.process_frame # the root is still setting up when the first test starts
 	var host: CanvasLayer = Host.new()
 	tree.root.add_child(host)
+	Args.all["dev"] = true
 	host.open()
+	Args.all.erase("dev")
 	return host
 
 func test_every_page_builds() -> void:
@@ -36,6 +38,32 @@ func test_every_page_builds() -> void:
 	host.queue_free()
 	await tree.process_frame
 
+func test_every_item_has_a_row_action() -> void:
+	var host: CanvasLayer = await _host()
+	var win: Control = host.window
+	var tables := {
+		"weapons": {"weapons": ""}, "perks": {"perks": ""}, "glowups": {"glowups": ""}, "zombies": {"zombies": ""},
+		"gear": {"knives": "knife:", "gloves": "glove:", "crates": "crate:"},
+		"magic": {"schools": "school:", "spells": "spell:"}, "ground": {"statuses": "status:", "surfaces": "surface:"},
+		"mods": {"mods": "mod:", "signatures": "sig:"}, "loot": {"powerups": "power:", "cards": "card:", "drinks": "drink:"},
+	}
+	for name: String in tables:
+		win.show_page(name)
+		var ids: Array = win._table._buttons.keys().map(func(it: TreeItem) -> String: return it.get_metadata(0))
+		for table: String in tables[name]:
+			for id: String in Data.t(table):
+				ok(ids.has(tables[name][table] + id), "%s has an action for %s" % [name, id])
+		for box: HBoxContainer in win._table._buttons.values():
+			for button: Button in box.get_children():
+				ok(button.disabled and button.tooltip_text == "Start a test game first", "disabled " + button.text)
+	win.show_page("maps")
+	eq(win._table._buttons.size(), MapLoader.ids().size(), "all maps")
+	for box: HBoxContainer in win._table._buttons.values():
+		ok(not box.get_child(0).disabled, "can start from the menu")
+	host.close()
+	host.queue_free()
+	await tree.process_frame
+
 func test_search_looks_through_every_page() -> void:
 	var host: CanvasLayer = await _host()
 	await tree.process_frame
@@ -57,3 +85,17 @@ func test_lint_runs() -> void:
 	print("        data health: %d errors, %d warnings" % [found.filter(func(r: Dictionary) -> bool: return r["severity"] == "error").size(), found.filter(func(r: Dictionary) -> bool: return r["severity"] == "warn").size()])
 	for r: Dictionary in found.slice(0, 40):
 		print("          %s %s %s: %s" % [r["severity"], r["check"], r["where"], r["what"]])
+
+func test_shader_defaults_and_old_saves() -> void:
+	for saved: Dictionary in [{}, {"amount": 0}, {"look": 0.0}]:
+		eq(WorldLook.from_save(saved).strength, 0.6, "old untouched default")
+	eq(WorldLook.from_save({"amount": 0.8}).strength, 0.8, "explicit legacy strength")
+	eq(WorldLook.from_save({"version": 2, "strength": 0.0}).strength, 0.0, "Bright is now explicit")
+	var before := WorldLook.values()
+	for name: String in WorldLook.PRESETS:
+		WorldLook.apply(WorldLook.PRESETS[name], false)
+		var v := WorldLook.values()
+		eq(WorldLook.from_save(v.merged({"version": 2})), v, name)
+		eq(WorldLook.light_params().dark, v.strength, "world follows " + name)
+		eq(WorldLook.paper().get_shader_parameter("strength"), v.strength, "menu follows " + name)
+	WorldLook.apply(before, false)

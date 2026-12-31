@@ -507,6 +507,7 @@ func _gear(key: String, id: String) -> void:
 		await wait(0.4)
 
 func _grenade() -> void:
+	dev("grenades")
 	ctx.abilities.reset()
 	await _hold("pistol")
 	await _crowd(12,9.2)
@@ -778,7 +779,7 @@ func _machine(id: String) -> void:
 			if id == "goose":
 				check(ctx.G.goose == 3, "three bribes")
 				print("Goose reward ",ctx.weapons.current)
-		elif id in ["alt_shade","bench0"]:
+		elif id in ["altar_a","bench0"]:
 			ctx.emit("spot_press",{"id":key,"i":0})
 			await wait(0.18)
 			ctx.emit("spot",{"id":key,"i":0,"pid":ctx.my_id})

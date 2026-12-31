@@ -11,9 +11,9 @@ func _ready() -> void:
 	_box.custom_minimum_size.x = 420
 	add_child(_box)
 	_box.add_child(_text)
-	_address.placeholder_text = "address or invite words"
+	_address.placeholder_text = "local address or invite code"
 	_box.add_child(_address)
-	for row: Array in [["Play alone", App.quick_play], ["Host", App.host.bind({"tunnel": true})], ["Join", func() -> void: App.join(_address.text)], ["Start", App.start], ["Leave", App.leave]]:
+	for row: Array in [["Play alone", App.quick_play], ["Host", App.host], ["Join", func() -> void: App.join(_address.text)], ["Start", App.start], ["Leave", App.leave]]:
 		var b := Button.new()
 		b.text = row[0]
 		b.pressed.connect(row[1])
@@ -28,4 +28,4 @@ func _refresh(s: String) -> void:
 	var names: PackedStringArray = []
 	for p: Dictionary in App.lobby.get("players", []):
 		names.append(p["name"])
-	_text.text = "%s\n%s\ninvite: %s %s\nLAN: %s" % [s, ", ".join(names), App.lobby.get("tunnel", ""), App.lobby.get("invite", ""), App.lobby.get("address", "")]
+	_text.text = "%s\n%s\ninvite: %s %s\nLAN: %s" % [s, ", ".join(names), App.lobby.get("invite_status", ""), App.lobby.get("invite", ""), App.lobby.get("address", "")]

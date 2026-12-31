@@ -19,7 +19,7 @@ var ended: bool = false
 func on_round_start(n: int) -> void:
 	_close()
 	row = {"r": n, "t0": sim.now, "secs": 0.0, "n": int((sim.module("rounds").get("queue") as Array).size()), "downs": 0, "deaths": 0, "earned": 0, "spent": 0, "alive_max": 0, "alive_sum": 0.0, "ticks": 0,
-		"gun": 0.0, "spell": 0.0, "effect": 0.0, "melee": 0.0, "nade": 0.0, "wasted": 0.0, "ttk": {}, "dry": 0.0, "ran": 0.0, "held": held, "shots": 0, "special": sim.G["special"], "hurt": 0.0}
+		"kills": 0, "spell_kills": 0, "gun": 0.0, "spell": 0.0, "effect": 0.0, "melee": 0.0, "nade": 0.0, "wasted": 0.0, "ttk": {}, "dry": 0.0, "ran": 0.0, "held": held, "shots": 0, "special": sim.G["special"], "hurt": 0.0}
 	for b: RefCounted in bots:
 		b.round_start()
 		row["dry"] -= float(b.stats["dry"])
@@ -142,6 +142,10 @@ func on_kill(z: Zom, p: SimPlayer, h: Hit) -> void:
 	if h == null or p == null:
 		hits.erase(z.id)
 		return
+	if not row.is_empty():
+		row.kills += 1
+		if h.has_tag("ability"):
+			row.spell_kills += 1
 	_add(h, h.dealt)
 	_mark(h)
 	var a: Array = hits[z.id]

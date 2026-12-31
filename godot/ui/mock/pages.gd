@@ -6,6 +6,11 @@ static func all() -> Dictionary:
 	var out: Dictionary = {
 		"kit": _kit,
 		"menu": func(r: Control) -> float: return _screen(r, MainMenu.new()),
+		"menu_solo": func(r: Control) -> float:
+			var m := MainMenu.new()
+			_screen(r, m)
+			m.show_solo(true)
+			return 0.7,
 		"menu_join": func(r: Control) -> float:
 			var m := MainMenu.new()
 			_screen(r, m)

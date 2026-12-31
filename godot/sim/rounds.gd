@@ -23,7 +23,7 @@ func stretch(seconds: float) -> void:
 		sim.touch_state()
 
 func tick(dt: float) -> void:
-	if sim.hold_rounds or sim.module("players").call("all_loading"):
+	if sim.calm or sim.hold_rounds or sim.module("players").call("all_loading"):
 		return
 	var G: Dictionary = sim.G
 	if G["inter"] > 0.0:
@@ -133,6 +133,8 @@ func over() -> void:
 		stats.append(row)
 	# Keep the finishers even when someone leaves or joins at the results screen.
 	sim.G["result"] = {"round": int(sim.G["round"]), "stats": stats, "won": int(sim.G["quest"].get("step", 0)) == 6}
+	if sim.G.get("tested", false):
+		sim.G.result["tested"] = true
 	sim.send_state()
 	sim.ev("over", sim.G["result"])
 
@@ -156,7 +158,7 @@ func dev(_p: SimPlayer, m: Dictionary) -> bool:
 			sim.add_zombie(str(m.get("ty", "walker")), m["pos"], 0.2)
 			count_left()
 		"spawn":
-			for i: int in clampi(int(m.get("n", 1)), 1, 250 - sim.zombies.size()):
+			for i: int in mini(maxi(int(m.get("n", 1)), 1), 250 - sim.zombies.size()):
 				if sim.spawn_one(str(m.get("ty", "walker"))) == null:
 					break
 			count_left()

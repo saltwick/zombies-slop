@@ -13,20 +13,23 @@ func _burning(r: Rig, z: Zom) -> bool:
 
 func test_goes_around_fire() -> void:
 	var yard: Dictionary = Data.map("classic").duplicate()
-	yard["bodies"] = false # The Big Drain is solid and stands right next to this fire; here it is about the wide open yard
+	yard["bodies"] = false
+	yard["test"] = true
+	yard["colliders"] = [] # this fixture needs a clear yard without the gallows plinth
 	var r := Rig.new("classic", 1, 11, MapGrid.compile(yard))
 	r.player().god = true
-	r.put(r.player(), 20, 14)
-	_wall_of_fire(r, r.at(19, 18), r.at(22, 18)) # short, the yard is wide
+	r.put(r.player(), 17, 23)
+	_wall_of_fire(r, r.at(21, 22), r.at(21, 25)) # short, the yard is wide
 	r.sim.surfaces.call("tick", 0.05)
 	ok(r.sim.surfaces.call("avoiding"), "the fire kind is not marked as something to avoid")
-	var z: Zom = r.sim.add_zombie("runner", r.at(20, 22), 0.0)
+	var z: Zom = r.sim.add_zombie("runner", r.at(25, 23), 0.0)
 	var burnt := [0]
 	var there: bool = r.until(12.0, func() -> bool:
 		burnt[0] += 1 if _burning(r, z) else 0
 		return not z.atk.is_empty())
 	ok(there or z.gone, "never arrived: %s" % z.pos)
 	# the diagonal back to the normal way may cut the corner of a half burning cell: a quarter second at most
+	print("      %d ticks in the fire on the way around" % burnt[0])
 	ok(burnt[0] <= 5, "%d ticks in the fire although there is a way around" % burnt[0])
 	r.done()
 

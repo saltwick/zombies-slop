@@ -5,6 +5,7 @@ extends RefCounted
 
 var mana: float
 var at: float                 # when mana was right
+var last_cast: Dictionary = {} # one activation per spell per tick, even with instant resets
 var ready: Dictionary = {}    # spell -> time it is ready again
 var spare: Dictionary = {}    # spell -> [used, time the next one is back]
 var gifts: float = 0.0        # mana the client may claim from effects, fills up slowly
@@ -23,18 +24,23 @@ static func of(sim: Sim, p: SimPlayer) -> SpellLedger:
 		l.at = sim.now
 		p.mem["magic"] = l
 	l._catch_up(sim, p)
+	if p.mem.has("unlimited"):
+		l.mana = AbilityRules.mana_max(p.stats)
+		l.ready.clear()
+		l.last_cast.clear()
+		l.spare.clear()
 	return l
 
 func _catch_up(sim: Sim, p: SimPlayer) -> void:
 	var gap: float = sim.now - at
 	at = sim.now
 	var most: float = AbilityRules.mana_max(p.stats)
-	if not p.mem.has("warding"): # nothing comes back while a ward is up: it ends
+	if not p.mem.has("warding") and not p.mem.has("channel"):
 		mana += AbilityRules.mana_regen(p.stats) * float(net()["regen_slack"]) * gap
 	for b: Dictionary in bills:
 		mana += float(b.get("back", 0.0)) - float(b.get("got", 0.0))
 		b["got"] = float(b.get("back", 0.0))
-	if does(p, "mana"): # those arrive at the client as `boon`; it says what it has, we believe as much as the limits allow
+	if not p.mem.has("channel") and does(p, "mana"): # those arrive at the client as `boon`; it says what it has, we believe as much as the limits allow
 		gifts = minf(float(SimActions.limits()["mana_burst"]), gifts + gap * float(SimActions.limits()["mana"]))
 		var more: float = clampf(p.mana - mana, 0.0, gifts)
 		mana += more
@@ -52,7 +58,7 @@ func does(p: SimPlayer, action: String) -> bool:
 		_of = [p.stats.hooks]
 		for st: Stats in p.wstats.values():
 			_of.append(st.hooks)
-		_does = {"mana": _find(p, "mana"), "cooldown": _find(p, "cooldown")}
+		_does = {"mana": _find(p, "mana")}
 	return _does[action]
 
 static func _find(p: SimPlayer, action: String) -> bool:
@@ -65,6 +71,10 @@ static func _find(p: SimPlayer, action: String) -> bool:
 
 ## "" = go ahead, else what is missing: "mana" or "cooldown".
 func refuses(sim: Sim, p: SimPlayer, id: String, cost: float) -> String:
+	if p.mem.has("unlimited"):
+		return ""
+	if last_cast.get(id, -1) == sim.ticks:
+		return "cooldown"
 	if not rested(sim, p, id):
 		return "" if spares(sim, p, id) > 0 else "cooldown"
 	if mana + float(net()["mana_slack"]) < cost and spares(sim, p, id) <= 0:
@@ -74,22 +84,26 @@ func refuses(sim: Sim, p: SimPlayer, id: String, cost: float) -> String:
 func rested(sim: Sim, p: SimPlayer, id: String) -> bool:
 	var cd: float = AbilityRules.cooldown(p.stats, id)
 	var early: float = minf(float(net()["cd_slack"]), cd * 0.5)
-	if does(p, "cooldown"): # the client may know of a shorter one
-		early = cd * (1.0 - AbilityRules.COST_MIN)
-	return sim.now >= float(ready.get(id, -99.0)) - early
+	if id == "blip":
+		early = sim.dt # only tick rounding, even with spell-only cooldown perks
+	return sim.now >= float(ready.get(id, -99.0)) - early - 0.0001
 
 func spares(sim: Sim, p: SimPlayer, id: String) -> int:
 	var c: Dictionary = AbilityRules.charges(p.stats, id)
 	if int(c["n"]) <= 0:
 		return 0
 	var s: Array = spare.get_or_add(id, [0, 0.0])
-	while int(s[0]) > 0 and sim.now >= float(s[1]) - float(net()["cd_slack"]):
+	var early: float = sim.dt if id == "blip" else float(net()["cd_slack"])
+	while int(s[0]) > 0 and sim.now >= float(s[1]) - early:
 		s[0] = int(s[0]) - 1
 		s[1] = float(s[1]) + float(c["secs"])
 	return int(c["n"]) - int(s[0])
 
 ## Takes mana and starts the cooldown; a spare cast costs neither. Returns the mana it took.
 func charge(sim: Sim, p: SimPlayer, id: String, cost: float, start_cd: bool = true) -> float:
+	if p.mem.has("unlimited"):
+		return 0.0
+	last_cast[id] = sim.ticks
 	var free_spell: bool = not rested(sim, p, id) or mana + float(net()["mana_slack"]) < cost
 	if spares(sim, p, id) > 0 and (free_spell or cost > 0.0):
 		var s: Array = spare[id]

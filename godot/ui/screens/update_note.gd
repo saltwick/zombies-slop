@@ -18,7 +18,7 @@ static func make(updater: Node) -> UpdateNote:
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_theme_constant_override("separation", 92 if Args.dev() else 30) # the dev button sits between
+	add_theme_constant_override("separation", 92 if Args.panel() else 30) # the dev button sits between
 	set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	offset_right = -18

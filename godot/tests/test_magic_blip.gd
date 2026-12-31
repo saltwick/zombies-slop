@@ -1,28 +1,31 @@
 extends TestCase
-## Blip: the browser game's landings, never into a wall or out of the map on any level, what its upgrades say, and what the sim lets a client do.
+## Blip: the paid start boundary, never into a wall or out of the map on any level, what its upgrades say, and what the sim lets a client do.
 
-func _grid(id: String, doors: bool, bare: bool = false) -> MapGrid:
+func _grid(id: String, doors: bool) -> MapGrid:
 	var m: Dictionary = Data.map(id)
-	if bare: # the browser game has no solid machines, see test_world_golden.gd
-		m = m.duplicate()
-		m["bodies"] = false
 	var g := MapGrid.compile(m)
 	if doors:
 		for door: String in g.doors:
 			g.set_open(door)
 	return g
 
-func test_like_the_browser() -> void:
-	for id: String in ["classic", "big"]:
-		var g: MapGrid = _grid(id, true, true)
-		var rows: Array = JSON.parse_string(FileAccess.get_file_as_string("res://tests/data/golden_blip_%s.json" % id))
-		var close: int = 0
-		for r: Array in rows: # the browser marches in steps of 0.1 m, so its point of impact is up to that much further
-			var got: Dictionary = AbilityRules.blip_target(g, Vector3(r[0], r[1], r[2]), Vector3(r[3], r[4], r[5]), 14.0)
-			eq(got["ok"], r[6] == 1.0, "%s lands at all" % id)
-			close += 1 if (got["pos"] as Vector3).distance_to(Vector3(r[8], r[9], r[10])) < 0.75 else 0
-		print("      %s: %d of %d land within 0.75 m of the browser's place" % [id, close, rows.size()])
-		ok(close >= rows.size() * 0.98, "%s: only %d of %d" % [id, close, rows.size()])
+func test_blip_cannot_skip_a_start_door() -> void:
+	for id: String in ["classic", "big", "resort"]:
+		var g: MapGrid = _grid(id, false)
+		var start := g.node_room(g.spawn_node)
+		for n: int in g.node_count():
+			if g.node_room(n) != start:
+				continue
+			var p := g.node_center(n)
+			if not AbilityRules.stands(g, p):
+				continue
+			for yaw: int in 16:
+				for pitch: float in [-0.6, 0.0, 0.45]:
+					var aim := AbilityRules.look(yaw * TAU / 16, pitch)
+					var q := AbilityRules.blip_target(g, AbilityRules.blip_eye(p, p.y + 1.65), aim, 24.0)
+					if q.ok and g.room_at(q.pos) != start:
+						ok(false, "%s: free Blip from %s to %s" % [id, p, q.pos])
+						return
 
 ## From everywhere, on every level, in every direction, with the longest reach there is.
 func test_fuzz_classic() -> void:
@@ -124,17 +127,16 @@ func test_costs_and_events() -> void:
 	var r := MagicRig.new()
 	var got: Array = _blip(r, r.at(10, 0))
 	eq(SimRig.events(got, "blip").size(), 1, "told")
-	near(r.magic().ledger(r.p).mana, 78.0, 0.1, "22 mana")
+	near(r.magic().ledger(r.p).mana, 75.0, 0.1, "25 mana")
 	ok(SimRig.events(got, "tp").is_empty(), "the client was right, nothing to correct")
 	got = _blip(r, r.at(3, 0))
 	eq(SimRig.events(got, "nocast")[0]["why"], "cooldown", "not at once again")
 	ok(SimRig.events(got, "tp").size() == 1, "and it is told where it is")
-	r.run(0.3)
+	r.run(5.0)
 	got = _blip(r, r.at(30, 0))
 	eq(SimRig.events(got, "nocast")[0]["why"], "aim", "too far")
-	for i: int in 8:
-		r.run(0.3)
-		got = _blip(r, r.at(-3 if i % 2 == 0 else 3, 0))
+	r.magic().ledger(r.p).mana = 0.0
+	got = _blip(r, r.at(-3, 0))
 	eq(SimRig.events(got, "nocast")[0]["why"], "mana", "mana ends")
 	r.done()
 
@@ -143,8 +145,8 @@ func test_upgrades() -> void:
 	r.learn(r.p, "blip", ["far", "farther", "quick"])
 	var row: Dictionary = AbilityRules.numbers(r.p.stats, "blip")
 	near(row["range"], 24.0, 0.01, "Longer Legs, Somebody Else's Legs")
-	near(row["mana"], 22.0 * 0.72, 0.01, "Hiccups: cheaper")
-	near(row["cd"], 0.125, 0.001, "and quicker")
+	near(row["mana"], 25.0 * 0.72, 0.01, "Hiccups: cheaper")
+	near(row["cd"], 2.5, 0.001, "and quicker")
 	ok(not SimRig.events(_blip(r, r.at(22, 0)), "blip").is_empty(), "the sim lets them")
 	r.done()
 
@@ -155,6 +157,7 @@ func test_upgrades() -> void:
 	_blip(r, r.at(10, 0))
 	r.run(0.4)
 	ok(z.pos.x > r.p.pos.x + 2.5, "Elbows Out")
+	r.run(4.6)
 	r.learn(r.p, "blip", ["elbows", "splat"])
 	_blip(r, z.pos - Vector3(1, 0, 0))
 	r.run(0.1)
@@ -179,7 +182,7 @@ func test_upgrades() -> void:
 	var q: SimPlayer = r.sim.players[2]
 	q.pos = r.at(8, 0)
 	r.sim.damage_player(q, 9999.0, q.pos)
-	r.run(0.3)
+	r.run(5.0)
 	var before: float = r.magic().ledger(r.p).mana
 	_blip(r, r.at(7, 0))
 	near(r.magic().ledger(r.p).mana, before, 0.5, "House Call costs nothing")
@@ -197,4 +200,57 @@ func test_way_back() -> void:
 	eq(r.p.hp, r.p.max_hp, "with the health from then")
 	r.sim.message(r.p, {"t": "blip", "back": true})
 	eq(r.p.pos, start, "once")
+	r.done()
+
+func test_host_checks_the_whole_wait_and_real_resets() -> void:
+	var r := MagicRig.new()
+	r.grant(r.p, [{"hook": "kill", "do": "cooldown", "what": "spells", "secs": 1}])
+	_blip(r, r.at(5, 0))
+	r.run(4.9)
+	var before: Vector3 = r.p.pos
+	var to: Vector3 = r.at(-5, 0)
+	r.sim.message(r.p, {"t": "i", "pos": to, "yaw": 0.0, "pitch": 0.0})
+	r.sim.message(r.p, {"t": "blip", "from": before, "to": to})
+	var refused: Array = r.read()
+	eq(SimRig.events(refused, "nocast")[0].why, "cooldown", "a spell-only perk cannot shorten Blip")
+	eq(r.p.pos, before, "stays put")
+	r.run(0.1)
+	eq(SimRig.events(_blip(r, r.at(-5, 0)), "blip").size(), 1, "ready at five")
+	r.grant(r.p, [{"hook": "kill", "do": "cooldown", "what": "blip", "frac": 1}])
+	r.run(0.05)
+	Hooks.fire(r.sim, "kill", r.p, {})
+	eq(SimRig.events(_blip(r, r.at(5, 0)), "blip").size(), 1, "an actual reset works at once")
+	r.sim.message(r.p, {"t": "dev", "cmd": "rest"})
+	eq(SimRig.events(_blip(r, r.at(-5, 0)), "blip").size(), 1, "Ready again")
+	r.done()
+
+func test_spare_then_regular_then_hiccups() -> void:
+	var r := MagicRig.new()
+	r.learn(r.p, "blip", ["quick", "spare"])
+	for i: int in 2:
+		r.run(0.05)
+		eq(SimRig.events(_blip(r, r.at(4, 0)), "blip").size(), 1, "two right away")
+	near(r.magic().ledger(r.p).mana, 100.0 - 25.0 * 0.72, 0.01, "one free")
+	r.run(2.4)
+	ok(SimRig.events(_blip(r, r.at(-4, 0)), "blip").is_empty(), "no third yet")
+	r.run(0.1)
+	eq(SimRig.events(_blip(r, r.at(-4, 0)), "blip").size(), 1, "half the wait")
+	r.done()
+
+func test_two_spares_recover_one_at_a_time() -> void:
+	var r := MagicRig.new()
+	r.learn(r.p, "blip", ["spare"])
+	(r.sim.module("glowups") as Glowups).take(r.p, "frequent_flyer")
+	Quests.of(r.p)["frequent_flyer"]["done"] = true
+	r.sim.refresh_stats(r.p)
+	var ledger: SpellLedger = r.magic().ledger(r.p)
+	for i: int in 2:
+		r.run(0.05)
+		_blip(r, r.at(4, 0))
+	eq(ledger.spares(r.sim, r.p, "blip"), 0, "spent both")
+	near(ledger.mana, 100.0, 0.01, "two free jumps")
+	r.run(12.0)
+	eq(ledger.spares(r.sim, r.p, "blip"), 1, "one back")
+	r.run(12.0)
+	eq(ledger.spares(r.sim, r.p, "blip"), 2, "both back")
 	r.done()

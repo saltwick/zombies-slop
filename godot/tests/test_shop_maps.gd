@@ -5,7 +5,7 @@ const MODULES: Array[String] = ["players", "silly", "shop", "box", "drops", "cra
 const MINE: Array[String] = ["wallbuy", "perk", "altar", "tutor", "bench", "machine", "pap", "power", "box", "goose", "chair", "toilet", "case", "banana"]
 
 func test_every_item_and_door_of_the_maps() -> void:
-	for map_id: String in ["classic", "big"]:
+	for map_id: String in ["classic", "big", "resort"]:
 		var sim := Sim.new()
 		sim.map_id = map_id
 		sim.layout_picks = {"rules": []} # no double boxes: this test expects one

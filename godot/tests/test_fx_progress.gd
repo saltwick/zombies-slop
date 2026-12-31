@@ -19,7 +19,7 @@ func _ids(q: SimPlayer) -> Array:
 func test_perks() -> void:
 	_start()
 	r.use("perk", {"perk": "jug"})
-	ok(r.p.perks.has("jug") and r.p.max_hp == 250.0 and r.p.points == 97500, "bought once for 2500: %d" % r.p.points)
+	ok(r.p.perks.has("jug") and r.p.max_hp == 275.0 and r.p.points == 97500, "bought once for 2500: %d" % r.p.points)
 	r.use("perk", {"perk": "jug"})
 	eq(r.p.points, 97500, "not twice")
 	var all: Array = Data.t("perks").keys()
@@ -71,7 +71,7 @@ func test_offer() -> void:
 	r.sim.G["inter"] = 8.0
 	_glow().on_round_end(4)
 	ok(_glow().history.is_empty(), "nothing after round 4")
-	_glow().on_round_end(5)
+	_glow().on_round_end(3)
 	eq(r.sim.G["inter"], 25.0, "the break is longer")
 	var offers: Array = SimRig.events(r.read(), "glow")
 	eq(offers.size(), 3, "one offer for each")
@@ -127,13 +127,13 @@ func test_reroll() -> void:
 func test_odds() -> void:
 	_start()
 	var sum: Dictionary = Progress.odds(0, 0.0)
-	eq([sum["mild"], sum["spicy"], sum["unhinged"]], [60.0, 30.0, 10.0], "the first offer")
-	ok(Progress.odds(0, 3.0)["unhinged"] > 10.0 and Progress.odds(20, 9.0)["mild"] >= 0.0, "luck and time shift it, never below 0")
+	eq([sum["mild"], sum["spicy"], sum["unhinged"]], [80.0, 18.0, 2.0], "the first offer")
+	ok(Progress.odds(0, 3.0)["unhinged"] > 2.0 and Progress.odds(20, 9.0)["mild"] >= 0.0, "luck and time shift it, never below 0")
 	var n: Dictionary = {"mild": 0, "spicy": 0, "unhinged": 0}
 	for i: int in 3000:
 		n[r.sim.weighted(Progress.odds(0, 0.0))] += 1
-	near(n["mild"] / 30.0, 60.0, 4.0, "mild")
-	near(n["unhinged"] / 30.0, 10.0, 3.0, "unhinged")
+	near(n["mild"] / 30.0, 80.0, 4.0, "mild")
+	near(n["unhinged"] / 30.0, 2.0, 3.0, "unhinged")
 	r.done()
 
 func test_requirements_and_stacks() -> void:
@@ -151,7 +151,7 @@ func test_requirements_and_stacks() -> void:
 	ok(not Progress.fits("thick_skin", me, 1), "not a fourth")
 	for i: int in 3:
 		r.glow("thick_skin")
-	eq(r.p.max_hp, 220.0, "they add up")
+	eq(r.p.max_hp, 245.0, "they add up")
 	for i: int in 60: # never something that does not fit, never two times the same
 		var cards: Array = _glow().deal(r.p, Progress.RARITIES[i % 3])
 		eq(cards.size(), 3, "three")

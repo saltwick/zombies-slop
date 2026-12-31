@@ -135,6 +135,12 @@ func _straight() -> void:
 				var up: float = h1 - h0
 				if absf(up) <= STEP and _collides(a, b):
 					continue
+				# A solid tube can occupy the lip of an open ledge. Use its slide
+				# link instead of dropping through the plastic to the deck below.
+				if absf(up) > STEP and (_collider_at(i) or _collider_at(j)):
+					var lip := Vector3(mx + DX[d], maxf(h0, h1), mz + DZ[d])
+					if grid.blocked(lip, 0.45):
+						continue
 				if up > STEP and _no_climb[grid.span_room[b]] == 1: # nothing under it to climb on: a springboard
 					continue
 				if edges or grid.span_block[a] >= 0 or grid.span_block[b] >= 0:

@@ -83,6 +83,7 @@ func build(node: Node3D, size_: Vector2, info: String) -> void:
 	_anim = players[0] if not players.is_empty() else null
 	var names: PackedStringArray = _anim.get_animation_list() if _anim else PackedStringArray()
 	_info = Ui.label("%d triangles, %.2f x %.2f x %.2f m, %d animations%s" % [tris(node), b.size.x, b.size.y, b.size.z, names.size(), "" if info == "" else ", " + info], "Note")
+	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_info)
 	if not names.is_empty():
 		_anims = HFlowContainer.new()

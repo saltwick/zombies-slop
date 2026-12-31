@@ -13,6 +13,8 @@ var target: Dictionary = {"ok": false, "pos": Vector3.ZERO, "climb": false, "hit
 var _mark: MeshInstance3D = null
 var _back: MeshInstance3D = null
 var _from: Vector3 = Vector3.INF   # where my last Blip started, for the way back
+var _return_until: float = 0.0
+var _denied: bool = false
 var _seen := Transform3D()         # what the preview was worked out for
 var _reach: float = 14.0
 var _kept: Array[Dictionary] = []  # my Blips the sim has not answered yet: {to, t}
@@ -22,6 +24,7 @@ func setup(a: SpellCasting) -> void:
 	ctx = a.ctx
 	ctx.on("blip", _on_blip)
 	ctx.on("summon", _on_summon)
+	ctx.on("tp", func(e: Dictionary) -> void: if ab.mine(e): _from = Vector3.INF)
 
 func reset() -> void:
 	_kept.clear()
@@ -52,6 +55,11 @@ func find() -> Dictionary:
 	return target
 
 # ---- the preview ----
+func start_aim() -> void:
+	_denied = not can_return() and ab.refuses("blip") == "cooldown"
+	if _denied:
+		ab.deny("spells.no_cooldown", "blip")
+
 func show_aim(held: float) -> void:
 	if held < float(_feel().get("show_after", 0.07)): # a tap shows nothing: it is gone before you could read it
 		return
@@ -68,7 +76,7 @@ func show_aim(held: float) -> void:
 		var far: bool = eye.distance_to(hit) >= _reach - 0.05
 		m.put(_mark, Vector3(hit.x, ctx.grid.floor_at(hit), hit.z), 0.45, SpellMarks.NO, SpellMarks.GREY, 1.0, ctx.player.yaw)
 		m.path(ab.hand.tip(), hit, SpellMarks.GREY, 0.03)
-		m.say(hit - ab.look() * 0.4 + Vector3.UP * 0.25, Data.text("spells.blip_far" if far else "spells.blip_blocked"), SpellMarks.GREY)
+		m.say(hit - ab.look() * 0.4 + Vector3.UP * 0.25, Data.text("spells.short_" + why if why != "" else ("spells.blip_far" if far else "spells.blip_blocked")), SpellMarks.GREY)
 		return
 	var c: Color = PINK if why == "" else SpellMarks.GREY
 	m.put(_mark, at, 0.55, SpellMarks.LAND if why == "" else SpellMarks.NO, c, 1.0, ctx.player.yaw)
@@ -84,14 +92,19 @@ func show_aim(held: float) -> void:
 		note = Data.text("spells.blip_up")
 	m.say(at + Vector3.UP * 2.15, note, c)
 
+func can_return() -> bool:
+	return _from.is_finite() and ab.clock < _return_until
+
 func let_go(held: float) -> void:
 	_drop()
 	if not ab.ready_to_cast():
 		return
-	if held < TAP and float(ctx.me.get("blip_back", 0.0)) > 0.0 and _from.is_finite():
+	if held < TAP and can_return():
+		_from = Vector3.INF
 		ctx.send({"t": "blip", "back": true})
 		return
-	go()
+	if not _denied or ab.refuses("blip") != "cooldown":
+		go()
 
 # ---- the move ----
 func go() -> bool:
@@ -118,6 +131,7 @@ func go() -> bool:
 		_kept.pop_front()
 	_seen = Transform3D()
 	_from = from
+	_return_until = ab.clock + st.ask("blip_return", 0.0)
 	var f: Dictionary = _feel()
 	var way: Vector3 = o - Vector3(p.pos.x, p.pos.y + p.rig.eye, p.pos.z)
 	p.rig.slip = way.limit_length(float(f.get("slip", 9.0))) # the picture follows in a few hundredths of a second
@@ -178,6 +192,7 @@ func _ups(pid: int, to: Vector3) -> void:
 				ab.schools["holy"].call("_blessing", ab.feet(int(q["id"])), pid == ctx.my_id, false)
 
 func refused(why: String) -> void:
+	_from = Vector3.INF
 	_kept.clear()
 	ab.deny("spells.no_" + why, "blip")
 
@@ -193,8 +208,9 @@ func _on_blip(e: Dictionary) -> void:
 		_kept.pop_front()
 
 func tick(_dt: float) -> void:
-	var left: float = float(ctx.me.get("blip_back", 0.0))
-	if left > 0.0 and _from.is_finite():
+	if ctx.player.down or ctx.player.dead:
+		_from = Vector3.INF
+	if can_return():
 		if _back == null:
 			_back = ab.marks.take()
 		ab.marks.put(_back, _from, 0.5, SpellMarks.EXIT, PINK, 1.0, ab.clock * 1.5)

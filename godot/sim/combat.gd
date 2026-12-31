@@ -150,8 +150,9 @@ func _boom(p: SimPlayer, m: Dictionary) -> bool:
 	var amount: float
 	var r: float
 	if id == "grenade":
-		if not sim.bucket(p, "grenade", 0.7, 5.0 + p.stats.ask("grenades", 0.0)):
+		if int(p.mem.get("in_air", 0)) <= 0:
 			return true
+		p.mem.in_air -= 1
 		var g: Dictionary = cfg["grenade"]
 		amount = float(g["dmg"]) * (1.0 + float(sim.G["round"]) * float(g["round_growth"]))
 		r = float(g["radius"])
@@ -248,7 +249,10 @@ func chain(p: SimPlayer, from: Vector3, n: int, reach: float, amount: float, opt
 			break
 		seen[best] = true
 		at = best.pos
-		pts.append(best.chest())
+		if opts.has("targets"):
+			opts["targets"].append(best.id) # a held arc follows bodies between hits
+		else:
+			pts.append(best.chest())
 		var h: Hit = Hit.make(best, p, amount, opts.get("tags", PackedStringArray(["shock"])), opts.get("how", "boom"))
 		_fill(h, opts)
 		h.no_points = true
@@ -273,6 +277,13 @@ func _nade(p: SimPlayer, m: Dictionary) -> void:
 	var e: Dictionary = {"pid": p.id, "o": m["o"], "d": m["d"]}
 	if Guns.def(id).has("toss") and not p.owned(id, sim.now).is_empty():
 		e["w"] = id
+	else:
+		if not p.mem.has("unlimited"):
+			if int(p.mem.get("grenades", 0)) <= 0:
+				return
+			p.mem.grenades -= 1
+			sim.touch_state()
+		p.mem.in_air = int(p.mem.get("in_air", 0)) + 1
 	sim.ev("nade", e, p)
 
 # ---- up close ----
@@ -368,13 +379,20 @@ func dev(p: SimPlayer, m: Dictionary) -> bool:
 		"points":
 			p.points += int(m.get("n", 50000))
 		"god":
-			p.god = not p.god
+			p.god = m.get("on", not p.god) == true
 			if m.get("all", false):
 				for q: SimPlayer in sim.players.values():
 					q.god = p.god
 		"status":
-			for z: Zom in sim.zombies.values():
-				sim.status.call("add", z, str(m.get("id", "burning")), float(m.get("secs", 5.0)), float(m.get("power", 1.0)), p)
+			var targets: Array = sim.zombies.values()
+			if m.has("nearest"):
+				targets.sort_custom(func(a: Zom, b: Zom) -> bool:
+					return p.pos.distance_squared_to(a.pos) < p.pos.distance_squared_to(b.pos))
+				targets = targets.slice(0, int(m.nearest))
+			m["applied"] = 0
+			for z: Zom in targets:
+				if sim.status.call("add", z, str(m.get("id", "burning")), float(m.get("secs", 5.0)), float(m.get("power", 1.0)), p):
+					m["applied"] += 1
 		_:
 			return false
 	return true

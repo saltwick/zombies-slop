@@ -145,7 +145,7 @@ func test_it_ends() -> void:
 	ok(t > 5.0 and t < 16.0, "a full crowd: %.1f s" % t)
 	var ends: Array = SimRig.events(r.log, "spell").filter(func(e: Dictionary) -> bool: return e["a"] in ["burst", "end"])
 	eq(ends.map(func(e: Dictionary) -> String: return e["a"]), ["burst", "end"], "it bursts")
-	near(SimRig.events(r.log, "cd")[-1]["secs"], 6.0, 0.01, "six seconds until the next")
+	near(SimRig.events(r.log, "cd")[-1]["secs"], 8.0, 0.01, "eight seconds until the next")
 	r.done()
 	r = _bed()
 	_up(r, r.at(10, 0))
@@ -159,7 +159,7 @@ func test_it_ends() -> void:
 	r.hold(r.p, "ward", 0.5)
 	r.let_go(r.p, "ward")
 	r.run(0.1)
-	near(SimRig.events(r.log, "cd")[-1]["secs"], 2.0, 0.01, "let go early: two")
+	near(SimRig.events(r.log, "cd")[-1]["secs"], 5.0, 0.01, "let go early: five")
 	r.done()
 
 func test_throw() -> void:

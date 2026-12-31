@@ -19,6 +19,15 @@ func _init() -> void:
 		add_child(c)
 		Ui.full(c) # a layer without a size counts as off screen as soon as it moves left or up, and is not drawn
 
+func _ready() -> void:
+	add_to_group(WorldLook.GROUP)
+	look_changed()
+
+func look_changed() -> void:
+	var mat := WorldLook.paper()
+	for c: Control in _layers:
+		c.material = mat
+
 func _process(dt: float) -> void:
 	_t += dt
 	if not Ui.motion():

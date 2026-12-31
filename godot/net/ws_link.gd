@@ -1,6 +1,6 @@
 class_name WsLink
 extends Link
-## A guest's connection: WebSocket to an address or through a tunnel (wss).
+## A guest's connection: WebSocket directly to a LAN or dedicated server.
 
 const TIMEOUT := 12.0
 var _ws: WebSocketPeer
@@ -39,18 +39,24 @@ func poll() -> Array[Dictionary]:
 			_read(out)
 		WebSocketPeer.STATE_CLOSED:
 			_read(out)
-			close_why = _ws.get_close_reason() if _ws.get_close_code() == 4000 else ""
+			if state != CLOSED and _ws.get_close_code() == 4000:
+				close_why = _ws.get_close_reason()
 			state = CLOSED
 	return out
 
 func _read(out: Array[Dictionary]) -> void:
+	var remaining := Protocol.MAX_POLL
 	while _ws.get_available_packet_count() > 0:
 		var bytes: PackedByteArray = _ws.get_packet()
 		if _ws.was_string_packet():
 			continue
-		var m: Dictionary = Protocol.decode_server(bytes)
-		if not m.is_empty():
-			out.append(m)
+		remaining -= Protocol.plain_size(bytes)
+		var m: Dictionary = Protocol.decode_server(bytes) if remaining >= 0 else {}
+		if not Protocol.server_shape(m) or out.size() >= 1024:
+			close_why = "invalid"
+			close()
+			return
+		out.append(m)
 
 func close() -> void:
 	if _ws and state != CLOSED:

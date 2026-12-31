@@ -941,11 +941,8 @@
 		],
 		"base": "spell's",
 		"tags": [
-			"blip"
-		],
-		"cap": {
-			"min_x": 0.4
-		}
+			"blip", "ability"
+		]
 	},
 	"damage_to_heavy": {
 		"unit": "x",

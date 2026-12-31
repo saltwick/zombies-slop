@@ -54,12 +54,12 @@ func build() -> void:
 	var chat := ChatBox.make(false)
 	chat.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	chat.offset_left = 26
-	chat.offset_right = 406
+	chat.offset_right = 458
 	chat.offset_top = -124 # under the cards, also with eight of them
 	chat.offset_bottom = -10
 	chat.sent.connect(func(t: String) -> void: app_call("send", [{"t": "chat", "m": t}]))
 	add_child(chat)
-	talk = chat.edit
+	talk = chat
 	if app and app.has_signal("lobby_event"):
 		app.connect("lobby_event", hear.bind(chat))
 

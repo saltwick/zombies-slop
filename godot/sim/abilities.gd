@@ -28,6 +28,8 @@ func dispose() -> void:
 
 func reset(_phase: String) -> void:
 	for r: SpellRun in runs:
+		if r.busy and r.c.row.get("channel", false):
+			r.c.p.mem.erase("channel")
 		if r is SpellsLightning.Rush:
 			for q: SimPlayer in r.with:
 				q.mem.erase("rush") # each runner also holds the spell
@@ -49,7 +51,17 @@ func run_of(p: SimPlayer, spell: String) -> SpellRun:
 	return null
 
 func start(r: SpellRun) -> void:
-	runs.append(r)
+	if r.busy and r.c.row.get("channel", false):
+		runs.push_front(r) # hold/release must reach the hand before a lingering ball
+	else:
+		runs.append(r)
+
+func interrupt_channel(p: SimPlayer) -> void:
+	if not p.mem.has("channel"):
+		return
+	var r: SpellRun = run_of(p, p.mem["channel"])
+	if r != null:
+		r.release({})
 
 func _busy(p: SimPlayer) -> bool:
 	for r: SpellRun in runs:
@@ -61,6 +73,9 @@ func _seated(p: SimPlayer) -> bool:
 	return sim.module("silly") != null and bool(sim.module("silly").call("seated", p))
 
 # ---- messages ----
+func before_message(p: SimPlayer, m: Dictionary) -> bool:
+	return p.mem.has("channel") and m.get("t") in ["fire", "hit", "melee"]
+
 func on_message(p: SimPlayer, m: Dictionary) -> bool:
 	match str(m.get("t", "")):
 		"cast":
@@ -112,7 +127,7 @@ func refuses(p: SimPlayer, spell: String) -> String:
 		return "unknown"
 	if not p.alive():
 		return "down"
-	if _busy(p) or _seated(p):
+	if _busy(p) or _seated(p) or run_of(p, spell) is SpellsIce.Slide:
 		return "busy"
 	return ledger(p).refuses(sim, p, spell, cost(p, spell))
 
@@ -122,6 +137,8 @@ func cost(p: SimPlayer, spell: String) -> float:
 func _go(p: SimPlayer, spell: String, msg: Dictionary) -> String:
 	var c: SpellCast = _make(p, spell)
 	_aim(p, c, msg)
+	if c.row.get("channel", false):
+		c.row["seek"] = msg.get("seek") == true
 	var why: String = scripts[spell].check(self, c)
 	if why != "":
 		return why
@@ -255,6 +272,9 @@ func _stop_all(p: SimPlayer, why: String) -> void:
 		if r.c.p == p:
 			runs.erase(r)
 			r.stop(why)
+
+func on_player_death(p: SimPlayer) -> void:
+	interrupt_channel(p)
 
 func on_down(p: SimPlayer) -> void:
 	_stop_all(p, "down")

@@ -6,6 +6,10 @@ uniform vec3 light_origin = vec3(0.0);
 uniform vec3 light_scale = vec3(0.01);
 uniform float power = 1.0;          // 0..1, flickers while the grid wakes up
 uniform float light_gain = 1.0;
+uniform float lamp_gain = 1.0;
+uniform float outline_gain = 1.0;
+uniform vec3 shadow_tint = vec3(1.0);
+uniform vec3 lamp_tint = vec3(1.0);
 uniform float dark = 0.0;           // 0 = today, 1 = the darker look (WorldLook)
 uniform vec3 figure_rim = vec3(0.30, 0.42, 0.60);    // outline of bodies: the colour this room has none of, set by WorldView on entering
 
@@ -21,9 +25,9 @@ vec3 world_light(vec3 p, vec3 n) {
 		// Light stays where the lamps are: what was dim sinks into cold blue, what was bright stays warm.
 		float m = max(l.r, max(l.g, l.b));
 		float pool = smoothstep(0.05, 1.15, m);
-		l = mix(l, l * mix(0.24, 1.10, pool) * mix(vec3(0.50, 0.82, 1.45), vec3(1.10, 0.97, 0.80), pool), dark);
+		l = mix(l, l * mix(0.24, 1.10, pool) * mix(shadow_tint * vec3(0.50, 0.82, 1.45), lamp_tint * vec3(1.10, 0.97, 0.80), pool), dark);
 	}
-	return l * light_gain;
+	return l * light_gain * lamp_gain;
 }
 
 // Light ramp of the whole game: soft step instead of a flat cosine, keeps shadows.
@@ -36,5 +40,5 @@ float toy_ramp(float ndl) {
 vec3 figure_light(vec3 albedo, float ndv, float dist) {
 	float far = smoothstep(5.0, 17.0, dist);
 	float edge = pow(1.0 - clamp(ndv, 0.0, 1.0), mix(2.7, 1.35, far));
-	return figure_rim * edge * mix(mix(0.42, 0.30, dark), mix(1.0, 0.85, dark), far) + albedo * far * mix(0.32, 0.20, dark);
+	return outline_gain * figure_rim * edge * mix(mix(0.42, 0.30, dark), mix(1.0, 0.85, dark), far) + albedo * far * mix(0.32, 0.20, dark);
 }

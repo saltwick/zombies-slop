@@ -20,9 +20,9 @@ Read `DESIGN.md` for what and why. The JS code is the spec for parity: when this
 - `godot/tools/check.sh` : import (locked, safe in parallel) and parse check of all scripts. Exit code != 0 on errors.
 - `godot/tools/test.sh [filter]` : headless unit tests in `tests/test_*.gd` (`extends TestCase`, methods `test_*`).
 - `godot/tools/run.sh [args]` : the game on the real GPU (DISPLAY :0). Useful args (all after `--`, parsed by `core/args.gd`):
-  `--dev` dev panel and dev commands · `--quick` skip menus: host alone and start · `--host` `--join=ADDR` `--server` (headless dedicated) · `--port=8190` · `--map=classic|big|soggy` · `--seed=N` · `--difficulty=normal` · `--round=N` · `--bots=N` fake players in the sim · `--scenario=NAME` runs `tests/scenarios/NAME.gd` and quits · `--quality=low|medium|high|ultra` · `--res=1920x1080` · `--uncapped`
+  `--dev` local dev panel and commands from source (exported games require the owner key) · `--quick` skip menus: host alone and start · `--host` `--join=ADDR` `--server` (headless dedicated) · `--port=8190` · `--map=classic|big|soggy` · `--seed=N` · `--difficulty=normal` · `--round=N` · `--bots=N` fake players in the sim · `--scenario=NAME` runs `tests/scenarios/NAME.gd` and quits · `--quality=low|medium|high|ultra` · `--res=1920x1080` · `--uncapped`
 - `godot/tools/release.sh VERSION` : an update or a full version for GitHub Releases, uploads nothing. `godot/tools/update_check.sh` : the updater against real builds. Launch options `--no-update` `--update-auto` `--update-url=`: docs/UPDATES.md
-- Scenarios (`extends Scenario`, `func run(ctx) -> void` coroutine) drive the real game and save pictures with `await shot("name")` to `godot/.shots/NAME/`. Always use your own `--port`.
+- Scenarios (`extends Scenario`, `func run(ctx) -> void` coroutine) drive the real game and save pictures with `await shot("name")` to `godot/.shots/NAME/`. Use a separate `--port` for direct connection scenarios. For [relay scenarios](../relay/README.md) use only `--relay`.
 - Python/Blender: `blender -b --factory-startup -P script.py`. Keep generator scripts in `tools/blender/`, output glb to `assets/models/`.
 
 ## Coordinates
@@ -34,7 +34,7 @@ core/    boot.gd (autoload Bootstrap, always first, loads a downloaded patch) up
 data/    json tables (see below); data/original/ = exact dump of the browser game, never edit
 sim/     the authoritative game. Pure logic: no Nodes, no scene tree, no Input, no rendering, runs in its own Thread
 world/   map_grid.gd nav.gd map_loader.gd layout.gd map_validator.gd (pure, used by sim and client) + view/ (visual builder, client only)
-net/     sim_host.gd (thread), transport, websocket server/client, tunnel.gd, protocol.gd (encode/decode)
+net/     sim_host.gd (thread), transport, websocket server/client, relay_link.gd, protocol.gd (encode/decode)
 client/  game.gd ctx.gd player.gd weapons/ view/ entities/ crowd/ abilities/ fx/ interact.gd
 ui/      theme, main menu, lobby, hud, tab screen, glow-up picker, bench/altar pages and planner (only in the quiet), settings, dev/
 assets/  models textures audio fonts shaders icons; assets/orig = the browser game's files (temporary stand-ins)
@@ -43,7 +43,7 @@ tools/   scripts, blender/, audio/
 ```
 
 ## Threads and flow
-`SimHost` (Node, host only) owns a Thread running `Sim.step(0.05)` at 20 Hz with an inbox and an outbox (mutex). Nothing else is shared: sim and scene tree only exchange messages. `Data` tables are read only while a game runs; live tuning goes through a dev message that the sim applies between ticks. The host's own client uses the same messages through a `LocalTransport`; guests use `WebSocketTransport` (works through a cloudflared tunnel, one port). The host leaving ends the game for guests with a clear screen. `--server` runs `SimHost` headless with room codes. Messages are Dictionaries with `t`; on the wire `var_to_bytes` (objects never allowed), zstd when over 1 KB. The server validates every client message like the JS does (rate buckets, ranges, ownership).
+`SimHost` (Node, host only) owns a Thread running `Sim.step(0.05)` at 20 Hz with an inbox and an outbox (mutex). Nothing else is shared: sim and scene tree only exchange messages. `Data` tables are read only while a game runs; live tuning goes through a dev message that the sim applies between ticks. The host uses LocalLink. Online, both ends connect outward through RelayLink to a [self-hosted relay or Worker](../relay/README.md). Hosting opens no listener unless a LAN game or explicit port was chosen. WsLink handles direct connections. The host leaving ends the game for guests with a clear screen. `--server` runs `SimHost` headless with room codes. Messages are Dictionaries with `t`; on the wire `var_to_bytes` (objects never allowed), zstd when over 1 KB. The server validates every client message like the JS does (rate buckets, ranges, ownership).
 
 ## Protocol
 Same names and meaning as `../../docs/CONTRACT.md` and `../../server/game.js` (`i fire hit boom melee nade cur use revive swap card knife shield flame gum chat emote ping` in; `welcome g s e` out). Vectors are `Vector3` instead of three numbers. Differences:

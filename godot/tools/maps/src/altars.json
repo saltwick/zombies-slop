@@ -1,0 +1,8 @@
+{
+	"a": ["ice", "fire", "lightning", "holy", "toon", "shield"],
+	"b": ["lightning", "shield", "holy", "toon", "ice", "fire"],
+	"c": ["holy", "lightning", "toon", "shield", "fire", "ice"],
+	"d": ["fire", "ice", "shield", "lightning", "holy", "toon"],
+	"e": ["shield", "toon", "ice", "fire", "lightning", "holy"],
+	"f": ["toon", "holy", "fire", "ice", "shield", "lightning"]
+}

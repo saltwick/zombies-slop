@@ -42,6 +42,7 @@ static func para(text: String, width: float = 0.0) -> Label:
 static func button(text: String, fn: Callable, tip: String = "", disabled: bool = false) -> Button:
 	var b := Button.new()
 	b.text = text
+	b.custom_minimum_size.y = 35
 	b.tooltip_text = tip
 	b.disabled = disabled
 	b.focus_mode = Control.FOCUS_NONE

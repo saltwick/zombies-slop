@@ -1,7 +1,7 @@
 {
 	"maxammo": {
 		"name": "FULL POCKETS",
-		"desc": "Everybody: all guns full.",
+		"desc": "Refills all guns and any grenade pouches you bought.",
 		"icon": "powerup_maxammo",
 		"color": "#55ff88",
 		"dur": 0,

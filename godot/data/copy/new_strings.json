@@ -24,7 +24,7 @@
     "A Ward stops claws and spit, but friends can shoot out through it. An Ice Wall stops everything, your own bullets too.",
     "You carry two spells from any school. Swap one at an altar and it stays paid for: taking it back costs nothing.",
     "Glow-up offers favour the spells you carry. Leave a spell behind and its glow-ups sleep until you take it back.",
-    "Glow-up offers arrive after every fifth round. Downed and dead players still get to choose.",
+    "Pick a free spell after round 1. Glow-ups follow after rounds 3, 6, 10 and every four rounds after that. You can still choose while down.",
     "Repairing window boards pays 10 points per plank, up to 400 points each round.",
     "Melee kills pay 130 points, headshots pay 100, and body kills pay 60. Use your knife early to open doors sooner.",
     "The Idiot barely scratches you and pays 200 points when you finally put it down.",
@@ -445,7 +445,7 @@
     {
       "id": "shoot",
       "title": "Shoot",
-      "body": "Left click shoots, right click aims, R reloads, and your melee key swings your knife for quick close-range kills. You can carry up to three guns by default. Aim for the head for heavy bonus damage, and remember that cheap common guns have four mod slots so they scale deep into a run."
+      "body": "Left click shoots, right click aims, R reloads, and your melee key swings your knife for quick close-range kills. You can carry up to three guns by default. Buy grenades from the wall. Full Pockets refills them after your first purchase. Aim for the head for heavy bonus damage, and remember that cheap common guns have four mod slots so they scale deep into a run."
     },
     {
       "id": "points_and_boards",
@@ -460,7 +460,7 @@
     {
       "id": "blip_and_schools",
       "title": "Blip and spells",
-      "body": "Everyone starts with Blip on Q: hold to aim your spot, let go to pop there in a puff of confetti. Altars sell two spells each and you carry two, from any school: look at the one you want, press F once, keep running. Cast them with E and Z. With both slots full, press E or Z at the altar to replace that spell. Hold X for the wheel with everything you can hold, tap X for the gun you had before. Mix elements with friends: fire on ice makes steam, shock on water makes live water. The tutor makes Blip better; spells grow through glow-ups."
+      "body": "Hold Q to aim Blip. Let go to teleport. After round 1, pick a free spell with 1, 2 or 3. Everyone gets their own draw. Altars sell two spells each and you carry two, from any school: look at the one you want, press F once, keep running. Cast them with E and Z. With both slots full, press E or Z at the altar to replace that spell. Hold X for the wheel with everything you can hold, tap X for the gun you had before. Mix elements with friends: fire on ice makes steam, shock on water makes live water. The tutor makes Blip better; spells grow through glow-ups."
     },
     {
       "id": "bench_and_wash",
@@ -470,7 +470,7 @@
     {
       "id": "glow_ups",
       "title": "Glow-ups",
-      "body": "After every fifth round, the whole team rolls a Mild, Spicy, or Unhinged glow-up offer and picks one of three cards. Some boost stats or passives, some upgrade guns or the spells you carry, and quests unlock new moves or bonuses once you hit their goal. Press Tab whenever you want to inspect your build and quest progress. Between rounds, F on that screen opens the planner."
+      "body": "After rounds 3, 6, 10 and every four rounds after that, the team rolls a Mild, Spicy, or Unhinged glow-up offer and picks one of three cards. Some boost stats or passives, some upgrade guns or the spells you carry, and quests unlock new moves or bonuses once you hit their goal. Press Tab whenever you want to inspect your build and quest progress. Between rounds, F on that screen opens the planner."
     },
     {
       "id": "helping_friends",

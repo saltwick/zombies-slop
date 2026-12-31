@@ -4,7 +4,7 @@ signal changed(key: String)
 
 const PATH := "user://settings.json"
 const DEFAULTS := {
-	"name": "", "color": 0, "sens": 1.0, "fov": 110.0, "shake": 1.0, "flashes": 1.0,
+	"name": "", "color": 0, "solo_map": "", "solo_difficulty": "normal", "sens": 1.0, "fov": 110.0, "shake": 1.0, "flashes": 1.0,
 	"vol_master": 0.8, "vol_sfx": 1.0, "vol_music": 0.6, "vol_ui": 0.8, "vol_voice": 1.0, "vol_ambience": 0.8,
 	"quality": "high", "resolution_scale": 1.0, "upscaler": "fsr1", "aa": "fxaa",
 	"shadows": "high", "shadow_distance": 32, "shadow_lights": 2, "crowd_shadows": true,

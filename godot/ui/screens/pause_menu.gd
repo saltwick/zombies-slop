@@ -24,7 +24,9 @@ func build() -> void:
 	p.body.add_child(first)
 	for v: Array in [["pause_settings", "gear", "settings", 0.6], ["menu_how", "tutor", "how", -0.5]]:
 		p.body.add_child(StickerButton.make(Data.text(v[0]), _push.bind(v[2]), "", v[1], v[3]))
-	if Args.dev():
+	p.body.add_child(feedback_button())
+	p.body.add_child(Ui.para(Data.text("chat_hint"), 340, "", 18, Pal.MUTED))
+	if Args.panel():
 		p.body.add_child(dev_button())
 	p.body.add_child(StickerButton.make(Data.text("pause_leave"), _ask.bind("pause_leave_sure", app_call.bind("leave")), "Danger", "quit", -0.8))
 	var words: String = str(lob.get("invite", "")) if str(lob.get("invite", "")) != "" else str(lob.get("address", ""))

@@ -15,8 +15,12 @@ func run(_c: Ctx) -> void:
 	await wait(0.5)
 	var before: int = Feedback.notes().size()
 	var stood: Vector3 = ctx.player.pos
+	_start_clock()
 	key(KEY_F6)
 	check(await until(func() -> bool: return host.noting != null, 3.0), "F6 opens it")
+	await RenderingServer.frame_post_draw
+	_stop_clock("F6")
+	print("[scenario] resolution ", host.noting.shot.get_size())
 	await wait(0.4)
 	check(Input.mouse_mode == Input.MOUSE_MODE_VISIBLE, "the mouse is free")
 	check(App.paused, "alone: the time stands still")
@@ -42,9 +46,14 @@ func run(_c: Ctx) -> void:
 	check(host.noting.words.text == "this railing is looking weird", "typed: " + host.noting.words.text)
 	check(ctx.player.pos.distance_to(stood) < 0.05, "typing does not walk")
 	await shot("screen")
+	await frames(3)
+	_start_clock()
 	key(KEY_ENTER)
-	check(await until(func() -> bool: return host.noting == null, 6.0), "Enter closes it")
-	await wait(0.8)
+	Input.flush_buffered_events()
+	check(host.noting == null, "Enter closes it in the input frame")
+	await RenderingServer.frame_post_draw
+	_stop_clock("Enter")
+	check(await until(func() -> bool: return host._said.text != "" and host.outbox._jobs.is_empty(), 15.0), "the worker finished")
 	await shot("after")
 	check(Feedback.notes().size() == before + 1, "one more note")
 	var n: Dictionary = Feedback.notes()[0]
@@ -52,10 +61,10 @@ func run(_c: Ctx) -> void:
 	check(str(n["marks"][0]["behind"].get("room", "")) != "", "knows what is behind the circle: %s" % n["marks"][0]["behind"])
 	check(not App.paused, "the time runs again")
 	check(not ctx.hud.pause_open, "back in the game")
-	print("[scenario] note ", n["dir"])
+	print("[scenario] note ", n["path"])
 	host.open("feedback")
 	await wait(0.3)
-	host.window.select(n["dir"])
+	host.window.select(n["path"])
 	await wait(0.3)
 	await shot("page")
 	host.window.select("new")
@@ -87,3 +96,25 @@ func drag(a: Vector2, b: Vector2) -> void:
 			e.button_mask = MOUSE_BUTTON_MASK_LEFT
 		Input.parse_input_event(e)
 		await frames(2)
+
+var _start: int
+var _last: int
+var _worst: int
+var _draws: int
+
+func _start_clock() -> void:
+	_start = Time.get_ticks_usec()
+	_last = _start
+	_worst = 0
+	_draws = 0
+	RenderingServer.frame_post_draw.connect(_frame)
+
+func _frame() -> void:
+	var now: int = Time.get_ticks_usec()
+	_worst = maxi(_worst, now - _last)
+	_last = now
+	_draws += 1
+
+func _stop_clock(label: String) -> void:
+	RenderingServer.frame_post_draw.disconnect(_frame)
+	print("[scenario] %s to drawn %.2f ms, longest %.2f ms, %d draws" % [label, (_last - _start) / 1000.0, _worst / 1000.0, _draws])

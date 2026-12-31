@@ -1,5 +1,5 @@
 extends TestCase
-## Five rounds with real bots: every round ends and no zombie hangs about forever.
+## Six rounds with real bots: every round ends and no zombie hangs about forever.
 
 const Rig := preload("res://tests/ai_rig.gd")
 const TOO_OLD := 150.0 # seconds; a round of the bots takes about a minute
@@ -22,19 +22,21 @@ func _game(map: String, game_seed: int) -> int:
 			if r.sim.now - z.born > oldest[0]:
 				oldest[0] = r.sim.now - z.born
 				oldest[1] = "%s in round %s at %s, state %d" % [z.ty, r.sim.G["round"], z.pos, z.state]
-		return int(r.sim.G["round"]) >= 6 or r.sim.G["phase"] != "play")
-	ok(done and int(r.sim.G["round"]) >= 6, "%s: stuck in round %s after %d s, %d zombies" % [map, r.sim.G["round"], int(r.sim.now), r.sim.zombies.size()])
+		return int(r.sim.G["round"]) >= 7 or r.sim.G["phase"] != "play")
+	ok(done and int(r.sim.G["round"]) >= 7, "%s: stuck in round %s after %d s, %d zombies" % [map, r.sim.G["round"], int(r.sim.now), r.sim.zombies.size()])
 	ok(oldest[0] < TOO_OLD, "%s: %.0f s old: %s" % [map, oldest[0], oldest[1]])
-	print("      %s: 5 rounds in %d s of game time, oldest zombie %.0f s (%s), %.2f ms per tick for the brains" % [map, int(r.sim.now), oldest[0], oldest[1], r.total / 1000.0 / maxi(1, r.ticks)])
+	print("      %s: 6 rounds in %d s of game time, oldest zombie %.0f s (%s), %.2f ms per tick for the brains" % [map, int(r.sim.now), oldest[0], oldest[1], r.total / 1000.0 / maxi(1, r.ticks)])
 	r.done()
 	return swings[0]
 
-## One game says little here: the count went from 74 to 927 between seeds. So the mean of five. Measured: 450 to 480 with the bots' magic, 340 to 420 without.
+## Include round six, when the runners put pressure on bots with the free first spell.
+## Keep the same contact rate (40 ticks per round), averaged across the same five seeds.
 func _games(map: String) -> void:
 	var sum: int = 0
 	for game_seed: int in [1234, 5, 6, 7, 8]:
 		sum += _game(map, game_seed)
-	ok(sum / 5 > 200, "%s: zombies hardly ever got to anybody (%d ticks of swings a game)" % [map, sum / 5])
+	print("      %s: %d ticks of swings a game" % [map, sum / 5])
+	ok(sum / 5 > 6 * 40, "%s: zombies hardly ever got to anybody (%d ticks of swings a game)" % [map, sum / 5])
 
 func test_bots_classic() -> void:
 	_games("classic")

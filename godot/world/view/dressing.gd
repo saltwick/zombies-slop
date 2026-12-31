@@ -36,6 +36,7 @@ func build(t: WorldTrims, parent: Node3D, m: WorldMats) -> void:
 	_rugs()
 	_along_walls()
 	_marks()
+	_box_spots()
 	_banners()
 	_open_floor()
 	_overhead()
@@ -265,6 +266,29 @@ func _wall_clutter(th: Dictionary, w: Dictionary) -> void:
 		var turn: float = PI if corner > 0 else -PI * 0.5
 		bin.stamp(WorldKit.mesh("common", "spider"), Transform3D(Basis(Vector3.UP, w["yaw"]) * Basis(Vector3.BACK, turn), foot + side * 0.95 + Vector3(0, float(w["hi"]) - float(w["lo"]) - 0.4, 0) + w["n"] * 0.02))
 
+## Flat paint under the 1.72 x 0.88 m plinth. When the claw machine walks away it uncovers the whole sign.
+func _box_spots() -> void:
+	for it: Dictionary in g.items_of("box"):
+		bin.room = shell.room_ix(it["room"])
+		var at := Transform3D(Basis(Vector3.UP, it["yaw"]), PropsView.position_of(it) + Vector3.UP * 0.012)
+		var paint := Color("#ffdf91")
+		for sign: int in [-1, 1]:
+			_stripe(at, 0, sign * 0.415, 1.72, 0.05, paint)
+			_stripe(at, sign * 0.835, 0, 0.05, 0.78, paint)
+			_stripe(at, sign * 0.53, 0, 0.33, 0.055, paint)
+		var face := at.rotated_local(Vector3.RIGHT, -PI * 0.5)
+		WorldText.stamp(bin, "?", 0.70, face, Color("#443344"))
+		WorldText.stamp(bin, "?", 0.63, face.translated_local(Vector3(0, 0.015, 0.004)), Color("#fff1bd"))
+
+func _stripe(at: Transform3D, x: float, z: float, w: float, h: float, color: Color) -> void:
+	var p: Array[Vector3] = []
+	var uv: Array[Vector2] = []
+	for side: Vector2 in [Vector2(-1, 1), Vector2(1, 1), Vector2(1, -1), Vector2(-1, -1)]:
+		var v := at * Vector3(x + side.x * w * 0.5, 0, z + side.y * h * 0.5)
+		p.append(v)
+		uv.append(Vector2(v.x, v.z))
+	bin.quad(p, Vector3.UP, color, WorldMats.layer("paint"), [0.9, 1.0, 0.95, 0.8], uv)
+
 ## Paint and ironwork in the floor: a sign in the middle, lanes, drains, a stripe before raised floors. themes.json "marks": {mid, lane, drain, edge}.
 func _marks() -> void:
 	for room: String in g.rooms:
@@ -366,6 +390,9 @@ func _pipes(room: String, part: String, chance: float) -> void:
 	var out: float = {"pipe": 0.4, "pipe_s": 0.32, "cable": 0.3}[part]
 	for w: Dictionary in shell.walls:
 		if w["room"] != room or w["kind"] == WorldShell.RISER or shell.is_sky(w["span"]) or shell.is_door(w["span"]) or float(w["hi"]) < float(w["top"]) - 0.05:
+			continue
+		# Leave room for the name over a thin doorway in a low ceiling.
+		if w["kind"] == WorldShell.HEADER and float(w["hi"]) - float(w["floor"]) - drop < 3.7:
 			continue
 		if _roll(rid + int(w["dir"]), part.length() * 17) > chance * 0.8:
 			continue

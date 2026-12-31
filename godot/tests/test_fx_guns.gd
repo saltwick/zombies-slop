@@ -115,7 +115,7 @@ func test_dev_commands() -> void:
 	r.sim.message(r.p, {"t": "dev", "cmd": "perk", "id": "jug"})
 	ok(r.p.perks.has("jug"), "perk")
 	r.sim.message(r.p, {"t": "dev", "cmd": "perk", "id": "jug", "off": true})
-	ok(not r.p.perks.has("jug") and r.p.max_hp == 100.0, "perk off")
+	ok(not r.p.perks.has("jug") and r.p.max_hp == 125.0, "perk off")
 	r.sim.message(r.p, {"t": "dev", "cmd": "glow", "id": "double_jump"})
 	r.sim.message(r.p, {"t": "dev", "cmd": "quest", "n": 2})
 	ok(not Quests.earned(r.p, "double_jump") and int(r.sim.G["quest"]["step"]) == 2, "quest is the story again")

@@ -2,6 +2,22 @@
 
 Bots play the real headless sim: same messages as a client, same rules, own ammo and mana. Code: `tests/balance/`. Run: `tools/balance.sh`. Raw results: `.shots/balance/*.jsonl` (not needed by anything).
 
+## Map redesign, 0.1.1
+
+Normal, average skill, team plans, no house rules. Mean round reached, with the median in parentheses. The samples share the same seed and loadout schedule. Each solo column has 12 games per map. Four-player columns have three, so a single run moves the mean substantially.
+
+| Map | Solo before | Solo after | Four before | Four after |
+|---|---:|---:|---:|---:|
+| Gallows Court | 11.50 (10.5) | 15.58 (17.5) | 24.67 (22) | 25.67 (27) |
+| Pier Pressure | 13.00 (13) | 13.83 (15) | 24.00 (24) | 20.33 (19) |
+| Soggy Bottom Resort | 13.17 (11.5) | 13.17 (11.5) | 26.33 (26) | 27.67 (28) |
+
+The solo means span 2.42 rounds. Only Gallows reaches the goal of 15–20 on mean round. Pier has a long tail in both directions, including four runs that ended in rounds 6–7. Four-player Pier also warrants human testing at the power station stairs and at the turn off the pier.
+
+For the paired pass, freeze the game build including the first free spell, substitute only the old map data for the control, then run `tools/balance.sh maps players=1,4 seeds=3` and `tools/balance.sh maps players=1 seeds=9 first=4` on both. The second batch restarts the plan rotation. The table uses the first paired results for Gallows and Pier, then the same plans on the final Resort geometry after correcting the bot's choice of fighting spot. These are measurements of that snapshot. Later spell bot changes and a fix for a blocked drop at the slide mouth are outside the paired run.
+
+The first closed-lobby Resort pass averaged 8.42 solo. Its squads reached 19, 18 and 28, with the second game stalled. After the route and gate changes the squads finished at 28, 28 and 27. See [last downs, loops and approach times](MAP_RUNS.md) for the diagnosis and the limits of the comparison.
+
 ## How to run
 
 | Command | What | Time |

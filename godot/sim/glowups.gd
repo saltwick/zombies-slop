@@ -1,6 +1,6 @@
 class_name Glowups
 extends SimModule
-## The offer after every 5th round: one rarity for the team, three cards for each player, 25 seconds. Whoever does not choose gets one at random.
+## The first spell and later glow-ups: one rarity for the team, three cards for each player, 25 seconds. Whoever does not choose gets one at random.
 ## Every offer of the game is kept in `history`: who joins late (or was away) gets the missed ones one after the other.
 ## A player's part: p.mem["glow"] = {seen: offers done, ids: open cards, rarity, end, rerolls, bot_t}. Requirements and odds: core/progress.gd. Quests: sim/quests.gd.
 
@@ -19,14 +19,16 @@ static func mem(p: SimPlayer) -> Dictionary:
 
 # ---- offers ----
 func on_round_end(n: int) -> void:
-	if n % int(_cfg()["every"]) == 0:
+	if n == int(_cfg().first_spell):
+		new_offer("ability")
+	elif Progress.offers_after(n):
 		new_offer()
 
 func new_offer(rarity: String = "") -> void:
 	var luck: float = 0.0
 	for p: SimPlayer in sim.active():
 		luck = maxf(luck, p.stats.ask("luck", 0.0))
-	history.append(rarity if rarity != "" else str(sim.weighted(Progress.odds(history.size(), luck))))
+	history.append(rarity if rarity != "" else str(sim.weighted(Progress.odds(history.size() - history.count("ability"), luck))))
 	sim.module("rounds").call("stretch", float(_cfg()["secs"]))
 	waiting = float(sim.G["inter"]) > 0.0
 	for p: SimPlayer in sim.active():
@@ -34,25 +36,44 @@ func new_offer(rarity: String = "") -> void:
 
 ## Opens the oldest offer this player has not answered.
 func _next(p: SimPlayer) -> void:
+	if p.load_t > sim.now: # give a late player the full choice time after the map loads
+		return
 	var m: Dictionary = mem(p)
 	while (m["ids"] as Array).is_empty() and int(m["seen"]) < history.size():
 		m["rarity"] = history[int(m["seen"])]
-		m["ids"] = deal(p, m["rarity"])
+		m["ids"] = _abilities(p) if m.rarity == "ability" else deal(p, m.rarity, [], _first(m))
 		if (m["ids"] as Array).is_empty(): # took everything there is
 			m["seen"] = int(m["seen"]) + 1
 			continue
 		m["end"] = sim.now + float(_cfg()["secs"])
-		m["rerolls"] = int(p.stats.ask("glow_rerolls", 0.0))
+		m["rerolls"] = 0 if m.rarity == "ability" else int(p.stats.ask("glow_rerolls", 0.0))
 		m["bot_t"] = sim.now + float(_cfg()["bot_wait"]) * sim.rng.randf_range(0.5, 1.5)
 		sim.touch_state()
 		sim.ev_to(p, "glow", _row(p))
 
 func _row(p: SimPlayer, again: bool = false) -> Dictionary:
 	var m: Dictionary = mem(p)
-	return {"pid": p.id, "offer": (m["ids"] as Array).duplicate(), "rarity": m["rarity"], "secs": snappedf(maxf(0.0, float(m["end"]) - sim.now), 0.1), "rerolls": m["rerolls"], "again": again, "more": history.size() - int(m["seen"]) - 1}
+	var ability: bool = m.rarity == "ability"
+	return {"pid": p.id, "offer": (m.ids as Array).duplicate(), "ability": ability, "between": float(sim.G.inter) > 0.0,
+		"rarity": "mild" if ability else m.rarity, "secs": snappedf(maxf(0.0, float(m.end) - sim.now), 0.1),
+		"rerolls": m.rerolls, "again": again, "more": history.size() - int(m.seen) - 1}
+
+func _abilities(p: SimPlayer) -> Array:
+	var cards: Array = []
+	for job: String in ["damage", "control", "team"]:
+		var pool: Array[String] = []
+		for id: String in AbilityRules.all_spells():
+			if Data.row("spells", id).job == job and not p.spells.has(id):
+				pool.append(id)
+		if not pool.is_empty():
+			cards.append(pool[sim.rng.randi() % pool.size()])
+	return cards
+
+func _first(m: Dictionary) -> bool:
+	return m.seen == (1 if history[0] == "ability" else 0)
 
 ## Three different cards of this rarity; when there are not enough, the rest comes from the rarity below.
-func deal(p: SimPlayer, rarity: String, not_these: Array = []) -> Array:
+func deal(p: SimPlayer, rarity: String, not_these: Array = [], guarantee: bool = false) -> Array:
 	var out: Array = []
 	var want: int = int(_cfg()["cards"])
 	var players: int = sim.active().size()
@@ -63,6 +84,17 @@ func deal(p: SimPlayer, rarity: String, not_these: Array = []) -> Array:
 			for id: String in Data.t("glowups"):
 				if Data.row("glowups", id)["rarity"] == Progress.RARITIES[r] and not out.has(id) and not skip.has(id) and Progress.fits(id, me, players):
 					pool[id] = Progress.weight(id)
+			if guarantee and out.is_empty():
+				var owned: Dictionary = {}
+				for id: String in pool:
+					if Progress.spell_of(id) != "" and p.spells.has(Progress.spell_of(id)):
+						owned[id] = pool[id]
+				if owned.is_empty() and not skip.is_empty():
+					continue # reroll may need to keep the only upgrade for this spell
+				if not owned.is_empty():
+					var chosen: String = sim.weighted(owned)
+					out.append(chosen)
+					pool.erase(chosen)
 			var stats_left: int = int(_cfg()["stat_most"][Progress.RARITIES[r]])
 			while out.size() < want and not pool.is_empty():
 				if pool.has("heart_cards"):
@@ -96,6 +128,9 @@ func tick(_dt: float) -> void:
 		var m: Dictionary = mem(p)
 		if (m["ids"] as Array).is_empty():
 			_next(p)
+		elif m.end == INF and p.load_t <= sim.now:
+			m.end = sim.now + float(_cfg().secs)
+			sim.ev_to(p, "glow", _row(p, true))
 		elif sim.now >= float(m["end"]) or (p.bot and sim.now >= float(m["bot_t"])):
 			choose(p, sim.rng.randi() % (m["ids"] as Array).size(), not p.bot)
 		open = open or not (m["ids"] as Array).is_empty()
@@ -125,7 +160,7 @@ func _reroll(p: SimPlayer) -> void:
 	if (m["ids"] as Array).is_empty() or int(m["rerolls"]) <= 0:
 		return
 	m["rerolls"] = int(m["rerolls"]) - 1
-	m["ids"] = deal(p, m["rarity"], m["ids"])
+	m["ids"] = deal(p, m.rarity, m.ids, _first(m))
 	sim.ev_to(p, "glow", _row(p, true))
 
 func choose(p: SimPlayer, i: int, auto: bool = false) -> void:
@@ -133,7 +168,13 @@ func choose(p: SimPlayer, i: int, auto: bool = false) -> void:
 	var id: String = m["ids"][i]
 	m["ids"] = []
 	m["seen"] = int(m["seen"]) + 1
-	take(p, id, auto)
+	if m.rarity == "ability":
+		m.first_spell = id
+		if not p.bought.has(id):
+			p.bought.append(id)
+		(sim.module("altars") as Altars).take(p, id, -1 if p.spells.has("") else 0)
+	else:
+		take(p, id, auto)
 	_next(p)
 
 ## The glow-up is his. Bound ones remember the class of the gun in the hand.
@@ -179,14 +220,17 @@ func on_leave(p: SimPlayer) -> void:
 	mem(p)["end"] = INF # it waits for them
 
 func on_join(p: SimPlayer, _back: bool) -> void:
-	if not (mem(p)["ids"] as Array).is_empty():
+	if p.load_t <= sim.now and not (mem(p)["ids"] as Array).is_empty():
 		mem(p)["end"] = sim.now + float(_cfg()["secs"])
 
 func join_events(p: SimPlayer) -> Array:
-	return [] if (mem(p)["ids"] as Array).is_empty() else [_row(p, true).merged({"k": "glow"})]
+	return [] if p.load_t > sim.now or (mem(p)["ids"] as Array).is_empty() else [_row(p, true).merged({"k": "glow"})]
 
 func player_row(p: SimPlayer, row: Dictionary) -> void:
-	if not ((p.mem.get("glow", {}) as Dictionary).get("ids", []) as Array).is_empty():
+	var m: Dictionary = p.mem.get("glow", {})
+	if m.has("first_spell"):
+		row.first_spell = m.first_spell
+	if not (m.get("ids", []) as Array).is_empty():
 		row["choosing"] = true
 
 func dev(p: SimPlayer, m: Dictionary) -> bool:

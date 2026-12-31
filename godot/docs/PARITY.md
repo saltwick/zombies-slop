@@ -24,7 +24,7 @@
 | Client tries again after 0.4 s, doubling, at most 4 s | `client/net.js:42` | `net/net_client.gd:101` | same | test_parity_reconnect_waits_longer_each_time |
 | Chat typed while offline is sent later | `client/net.js:24` | `net/net_client.gd:51` | same | test_parity_chat_waits_for_the_line |
 | Snapshots per second | `shared/constants.js:8` (15) | `net/room.gd:79` (20) | on purpose | ARCHITECTURE; read only |
-| Invite: link with ?code= | `client/hud.js:59-130` | `ui/screens/lobby_screen.gd:239` (words of the tunnel or an address) | on purpose | ARCHITECTURE; test_tunnel_end_to_end |
+| Invite: link with ?code= | `client/hud.js:59-130` | `ui/screens/lobby_screen.gd` (invite code or explicit LAN address) | on purpose | ONLINE.md and tests/scenarios/online.gd |
 | Web hosting only: rooms survive a server restart, page reloads for a new version | `server/rooms.js:45-60,98` `client/net.js:57` | - | missing | web hosting only, not planned; read only |
 | Default name "Slopper n" | `server/game.js:94` | `sim/players.gd:216` | fixed | test_parity_names_and_colours |
 
@@ -130,7 +130,7 @@
 | More health perk fills you up when bought | `server/game.js:469` | `sim/perks.gd:8` | fixed | test_parity_big_lunch_fills_up |
 | Blink with its limits | `client/powers.js:28,139` | `sim/blip.gd` | on purpose | DESIGN:65 (now Blip, Q); test_like_the_browser |
 | Other powers (gale, time, rats, tether, shade) | `client/powers.js:157-259` | `sim/abilities.gd` | on purpose | DESIGN:65; test_magic_* |
-| Glow-ups every five rounds | - (new) | `sim/glowups.gd` | on purpose | DESIGN:58; test_offer |
+| Free spell after round 1 and glow-ups from round 3 | - (new) | `sim/glowups.gd` | on purpose | DESIGN:58; test_offer |
 
 ## Staying alive
 

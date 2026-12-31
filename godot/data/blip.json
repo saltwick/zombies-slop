@@ -1,7 +1,7 @@
 {
 "_note": "Blip is owned by everybody from the start. base = numbers, tree = upgrades, source id up:blip.<id>. Any altar sells them.",
-"base": {"name": "Blip", "desc": "Hold to aim, let go to be there. {range} m, {mana} mana.", "icon": "blip", "flavor": "",
-  "range": 14, "mana": 22, "cd": 0.25, "climb": 1.5, "min": 0.5, "keep_speed": 0.25, "cutout": 0.5, "hit_r": 1.6, "tags": ["blip"]},
+"base": {"name": "Blip", "desc": "Hold to aim, let go to be there. {range} m, {mana} mana. Ready again in {cd} s.", "icon": "blip", "flavor": "",
+  "range": 14, "mana": 25, "cd": 5, "climb": 1.5, "min": 0.5, "keep_speed": 0.25, "cutout": 0.5, "hit_r": 1.6, "tags": ["blip"]},
 "tree": {
   "far": {"name": "Longer Legs", "short": "Blip {0.add} m further", "icon": "blip", "cost": 1500, "flavor": "", "needs": {},
     "desc": "Blip {0.add} m further.",
@@ -16,7 +16,7 @@
     "desc": "Landing knocks everything within {0.r} m away and stuns it for {0.stun} s.",
     "effects": [{"hook": "blip", "do": "knock", "around": "me", "r": 3.5, "speed": 10, "stun": 0.6, "icd": 0.3}]},
   "spare": {"name": "One for the Road", "short": "One free spare Blip", "icon": "double", "cost": 3500, "flavor": "", "needs": {},
-    "desc": "One spare Blip that costs no mana. It comes back after {1.add} s.",
+    "desc": "One spare Blip skips the wait and costs no mana. It comes back after {1.add} s.",
     "effects": [{"stat": "ability_charges", "tag": "blip", "add": 1}, {"stat": "charge_secs", "tag": "blip", "add": 12}]},
   "decoy": {"name": "Cardboard Me", "short": "Leaves a decoy they chase", "icon": "person", "cost": 3000, "flavor": "", "needs": {},
     "desc": "Your cut-out stays for {0.secs} s and zombies within {0.r} m go for it. One at a time.",

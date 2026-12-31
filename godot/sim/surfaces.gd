@@ -487,5 +487,5 @@ func join_events(_p: SimPlayer) -> Array:
 func dev(p: SimPlayer, m: Dictionary) -> bool:
 	if m.get("cmd") != "surf":
 		return false
-	add(str(m.get("kind", "ice")), p.pos + Vector3(-sin(p.yaw), 0.0, -cos(p.yaw)) * 4.0, {"r": float(m.get("r", 2.5)), "by": p})
+	m["placed"] = add(str(m.get("kind", "ice")), p.pos + Vector3(-sin(p.yaw), 0.0, -cos(p.yaw)) * 4.0, {"r": float(m.get("r", 2.5)), "by": p}) != null
 	return true

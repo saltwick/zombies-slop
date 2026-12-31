@@ -3,6 +3,7 @@ extends Node
 ## States: menu, connecting, lobby, game, over, reconnecting. Every change comes with state_changed(state).
 
 signal state_changed(state: String)
+signal feedback_packet(m: Dictionary)
 signal lobby_changed
 signal join_failed(reason: String)    # ready-to-show text; App.last_why has the code word (version, code, full, busy, kicked, host_left ...)
 signal lobby_event(e: Dictionary)      # chat, toasts and the like while no game is on screen (lobby, game over)
@@ -16,7 +17,7 @@ const EARLY_MS := 500
 
 var state: String = "menu"
 ## {code, me, host, is_host, phase, map, difficulty, seed, rules, players: [{id, name, color, ready, host, bot, ping}],
-##  tunnel: off|starting|waiting|on|failed|missing, invite: words to paste, link: https address, address: LAN "ip:port", online: bool}
+##  invite: relay code, address: LAN only, locked: bool, invite_status: text key}
 var lobby: Dictionary = {}
 var last_why: String = ""
 var host_protocol: int = 0            # after last_why == "version": what the host speaks, compare with Protocol.VERSION. 0 = the host did not say
@@ -24,7 +25,10 @@ var game: Game = null
 var ctx: Ctx = null                   # of the running game, null outside
 var net: NetClient = null
 var server: GameServer = null         # when I host
-var tunnel: Tunnel = null
+const Relay := preload("res://net/relay_link.gd")
+var _loading_bytes := 0
+var _invite_error := ""
+var _remember_after_join := false
 var ui: Node = null
 
 const GameLoad := preload("res://client/game_load.gd")
@@ -36,6 +40,7 @@ var _quit_code: int = 0
 var _g: Dictionary = {}
 var _early: Array[Dictionary] = []    # events that came before the game scene existed
 var _auto_start: bool = false
+var _test_round: int = 0
 var paused: bool = false              # the host stopped the time, see hold()
 var _holds: Dictionary[String, bool] = {}
 var _lan: String = ""
@@ -50,6 +55,7 @@ func _ready() -> void:
 	MapRows.bodies()
 	SlideBuild.table()
 	WorldLook.rows()
+	WorldLook.values()
 	GameLoad.prepare_tags()
 	Data.reloaded.connect(GameLoad.prepare_tags)
 
@@ -69,7 +75,7 @@ func boot() -> void:
 	elif Args.has("quick"):
 		quick_play()
 	elif Args.has("host"):
-		host({"tunnel": Args.has("tunnel")})
+		host()
 	else:
 		_set_state("menu", true)
 
@@ -97,7 +103,7 @@ func _boot_server() -> void:
 	print("[server] listening on port %d, protocol %d" % [server.port, Protocol.VERSION])
 
 # ---- what the UI calls ----
-## opts: map, difficulty, seed, tunnel (bool), closed (bool: nobody can join), port, bots, name, color
+## opts: map, difficulty, seed, closed (bool: nobody can join), port, bots, name, color
 func host(opts: Dictionary = {}) -> void:
 	Trail.mark("host a game")
 	leave()
@@ -107,18 +113,30 @@ func host(opts: Dictionary = {}) -> void:
 	net = _new_client()
 	net.start_local(server.host_private(_options(opts)), _who(opts))
 	_set_state("connecting")
-	if not opts.get("closed", false):
+	server.invite_changed.connect(_refresh_lobby)
+	if not opts.get("closed", false) and (opts.has("port") or Args.has("port")):
 		var strict: bool = Args.has("port") and not opts.has("port")
 		if not server.listen(int(opts.get("port", Args.num("port", Protocol.PORT))), strict):
 			last_why = "port"
 			push_warning("no free port, friends cannot join")
-		elif opts.get("tunnel", false):
-			open_tunnel()
 
-## An address, a tunnel link, or the invite words. "host:port/ABCD" picks a room on a dedicated server.
+## The UI chooses LAN explicitly. Command-line tools can still pass an address.
 func join(address: String, opts: Dictionary = {}) -> void:
 	Trail.mark("join a game")
 	leave()
+	var line := Relay.invitation(address)
+	if not opts.get("lan", false) and (opts.get("online", false) or Relay.clean(address) != ""):
+		if line.is_empty():
+			_fail("code")
+			return
+		if line.url == "" or (line.url != Relay.endpoint() and opts.get("approved", "") != line.url):
+			_fail("offline")
+			return
+		_remember_after_join = line.url != Relay.endpoint()
+		net = _new_client()
+		net.start_online(line.url, line.code, _who(opts))
+		_set_state("connecting")
+		return
 	var to: Dictionary = Protocol.parse_address(address)
 	if to.is_empty():
 		_fail("address")
@@ -131,8 +149,10 @@ func join(address: String, opts: Dictionary = {}) -> void:
 func quick_play(opts: Dictionary = {}) -> void:
 	host(opts.merged({"closed": not Args.has("port")}))
 	_auto_start = true
+	_test_round = int(opts.get("test_round", 0))
 
 func leave() -> void:
+	_remember_after_join = false
 	Trail.mark("leave: stop net and server")
 	_auto_start = false
 	_after_start.clear()
@@ -144,16 +164,11 @@ func leave() -> void:
 		net.quit()
 		net = null
 	if server:
-		var guests: int = server.guests()
 		server.shutdown()
-		if tunnel and guests > 0:
-			OS.delay_msec(250) # the goodbye has to get through the tunnel before it falls
 		server.free()
 		server = null
 	_close_game()
-	if tunnel:
-		tunnel.free()
-		tunnel = null
+	_invite_error = ""
 	lobby = {}
 	_lan = ""
 	if state != "menu":
@@ -233,24 +248,30 @@ func send(m: Dictionary) -> void:
 	if net:
 		net.send(m)
 
-## Makes a running host reachable from anywhere. Result arrives as lobby.tunnel / invite / link with lobby_changed.
-func open_tunnel() -> void:
-	if tunnel and tunnel.state in ["failed", "missing"]: # asked to try again
-		tunnel.free()
-		tunnel = null
-	if server == null or server.port == 0 or tunnel:
+func invite_friends() -> void:
+	if not server or server.port:
 		return
-	tunnel = Tunnel.new()
-	tunnel.name = "Tunnel"
-	add_child(tunnel)
-	tunnel.changed.connect(_refresh_lobby)
-	tunnel.start(server.port)
+	var url := Relay.endpoint()
+	if url != "":
+		server.invite(url)
+		net.relay = server.relay
+	_refresh_lobby()
 
-func close_tunnel() -> void:
-	if tunnel:
-		tunnel.queue_free()
-		tunnel = null
+func open_lan() -> void:
+	if server and (not server.relay or server.relay.state == Link.CLOSED):
+		server.relay = null
+		net.relay = null
+		if not server.listen(Protocol.PORT):
+			_invite_error = "net_port"
 		_refresh_lobby()
+
+func invite_line() -> String:
+	var code := str(lobby.get("invite", ""))
+	return Relay.Address.copy_line(server.relay.origin(), code) if server and server.relay else code
+
+func lock_invites() -> void:
+	if server and server.relay:
+		server.relay.control({"op":"lock", "on": not server.relay.locked})
 
 var is_leader: bool:
 	get: return lobby.get("is_host", false)
@@ -279,8 +300,7 @@ func _options(opts: Dictionary) -> Dictionary:
 		"difficulty": str(opts.get("difficulty", Args.text("difficulty", "normal"))),
 		"seed": int(opts.get("seed", Args.num("seed", 0))),
 		"bots": int(opts.get("bots", Args.num("bots", 0))),
-		"dev": Args.dev() or bool(opts.get("dev", false)),
-		"host_dev": not Args.has("server"),
+		"dev": OS.has_feature("editor") and (Args.dev() or bool(opts.get("dev", false))),
 	}
 
 func _who(opts: Dictionary) -> Dictionary:
@@ -310,10 +330,17 @@ func _process(dt: float) -> void:
 		_advance_load()
 
 func _on_message(m: Dictionary) -> void:
+	if m["t"] == "feedback":
+		feedback_packet.emit(m)
+		return
 	if _loading:
 		if m["t"] == "g" and (m["phase"] == "lobby" or (m["phase"] == "play" and Game.key_of(m) != Game.key_of(_loading.state))):
 			_close_game()
 		else:
+			_loading_bytes += var_to_bytes(m).size()
+			if _loading.inbox.size() >= 8192 or _loading_bytes > 32 << 20:
+				_fail("rate")
+				return
 			_loading.inbox.append(m)
 			return
 	if m["t"] == "pause":
@@ -330,10 +357,13 @@ func _on_message(m: Dictionary) -> void:
 		var now: int = Time.get_ticks_msec()
 		while game and not _early.is_empty() and now - int(_early[0]["at_ms"]) > EARLY_MS:
 			_early.pop_front()
-		if _early.size() < 200:
+		if _early.size() < 200 and var_to_bytes(m).size() <= 32768:
 			_early.append(m.merged({"at_ms": now}))
 
 func _on_state(g: Dictionary) -> void:
+	if _remember_after_join and net and net.in_game and net.relay and net.relay.seats.has(net.relay.seat):
+		_remember_after_join = false
+		Relay.Address.remember(net.relay.origin())
 	var was: String = str(_g.get("phase", ""))
 	_g = g
 	var phase: String = str(g["phase"])
@@ -364,12 +394,18 @@ func _state_for(phase: String) -> String:
 
 func _start_extras() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	if Args.has("round"):
+	if _test_round > 0:
+		for cmd: String in ["god", "power", "doors"]:
+			out.append({"t": "dev", "cmd": cmd, "on": true})
+		out.append({"t": "dev", "cmd": "round", "n": _test_round, "panel": true})
+		_test_round = 0
+	elif Args.has("round"):
 		out.append({"t": "dev", "cmd": "round", "n": Args.num("round", 1)})
 	return out
 
 func _open_game(g: Dictionary, again: bool = false) -> void:
 	Trail.mark("open game: map %s, seed %s, layout %s%s" % [g.get("map"), g.get("seed"), JSON.stringify(g.get("layout", {})), ", again" if again else ""])
+	_loading_bytes = 0
 	_loading = GameLoad.new()
 	for m: Dictionary in _early:
 		if not again or Time.get_ticks_msec() - int(m["at_ms"]) <= EARLY_MS:
@@ -451,11 +487,16 @@ func _refresh_lobby() -> void:
 	var rows: Array = []
 	for r: Dictionary in _g.get("players", []):
 		rows.append({"id": r["id"], "name": r["name"], "color": r["color"], "ready": r.get("ready", false), "host": r["id"] == _g.get("host"), "bot": r.get("bot", false), "ping": r.get("ping", 0)})
+	var rlink: Relay = server.relay if server else null
+	var status := _invite_error
+	if rlink:
+		status = "net_" + rlink.close_why if rlink.state == Link.CLOSED else ("invite_starting" if rlink.state != Link.OPEN else "invite_open")
 	lobby = {
 		"code": _g.get("code", ""), "me": net.my_id, "host": _g.get("host", 0), "is_host": _g.get("host") == net.my_id, "phase": _g["phase"],
 		"map": _g.get("map", ""), "difficulty": _g.get("difficulty", ""), "seed": _g.get("seed", 0), "rules": _g.get("rules", []), "players": rows,
-		"online": server != null and server.port != 0, "address": _lan_address(), "tunnel": tunnel.state if tunnel else "off",
-		"invite": tunnel.invite if tunnel and tunnel.state in ["on", "waiting"] else "", "link": tunnel.link if tunnel and tunnel.state in ["on", "waiting"] else "",
+		"local_host": server != null, "address": _lan_address(), "locked": rlink != null and rlink.locked,
+		"invite": Relay.display(rlink.invite) if rlink and rlink.state == Link.OPEN else "",
+		"invite_status": status, "enabled": Relay.endpoint() != "",
 	}
 	if _g.has("result"):
 		lobby["result"] = _g["result"]
@@ -503,7 +544,7 @@ func request_quit(code: int = 0) -> void:
 	Trail.mark("quit, code %d" % code)
 	_quitting = true
 	_quit_code = code
-	leave() # friends hear why it ends, the tunnel and the thread stop
+	leave() # friends hear why it ends, connections and the thread stop
 
 func _exit_tree() -> void:
 	# Prototypes never enter the tree. Free their rendering instances while the

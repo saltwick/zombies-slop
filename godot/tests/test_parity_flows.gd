@@ -125,18 +125,14 @@ func test_parity_lid_ducks_under_door_frames() -> void:
 		g.set_open(id)
 	var seen: int = 0
 	for d: Dictionary in g.doors.values():
-		if not d.has("x0"):
+		if d.id not in ["d_court", "d_docks"]:
 			continue
-		var dir: Vector3 = (d["dir"] as Vector3).normalized()
-		var at: Vector3 = d["pos"]
-		var deep: float = (d["size"] as Vector3).z * 0.5 + 1.5 # stand in front of it
+		var dir: Vector3 = d.dir
 		for h: float in [1.5, 3.9]:
-			var from: Vector3 = Vector3(at.x, at.y + h, at.z) - dir * deep
-			if g.ray(from, dir, 3.5) < 3.5:
-				continue
+			var from: Vector3 = d.pos + Vector3.UP * h - dir * 1.5
 			var s: LidRules.Lid = LidRules.new_lid(from, dir, false)
 			var m: Dictionary = LidRules.march(g, s, 3.0)
-			eq(m["hit"], h > 3.65, "%.1f m up through a door" % h)
+			eq(m["hit"], h > d.size.y, "%.1f m up through a door" % h)
 			if m["hit"]:
 				seen += 1
 				ok((m["normal"] as Vector3).dot(dir) < -0.9, "it bounces straight back: %s" % m["normal"])

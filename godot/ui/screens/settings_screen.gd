@@ -2,6 +2,7 @@ class_name SettingsScreen
 extends UiScreen
 ## Tabs over the schema in core/settings.gd. Changes act at once, in a game you see them behind the panel.
 
+const OnlineDialog := preload("res://ui/screens/online_address_dialog.gd")
 const TABS := {
 	"game": ["fov", "sens", "ui_scale", "ui_motion", "shake", "flashes", "confetti"],
 	"keys": [],
@@ -42,7 +43,7 @@ func build() -> void:
 	_list = Ui.column([], 8)
 	_scroll = Ui.scroll(Ui.pad(_list, 4, 4, 14, 8))
 	p.body.add_child(_scroll)
-	p.body.add_child(Ui.row([StickerButton.make(Data.text("back"), back.emit, "Go", "back", -1.0), Ui.spring(), StickerButton.make(Data.text("settings_reset"), _reset, "", "reroll", 0.8)], 12))
+	p.body.add_child(Ui.row([StickerButton.make(Data.text("back"), back.emit, "Go", "back", -1.0), Ui.spring(), StickerButton.make(Data.text("online_address"), func() -> void: OnlineDialog.show_for(self, Callable())), StickerButton.make(Data.text("settings_reset"), _reset, "", "reroll", 0.8)], 12))
 	# what the chosen line does
 	_info_title = Ui.label("", "Heading", 30)
 	_info = Ui.para("", 330, "", 20)

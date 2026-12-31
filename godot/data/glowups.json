@@ -1,6 +1,8 @@
 {
 "thick_skin": {"name": "Thick Skin", "icon": "hp", "rarity": "mild", "kind": "stat", "stack": 3, "weight": 10, "requires": {}, "flavor": "",
   "desc": "+{0.add} max health.", "effects": [{"stat": "max_hp", "add": 40}]},
+"quick_study": {"name": "Quick Study", "icon": "time", "rarity": "mild", "kind": "ability", "stack": 8, "weight": 10, "requires": {"any_school": true}, "flavor": "",
+  "desc": "Your spells are ready {0.mul~}% sooner and cost {1.mul~}% less mana.", "effects": [{"stat": "cooldown", "tag": "ability", "mul": 0.8}, {"stat": "mana_cost", "tag": "ability", "mul": 0.85}]},
 "light_feet": {"name": "Light Feet", "icon": "boots", "rarity": "mild", "kind": "stat", "stack": 2, "weight": 10, "requires": {}, "flavor": "",
   "desc": "Move {0.mul~}% faster.", "effects": [{"stat": "move_speed", "mul": 1.08}]},
 "steady_hands": {"name": "Steady Hands", "icon": "speed", "rarity": "mild", "kind": "stat", "stack": 2, "weight": 10, "requires": {}, "flavor": "",
@@ -57,7 +59,7 @@
   "desc": "Kill {quest.need} zombies while you are in the air. Reward: a second jump in mid air.",
   "quest": {"event": "kill", "filter": {"if": "airborne"}, "need": 5, "team": false, "reward": "effects"}, "effects": [{"stat": "extra_jumps", "add": 1}]},
 "frequent_flyer": {"name": "Frequent Flyer", "icon": "blip", "rarity": "mild", "kind": "quest", "stack": 1, "weight": 8, "requires": {}, "flavor": "",
-  "desc": "Blip {quest.need} times with a zombie within 5 m. Reward: one spare Blip without mana cost, back after {1.add} s.",
+  "desc": "Blip {quest.need} times with a zombie within 5 m. Reward: one spare Blip with no wait or mana cost, back after {1.add} s.",
   "quest": {"event": "blip", "filter": {"if": "zombie_within:5"}, "need": 25, "team": false, "reward": "effects"}, "effects": [{"stat": "ability_charges", "tag": "blip", "add": 1}, {"stat": "charge_secs", "tag": "blip", "add": 12}]},
 "bum_rush": {"name": "Bum Rush", "icon": "speedlines", "rarity": "mild", "kind": "quest", "stack": 1, "weight": 8, "requires": {}, "flavor": "",
   "desc": "Slide into {quest.need} zombies. Reward: slides go {0.mul}x as far and bowl zombies over for {1.k%}% of their health.",
@@ -149,7 +151,7 @@
 "pet_goose": {"name": "Emotional Support Goose", "icon": "goose", "rarity": "unhinged", "kind": "passive", "stack": 1, "weight": 9, "requires": {}, "flavor": "",
   "desc": "A goose lives with you. It pecks a zombie near you every {0.every_s} s for {0.k%}% of its health and steals its attention.", "effects": [{"hook": "round_start", "do": "summon", "around": "me", "what": "goose", "secs": 0, "every_s": 1, "k": 0.5, "max": 1, "follow": true}]},
 "undo_button": {"name": "Undo Button", "icon": "time", "rarity": "unhinged", "kind": "ability", "stack": 1, "weight": 10, "requires": {}, "flavor": "",
-  "desc": "For {0.add} s after a Blip, pressing Blip again takes you back to where you started, with the health you had there.", "effects": [{"stat": "blip_return", "add": 3}]},
+  "desc": "For {0.add} s after a Blip, tap Blip again to go back to where you started, with the health you had there.", "effects": [{"stat": "blip_return", "add": 3}]},
 "not_today": {"name": "Not Today", "icon": "revive", "rarity": "unhinged", "kind": "passive", "stack": 1, "weight": 10, "requires": {}, "flavor": "",
   "desc": "The blow that would down you leaves you at {0.add%}% health and throws everything within {1.r} m away. Works again after {2.add} rounds.", "effects": [{"stat": "cheat_down", "add": 0.4}, {"hook": "cheated", "do": "knock", "around": "me", "r": 10, "speed": 14, "stun": 2}, {"stat": "cheat_rounds", "add": 3}]},
 

@@ -4,6 +4,7 @@ extends RefCounted
 
 var id: int
 var token: String
+var verified: bool = false       # this connection proved ownership, independent of lobby roles
 var name: String
 var color: int
 var online: bool = false

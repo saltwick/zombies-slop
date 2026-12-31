@@ -251,7 +251,7 @@ def lean(v):
     return v.replace("—", ", ") if isinstance(v, str) else v
 STRING_GROUPS = {
     "Menus": "title tagline menu_ pause_ ask_ me_ color_ name_ back how_ credits_ crash_ dev_",
-    "Lobby and joining": "lobby_ join_ tunnel_ net_ chat_ kick_ wait_ host_",
+    "Lobby and joining": "lobby_ join_ invite_ net_ chat_ kick_ wait_ host_",
     "Loading and updates": "loading_ version_ update_",
     "Settings": "settings_ set_ opt_ cost_",
     "Controls": "keys_ key_",

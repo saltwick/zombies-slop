@@ -20,6 +20,13 @@ class Hook(BaseHTTPRequestHandler):
     def log_message(self,*args): pass
     def do_POST(self):
         message = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+        if message['count'] == 1:
+            assert message['message'] == serve.FRIEND_NOTICE
+            assert json.loads(Path(message['file']).read_text())[0]['from'] == 'Iris (friend, not Sam)'
+            calls.append('friend')
+            self.send_response(204)
+            self.end_headers()
+            return
         assert set(message) == {'file','count'} and message['count'] == 2
         file = Path(message['file'])
         assert file.is_absolute() and file.parent == server.notes
@@ -64,7 +71,27 @@ with tempfile.TemporaryDirectory(dir='.shots') as root:
     for command in sys.stdin:
         action=command.strip()
         if action == 'exit': break
-        if action == 'reply':
+        if action == 'friend':
+            def submit(facts,words):
+                c=http.client.HTTPConnection(host, timeout=4)
+                c.request('POST','/api/note',json.dumps(dict(note=facts,words=words)),
+                          {'X-Dead-Silly':'feedback','Content-Type':'application/json'})
+                r=c.getresponse()
+                assert r.status == 200
+                return json.loads(r.read())
+            facts={'from':'Iris','id':'f'*32,'time':'2026-12-30 18:24:00'}
+            text='<b>Suggestion</b>'
+            assert 'id' in submit(facts,text)
+            assert submit(facts,'Changed')['duplicate']
+            assert submit(dict(facts,id='d'*32),text)['duplicate']
+            old={'time':'2026-12-30 18:20:00'}
+            serve.store(serve.NOTES/'known.json',[serve.fingerprint(old,'Copied')])
+            assert submit(old,'Copied')['duplicate']
+            assert calls.count('friend')==1
+            rows=json.loads((serve.NOTES/'comments.json').read_text())
+            assert len(rows)==3 and rows[-1]['from']=='Iris (friend, not Sam)'
+            assert rows[-1]['notice']==serve.FRIEND_NOTICE
+        elif action == 'reply':
             assert calls == ['/reject','/accept']
             rows=json.loads((serve.NOTES/'comments.json').read_text())
             assert len(rows)==2 and all(r['notified'] for r in rows)
@@ -160,6 +187,9 @@ async function feedback(p, visit, click, shot) {
   await wait(()=>document.querySelector("#notice").innerText.includes("notified"));
   await command("reply"); await p.reload(); await p.waitForSelector("blockquote");
   ok(await p.evaluate(()=>["Edited after reload","Fixed the timing.","Done","Sent"].every(t=>document.querySelector("#view").innerText.includes(t))),"sent and answered");
+  await command("friend"); await p.reload(); await p.waitForSelector("blockquote");
+  ok(await p.evaluate(()=>document.querySelector(".message").innerText.includes("Iris (friend, not Sam)") &&
+    document.querySelector(".message").innerText.includes("<b>Suggestion</b>")),"friend attribution and literal markup");
   await shot("answered");
   await click("[data-jump]");
   await wait(()=>document.querySelector(".film video")?.currentTime>0);

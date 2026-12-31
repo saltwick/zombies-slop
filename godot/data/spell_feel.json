@@ -12,7 +12,7 @@
 		"ice_lance": {"gadget": "icicle", "anim": "throw", "leaves": true, "secs": 0.38, "arm": "throw"},
 		"slip_n_slay": {"gadget": "", "aura": "frost", "anim": "stream", "hold": "open", "open": "open", "work": "ride", "secs": 0.62, "arm": "hold"},
 		"ice_wall": {"gadget": "", "aura": "frost", "anim": "raise", "hold": "fist", "open": "open", "aim": "gather", "secs": 0.55, "arm": "up"},
-		"chain_lightning": {"gadget": "", "aura": "shock", "anim": "push", "hold": "open", "open": "open", "secs": 0.42, "arm": "push"},
+		"chain_lightning": {"gadget": "", "aura": "shock", "anim": "push", "work": "stream_b", "hold": "open", "open": "open", "secs": 0.42, "arm": "push"},
 		"rush": {"gadget": "", "aura": "shock", "anim": "raise", "hold": "fist", "open": "fist", "secs": 0.55, "arm": "up"},
 		"thunderclap": {"gadget": "clapper", "anim": "slam", "hold": "fist", "open": "fist", "secs": 0.45, "arm": "up"},
 		"lightning_sprint": {"gadget": "ticket", "anim": "lift", "hold": "fist", "open": "fist", "secs": 0.5, "arm": "up"},

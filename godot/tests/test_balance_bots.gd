@@ -30,3 +30,18 @@ func test_late_rounds_keep_growing() -> void:
 	for preset: String in ["casual", "normal", "overtime"]:
 		var d: Difficulty = Difficulty.make(preset)
 		ok(d.zombie_dmg(40) > d.zombie_dmg(25) * 1.3, "%s: hits get harder after round 25" % preset)
+
+func test_camp_reachable_without_buying_another_door() -> void:
+	for id: String in ["classic", "big", "resort"]:
+		var game := Game.new({"map": id, "difficulty": "normal", "seed": 1, "players": 1, "skill": "average", "plans": ["wall"]})
+		var ways: RefCounted = game.team["ways"]
+		var sim := game.sim
+		var path: Array = ["d_pool", "d_kitchen", "d_pump_e", "d_arcade"] if id == "resort" else ["d_court"] if id == "classic" else ["d_pier"]
+		for gate: String in [""] + path:
+			if gate != "":
+				sim.grid.set_open(gate)
+				sim.nav.refresh()
+				ways.sync()
+			var route: Dictionary = ways.route(sim.grid.spawn_node, {ways.camp: true})
+			ok(not route.is_empty() and route.doors.is_empty(), "%s: cannot get to %s after %s" % [id, sim.grid.node_room(ways.camp), gate])
+		game.done()

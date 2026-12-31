@@ -196,6 +196,8 @@ func _volley(rise: bool) -> void:
 
 func _get_up(at: Vector3) -> void:
 	var sim: Sim = _m.sim
+	if sim.calm:
+		return
 	var z: Zom = sim.add_zombie("walker", at)
 	if z == null:
 		return

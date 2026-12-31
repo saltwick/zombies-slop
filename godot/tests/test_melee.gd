@@ -50,13 +50,13 @@ func test_cleave_reach_and_leap() -> void:
 func test_hits_protect() -> void:
 	var r: SimRig = _rig("falchion")
 	r.sim.damage_player(r.p, 20.0, r.at(1, 0))
-	near(r.p.hp, 80.0, 0.1, "nothing without a hit")
+	near(r.p.hp, 105.0, 0.1, "nothing without a hit")
 	_hit(r, [r.dummy(r.at(1.8, 0), 1e6)])
 	r.sim.damage_player(r.p, 20.0, r.at(1, 0))
-	near(r.p.hp, 68.0, 0.1, "40% less right after one")
+	near(r.p.hp, 93.0, 0.1, "40% less right after one")
 	r.run(1.3)
 	r.sim.damage_player(r.p, 20.0, r.at(1, 0))
-	near(r.p.hp, 48.0, 0.1, "over")
+	near(r.p.hp, 73.0, 0.1, "over")
 	r.done()
 
 func test_rhythm_and_healing() -> void:

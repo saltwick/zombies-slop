@@ -8,10 +8,15 @@ signal lost                           # connection broke, trying again
 signal back                           # and we are in again
 signal ended(why: String)             # it is over: version, code, full, busy, kicked, replaced, host_left, unreachable, lost, quit
 
+const OwnerAuth := preload("res://net/owner_auth.gd")
+const Relay := preload("res://net/relay_link.gd")
+var relay: Relay # host also keeps its local link
+var verified: bool = false
+
 const INPUT_EVERY := 0.05
 const PING_EVERY := 2.0
 const GIVE_UP := 60.0                 # seconds of failed reconnects
-const FIRST_TRY := 25.0               # seconds for the very first connection; a fresh tunnel address takes a while to be known everywhere
+const FIRST_TRY := 25.0               # seconds for the very first connection
 
 var link: Link
 var my_id: int = -1
@@ -38,6 +43,13 @@ var _queue: Array[Dictionary] = []    # chat typed while the line was dead
 ## who: {name, color, code?, create?}
 func start_local(l: LocalLink, who: Dictionary) -> void:
 	link = l
+	_start(who)
+
+func start_online(url: String, invite: String, who: Dictionary) -> void:
+	relay = Relay.new()
+	relay.invite = invite
+	link = relay
+	link.open(url)
 	_start(who)
 
 func start_remote(url: String, who: Dictionary) -> void:
@@ -71,8 +83,26 @@ func poll(dt: float) -> void:
 	_polled = now()
 	snaps.note_frame(dt)
 	for m: Dictionary in link.poll():
+		# Check the order at the transport boundary, before dispatch into game state.
+		if (m.t == "welcome" and (in_game or not _sent_join)) or (not in_game and m.t not in ["welcome", "bye", "pong", "kicked"]):
+			_end("invalid")
+			return
 		_handle(m)
 		if _done:
+			return
+	if link == relay:
+		if link.state == Link.CLOSED:
+			_end(link.close_why if link.close_why != "" else "lost")
+			return
+		var stalled: bool = relay.waiting or link.state == Link.CONNECTING
+		if in_game and stalled != reconnecting:
+			reconnecting = stalled
+			if stalled:
+				lost.emit()
+			else:
+				snaps.clear()
+				back.emit()
+		if stalled:
 			return
 	match link.state:
 		Link.OPEN:
@@ -108,6 +138,7 @@ func _run_closed(dt: float) -> void:
 		return
 	if in_game:
 		in_game = false
+		verified = false
 		reconnecting = true
 		_down_t = 0.0
 		_tries = 0
@@ -137,6 +168,11 @@ func _handle(m: Dictionary) -> void:
 			my_id = int(m.get("id", -1))
 			_token = str(m.get("token", ""))
 			in_game = true
+			verified = link.local and m.get("local_dev") == true
+			var context := "local" if link.local else (OwnerAuth.binding(relay.context(), relay.seat) if relay else "")
+			if Args.identity != null and context != "" and m.get("nonce") is PackedByteArray and m["nonce"].size() == 32:
+				var proof := OwnerAuth.sign(Args.identity, m["nonce"], my_id, context)
+				link.send({"t": "owner", "proof": proof})
 			_down_t = 0.0
 			snaps.clear()
 			var again: bool = reconnecting
@@ -148,6 +184,8 @@ func _handle(m: Dictionary) -> void:
 			joined.emit(my_id)
 			if again:
 				back.emit()
+		"owner":
+			verified = (link.local or relay != null) and Args.identity != null and m.get("ok") == true
 		"g":
 			if m.get("code") is String and m["code"] != "": # a reconnect must find this room, not make a new one
 				_join["code"] = m["code"]

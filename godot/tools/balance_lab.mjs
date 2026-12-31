@@ -30,6 +30,8 @@ function builds(what, round = 25) {
 	} else if (what === 'spells') { // one spell and the gun of that round, then the same with its unhinged glow-up
 		const G = read('glowups');
 		out['gun only'] = BY_ROUND(round);
+		if (round === 15) out['fireball + quick study x4'] = { ...BY_ROUND(round), ...one('fireball', Array(4).fill('quick_study')) };
+		if (round === 15) out['fireball + quick study x8'] = { ...BY_ROUND(round), ...one('fireball', Array(8).fill('quick_study')) };
 		for (const id in SP) if (id[0] !== '_' && !SP[id].off) out[id] = { ...BY_ROUND(round), ...one(id) };
 		for (const [g, r] of Object.entries(G)) if (r.spell && r.rarity === 'unhinged') out[`${r.spell} + ${g}`] = { ...BY_ROUND(round), ...one(r.spell, [g]) };
 	} else if (what === 'perks') {

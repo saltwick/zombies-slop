@@ -39,9 +39,9 @@ func refused(m: Dictionary) -> void:
 
 func sooner(what: String, m: Dictionary) -> void:
 	for id: String in ready:
-		if (id == "blip") == (what == "blip") and float(ready[id]) > sim.now:
+		if AbilityRules.cut_applies(what, id) and float(ready[id]) > sim.now:
 			var left: float = float(ready[id]) - sim.now
-			ready[id] = sim.now + maxf(0.0, left - float(m.get("n", 0.0)) - left * float(m.get("frac", 0.0)))
+			ready[id] = sim.now + maxf(0.0, left - float(m.get("n", 0.0)) - float(m.get("secs", 0.0)) - AbilityRules.cooldown(p.stats, id) * float(m.get("frac", 0.0)))
 
 func steers() -> bool:
 	if sim.now >= dash_end:
@@ -124,6 +124,8 @@ func _cast(id: String, at: Vector3 = Vector3.INF, target: Zom = null, secs: floa
 	var d: Vector3 = (to - bot.eye()).normalized()
 	bot._aim_at(to)
 	_say(id, "press", d, at, target.id if target != null else 0)
+	if Data.row("spells", id).get("channel", false):
+		_say(id, "release", d, Vector3.INF, 0) # tap, keep mana for an escape
 	var cost: float = AbilityRules.mana_cost(p.stats, id, p.airborne(), sim.fx_on("zoomies"))
 	mana = maxf(0.0, mana - cost)
 	ready[id] = sim.now + AbilityRules.cooldown(p.stats, id)

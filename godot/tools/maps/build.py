@@ -9,9 +9,17 @@ Levels are only for reading: heights come from the rooms. Several floor/marks pi
 import json, pathlib, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-sys.dont_write_bytecode = True
-sys.path.insert(0, str(HERE))
-from convert_old import ROOT, compact  # noqa: E402
+ROOT = HERE.parents[1]
+
+def compact(v, depth=0):
+    """JSON with one row per line: people edit these files."""
+    pad = "\t" * (depth + 1)
+    if isinstance(v, dict) and v and (depth < 1 or any(isinstance(x, (dict, list)) and len(json.dumps(x)) > 100 for x in v.values())):
+        return "{\n" + ",\n".join(f"{pad}{json.dumps(k)}: {compact(x, depth + 1)}" for k, x in v.items()) + "\n" + "\t" * depth + "}"
+    if isinstance(v, list) and v and isinstance(v[0], (dict, list)):
+        return "[\n" + ",\n".join(pad + compact(x, depth + 1) for x in v) + "\n" + "\t" * depth + "]"
+    return json.dumps(v, ensure_ascii=False)
+
 
 DIRS = {"e": (1, 0), "w": (-1, 0), "s": (0, 1), "n": (0, -1)}
 AREAS = {"ramps", "plats", "waters", "blockers", "holes"}     # all cells of one mark = one rectangle
@@ -94,6 +102,33 @@ class Build:
             if word == "marks":
                 self._marks(level, rows)
         self._rooms()
+        if "altar_sites" in self.m:
+            self._altars()
+
+    def _altars(self):
+        # First two sites sit behind the cheap exits. Deal one damage and one
+        # control/support school there. Only the school changes, never the stall.
+        deals = json.loads((HERE / "src/altars.json").read_text())
+        sites = self.m.pop("altar_sites")
+        base = deals["a"]
+        if len(sites) != 6 or len(set(base)) != 6:
+            raise MapError("expected six separate altar sites and schools")
+        spots = []
+        for index, (room, x, z, face) in enumerate(sites):
+            fx, fz = DIRS[face]
+            item_id = f"altar_{chr(ord('a') + index)}"
+            self._list("items").append(dict(id=item_id, kind="altar", school=base[index],
+                                            room=room, cx=x, cz=z, fx=fx, fz=fz))
+            spots.append(item_id)
+        self.m["schools"] = {"offered": sorted(base), "spots": spots}
+        options = []
+        for key, schools in deals.items():
+            if sorted(schools) != sorted(base) or len(set(schools[:2]) & {"fire", "lightning", "toon"}) != 1:
+                raise MapError(f"bad altar mix {key}")
+            edits = [{"op": "set", "in": "items", "id": name, "v": {"school": school}}
+                     for name, school, old in zip(spots, schools, base) if school != old]
+            options.append({"id": key, "w": 1, "do": edits})
+        self._list("variants").append(dict(id="altars", name="The altars", options=options))
 
     def _cells(self, rows):
         for z, row in enumerate(rows):

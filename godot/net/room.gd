@@ -3,6 +3,13 @@ extends RefCounted
 ## One game with its players' connections. Lives entirely inside a SimHost thread: peers in, packets out.
 ## Turns the sim's outbox (player ids) into packets for connections (peer ids).
 
+const OwnerAuth := preload("res://net/owner_auth.gd")
+var _feedback := preload("res://net/feedback_relay.gd").new()
+var public_key: CryptoKey
+var _challenge: Dictionary[int, PackedByteArray] = {}
+var _local_dev: bool
+var _binding: Dictionary[int, String] = {}
+
 const NOTED: PackedStringArray = ["@gone", "join", "create", "quit", "start", "restart", "lobby", "set", "kick", "host", "bot", "dev"] # steps for the flight recorder
 
 var sim: Sim
@@ -16,13 +23,19 @@ var packets: Array = []
 
 func setup(opts: Dictionary, scripts: Array[GDScript] = []) -> void:
 	code = str(opts.get("code", ""))
-	sim = Sim.new().setup(opts, scripts)
+	# The source flag is for the local test driver only. Remote players always prove ownership.
+	_local_dev = OS.has_feature("editor") and opts.get("dev") == true
+	sim = Sim.new().setup(opts.merged({"dev": false}, true), scripts)
+	public_key = OwnerAuth.verifier()
 	empty_since = Time.get_ticks_msec()
 	for i: int in int(opts.get("bots", 0)):
 		sim.add_bot()
 
 func handle(peer: int, m: Dictionary) -> void:
 	var t: String = m["t"]
+	if t == "@relay":
+		_binding[peer] = OwnerAuth.binding(m.room, m.seat)
+		return
 	if t in NOTED:
 		Trail.mark("message %s from player %d%s" % [t, pid_of.get(peer, -1), " " + JSON.stringify(m).left(200) if t in ["dev", "set"] else ""])
 	var p: SimPlayer = sim.players.get(pid_of.get(peer, -1))
@@ -33,11 +46,24 @@ func handle(peer: int, m: Dictionary) -> void:
 	if t == "@gone": # the connection ended, the seat stays warm for a while
 		_forget(peer)
 		if p:
-			sim.leave(p, false)
+			sim.leave(p, m.get("expired") == true) # relay has already held this seat for its grace period
+	elif t == "feedback" and p != null:
+		_feedback.handle(self, p, m)
+		return
+	elif t == "owner" and p != null:
+		if _challenge.has(peer):
+			var nonce: PackedByteArray = _challenge[peer]
+			_challenge.erase(peer)
+			p.verified = m.get("proof") is PackedByteArray and OwnerAuth.verify(public_key, nonce, p.id, _binding[peer], m["proof"])
+			sim.send_to(p, {"t": "owner", "ok": p.verified})
 	elif p != null:
 		if t == "set" and m.get("rules") is Array:
 			_set_rules(p, m["rules"])
 		sim.message(p, m)
+		if paused and t == "dev" and sim.may_dev(p):
+			# A paused room has no next tick to publish changes.
+			sim.send_state()
+			sim.ev_to(p, "roster", Snapshot.build(sim))
 		if t == "quit":
 			_forget(peer)
 			packets.append(["left", peer, ""])
@@ -81,11 +107,21 @@ func _join(peer: int, m: Dictionary) -> void:
 		var old: int = peer_of[p.id]
 		_forget(old)
 		packets.append(["left", old, "replaced"])
+	p.verified = _local_dev and peer == GameServer.LOCAL
+	if peer == GameServer.LOCAL:
+		_binding[peer] = "local"
+	if not p.verified and _binding.has(peer):
+		_challenge[peer] = Crypto.new().generate_random_bytes(32)
 	peer_of[p.id] = peer
 	pid_of[peer] = p.id
 
 func _forget(peer: int) -> void:
 	var pid: int = pid_of.get(peer, -1)
+	_binding.erase(peer)
+	_challenge.erase(peer)
+	if sim.players.has(pid):
+		sim.players[pid].verified = false
+	_feedback.forget(self, pid)
 	pid_of.erase(peer)
 	if peer_of.get(pid, -1) == peer:
 		peer_of.erase(pid)
@@ -112,9 +148,17 @@ func flush() -> void:
 					list.append(peer)
 		if list.is_empty():
 			continue
+		if m["t"] == "welcome":
+			m["room"] = code
+			if _challenge.has(list[0]):
+				m["nonce"] = _challenge[list[0]]
+			elif list[0] == GameServer.LOCAL:
+				m["local_dev"] = true
 		if m["t"] == "g":
 			m["code"] = code
 		packets.append([list, Protocol.encode(m), m["t"] == "s"])
+		if m["t"] == "welcome" and _feedback.owner != 0:
+			_feedback.offer(self, to)
 		if m["t"] == "kicked":
 			_forget(list[0])
 			packets.append(["left", list[0], "kicked"])

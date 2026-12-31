@@ -7,12 +7,12 @@ const PX := 16                   # per 2 m cell
 const FOOT := 44                 # room for the legend
 const SOLID := Color("#14121f")
 const ITEM := {
-	"wallbuy": ["G", Color("#e8e2d0")], "perk": ["P", Color("#5be37d")], "altar": ["A", Color("#c07bff")], "tutor": ["T", Color("#c07bff")],
+	"grenades": ["F", Color("#e8e2d0")], "wallbuy": ["G", Color("#e8e2d0")], "perk": ["P", Color("#5be37d")], "altar": ["A", Color("#c07bff")], "tutor": ["T", Color("#c07bff")],
 	"bench": ["B", Color("#ffb347")], "machine": ["M", Color("#ff6ad5")], "power": ["!", Color("#fff04d")], "box": ["?", Color("#4fc3ff")],
 	"portal": ["O", Color("#ff6ad5")], "exit": ["X", Color("#ff6ad5")], "shrine": ["S", Color("#ff8080")], "dial": ["D", Color("#9fb4ff")],
 	"case": ["C", Color("#4fc3ff")], "banana": ["$", Color("#ffe14d")],
 }
-const LEGEND := "G GUN  P PERK  A ALTAR  T TUTOR  B BENCH  M MACHINE  ! POWER  ? BOX  O PORTAL  C CASE  $ BANANA  + QUEST"
+const LEGEND := "G GUN  F GRENADES  P PERK  A ALTAR  T TUTOR  B BENCH  M MACHINE  ! POWER  ? BOX  O PORTAL  C CASE  $ BANANA  + QUEST"
 const GLYPHS := {
 	"A": "757550", "B": "656560", "C": "344430", "D": "655560", "E": "746470", "F": "746440", "G": "345530", "H": "557550", "I": "722270", "J": "111520", "K": "556550", "L": "444470", "M": "577550", "N": "655550",
 	"O": "255520", "P": "656440", "Q": "255730", "R": "656550", "S": "342160", "T": "722220", "U": "555570", "V": "555520", "W": "557750", "X": "552550", "Y": "552220", "Z": "712470",

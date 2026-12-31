@@ -72,7 +72,7 @@ func bot_play(p: SimPlayer) -> void:
 func dev(p: SimPlayer, m: Dictionary) -> bool:
 	if m.get("cmd") != "card":
 		return false
-	if not held.has(p):
+	if not held.has(p) or (m.get("panel", false) and p.weapon().id != "cards"):
 		sim.give_weapon(p, "cards")
 	if held.has(p):
 		held[p].stage(m)

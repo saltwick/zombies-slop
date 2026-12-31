@@ -172,11 +172,13 @@ func tick(dt: float) -> void:
 		aura.want = 0.4 if riding else 1.0
 	elif aiming or _show_t > 0.0:
 		aura.want = 0.75
+	if ab.input.channeling():
+		aura.want = lerpf(0.20, 0.57, float(ctx.setting("flashes")))
 	var b: float = ctx.player.bob
 	var amp: float = ctx.player.move_amt
 	var sway := Vector3(cos(b) * 0.006 * amp, sin(b * 2.0) * 0.006 * amp + sin(ab.clock * 1.8) * 0.003, 0.0)
 	if working or aiming:
-		sway += Vector3(sin(ab.clock * 31.0), cos(ab.clock * 27.0), 0.0) * 0.0012 * (1.0 + ab.running.t if working and not riding else 1.0)
+		sway += Vector3(sin(ab.clock * 31.0), cos(ab.clock * 27.0), 0.0) * 0.0012 * (1.0 + ab.running.t if working and not riding and not ab.input.channeling() else 1.0)
 	var no: float = sin(_no * 42.0) * _no * 0.12
 	model.transform = Transform3D(Basis.from_euler(_rot + Vector3(0.0, no * 3.0, 0.0)), _pos + sway + Vector3(no, 0.0, 0.0))
 	model.aim(ELBOW, 0.85)

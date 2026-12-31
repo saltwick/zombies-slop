@@ -96,7 +96,7 @@ func _mark(m: Dictionary, r: Rect2, w: float, c: Color) -> void:
 			draw_polyline(pts, c, w, true)
 
 ## The picture with the marks on it in full size. Null without a screen.
-func render(owner: Node, s: Vector2i) -> Image:
+func render(owner: Node, s: Vector2i) -> SubViewport:
 	if DisplayServer.get_name() == "headless":
 		return null
 	var view := SubViewport.new()
@@ -108,7 +108,4 @@ func render(owner: Node, s: Vector2i) -> Image:
 	twin.size = s
 	view.add_child(twin)
 	owner.add_child(view)
-	await RenderingServer.frame_post_draw
-	var img: Image = view.get_texture().get_image()
-	view.queue_free()
-	return img
+	return view

@@ -46,9 +46,15 @@ func is_llama_round(n: int) -> bool:
 func on_round_start(n: int) -> void:
 	due = is_llama_round(n)
 	if due:
-		sim.later(4.0, func() -> void:
-			if due and int(sim.G["round"]) == n and not sim.hold_rounds:
-				spawn())
+		sim.later(4.0, _due.bind(n))
+
+func _due(n: int) -> void:
+	if not due or int(sim.G["round"]) != n or sim.hold_rounds:
+		return
+	if sim.calm:
+		sim.later(1.0, _due.bind(n))
+	else:
+		spawn()
 
 func pending() -> int: # one more still has to come: the round goes on
 	return 1 if due else 0
