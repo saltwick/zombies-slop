@@ -33,6 +33,12 @@ static func make(in_game: bool) -> ChatBox:
 
 func _ready() -> void:
 	add_to_group("chat_boxes")
+	Settings.prompts_changed.connect(_prompt)
+	_prompt()
+
+func _prompt() -> void:
+	edit.placeholder_text = Data.text("pad_chat" if Controls.using_pad else "chat_hint_short")
+	queue_redraw()
 
 func has_chat() -> bool:
 	return is_visible_in_tree() and (edit.visible or (not _lines.is_empty() and _t - _lines[-1]["t"] < 9.0))

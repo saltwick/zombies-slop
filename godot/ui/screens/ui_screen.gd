@@ -9,6 +9,7 @@ var ui: Node             # UiRoot, null in the gallery
 var first: Control
 var can_close: bool = true
 var talk: ChatBox
+var leave: Control          # controller: B goes here first, so one press never ends a game for everybody
 
 func _init() -> void:
 	Ui.full(self)
@@ -76,4 +77,10 @@ func dev_button() -> StickerButton:
 	return b
 
 func feedback_button() -> StickerButton:
-	return StickerButton.make(Data.text("feedback_button"), func() -> void: get_tree().call_group("dev_panel", "take_feedback"), "Teal", "copy", 0.5)
+	var b := StickerButton.make("", func() -> void: get_tree().call_group("dev_panel", "take_feedback"), "Teal", "copy", 0.5)
+	Settings.prompts_changed.connect(_feedback_text.bind(b))
+	_feedback_text(b)
+	return b
+
+func _feedback_text(b: Button) -> void:
+	b.text = Data.text("pad_feedback" if Controls.using_pad else "feedback_button")

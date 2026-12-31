@@ -54,7 +54,7 @@ func build() -> void:
 
 func _left() -> Control:
 	_count_label = Ui.label("", "Title", 46)
-	var leave: StickerButton = StickerButton.make(Data.text("lobby_leave"), func() -> void: app_call("leave"), "", "back", -1.2)
+	leave = StickerButton.make(Data.text("lobby_leave"), func() -> void: app_call("leave"), "", "back", -1.2)
 	var head := Ui.row([leave, Ui.gap(8), _count_label], 14)
 	var seats: GridContainer = Ui.grid(4, 14)
 	for i: int in SEATS:

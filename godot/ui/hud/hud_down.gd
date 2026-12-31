@@ -48,8 +48,8 @@ func _draw() -> void:
 		var who: String = _sig.get_slice("|", 1)
 		if who != "":
 			Sketch.text(ci, UiTheme.bold, Vector2(x, c.y + 43), Data.text("dead_watch", {"name": who}), 20, Pal.CYAN)
-			KeyCap.draw_cap(ci, Rect2(r.end.x - 92, c.y + 20, 30, 34), "mouse_l")
-			KeyCap.draw_cap(ci, Rect2(r.end.x - 54, c.y + 20, 30, 34), "mouse_r")
+			KeyCap.draw_cap(ci, Rect2(r.end.x - 92, c.y + 20, 30, 34), KeyCap.label_for("fire"))
+			KeyCap.draw_cap(ci, Rect2(r.end.x - 54, c.y + 20, 30, 34), KeyCap.label_for("ads"))
 	else:
 		var kx: float = x
 		for v: Array in [["help", "down_help"], ["honk", "down_honk"]]:

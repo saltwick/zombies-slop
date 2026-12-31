@@ -83,6 +83,9 @@ func _look(it: Dictionary) -> Dictionary:
 	return {"icon": str(row.get("icon", "glow_ability")), "name": str(row.get("name", "")), "note": note, "tone": Pal.SCHOOL.get(str(row.get("school", "")), Pal.MAGIC), "key": Controls.label(SpellInput.KEYS[mini(int(it["i"]), 2)])}
 
 func tick(dt: float) -> void:
+	if open and Controls.using_pad:
+		_v = Controls.stick(true) * LEASH
+		_aim()
 	_t += dt
 	var was: float = _k
 	_k = move_toward(_k, 1.0 if open else 0.0, dt / 0.1)
@@ -97,7 +100,7 @@ func _line(it: Dictionary) -> String:
 	match str(it["kind"]):
 		"spell": return UiData.fill(AbilityRules.numbers(ctx.stats, it["id"])) if it["ok"] else Data.text("wheel_empty_spell")
 		"gun": return Data.text("wheel_draw") if it["ok"] else Data.text("wheel_empty_gun")
-	return Data.text("wheel_use" if it["ok"] else "wheel_empty_nade")
+	return Data.text("wheel_pad_use", {"key": Controls.label("fire")}) if Controls.using_pad and it["ok"] else Data.text("wheel_use" if it["ok"] else "wheel_empty_nade")
 
 func _draw() -> void:
 	if _k <= 0.0 or items.is_empty():
@@ -130,12 +133,14 @@ func _draw() -> void:
 			fs -= 1
 		Sketch.text(ci, UiTheme.display, m + Vector2(0, 34), nm, fs, Color(Pal.INK, _k), 0, 1)
 		Sketch.text(ci, UiTheme.bold, m + Vector2(0, 54 if known else 8), l["note"], 17, Color(Pal.INK, _k * 0.85), 0, 1)
-		var cap := Vector2.from_angle(a) * 236.0 * pop
-		KeyCap.draw_cap(ci, Rect2(o + cap - Vector2(maxf(15.0, Sketch.width(UiTheme.display, l["key"], 19) * 0.5 + 8.0), 14), Vector2(maxf(30.0, Sketch.width(UiTheme.display, l["key"], 19) + 16.0), 28)), l["key"])
+		var wide: float = maxf(15.0, Sketch.width(UiTheme.display, l["key"], 19) * 0.5 + 8.0)
+		var cap := Vector2.from_angle(a)
+		cap *= (236.0 + (wide - 15.0) * absf(cap.x) + 16.0 * maxf(0.0, cap.y)) * pop      # off the words, however long the name of the button
+		KeyCap.draw_cap(ci, Rect2(o + cap - Vector2(wide, 14), Vector2(wide * 2.0, 28)), l["key"])
 	Sketch.shape(ci, Sketch.circle(c, 80, 3, 0.03, 26), Color(Pal.NIGHT, 0.95 * _k), 4.0, Vector2(3, 5))
 	draw_circle(c + _v * 0.5, 9, Color(Pal.INK, _k))
 	draw_circle(c + _v * 0.5, 6, Color(Pal.GOLD, _k))
-	var line: String = Data.text("wheel_hint") if _hot < 0 else _line(items[_hot])
+	var line: String = Data.text("wheel_pad" if Controls.using_pad else "wheel_hint") if _hot < 0 else _line(items[_hot])
 	var para := TextParagraph.new()
 	para.width = 620
 	para.alignment = HORIZONTAL_ALIGNMENT_CENTER

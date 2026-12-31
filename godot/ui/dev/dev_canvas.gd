@@ -7,6 +7,24 @@ var tool: String = "pen"
 var color: Color = Color.RED
 var marks: Array[Dictionary] = []      # {tool, color, points: PackedVector2Array}
 var _live: bool = false
+var _cursor := Vector2(0.5, 0.5)
+
+func point(v: Vector2, dt: float) -> void:
+	if v.is_zero_approx():
+		return
+	var r := area()
+	_cursor = (_cursor + v * 640.0 * dt / r.size).clamp(Vector2.ZERO, Vector2.ONE)
+	var motion := InputEventMouseMotion.new()
+	motion.position = r.position + r.size * _cursor
+	_gui_input(motion)
+	queue_redraw()
+
+func pen() -> void:
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = not _live
+	press.position = area().position + area().size * _cursor
+	_gui_input(press)
 
 func _init() -> void:
 	mouse_default_cursor_shape = Control.CURSOR_CROSS
@@ -70,6 +88,10 @@ func _draw() -> void:
 	for m: Dictionary in marks:
 		_mark(m, r, w * 2.0, Color(0, 0, 0, 0.55))
 		_mark(m, r, w, m["color"])
+	if Controls.using_pad and not get_viewport() is SubViewport:
+		var at := r.position + r.size * _cursor
+		draw_circle(at, 10, Pal.INK)
+		draw_circle(at, 7, color if _live else Pal.PAPER_LIGHT)
 
 func _mark(m: Dictionary, r: Rect2, w: float, c: Color) -> void:
 	var pts := PackedVector2Array()

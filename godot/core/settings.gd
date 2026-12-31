@@ -1,8 +1,10 @@
 extends Node
 ## Persistent client preferences. CLI overrides last for this launch only.
 signal changed(key: String)
+signal prompts_changed
 
 const PATH := "user://settings.json"
+var path := PATH
 const DEFAULTS := {
 	"name": "", "color": 0, "solo_map": "", "solo_difficulty": "normal", "sens": 1.0, "fov": 110.0, "shake": 1.0, "flashes": 1.0,
 	"vol_master": 0.8, "vol_sfx": 1.0, "vol_music": 0.6, "vol_ui": 0.8, "vol_voice": 1.0, "vol_ambience": 0.8,
@@ -11,7 +13,10 @@ const DEFAULTS := {
 	"ssao": true, "glow": true, "volumetric_fog": false, "fx_quality": 1.0,
 	"crowd_lod_bias": 0.6, "decor_density": 1.0, "foliage": true, "texture_filter": "8x",
 	"smooth": true, "picked": false, "fps_cap": 0, "vsync": "enabled", "window_mode": "fullscreen", "resolution": WindowFit.NATIVE, "size": "1600x900", "screen": "",
-	"confetti": false, "ui_scale": 1.0, "ui_motion": true, "keys": {}
+	"confetti": false, "ui_scale": 1.0, "ui_motion": true, "keys": {}, "padbinds": {},
+	"pad_x": 250, "pad_y": 165, "pad_aim": 0.55, "pad_invert": false, "pad_swap": false,
+	"pad_left": 0.16, "pad_right": 0.14, "pad_curve": 1.6, "pad_help": true, "pad_rumble": 0.6,
+	"pad_sprint": true, "pad_slide": false, "pad_ads": false, "pad_style": "auto"
 }
 # Each column is low, medium, high, ultra.
 const PRESETS := ["low", "medium", "high", "ultra"]
@@ -25,6 +30,20 @@ const LEVELS := {
 }
 # Enumerations have options, sliders have min/max/step. Bool defaults are switches.
 const SCHEMA := {
+	"pad_x":{"min":40,"max":600,"step":5,"desc":"How far you turn in one second at full tilt."},
+	"pad_y":{"min":40,"max":480,"step":5,"desc":"How fast you look up and down."},
+	"pad_aim":{"min":0.1,"max":1.5,"step":0.05,"desc":"Turn this fast while aiming, as a share of your usual speed."},
+	"pad_invert":{"desc":"Push the look stick up to look down."},
+	"pad_swap":{"desc":"Move with the right stick and look with the left."},
+	"pad_left":{"min":0,"max":0.5,"step":0.01,"desc":"Ignore small moves near the middle of the left stick."},
+	"pad_right":{"min":0,"max":0.5,"step":0.01,"desc":"Ignore small moves near the middle of the right stick."},
+	"pad_curve":{"min":1,"max":3,"step":0.1,"desc":"Higher numbers make small turns slower. Full turns stay just as fast."},
+	"pad_help":{"desc":"Slow your turn a little as you aim past a zombie you can see."},
+	"pad_rumble":{"min":0,"max":1,"step":0.05,"desc":"Set how much the controller shakes. Zero turns it off."},
+	"pad_sprint":{"desc":"Press once to sprint and again to stop. Turn off to hold instead."},
+	"pad_slide":{"desc":"Press once to hold the slide button and again to let go."},
+	"pad_ads":{"desc":"Press once to aim and again to stop. Turn off to hold instead."},
+	"pad_style":{"options":["auto","xbox","playstation","nintendo","deck"],"desc":"Choose which button names to show."},
 	"quality":{"options":["low","medium","high","ultra","custom"],"desc":"Set graphics options together.","cost":"variable"},
 	"smooth":{"desc":"Lower the render scale, then the quality, while frames drop below 40.","cost":"none"},
 	"window_mode":{"options":["fullscreen","borderless","windowed"],"desc":"Choose how the game fills your display.","cost":"none"},
@@ -72,12 +91,17 @@ var _detecting := false
 var _smooth := KeepSmooth.new()
 var _chosen: Dictionary = {}   # what quality was before "keep it smooth" lowered it
 
+func read_file() -> void:
+	values = DEFAULTS.duplicate(true)
+	var existing := Data.read_json(path)
+	for key: String in existing:
+		values[key] = _checked(key, existing[key])
+	_saved = values.duplicate(true)
+
 func _ready() -> void:
-	var first := not FileAccess.file_exists(PATH)
+	var first := not FileAccess.file_exists(path)
 	if not first:
-		var existing := Data.read_json(PATH)
-		for key: String in existing:
-			values[key] = _checked(key, existing[key])
+		read_file()
 	elif not OS.has_feature("template"): # players start on the full screen, developers in a window
 		values.window_mode = "windowed"
 	_saved = values.duplicate(true)
@@ -103,6 +127,13 @@ func _ready() -> void:
 		_detect.call_deferred()
 
 func _checked(key: String, v: Variant) -> Variant:
+	if key == "padbinds" and v is Dictionary:
+		var clean := {}
+		for a: String in v:
+			if v[a] is Array and v[a].size() in [1, 2] and v[a].all(func(b: Variant) -> bool: return b is String and b != ""):
+				if a != "magic" or (v[a].size() == 1 and not v[a][0].begins_with("m+")):
+					clean[a] = v[a]
+		return clean
 	var meta: Dictionary = SCHEMA.get(key, {})
 	if key in ["size", "resolution"]:
 		var xy: Vector2i = WindowFit.parse(str(v))
@@ -159,6 +190,8 @@ func put(key: String, v: Variant, by_hand: bool = true) -> void:
 			apply(get_viewport(), _env_ref.get_ref() if _env_ref else null)
 	_saved[key] = v
 	changed.emit(key)
+	if key in ["keybinds", "padbinds", "pad_style"]:
+		prompts_changed.emit()
 	save()
 
 # ---- keep it smooth: only `values` change, never what is saved
@@ -194,11 +227,11 @@ func _lower() -> void:
 	apply(get_viewport(), _env_ref.get_ref() if _env_ref else null)
 
 func save() -> void:
-	var f := FileAccess.open(PATH + ".tmp", FileAccess.WRITE)
+	var f := FileAccess.open(path + ".tmp", FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(_saved, "\t"))
 		f.close()
-		DirAccess.rename_absolute(ProjectSettings.globalize_path(PATH + ".tmp"), ProjectSettings.globalize_path(PATH))
+		DirAccess.rename_absolute(ProjectSettings.globalize_path(path + ".tmp"), ProjectSettings.globalize_path(path))
 
 func _display() -> void:
 	if DisplayServer.get_name() == "headless":

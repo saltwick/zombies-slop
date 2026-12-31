@@ -47,7 +47,12 @@ func _refresh() -> void:
 	var old: Control = _page
 	var left := Ui.column([_scores(g), _run(g)], 34)
 	if Rules.quiet(g):
-		left.add_child(Ui.row([KeyCap.make("interact", 40), Ui.label(Data.text("tab_plan"), "Display", 24, Pal.PAPER_LIGHT)], 10))
+		var plan := Ui.row([], 10)
+		if Controls.using_pad and Controls.shared():
+			plan.add_child(Ui.label(Data.text("pad_hold"), "Display", 24, Pal.PAPER_LIGHT))
+		plan.add_child(KeyCap.make("interact", 40))
+		plan.add_child(Ui.label(Data.text("tab_plan"), "Display", 24, Pal.PAPER_LIGHT))
+		left.add_child(plan)
 	left.custom_minimum_size.x = 640
 	left.size_flags_stretch_ratio = 0.72
 	var row := Ui.row([left, Ui.wide(_mine(hud.ctx.me))], 30)
@@ -144,7 +149,7 @@ func _mine(m: Dictionary) -> Control:
 			a.add_child(_loot(v[0], v[1]))
 	_title(a, "tab_magic")
 	if m.get("id") == hud.ctx.my_id and SpellSwap.useful(hud.ctx):
-		a.add_child(Ui.label(Data.text("swap_where"), "Note", 16))
+		a.add_child(Ui.label(Data.text("pad_swap_where", {"key": Controls.label("menu")}) if Controls.using_pad else Data.text("swap_where"), "Note", 16))
 	for id: Variant in m.get("spells", []):
 		a.add_child(_spell(str(id), glows, m))
 	a.add_child(_blip((m.get("schools", {}) as Dictionary).get("blip", {})))

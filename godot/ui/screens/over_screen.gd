@@ -38,7 +38,7 @@ func build() -> void:
 	holder.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_go = StickerButton.make(Data.text("over_again"), _again, "Go", "reroll", -1.0)
 	var lob: StickerButton = StickerButton.make(Data.text("over_lobby"), func() -> void: app_call("to_lobby"), "Big", "host", 0.8)
-	var leave: StickerButton = StickerButton.make(Data.text("pause_leave"), func() -> void: app_call("leave"), "", "quit", -0.6)
+	leave = StickerButton.make(Data.text("pause_leave"), func() -> void: app_call("leave"), "", "quit", -0.6)
 	leave.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var host: bool = bool(lobby().get("is_host", true))
 	_note = Ui.label(Data.text("over_wait"), "OnNight", 22)

@@ -9,6 +9,8 @@ const LOOK := { # id in the text table how_to_play -> icon, colour, keys
 	"glow_ups": ["glow", Color("#74c95a"), ["card1", "card2", "card3", "score"]], "helping_friends": ["revive", Color("#ff9cbc"), ["interact", "help"]],
 }
 
+var _labels: Array[Label] = []
+
 func build() -> void:
 	dim(0.7)
 	var head: Label = Ui.label(Data.text("how_title"), "Title", 60)
@@ -18,6 +20,8 @@ func build() -> void:
 	var pages: Variant = Data.strings.get("how_to_play", [])
 	for n: Dictionary in pages:
 		grid.add_child(_note(n))
+	Settings.prompts_changed.connect(_refresh)
+	_refresh()
 	var c := CenterContainer.new()
 	c.add_child(grid)
 	Ui.full(c)
@@ -42,10 +46,21 @@ func _note(n: Dictionary) -> Control:
 	top.add_theme_stylebox_override("panel", SketchBox.make(look[1], {"seed": i + 4, "ink": 2.5, "shadow": Vector2.ZERO, "pad": Vector2(10, 5)}))
 	top.add_child(Ui.row([UiIcon.make(look[0], 58), title], 10))
 	p.body.add_child(top)
-	p.body.add_child(Ui.para(str(n.get("body", "")), 322, "", 16))
+	var words := Ui.para("", 322, "", 16)
+	p.body.add_child(words)
+	_labels.append(words)
 	p.body.add_child(Ui.spring())
 	var keys := Ui.row([], 6)
 	for k: String in look[2]:
 		keys.add_child(KeyCap.make(k, 32))
 	p.body.add_child(keys)
 	return Ui.tilt(p, [-0.9, 0.6, -0.5, 0.8, 0.7, -0.6, 0.9, -0.7][maxi(i, 0)])
+
+func _refresh() -> void:
+	var labels := {}
+	for a: String in Controls.PAD:
+		labels[a] = Controls.label(a)
+	for i: int in _labels.size():
+		var n: Dictionary = Data.strings.how_to_play[i]
+		var key := "pad_how_" + str(n.id)
+		_labels[i].text = Data.text(key, labels) if Controls.using_pad and Data.strings.has(key) else str(n.get("body", ""))

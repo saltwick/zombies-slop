@@ -50,7 +50,7 @@ func refresh() -> void:
 		if list.size() > 1:
 			guns.add_child(Ui.para(Data.text("bench_hold"), 300, "Note", 16))
 		p.body.add_child(Ui.row([guns, _detail(w)], 26))
-	p.body.add_child(Ui.label(Data.text("shop_close", {"key": KeyCap.label_for("interact")}), "Note", 17))
+	p.body.add_child(Ui.label(Data.text("pad_close", {"key": Controls.pad_name("b")}) if Controls.using_pad else Data.text("shop_close", {"key": KeyCap.label_for("interact")}), "Note", 17))
 
 func _ammo(out: VBoxContainer, w: Dictionary) -> void:
 	var cost: int = Progress.ammo_cost(w, shop.hud.ctx.G, _me())
@@ -173,7 +173,7 @@ func _table(out: VBoxContainer, w: Dictionary, full: bool) -> void:
 		b.disabled = not can
 		b.pressed.connect(_buy_mod.bind(i))
 		if InputMap.has_action("card%d" % (i + 1)): # luck lays out a fourth, that one is for the mouse
-			(b.find_child("row", true, false) as Control).add_child(KeyCap.make("card%d" % (i + 1), 30))
+			(b.find_child("row", true, false) as Control).add_child(KeyCap.make(Controls.pad_name("a"), 30, false) if Controls.using_pad else KeyCap.make("card%d" % (i + 1), 30))
 		grid.add_child(b)
 	out.add_child(grid)
 	out.add_child(Ui.para(Data.text("bench_table_text"), 0, "Note", 16))

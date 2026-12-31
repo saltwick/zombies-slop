@@ -225,6 +225,7 @@ func after_shot(s: WeaponSlot) -> void:
 		ctx.player.rig.fov += float(feel.get("fov", 0.0)) * (0.5 if ads > 0.5 else 1.0) * clampf(float(Settings.value("shake")), 0.0, 1.0)
 	view.shoot(s, strength)
 	sound(str(s.def.get("sfx", s.id)), {"rate": (1.13 if s.pap else 1.0) * randf_range(0.97, 1.03)})
+	Controls.buzz(0.46, 0.05)
 	fired.emit(s)
 
 # ---- state from the server ----

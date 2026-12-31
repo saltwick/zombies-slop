@@ -144,6 +144,7 @@ func _on_dmg(e: Dictionary) -> void:
 	if _mine(e):
 		rig.shake(clampf(float(e.get("amt", 20)) / 90.0, 0.15, 0.6))
 		rig.jolt()
+		Controls.buzz(0.85, 0.12)
 		stop_dance()
 
 func _shake_from(at: Variant, reach: float, strength: float) -> void:
@@ -151,6 +152,7 @@ func _shake_from(at: Variant, reach: float, strength: float) -> void:
 		var d: float = Vector2(at.x - pos.x, at.z - pos.z).length()
 		if d < reach:
 			rig.shake(strength * (1.0 - d / reach))
+			Controls.buzz(0.8 * (1.0 - d / reach), 0.14)
 
 func _on_slam(e: Dictionary) -> void:
 	var boss_fight: bool = int((ctx.G.get("quest", {}) as Dictionary).get("step", 0)) == 5
@@ -277,6 +279,27 @@ func _keys_look(dt: float) -> void:
 	yaw = wrapf(yaw + Input.get_axis("look_right", "look_left") * 2.3 * dt, -PI, PI)
 	pitch = clampf(pitch + Input.get_axis("look_down", "look_up") * 1.6 * dt, -1.54, 1.54)
 
+func _stick_look(dt: float) -> void:
+	if (ctx.abilities and ctx.abilities.wheel_open) or Controls.stick(true).is_zero_approx():
+		return
+	var aim: bool = ctx.weapons != null and ctx.weapons.get("ads") > 0.0
+	var slow := Controls.using_pad and bool(Settings.value("pad_help")) and not dead and _near_zombie()
+	var turn := Controls.turn(aim, slow) * dt
+	yaw = wrapf(yaw - turn.x, -PI, PI)
+	pitch = clampf(pitch - turn.y, -1.54, 1.54)
+
+func _near_zombie() -> bool:
+	var eye := eye_pos()
+	var forward := look_dir()
+	for z: ZView in ctx.zombies.values():
+		if z.state in [E.ZS.SPAWN, E.ZS.DEAD]:
+			continue
+		var delta := z.pos + Vector3.UP * z.height * 0.65 - eye
+		var dist := delta.length()
+		if dist > 0.1 and dist < 35.0 and forward.dot(delta) > dist * 0.996 and ctx.grid.ray(eye, delta / dist, dist) >= dist - 0.01:
+			return true
+	return false
+
 func _hold_mouse(menu: bool) -> void:
 	if auto or DisplayServer.get_name() == "headless":
 		return
@@ -295,6 +318,7 @@ func _exit_tree() -> void:
 func _process(dt: float) -> void:
 	if ctx == null:
 		return
+	var elapsed := dt
 	dt = minf(dt, 0.05)
 	var menu: bool = ctx.menu_open()
 	_hold_mouse(menu)
@@ -305,6 +329,7 @@ func _process(dt: float) -> void:
 	emote_t = maxf(0.0, emote_t - dt)
 	if not menu:
 		_keys_look(dt)
+		_stick_look(elapsed)
 	if ctx.me.is_empty() or free_cam:
 		return
 	var sitting: bool = ctx.playing() and not down and not dead and ctx.G.get("chair") != null and int(ctx.G["chair"]) == ctx.my_id
@@ -327,12 +352,13 @@ func _walk(dt: float, menu: bool) -> void:
 	var ads: float = float(w.get("ads")) if w and w.get("ads") != null else 0.0
 	var m: Mover = mover
 	m.can = not menu and ctx.playing()
-	m.fwd = Input.get_axis("move_back", "move_forward")
-	m.side = Input.get_axis("move_left", "move_right")
+	var walk := Controls.walk()
+	m.fwd = -walk.y
+	m.side = walk.x
 	m.yaw = yaw
-	m.want_sprint = Input.is_action_pressed("sprint")
-	m.hold_jump = Input.is_action_pressed("jump") and not menu
-	m.hold_slide = Input.is_action_pressed("slide")
+	m.want_sprint = Controls.down("sprint")
+	m.hold_jump = Controls.down("jump") and not menu
+	m.hold_slide = Controls.down("slide")
 	m.down = down
 	m.aiming = ads > 0.0
 	m.guard = w != null and w.get("blocking") == true
@@ -425,7 +451,7 @@ func _sit(dt: float, menu: bool) -> void:
 	mover.safe = at + f
 	move_amt = 0.0
 	_stand_t -= dt
-	var want: bool = not menu and (Input.get_axis("move_back", "move_forward") != 0.0 or Input.get_axis("move_left", "move_right") != 0.0 or Input.is_action_pressed("jump"))
+	var want: bool = not menu and (not Controls.walk().is_zero_approx() or Controls.down("jump"))
 	if not want:
 		_stand_armed = true
 	elif _stand_armed and _stand_t <= 0.0:

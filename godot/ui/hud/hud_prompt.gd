@@ -67,6 +67,8 @@ func _draw() -> void:
 		var cost: int = int(_look.get("cost", 0))
 		var fs: int = 24
 		var key: String = KeyCap.label_for("interact")
+		if Controls.using_pad and Controls.shared():
+			key = Data.text("pad_hold") + " " + key
 		var lines: PackedStringArray = _wrap(_text, fs)
 		var tw: float = 0.0
 		for l: String in lines:
@@ -120,7 +122,7 @@ func _under(ci: RID, at: Vector2) -> void:
 		Sketch.text(ci, UiTheme.bold, line.position + Vector2(kw + 22, 27), k[1], 21, Pal.INK)
 		at.y += 46
 	for l: Array in [[_look.get("small", ""), Pal.NIGHT, Pal.PAPER_LIGHT, 19], [_look.get("warn", ""), Pal.GOLD, Pal.INK, 19],
-			[Data.text("spot_page", {"key": KeyCap.label_for("interact")}) if _look.get("page", false) else "", Pal.PAPER, Pal.INK, 17]]:
+			[Data.text("pad_page" if Controls.using_pad and Controls.shared() else "spot_page", {"key": KeyCap.label_for("interact")}) if _look.get("page", false) else "", Pal.PAPER, Pal.INK, 17]]:
 		if l[0] == "":
 			continue
 		var w: float = Sketch.width(UiTheme.bold, l[0], l[3])

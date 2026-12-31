@@ -155,7 +155,7 @@ func put_away() -> void:
 
 ## The aim button lends me the mouse for a look around.
 func turning() -> bool:
-	return wants_cursor() and Input.is_action_pressed("ads")
+	return wants_cursor() and Controls.down("ads")
 
 ## Cards or the one picked are in front of everything.
 func on_top() -> bool:

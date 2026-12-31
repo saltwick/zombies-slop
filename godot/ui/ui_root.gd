@@ -6,6 +6,8 @@ extends CanvasLayer
 const PAGES := {"settings": "res://ui/screens/settings_screen.gd", "how": "res://ui/screens/how_screen.gd", "credits": "res://ui/screens/credits_screen.gd", "pause": "res://ui/screens/pause_menu.gd"}
 const BACKDROP := "res://world/view/menu_backdrop.gd" # optional live picture behind the menu: a Control that fills itself
 
+var nav := preload("res://ui/pad_nav.gd").new()
+var controls := Controls.new()
 var in_game: bool = false
 var app: Node
 var base: UiScreen                 # the screen of App.state, null while playing
@@ -20,6 +22,10 @@ func _ready() -> void:
 	if app == null:
 		app = get_node_or_null("/root/App")
 	Controls.install()
+	nav.ui = self
+	add_child(nav)
+	controls.ui = self
+	add_child(controls)
 	if ResourceLoader.exists("res://client/audio.gd") and DisplayServer.get_name() != "headless":
 		_music = (load("res://client/audio.gd") as GDScript).new()
 		add_child(_music)
@@ -36,10 +42,20 @@ func _ready() -> void:
 			_music.call("speak_for_ui", on))
 	show_state(str(app.get("state")))
 
+func lost_pad() -> void:
+	if not ctx or not is_instance_valid(ctx.hud) or app.state != "game":
+		return
+	if app.can_pause():
+		if stack.is_empty():
+			push("pause")
+	else:
+		ctx.hud.toast(Data.text("pad_lost"))
+
 func _on_game(c: Ctx) -> void:
 	ctx = c
 
 func show_state(s: String) -> void:
+	controls.cancel()
 	if s in ["menu", "lobby", "connecting"]:
 		ctx = null
 	while not stack.is_empty():
@@ -72,6 +88,7 @@ func _live(m: UiScreen) -> void:
 		m.call("set_live", (load(BACKDROP) as GDScript).new())
 
 func push(page: String) -> void:
+	controls.cancel()
 	var s: UiScreen = (load(PAGES[page]) as GDScript).new()
 	var under: UiScreen = stack.back() if not stack.is_empty() else base
 	if under:

@@ -33,7 +33,9 @@ func build() -> void:
 	for l: Label in [t, s, _secs]:
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		p.body.add_child(l)
-	_tip = Ui.para(Data.text("loading_tip"), 520, "", 19)
+	_tip = Ui.para("", 520, "", 19)
+	Settings.prompts_changed.connect(_next_tip)
+	_next_tip()
 	_tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	p.body.add_child(Ui.panel("SunkPanel", Ui.row([UiIcon.make("info", 40), _tip], 12)))
 	first = StickerButton.make(Data.text("wait_cancel"), func() -> void: app_call("leave"), "", "cross", 1.0)
@@ -43,9 +45,12 @@ func build() -> void:
 	add_child(Ui.full(c))
 	c.add_child(p)
 
+func _next_tip() -> void:
+	_tip.text = Data.text("loading_tip").replace("Press Tab", "Press " + Controls.label("score"))
+
 func _process(dt: float) -> void:
 	if int(_t / 7.0) != int((_t + dt) / 7.0):
-		_tip.text = Data.text("loading_tip")
+		_next_tip()
 	_t += dt
 	if not again and App._loading != null: # we are in, the map is being built
 		_title.text = Data.text("wait_load")
