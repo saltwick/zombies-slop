@@ -29,6 +29,12 @@ func _waters() -> void:
 		var mi := water(Vector2(w["x0"], w["z0"]) * 2.0, Vector2(float(w["x1"]) + 1.0, float(w["z1"]) + 1.0) * 2.0, w["level"])
 		mi.name = "water_" + str(w.get("id", ""))
 		mi.set_meta("water", w)
+		if w.get("id") == "tide":
+			# The shallow wash reaches the planks. Let the outer ripples dip below them.
+			var plane: PlaneMesh = mi.mesh
+			plane.subdivide_width = 32
+			plane.subdivide_depth = 48
+			mi.set_instance_shader_parameter("wash", 1.0)
 
 func water(a: Vector2, b: Vector2, level: float) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
@@ -55,8 +61,8 @@ func _sea() -> void:
 		var half := Vector3((float(r["x1"]) - float(r["x0"]) + 1.0), 0, (float(r["z1"]) - float(r["z0"]) + 1.0))
 		var edge: Vector3 = mid + dir * absf(half.dot(dir))
 		var long: float = absf(half.dot(side))
-		var a: Vector3 = edge + dir * 0.4 - side * (long + 34.0)
-		var b: Vector3 = edge + dir * 58.0 + side * (long + 34.0)
+		var a := edge - side * 320.0
+		var b := edge + dir * 320.0 + side * 320.0
 		var sea: MeshInstance3D = water(Vector2(minf(a.x, b.x), minf(a.z, b.z)), Vector2(maxf(a.x, b.x), maxf(a.z, b.z)), mid.y - 0.9)
 		sea.material_override = mats.sea
 		var yaw: float = atan2(-dir.x, -dir.z)
@@ -76,8 +82,13 @@ func _boats(edge: Vector3, dir: Vector3, side: Vector3, long: float) -> void:
 	var boat: ArrayMesh = WorldKit.prop("boat") if WorldKit.has_prop("boat") else null
 	if boat == null:
 		return
-	for k: int in 3:
-		bin.stamp(boat, Transform3D(Basis(Vector3.UP, atan2(side.x, side.z) + (WorldShell.hash01(k, 9) - 0.5) * 0.5) * Basis.from_scale(Vector3.ONE * 1.25), edge + dir * 2.3 + side * ((k - 1) * long * 0.62 + 1.0) + Vector3(0, -1.15, 0)))
+	var count := mini(3, maxi(1, floori(long * 2.0 / 5.0)))
+	for k: int in count:
+		var berth := edge + dir * (5.6 if k == 1 else 3.5) + side * ((k - (count - 1) * 0.5) * long * 0.62)
+		for w: Dictionary in g.windows.values():
+			if berth.distance_to(w.face) < 5.5:
+				berth += dir * 3.0
+		bin.stamp(boat, Transform3D(Basis(Vector3.UP, atan2(side.x, side.z) + (WorldShell.hash01(k, 9) - 0.5) * 0.5) * Basis.from_scale(Vector3.ONE * 1.25), berth + Vector3(0, -1.15, 0)))
 
 # ---- set pieces
 
@@ -127,13 +138,19 @@ func _sets() -> void:
 			if e["part"] == "whirlpool":
 				_whirlpool(at, float(e.get("radius", 20.0)))
 				continue
+			if e.part in ["flamingo", "swag", "gravypipe", "keyrack", "hood", "storey0", "storey1", "storey2", "bamboo", "bigbook", "bigtankard"]:
+				shell.reserved.append((tf * WorldKit.find(e.part).get_aabb()).grow(0.1))
+			if e.part == "washline":
+				for end: int in [-1, 1]:
+					var hook: Vector3 = tf * Vector3(end * 3, 0, 0)
+					bin.put("common", "rod", hook, 0.0, Vector3(1.6, g.ceil_at(hook) - hook.y, 1.6))
 			if e.has("spin") or e["part"] == "carousel":
 				_spinner(WorldKit.find(e["part"]), tf, e)
 			else:
 				bin.stamp(WorldKit.find(e["part"]), tf)
 			if e.get("rope", false):
-				var top: float = float(g.rooms[room]["h"]) + float(g.rooms[room]["ceil"])
-				bin.put("common", "rod", at, 0.0, Vector3(2.5, maxf(top - at.y, 0.1), 2.5))
+				var hook := tf * Vector3(0, -1.05, 0) if e.part == "bigbook" else at
+				bin.put("common", "rod", hook, 0.0, Vector3(2.5, maxf(g.ceil_at(hook) - hook.y, 0.1), 2.5))
 			_glow(room, e, at)
 
 func _glow(room: String, e: Dictionary, at: Vector3) -> void:
@@ -163,6 +180,9 @@ func _words(e: Dictionary, at: Transform3D) -> void:
 	var h: float = float(e.get("height", 0.4))
 	var tall: float = float(e.get("tall", 1.0))
 	var box: Vector2 = WorldText.stamp(bin, str(e["words"]), h, at.scaled_local(Vector3(1, tall, 1)).translated_local(Vector3(0, 0, 0.075 if e.has("board") else 0.0)), Color(str(e.get("color", "#ffe7b8"))), float(e.get("code", 0.0)), Color(str(e["side"])) if e.has("side") else Color.TRANSPARENT)
+	if absf(at.basis.z.y) < 0.1:
+		var padding: float = float(e.get("pad", h * 0.55))
+		shell.reserve(at.origin, Vector3(box.x + padding * 2, box.y + padding * 2, 1.15), at.basis.get_euler().y)
 	if e.has("board"):
 		var pad: float = float(e.get("pad", h * 0.55))
 		bin.stamp(WorldKit.find(str(e["board"])), at * Transform3D(Basis.from_scale(Vector3(box.x + pad * 2.0, box.y + pad * 2.0, 1.0)), Vector3.ZERO))
@@ -183,13 +203,14 @@ func _spinner(mesh: ArrayMesh, tf: Transform3D, e: Dictionary) -> void:
 
 ## The plughole from below: a disc of turning water overhead whose middle hangs down as a funnel.
 func _whirlpool(at: Vector3, radius: float) -> void:
+	bin.put("sets", "overflow_rim", at)
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	const RINGS := 22
 	const SEGS := 48
 	for k: int in RINGS + 1:
-		var r: float = lerpf(0.12, radius, pow(k / float(RINGS), 1.7))
-		var y: float = -13.0 * exp(-r / 3.4)
+		var r: float = lerpf(0.0, radius, pow(k / float(RINGS), 1.7))
+		var y: float = -5.0 * exp(-r * r / 18.0)
 		for j: int in SEGS + 1:
 			var a: float = TAU * (j % SEGS) / SEGS
 			st.set_normal(Vector3(0, -1, 0))

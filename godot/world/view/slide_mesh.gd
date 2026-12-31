@@ -258,7 +258,10 @@ func _entry() -> void:
 			var now: PackedInt32Array = []
 			for t: int in tube_ + 1:
 				var n: Vector3 = out * cos(TAU * t / tube_) + d * sin(TAU * t / tube_)
-				now.append(solid.add(mid + out * (q.r + 0.18) + n * fat, n, col, Vector2(0, 0), Vector2(4, 0)))
+				# Keep the foot of the ring inside the deck, including on open towers.
+				var point := mid + out * (q.r + 0.18) + n * fat
+				point.y = maxf(point.y, q.top_at.y - 0.2)
+				now.append(solid.add(point, n, col, Vector2(0, 0), Vector2(4, 0)))
 			for t: int in was.size() - 1:
 				solid.quad(was[t], now[t], now[t + 1], was[t + 1])
 			was = now
@@ -332,6 +335,12 @@ func _plate(h: Dictionary) -> void:
 	var half: Vector2 = h["half"]
 	var off: Vector2 = h["off"]                          # middle of the hole from the middle of the tube: sideways, up
 	var col: Color = lin(Color(str(_look["plate"])))
+	# A sleeve through both faces, with a steel lip around the exposed cut.
+	var middle := c + side * off.x + Vector3.UP * off.y
+	var basis := Basis.looking_at(n)
+	for hand: int in [-1, 1]:
+		_box(solid, Transform3D(basis, middle + side * ((half.x - 0.06) * hand)), Vector3(0.12, half.y * 2, 0.48), lin(DARK))
+		_box(solid, Transform3D(basis, middle + Vector3.UP * ((half.y - 0.06) * hand)), Vector3(half.x * 2 - 0.24, 0.12, 0.48), lin(DARK))
 	for face: float in [-1.0, 1.0]:
 		var out: Vector3 = n * face
 		var was := Vector2i(-1, -1)

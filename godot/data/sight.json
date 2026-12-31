@@ -64,7 +64,7 @@
 		]
 	},
 	"resort": {
-		"map": "2ba5f1007ab089af01717bae70b27272",
+		"map": "68253ee32fecc763c821902eaf1420bd",
 		"sees": [
 			"arcade balcony",
 			"arcade ball",
@@ -164,6 +164,7 @@
 			"buffet skylight",
 			"buffet staff",
 			"buffet stairs_e",
+			"buffet tower1",
 			"catwalk chute",
 			"catwalk gal_e",
 			"catwalk gal_w",

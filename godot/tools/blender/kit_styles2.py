@@ -35,6 +35,7 @@ def deco(k, P):
     m = k('beam'); m.box(0, -.18, 0, 2.02, .36, .46, w2, 'paint', .04, skip='lru'); m.box(0, -.37, 0, 2.02, .04, .3, tr, 'paint', .015, skip='lr')
     m = k('bracket'); [m.box(.1 + i * .16, -.1 - (4 - i) * .09, 0, .17, .2 + (4 - i) * .18, .22, tr if i % 2 else w2, 'paint', .02) for i in range(5)]
     m = k('rail'); chrome_rail(m, tr, w2); [m.ring(-.5 + i, .5, 0, .2, .02, ac, seg=12, ts=5) for i in range(2)]
+    guard(k('guard'), tr, ac, 'paint')
     m = k('step'); m.box(0, -.05, 0, 2.0, .1, 1.0, w2, 'terrazzo', .03, .002); m.box(0, .004, 0, 1.3, .02, 1.02, ac, 'rug', .006)
 
 
@@ -69,7 +70,7 @@ def festive(k, P):
     m = k('window'); hole(m, b, w, tr, 'paint')
     m = k('col_base'); m.lathe([(1.0, 0), (1.0, .3), (.9, .38), (.9, 1.0)], tr, 'paint', 16, cols=[tr, tr, a]); m = k('col_mid'); m.lathe([(.9, 0), (.9, .5), (.9, 1.0)], a, 'paint', 16, cols=[b, a], var=0); m = k('col_cap'); m.lathe([(.9, -1.0), (.9, -.5), (1.0, -.4), (1.0, -.1), (.9, 0), (0, 0)], tr, 'paint', 16, cols=[b, tr, tr, tr, tr])
     m = k('beam'); m.cyl(0, -.12, 0, .07, 2.02, w, 'beam', 8, 0, rz=PI / 2, open=True, grain=True)
-    m = k('bracket'); m.box(.4, -.4, 0, 1.1, .09, .09, tr, bev=.02, rz=.78); m = k('rail'); spindle_rail(m, a, w, tr); m = k('step'); m.box(0, -.05, 0, 2.0, .1, 1.0, w, 'planks', .02, .003); m.box(0, -.05, .5, 2.0, .1, .03, a, 'paint', .01)
+    m = k('bracket'); m.box(.4, -.4, 0, 1.1, .09, .09, tr, bev=.02, rz=.78); m = k('rail'); spindle_rail(m, a, w, tr); guard(k('guard'), a, tr, 'beam'); m = k('step'); m.box(0, -.05, 0, 2.0, .1, 1.0, w, 'planks', .02, .003); m.box(0, -.05, .5, 2.0, .1, .03, a, 'paint', .01)
 
 
 def pool(k, P):
@@ -86,7 +87,7 @@ def pool(k, P):
     m.box(0, 3.12, 0, 4.3, .4, .58, b, 'pooltile', .08); m.box(0, 2.9, .3, 3.6, .05, .04, g, bev=.015, glow=NEON + .45); m.box(0, 2.9, -.3, 3.6, .05, .04, g, bev=.015, glow=NEON + .45); [m.ball(-1.5 + i * .75, 3.4 + .06 * (i % 2), 0, .16, t, seg=8, rings=6) for i in range(5)]
     m = k('leaf'); m.box(.97, 1.42, 0, 1.88, 2.74, .07, P['door'], 'paint', .03, .003); m.cyl(.97, 1.9, 0, .42, .12, tr, 'paint', 18, .03, rx=PI / 2); m.cyl(.97, 1.9, 0, .33, .13, '#1d4a5c', 'paint', 18, 0, rx=PI / 2); [m.box(.97, y, 0, 1.7, .08, .1, tr, 'paint', .03) for y in (.25, .5, .75)]; m.box(1.72, 1.2, 0, .06, .5, .26, tr, bev=.025)
     m = k('window'); hole(m, t, b, tr, 'paint'); column_round(k, P['stone'], b, 'pooltile', a); m = k('beam'); m.box(0, -.15, 0, 2.02, .3, .3, t, 'paint', .05, skip='lru')
-    m = k('bracket'); m.box(.4, -.4, 0, 1.1, .1, .1, t, bev=.03, rz=.78); m = k('rail'); chrome_rail(m, P.get('rail', '#dfe6e2'), b); m = k('step'); m.box(0, -.06, 0, 2.0, .12, 1.0, a, 'pooltile', .03); m.box(0, .0, .44, 2.0, .02, .1, tr, 'paint', .008)
+    m = k('bracket'); m.box(.4, -.4, 0, 1.1, .1, .1, t, bev=.03, rz=.78); m = k('rail'); chrome_rail(m, P.get('rail', '#dfe6e2'), b); guard(k('guard'), P.get('rail', '#dfe6e2'), b, 'paint'); m = k('step'); m.box(0, -.06, 0, 2.0, .12, 1.0, a, 'pooltile', .03); m.box(0, .0, .44, 2.0, .02, .1, tr, 'paint', .008)
 
 
 def lifebuoy(m, x, y, z, R=.42, a='#e8683c', b='#f0e6cf'):

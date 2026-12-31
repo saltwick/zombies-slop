@@ -38,6 +38,7 @@ def timber(k, P):
     m = k('beam'); m.box(0, -.21, 0, 2.02, .42, .36, w2, 'beam', .04, .008, skip='lru')
     m = k('bracket'); m.box(.62, -.68, 0, 1.75, .22, .22, w, 'beam', .03, .006, rz=.78, skip='')
     m = k('rail'); spindle_rail(m, w, w2, tr)
+    guard(k('guard'), w, tr, 'beam')
     m = k('step'); m.box(0, -.04, 0, 2.0, .08, 1.0, w, 'planks', .02, .003, skip='')
 
 
@@ -68,6 +69,12 @@ def spindle_rail(m, w, w2, tr):
     for i in range(5):
         x = -.8 + i * .4; m.lathe([(.03, 0), (.03, .1), (.055, .16), (.03, .24), (.05, .42), (.055, .5), (.028, .62), (.028, .7), (.04, .78), (.03, .82)], w, 'beam', 6, x, .14, 0, grain=True)
     for s in (-1,): m.box(s * 1.0, .52, 0, .14, 1.04, .14, w2, 'beam', .025, .003, grain='y'); m.ball(s * 1.0, 1.12, 0, .09, tr, 'beam', 8, 6)
+
+
+def guard(m, bars, trim, lay='plate'):
+    """One tall grille over a drop, one unit high, stretched to the height it needs."""
+    for x in (-1, -.6, -.2, .2, .6): m.cyl(x, .5, 0, .05 if x == -1 else .025, 1, bars, lay, 8, .006)
+    for y in (.03, .97): m.box(0, y, 0, 2, .028, .1, trim, lay, .008)
 
 
 def masonry(k, P):
@@ -114,6 +121,7 @@ def masonry(k, P):
     m = k('beam'); m.box(0, -.2, 0, 2.02, .4, .4, P.get('wood', '#8a8078'), 'beam', .04, .008, skip='lru')
     m = k('bracket'); m.slab([(0, -1.1), (.16, -1.1), (.9, -.2), (.9, 0), (0, 0)], -.12, .12, s1, lay, .04, back=True)
     m = k('rail'); iron_rail(m, P.get('railc', IRON), tr)
+    guard(k('guard'), P.get('railc', IRON), tr)
     m = k('step'); m.box(0, -.06, 0, 2.0, .12, 1.0, s1, lay, .035, .006)
 
 
@@ -161,7 +169,7 @@ def industrial(k, P):
     for i in range(3): m.tube([(-.38 + i * .4, .8, .08), (-.38 + i * .4, .4, .08), (-.38 + i * .4, .1, .06)], .025, pc)
     for i in range(3): m.box(-.35 + i * .3, .66, .08, .16, .1, .05, ['#c5463c', '#4f9a6a', '#d8b13c'][i], 'paint', .02)
     m = k('panel_b')                                                # pipes with a valve wheel
-    for i, x in enumerate((-.62, -.36, .48)): m.cyl(x, 1.1, .11, [.09, .06, .11][i], 2.2, [pc, c, tr][i], 'plate', 10, 0, open=True, grain=True); [m.cyl(x, y, .11, [.12, .085, .145][i], .09, c2, 'plate', 10) for y in (.4, 1.4)]
+    for i, x in enumerate((-.62, -.36, .48)): m.cyl(x, 1.1, .11, [.09, .06, .11][i], 2.2, [pc, c, tr][i], 'plate', 10, .012, grain=True); [m.cyl(x, y, .11, [.12, .085, .145][i], .09, c2, 'plate', 10) for y in (.4, 1.4, 2.16)]
     m.tube([(-.36, .9, .12), (-.1, .9, .15), (.1, .9, .15), (.48, .9, .12)], .05, c, 'plate', 8); m.ring(.05, .9, .27, .16, .022, '#b8463a', seg=14); m.cyl(.05, .9, .2, .025, .14, IRON2, rx=PI / 2); [m.box(.05, .9, .27, .3, .025, .02, '#b8463a', bev=.005, rz=a) for a in (0, PI / 2)]
     m = k('panel_c'); vent(m, 0, 1.2, .03, 1.1, .7, c, c2)
     m = k('doorframe')
@@ -182,6 +190,7 @@ def industrial(k, P):
     m = k('beam'); m.box(0, -.03, 0, 2.02, .05, .36, c2, 'plate', .01, skip='lru'); m.box(0, -.22, 0, 2.02, .36, .05, c2, 'plate', .008, skip='lr'); m.box(0, -.42, 0, 2.02, .05, .36, c2, 'plate', .012, skip='lr')
     m = k('bracket'); m.box(.5, -.55, 0, 1.4, .1, .1, c2, 'plate', .015, rz=.78)
     m = k('rail'); [m.cyl(0, y, 0, .032, 2.02, tr if y > .9 else c2, 'paint', 8, 0, rz=PI / 2, open=True) for y in (.98, .55)]; m.cyl(-1, .5, 0, .036, 1.0, c2, 'paint', 8); m.box(0, .09, 0, 2.02, .16, .025, c2, 'plate', .006, skip='lr'); m.box(-1, .02, 0, .16, .04, .16, c2, 'plate', .01)
+    guard(k('guard'), c2, tr, 'paint')
     m = k('step'); m.box(0, -.03, 0, 2.0, .06, 1.0, c, 'plate', .012); [m.box(-.8 + i * .4, .006, 0, .2, .012, .9, col(c, 1.2), 'plate', .004) for i in range(5)]
 
 
@@ -219,7 +228,7 @@ def ward(k, P):
     for q in (.5, -.6): m.box(1.1, 1.98, .062, .5, .012, .004, '#8fb6c4', bev=0, rz=q)
     m = k('window'); hole(m, t, b, tr, 'paint')
     column_round(k, P['stone'], tr, 'wardtile', a); m = k('beam'); m.box(0, -.16, 0, 2.02, .32, .34, t, 'plaster', .03, skip='lru')
-    m = k('bracket'); m.box(.4, -.4, 0, 1.1, .08, .08, tr, bev=.02, rz=.78); m = k('rail'); chrome_rail(m, tr, b); m = k('step'); m.box(0, -.05, 0, 2.0, .1, 1.0, a, 'terrazzo', .02)
+    m = k('bracket'); m.box(.4, -.4, 0, 1.1, .08, .08, tr, bev=.02, rz=.78); m = k('rail'); chrome_rail(m, tr, b); guard(k('guard'), tr, b, 'paint'); m = k('step'); m.box(0, -.05, 0, 2.0, .1, 1.0, a, 'terrazzo', .02)
 
 
 def bone(m, x, y, z, l, c='#d7f0f2'):

@@ -21,9 +21,11 @@ def canopy(y,r,c):
         def spoke(t,k,h):return V((r*k*cos(t),y+r*h,r*k*sin(t)))
         edge=[spoke(a,.041,.427),spoke(a,.584,.273),spoke(a,1,.051),spoke(a,1,-.062)]
         edge2=[spoke(b,.041,.427),spoke(b,.584,.273),spoke(b,1,.051),spoke(b,1,-.062)]
-        # Reverse faces as the cloth is visible from below.
+        # Give the lining its own vertices. Exporters drop coincident reversed faces.
         strip=[(k,k+4,k+5,k+1) for k in range(3)]
-        geo(c if i%2 else ivory,edge+edge2,strip+[f[::-1] for f in strip])
+        fabric=c if i%2 else ivory
+        geo(fabric,edge+edge2,strip)
+        geo(fabric,[p-V((0,.008,0)) for p in edge+edge2],[f[::-1] for f in strip])
         rod(wood,spoke(a,0,.109),spoke(a,.88,.112),.018)
     Y(gold,0,y+.449*r,0,.069,.164,.042)
 start()

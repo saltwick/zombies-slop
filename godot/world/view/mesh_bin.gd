@@ -101,9 +101,9 @@ func panel(mid: Vector3, along: Vector3, up: Vector3, color: Color, layer: int) 
 		[0.6, 0.6, 0.85, 0.85], [Vector2(0, h), Vector2(w, h), Vector2(w, 0), Vector2.ZERO])
 
 ## A soft light card that always faces you.
-func halo(pos: Vector3, size: float, color: Color, strength: float, code: float) -> void:
+func halo(pos: Vector3, size: float, color: Color, strength: float, code: float, facing := Vector3.UP) -> void:
 	var glow: SurfaceTool = self.glow
-	glow.set_normal(Vector3.UP)
+	glow.set_normal(facing)
 	glow.set_uv2(Vector2(size, code))
 	glow.set_color(Color(color.r, color.g, color.b, strength))
 	for c: Vector2 in [Vector2(-1, -1), Vector2(1, 1), Vector2(1, -1), Vector2(-1, -1), Vector2(-1, 1), Vector2(1, 1)]:

@@ -1,7 +1,7 @@
 class_name WorldView
 extends Node3D
 ## The world you see. Client module: setup(ctx) builds everything from ctx.grid, afterwards it only follows ctx.G and events.
-## Order: shell (floors, walls) -> trims (kit) -> openings (doors, windows) -> lamps -> dressing -> chunks -> baked light.
+## Order: shell -> openings -> set pieces -> trims -> dressing -> lamps -> chunks -> baked light.
 ## Others may use: bind_light(material) for shaders with world_light.gdshaderinc, adopt(model), lamp_level(), env.
 
 const THEMES := "res://world/view/themes.json"
@@ -79,7 +79,6 @@ func _build(density: float, foliage: bool) -> void:
 	shell.storeys = bin.level_height < 1000.0
 	shell.build(g, bin, _themes)
 	trims = WorldTrims.new()
-	trims.build(shell)
 	var frames := FunBlocks.new()
 	if SteamView.panes(_statics, mats, frames, g.map.get("edges", []), "gallery"):
 		_statics.add_child(frames.commit(mats))
@@ -90,7 +89,7 @@ func _build(density: float, foliage: bool) -> void:
 	var dress := WorldDressing.new()
 	dress.density = clampf(density, 0.0, 1.0)
 	dress.foliage = foliage
-	dress.build(trims, _statics, mats)
+	dress.build(shell, trims, _statics, mats)
 	_spinners = dress.spinners
 	lights = WorldLights.new()
 	lights.name = "lights"

@@ -67,6 +67,14 @@ def lobby(k):
     for i in range(10): a = i * PI / 5; m.ball(math.sin(a) * .63, .8, math.cos(a) * .63, .035, BRASS, seg=6, rings=4); m.box(math.sin(a) * 1.03, .4, math.cos(a) * 1.03, .02, .22, .2, '#9a3f44', bev=.005, ry=a + PI / 2)
     p = [(0, 1.0, 0), (.08, 1.8, .03), (.26, 2.7, .1), (.56, 3.5, .16)]; m.tube(p, .13, '#8a6a4a', 'beam', 8); [m.ring(p[0][0] + (.56 * (i / 8) ** 1.7), 1.05 + i * .3, .16 * i / 8, .135, .03, '#6d523c', seg=9, ts=4, rx=PI / 2) for i in range(8)]
     m.push(.56, 3.5, .16); m.ball(0, 0, 0, .2, '#6d523c', seg=8, rings=5); [deadleaf(m, i * 2 * PI / 7 + .3, 1.35 + .2 * (i % 3), 1.0 + .35 * (i % 2), ['#a88a48', '#8f7a3c', '#b89a5a'][i % 3]) for i in range(7)]; [m.ball(math.sin(i * 2.1) * .2, -.16, math.cos(i * 2.1) * .2, .11, '#5a3f34', seg=7, rings=5) for i in range(3)]; m.pop()
+    m = k('luggage_sport')
+    m.box(0, .12, 0, 1.9, .12, 1.7, '#367878', 'canvas', .04)
+    for sx in (-1, 1):
+        for sz in (-1, 1): m.cyl(sx * .75, .05, sz * .65, .06, .07, IRON, seg=8, rz=PI / 2)
+    case(m, 0, .18, .03, 1.62, .61, 1.28, '#345c97', .06)
+    case(m, -.24, .79, -.04, 1.13, .51, 1.04, '#cd638c', -.17)
+    case(m, -.37, 1.3, .05, .75, .58, .73, '#62b3b4', .22)
+    m.ring(.59, 1.27, .17, .39, .13, YEL, 'paint', 18, 7, ry=.45)
     m = k('luggage')                                                # one cell, 1.9 high: checkout 11 AM, 2016
     m.box(0, .12, 0, 1.9, .12, 1.7, '#9a3f44', 'canvas', .04); [m.cyl(sx * .75, .05, sz * .65, .06, .07, IRON, seg=8, rz=PI / 2) for sx in (-1, 1) for sz in (-1, 1)]
     for a in ((-.45, .18, -.3, .95, .55, .8, '#3f7a8e', .1), (.5, .18, .1, .8, .7, 1.2, '#c5563c', -.05), (-.4, .18, .5, 1.0, .42, .5, '#d9a24e', -.1), (-.3, .74, -.2, .9, .5, .9, '#7a4a78', .2), (.45, .88, -.1, .85, .46, .7, '#4f8f6a', -.25), (-.1, 1.24, -.1, .8, .38, .6, '#e0b45c', .35), (.1, 1.62, 0, .6, .26, .44, '#c5463c', -.3)): case(m, *a)
@@ -149,8 +157,24 @@ def cellar(k):
     m = k('bigwasher')                                              # on a wall, 3.2 m across, centre 1.75 over the floor
     m.box(0, 1.75, .06, 3.5, 3.4, .12, '#d6e0dc', 'paint', .05, skip='b'); m.box(0, 3.22, .13, 3.3, .36, .05, '#5a7f92', 'paint', .02); [m.cyl(-1.3 + i * .36, 3.22, .19, .1, .08, CREAM, seg=12, rx=PI / 2) for i in range(4)]; m.box(.9, 3.22, .17, 1.2, .22, .02, '#ff8a5a', bev=0, glow=POWER + .4)
     m.push(0, 1.6, .1); m.lathe([(1.4, 0), (1.4, .12), (1.2, .24), (1.08, .22), (1.05, .04)], '#aab8b6', 'plate', 30, rx=PI / 2); m.lathe([(1.06, 0), (0, .01)], '#2a5a78', 'paint', 30, 0, 0, .04, rx=PI / 2, glow=LIT + .02); m.lathe([(1.03, 0), (0, .01)][::1], '#5ab8d8', 'paint', 30, 0, 0, .05, rx=PI / 2, a0=-1.45, a1=1.45, glow=LIT + .06) if 0 else None
-    for i, c in enumerate(('#e08a5a', '#e6dcc2', '#c5463c', '#ffce43', '#7a5ac0', '#4f9a6a', '#ff9ac0', '#e6dcc2')): a = i * .8; m.push(math.cos(a) * .62, math.sin(a) * .62, .08, 0, 0, a); m.slab([(-.3, -.12), (.18, -.14), (.2, -.36), (.36, -.38), (.38, .1), (-.3, .13)], 0, .06, c, 'canvas', .03); m.pop()
-    [m.ball(math.cos(i * 2.4) * (.2 + i * .07), math.sin(i * 2.4) * (.2 + i * .07), .1, .08, '#eafaf8', seg=7, rings=4) for i in range(10)]; m.box(1.22, 0, .22, .16, .5, .16, IRON2, bev=.04); m.pop()
+    # Laundry piled against the lower drum. Keep the sleeves tucked in.
+    for x, y, z, roll, size, c in ((-.4, -.22, .075, .48, .96, '#dd4d58'), (.37, -.36, .09, -.32, .81, '#6ad5ac')):
+        m.push(x, y, z, rz=roll, sc=size)
+        m.slab([(-.26, -.31), (.24, -.35), (.23, .07), (.35, .03), (.42, .21), (.17, .34), (-.18, .34), (-.4, .19), (-.34, .01), (-.23, .05)], 0, .07, c, 'canvas', .025)
+        m.ball(0, .3, .07, .115, CREAM, sy=.45, sz=.15)
+        m.box(0, -.23, .071, .47, .04, .01, CREAM, bev=.004)
+        m.pop()
+    m.push(-.08, -.5, .17, rz=.19)
+    m.box(0, 0, 0, .76, .61, .1, '#3984be', 'canvas', .045)
+    for y in (-.22, .22): m.box(0, y, .05, .71, .032, .01, AQUA, bev=.004)
+    duck2d(m, 0, -.04, .057, .24, YEL)
+    m.pop()
+    for x, y, r, c in ((-.78, .1, .14, PINK), (.16, .03, .19, CREAM), (.47, -.61, .15, '#ad7ed8')):
+        m.ball(x, y, .122, r, c, 'canvas', sz=.6, lump=.11)
+        m.ball(x + r * .17, y + r * .36, .122 + r * .46, r * .8, c, 'canvas', sy=.35, sz=.26, rz=-.36)
+    for x, y, r in ((-.64, .37, .07), (-.55, .57, .12), (.52, .14, .06), (.61, .28, .04), (.79, -.26, .09)):
+        m.ball(x, y, .12, r, '#eafaf8', seg=7, rings=4)
+    m.box(1.22, 0, .22, .16, .5, .16, IRON2, bev=.04); m.pop()
 
 
 def gaugeface(m, x, y, z, r): m.cyl(x, y, z, r, .07, BRASS, 'paint', 14, .02, rx=PI / 2); m.cyl(x, y, z + .035, r * .82, .02, CREAM, 'paint', 14, 0, rx=PI / 2); m.box(x + .02, y + r * .25, z + .05, .03, r * .7, .01, '#c5463c', bev=0, rz=-.5)
@@ -235,8 +259,8 @@ def letters(path):
     import bpy
     font = bpy.data.fonts.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../assets/fonts/LondrinaSolid-Black.ttf')); out = {}
     def poly(ch, solid):
-        cu = bpy.data.curves.new('t', 'FONT'); cu.font = font; cu.body = ch; cu.resolution_u = 2 if solid else 1; cu.size = 1.0
-        if solid: cu.extrude = .08; cu.bevel_depth = .018; cu.bevel_resolution = 0
+        cu = bpy.data.curves.new('t', 'FONT'); cu.font = font; cu.body = ch; cu.resolution_u = 1; cu.size = 1.0
+        if solid: cu.extrude = .098  # bevel mitres on this font can extend metres past the glyph
         ob = bpy.data.objects.new('t', cu); bpy.context.scene.collection.objects.link(ob); me = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); me.calc_loop_triangles()
         r = [[tuple(me.vertices[v].co) for v in t.vertices] for t in me.loop_triangles]; bpy.data.objects.remove(ob); return r
     capital = max(v[1] for t in poly('H', False) for v in t)

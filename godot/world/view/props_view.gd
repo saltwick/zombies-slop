@@ -53,8 +53,12 @@ static func position_of(it: Dictionary) -> Vector3:
 	var kind: String = it["kind"]
 	var f: Vector3 = it["facing"]
 	var pos: Vector3 = it["pos"]
-	if kind in ["wallbuy", "grenades", "dial"]:
-		pos += Vector3(0, 1.0 if kind != "dial" else 0.0, 0) - f * (0.40 if not it.has("at") else 0.0)
+	if kind in ["wallbuy", "grenades"]:
+		pos.y += 1.0
+		if not it.has("at"):
+			pos -= f * 0.22
+	elif kind == "dial" and not it.has("at"):
+		pos -= f * 0.4
 	elif not it.has("at"):
 		pos -= f * (0.1 if kind in ["portal", "exit", "shrine"] else -0.12)
 	if kind == "bar": # the turntable stands on the counter, the item in front of it
@@ -67,6 +71,13 @@ func _place(it: Dictionary) -> void:
 	node.name = str(it["id"]).validate_node_name()
 	node.position = position_of(it)
 	node.rotation.y = it["yaw"]
+	if kind in ["wallbuy", "grenades"]:
+		var side := Vector3(it.facing.z, 0, -it.facing.x)
+		var cell := g.node_at(it.pos + it.facing * 0.5)
+		for hand: int in [-1, 1]:
+			var d := WorldShell.DIRS.find(Vector2i(roundi(side.x * hand), roundi(side.z * hand)))
+			if ctx.world.shell.wall_at.has(Vector2i(cell, d)):
+				node.position -= side * hand * 0.42
 	add_child(node)
 	var row: Dictionary = _row(it, node)
 	rows.append(row)
@@ -86,7 +97,7 @@ func _place(it: Dictionary) -> void:
 			_tag(row, Rules.weapon_name(str(it["weapon"]), Data.tables), float(it.get("cost", 0)), Vector3(0, 1.36, 0.12))
 		"perk":
 			var p: Dictionary = Data.row("perks", str(it.get("perk", "")))
-			_tag(row, str(p.get("name", it.get("perk", ""))), float(p.get("cost", 0)), Vector3(0, 2.0, 0.35), Color(str(p.get("color", "#ffe7b8"))))
+			_tag(row, str(p.get("name", it.get("perk", ""))), float(p.get("cost", 0)), Vector3(0, 2.05, 0.71), Color(str(p.get("color", "#ffe7b8"))))
 		"altar":
 			var s: Dictionary = Data.row("schools", str(it.get("school", "")))
 			_tag(row, str(s.get("name", it.get("school", ""))), float(Data.row("spells", str((s.get("spells", [""]) as Array)[0])).get("cost", 0)), Vector3(0, 2.62, 0.3), Color(str(s.get("color", "#ffe7b8"))))
@@ -252,7 +263,7 @@ func _boxes() -> void:
 func _beam(node: Node3D) -> MeshInstance3D:
 	var bin := MeshBin.new()
 	bin.cone(Vector3(0, 13.0, 0), 11.0, 0.5, 0.34, Color("#ffd45e"), 0.34, 1.0)
-	bin.halo(Vector3(0, 2.5, 0.1), 1.5, Color("#ffd45e"), 0.5, 1.0)
+	bin.halo(Vector3(0, 2.5, 0.1), 1.5, Color("#ffd45e"), 0.5, 1.0, Vector3.BACK)
 	bin.glow.set_material(mats.glow)
 	var mi := MeshInstance3D.new()
 	mi.mesh = bin.glow.commit()

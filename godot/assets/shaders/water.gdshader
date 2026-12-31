@@ -12,6 +12,7 @@ uniform float clear = 0.55;         // 1 = you see the bottom
 uniform vec2 flow = vec2(0.0);
 uniform float swirl = 0.0;          // whirlpool round the origin of the mesh
 instance uniform float live = 0.0;
+instance uniform float wash = 0.0;
 instance uniform float frozen = 0.0;
 varying vec3 v_pos;
 varying vec3 v_loc;
@@ -31,6 +32,12 @@ vec2 cell(vec2 p) {                  // distance to the nearest and second point
 	return d;
 }
 void vertex() {
+	if (wash > 0.0) {
+		vec2 edge = min(UV, 1.0 - UV);
+		float rim = min(edge.x, edge.y);
+		float wave = sin(VERTEX.x * 2.3 + VERTEX.z * 2.0) + 0.6 * cos(VERTEX.z * 4.8 - VERTEX.x * 3.1);
+		VERTEX.y -= 0.11 * (1.0 - smoothstep(0.0, 0.12 + wave * 0.05, rim));
+	}
 	v_loc = VERTEX;
 	v_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	VERTEX.y += (sin(v_pos.x * 1.7 + TIME * 1.3) + sin(v_pos.z * 1.3 - TIME)) * 0.018 * (1.0 - frozen);

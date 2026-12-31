@@ -25,6 +25,19 @@ var _quay: Dictionary[String, PackedInt32Array] = {}  # only cells on the chosen
 var _door_top: Dictionary[String, float] = {}
 var wall_at: Dictionary = {}              # Vector2i(span, dir) -> true when that side is closed at body height
 
+# Art that needs a clear wall or ceiling, including the fields next to its centre.
+var reserved: Array[AABB] = []
+
+func reserve(at: Vector3, size: Vector3, yaw: float) -> void:
+	reserved.append(Transform3D(Basis(Vector3.UP, yaw), at) * AABB(-size * 0.5, size))
+
+func clear_at(at: Vector3, size: Vector3) -> bool:
+	var box := AABB(at - size * 0.5, size)
+	for occupied: AABB in reserved:
+		if box.intersects(occupied):
+			return false
+	return true
+
 func build(grid: MapGrid, mesh_bin: MeshBin, theme_table: Dictionary) -> void:
 	g = grid
 	bin = mesh_bin
@@ -232,7 +245,7 @@ func _piece(row: Dictionary, a0: float, b0: float, a1: float, b1: float, top: fl
 		w["y"] = [a0, b0, minf(a1, a0 + 0.9), minf(b1, b0 + 0.9)]
 		w["hi"] = minf(w["hi"], w["lo"] + 0.9)
 	if w["sea"] and w["window"] != "":                          # a hut on the quay, no taller than it needs to be
-		var low: float = w["floor"] + 3.7
+		var low: float = w["floor"] + 3.05
 		w["y"] = [a0, b0, minf(a1, low), minf(b1, low)]
 		w["hi"] = minf(w["hi"], low)
 		w["top"] = w["hi"]
@@ -321,8 +334,9 @@ func _steps(s: int, x: float, z: float, th: Dictionary, color: Color, layer: int
 		# The treads have no outer cheeks. Fill the exposed sawtooth above the ramp wall.
 		var down := Vector3.UP * (h + 0.14)
 		for sign_: int in [-1, 1]:
-			bin.panel(at + r * (0.997 * sign_) - down * 0.51, -b.z * dep * sign_, down, color * 0.82, layer)
+			bin.panel(at + r * (0.997 * sign_) - down * 0.51, b.z * dep * sign_, down, color * 0.82, layer)
 		bin.panel(at - down, r * 2, b.z * dep, color * 0.75, layer)
+		bin.panel(at - f - down * 0.5 - b.z * 0.02, -r * 2, down * -1.0, color * 0.75, layer)
 
 func _ceiling(s: int) -> void:
 	if is_sky(s) or s + 1 < g.node_count() and g.span_cell[s + 1] == g.span_cell[s] and bare(s + 1):
@@ -360,6 +374,12 @@ func _wall(w: Dictionary) -> void:
 			_strip(foot, side, n, [y[0], y[1], wy, wy], color, layer, w, 0.6, 0.8)
 		return
 	_strip(foot, side, n, y, color, layer, w, 0.42, 0.55 if w["kind"] != RISER else 0.95)
+	if w.thin and w.kind == HEADER:
+		# A lintel is two wall faces. Give each its half of the soffit and reveals.
+		var middle := foot - n * (MapGrid.WALL_HALF * 0.5)
+		bin.panel(middle + Vector3.UP * w.lo, side * 2, n * MapGrid.WALL_HALF, color, layer)
+		for hand: int in [-1, 1]:
+			bin.panel(middle + side * hand + Vector3.UP * ((w.lo + w.hi) * 0.5), -n * hand * MapGrid.WALL_HALF, Vector3.UP * (w.hi - w.lo), color, layer)
 	if w["thin"] and float(w["hi"]) < float(w["top"]) - 0.02:   # top of a free standing wall
 		var a: Vector3 = foot - side + Vector3(0, w["hi"], 0)
 		var b: Vector3 = foot + side + Vector3(0, w["hi"], 0)

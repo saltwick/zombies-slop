@@ -49,7 +49,7 @@ func plan(shell: WorldShell, trims: WorldTrims, extra: Array[Dictionary]) -> voi
 		if l.get("bare", false):
 			continue
 		var code: float = 2.0 if l["power"] else 1.0
-		bin.halo(l["pos"], 1.5, l["tint"], 0.42, code)
+		bin.halo(l["pos"], 1.5, l["tint"], 0.42, code, l.get("facing", Vector3.UP))
 		bin.cone(l["pos"] - Vector3(0, 0.2, 0), 2.3, 0.18, 1.5, l["tint"], 0.13, code)
 
 func _add(room: String, pos: Vector3, color: Color, energy: float, reach: float, power: bool) -> void:
@@ -82,6 +82,25 @@ func _on_ceiling(shell: WorldShell, room: String) -> void:
 		if top - shell.base[s] < 2.6:
 			continue
 		var at := Vector3(x * 2.0 + 1.0, y, z * 2.0 + 1.0)
+		# Keep the lamp and its chain away from the wall signs, set pieces
+		# and beams. Stay on the same flat ceiling when moving sideways.
+		var every: int = th.get("beam", 0)
+		var across := Vector3.BACK if shell.turned(s) else Vector3.RIGHT
+		var under_beam := every > 0 and (z if shell.turned(s) else x) % every == 0
+		var found := false
+		for delta: Vector3 in [Vector3.ZERO, across, -across, Vector3.RIGHT * 2, Vector3.LEFT * 2, Vector3.BACK * 2, Vector3.FORWARD * 2, Vector3(-3, 0, -2), Vector3(3, 0, 2)]:
+			var q := at + delta
+			if under_beam and absf(delta.dot(across)) < 0.9:
+				continue
+			var t := g.node_at(q - Vector3.UP)
+			if t < 0 or g.span_room[t] != ix or absf(shell.top_of(t) - top) > 0.05 or y < shell.base[t] + 2.35:
+				continue
+			if shell.clear_at(q + Vector3.UP * ((top - y) * 0.5), Vector3(1.9, top - y + 1.25, 1.25)):
+				at = q
+				found = true
+				break
+		if not found:
+			continue
 		var power: bool = _powered(th, n)
 		n += 1
 		_add(room, at, Color(str(l[0])), l[1], l[2], power)
@@ -106,24 +125,48 @@ func _on_walls(shell: WorldShell, trims: WorldTrims, room: String) -> void:
 	var th: Dictionary = shell.theme_of(room)
 	var l: Array = th["light"]
 	var n: int = 0
-	for w: Dictionary in shell.walls:
-		if w["room"] != room or w["kind"] == WorldShell.HEADER or w["window"] != "" or float(w["hi"]) - float(w["lo"]) < 3.6 or not w["level"]:
-			continue
+	var walls: Array[Dictionary] = shell.walls.filter(func(w: Dictionary) -> bool:
+		return w["room"] == room and w["kind"] != WorldShell.HEADER and w["window"] == "" and float(w["hi"]) - float(w["lo"]) >= 3.6 and w["level"])
+	var there: Dictionary = {}
+	for w: Dictionary in walls:
+		there[Vector3i((w["pos"] * 2.0).round())] = true
+	for w: Dictionary in walls:
 		var side := Vector3(w["n"].z, 0, -w["n"].x)
 		var line: int = roundi((w["pos"].x if absf(side.x) > 0.5 else w["pos"].z) * 0.5 - 0.5)
 		if line % 3 != 0:
 			continue
 		var y: float = float(w["lo"]) + 3.0
-		var at := Vector3(w["pos"].x, y, w["pos"].z)
+		# Taken by a sign, a door leaf or a pipe: a little further along the same wall.
+		var at := Vector3.INF
+		for step: float in [0.0, 0.75, -0.75, 2.0, -2.0, 1.4, -1.4]:
+			var q := Vector3(w["pos"].x, y, w["pos"].z) + side * step
+			if absf(step) > 0.8 and not there.has(Vector3i(((w["pos"] + side * 2.0 * signf(step)) * 2.0).round())):
+				continue
+			if shell.clear_at(q, Vector3(0.55, 0.9, 0.55)):
+				at = q
+				break
+		if not at.is_finite():
+			continue
 		var power: bool = _powered(th, n)
 		n += 1
+		if w["sea"]: # a low quay, nothing to hang on: a post on its edge
+			at -= w["n"] * 0.3
+			shell.bin.put("sets", "timber", Vector3(at.x, w["lo"], at.z), w["yaw"], Vector3(0.75, 3.0, 0.75))
+			shell.bin.put("common", "lamp_lantern", at + Vector3.UP * 0.3, w["yaw"], Vector3.ONE * 1.2)
+			_add(room, at + Vector3.UP * 0.3, Color(str(l[0])), l[1], l[2], power)
+			continue
 		_add(room, at + w["n"] * 0.42, Color(str(l[0])), l[1], l[2], power)
+		lamps.back()["facing"] = w.n
 		shell.bin.put("common", "lamp_wall", at + w["n"] * 0.12, w["yaw"], Vector3.ONE * 1.35)
 
 func _hang(shell: WorldShell, part: String, at: Vector3, th: Dictionary, power: bool) -> void:
 	shell.bin.put("common", part + ("_p" if power and WorldKit.has("common", part + "_p") else ""), at)
 	var top: float = shell.g.ceil_at(at - Vector3(0, 1.0, 0))
-	var y: float = at.y + 0.42
+	if part == "lamp_tube":
+		for hand: int in [-1, 1]:
+			shell.bin.put("common", "rod", at + Vector3(0.62 * hand, 0.1, 0), 0, Vector3(1.65, maxf(0.05, top - at.y - 0.1), 1.65))
+		return
+	var y: float = at.y + 0.06
 	while y < top - 0.05 and y < at.y + 12.0:
 		shell.bin.put("common", "chain" if y < at.y + 1.0 else "rod", Vector3(at.x, y, at.z), 0.0, Vector3(1, minf(1.0, top - y), 1))
 		y += 1.0

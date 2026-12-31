@@ -256,6 +256,11 @@ def clutter(k):
     m = k('candles'); [(m.lathe([(.05, 0), (.055, .02), (.035, .04), (.035, h), (.02, h + .01), (0, h)], CREAM, 'paint', 8, x, 0, z), m.ball(x, h + .06, z, .022, '#ffc860', seg=6, rings=4, sy=2, glow=LIT + .7)) for x, z, h in ((0, 0, .26), (.12, .05, .16), (-.09, .1, .1))]
     m = k('rubble'); [m.box(m.r.gauss(0, .22), .05, m.r.gauss(0, .2), m.r.uniform(.1, .24), m.r.uniform(.08, .16), m.r.uniform(.1, .2), '#8d8a90', 'ashlar', .03, .02, rx=m.r.uniform(-.4, .4), ry=m.r.uniform(0, 3), rz=m.r.uniform(-.4, .4)) for i in range(11)]
     m = k('bricks'); [m.box(m.r.gauss(0, .2), .04 + (i % 3 == 0) * .07, m.r.gauss(0, .18), .22, .08, .11, '#8a7f7c', 'brick', .015, .008, ry=m.r.uniform(0, 3)) for i in range(9)]
+    m = k('sleepers')                                              # load-bearing stacks, as wide as the footing
+    for i in range(4):
+        for j in range(4):
+            m.box((j - 1.5) * .67, (i + .5) * .285, 0, .67, .285, 4, WOOD if i % 2 else WOOD2, 'beam', .023, grain='z')
+    for z in (-1.28, 1.28): m.box(0, 1.14, z, 1.25, .05, .96, IRON2, 'plate', .015)
     m = k('planks'); [m.box(m.r.uniform(-.1, .1), .03 + i * .05, m.r.uniform(-.1, .1), 1.3, .045, .18, WOOD, 'beam', .01, .008, ry=m.r.uniform(-.3, .3)) for i in range(4)]
     m = k('papers'); [m.box(m.r.gauss(0, .3), .006 + i * .002, m.r.gauss(0, .3), .21, .003, .3, [CREAM, '#e8c96a', '#dfe6e2'][i % 3], bev=0, ry=m.r.uniform(0, 3), skip='d') for i in range(8)]
     m = k('tuft'); grass(m, 9, .26, '#8a9a5e')
@@ -267,12 +272,32 @@ def clutter(k):
     m = k('crate_s'); m.box(0, .22, 0, .6, .42, .44, WOOD, 'planks', .012); [m.box(s * .28, .22, 0, .06, .46, .5, WOOD2, 'beam', .015, grain='y') for s in (-1, 1)]; [m.box(0, y, .225, .6, .08, .03, WOOD2, 'beam', .01) for y in (.06, .4)]
     m = k('stool'); m.lathe([(0, .52), (.19, .52), (.2, .55), (.19, .58), (0, .58)], WOOD, 'beam', 12); [m.box(math.sin(q) * .13, .27, math.cos(q) * .13, .045, .54, .045, WOOD2, 'beam', .012, .004, grain='y', rx=math.cos(q) * -.16, rz=math.sin(q) * .16) for q in (.5, 2.6, 4.7)]
     m = k('chair'); m.box(0, .44, 0, .42, .05, .42, WOOD, 'beam', .015); [m.box(a * .18, .22, b * .18, .045, .44, .045, WOOD2, 'beam', .01, grain='y') for a in (-1, 1) for b in (-1, 1)]; [m.box(a * .18, .72, -.19, .045, .52, .04, WOOD2, 'beam', .01, grain='y', rx=-.1) for a in (-1, 1)]; [m.box(0, y, -.2, .38, .09, .03, WOOD, 'beam', .012) for y in (.7, .88)]
+    # The elbow fits over the end of a straight run and turns up to the ceiling.
+    for part, r, drop, c in (('pipe', .1, .62, '#9a7a62'), ('pipe_s', .05, .98, '#6f8f92'), ('cable', .018, .32, '#2b2a36')):
+        m = k(part + '_return')
+        pts = [(0, 0, -r)] + [(0, r * 1.5 * (1 - math.cos(a)), r * 1.5 * math.sin(a)) for a in [i * PI / 8 for i in range(5)]]
+        m.tube(pts + [(0, drop, 1.5 * r)], r * 1.04, c, 'plate', 8)
+        m.cyl(0, drop - r * .48, 1.5 * r, 1.32 * r, r, IRON2, 'plate', 10, .004)
+    m = k('hook')
+    m.box(0, 0, .08, .22, .32, .18, IRON, 'plate', .025)
+    m.ring(0, 0, .2, .095, .025, GOLD, seg=10, ts=5, ry=PI / 2)
+    m = k('handrail')
+    m.box(0, .93, 0, 2.01, .076, .09, GOLD, 'plate', .018)
+    for x in (-.93, .93): m.cyl(x, .415, 0, .033, .99, IRON2, 'plate', 7)
+    m = k('rail_end')
+    m.cyl(0, .5, 0, .048, 1, '#dfe6e2', 'paint', 10)
+    m.cyl(0, .045, 0, .105, .09, '#4a8ca6', 'plate', 12)
+    m.cyl(0, .98, 0, .065, .065, GOLD, 'paint', 10)
     m = k('pipe'); m.cyl(0, 0, 0, .1, 2.0, '#9a7a62', 'plate', 10, 0, rz=PI / 2, open=True, grain=True); [m.cyl(s, 0, 0, .135, .1, IRON2, 'plate', 10, .015, rz=PI / 2) for s in (-.95,)]; m.box(.2, .12, 0, .05, .26, .2, IRON2, 'plate', .01)      # along x, wall bracket up
     m = k('pipe_s'); m.cyl(0, 0, 0, .05, 2.0, '#6f8f92', 'plate', 8, 0, rz=PI / 2, open=True); m.cyl(-.5, 0, 0, .07, .07, IRON2, 'plate', 8, .01, rz=PI / 2)
     m = k('pipe_drop'); m.cyl(0, -1.5, 0, .08, 3.0, '#9a7a62', 'plate', 10, 0, open=True, grain=True); [m.cyl(0, y, 0, .11, .1, IRON2, 'plate', 10, .015) for y in (-.05, -1.4, -2.8)]; m.ring(0, -1.9, .16, .12, .018, '#b8463a', seg=12); m.cyl(0, -1.9, .1, .02, .12, IRON2, seg=6, rx=PI / 2)
     m = k('cable'); m.tube([(-1 + i / 6, -.32 * (1 - ((i - 6) / 6) ** 2), 0) for i in range(13)], .018, '#2b2a36', seg=5, caps=False)     # 2 m sagging
     m = k('bunting'); pts = [(-1 + i / 6, -.24 * (1 - ((i - 6) / 6) ** 2), 0) for i in range(13)]; m.tube(pts, .009, CREAM, seg=4, caps=False)
-    for i in range(6): x, y, _ = pts[i * 2 + 1]; m.slab([(x, y - .27), (x + .11, y), (x - .11, y)], -.004, .004, ['#c5463c', '#e8b45c', '#3f9a94', '#e6dcc2', '#8f5a9a', '#5f8fc0'][i], 'canvas', .003, back=True)
+    for i in range(6):
+        x, y, _ = pts[i * 2 + 1]
+        m.push(x, y, 0, rx=.44 * math.sin(i * 2.4 + .5))
+        m.slab([(0, -.27), (.11, 0), (-.11, 0)], -.004, .004, ['#c5463c', '#e8b45c', '#3f9a94', '#e6dcc2', '#8f5a9a', '#5f8fc0'][i], 'canvas', .003, back=True)
+        m.pop()
     m = k('bulbs'); m.tube(pts, .01, '#2b2a36', seg=4, caps=False); [m.ball(pts[i * 2 + 1][0], pts[i * 2 + 1][1] - .07, 0, .05, ['#ffd27a', '#ff9a7a', '#8af0e0'][i % 3], seg=6, rings=4, sy=1.25, glow=POWER + .6) for i in range(6)]
     m = k('shelf'); m.box(0, 0, .13, 1.8, .06, .26, WOOD, 'beam', .015, .004); [m.slab([(0, -.24), (.05, -.24), (.05, 0), (0, 0)], -.0, .2, WOOD2, 'beam', .01) if 0 else m.box(x, -.12, .08, .06, .2, .14, WOOD2, 'beam', .015) for x in (-.6, .6)]; x = -.8
     while x < .8:
@@ -283,7 +308,12 @@ def clutter(k):
     m = k('clock'); m.cyl(0, 0, .05, .3, .1, WOOD2, 'beam', 18, .03, rx=PI / 2); m.cyl(0, 0, .1, .25, .02, CREAM, seg=18, bev=0, rx=PI / 2); [m.box(math.sin(i * PI / 6) * .2, math.cos(i * PI / 6) * .2, .113, .018, .045, .004, IRON, bev=0, rz=-i * PI / 6) for i in range(12)]; m.box(.04, .06, .118, .022, .16, .005, IRON, bev=0, rz=-.6); m.box(-.08, .02, .121, .016, .2, .005, RED, bev=0, rz=1.3)
     m = k('buoy'); lifebuoy(m, 0, 0, .1, .34)
     m = k('duck'); m.ball(0, .13, 0, .16, '#f2c230', seg=10, rings=7, sy=.75, sz=1.25); m.ball(0, .3, .1, .1, '#f2c230', seg=10, rings=7); m.ball(0, .29, .21, .05, '#e8843a', seg=7, rings=4, sy=.5); [m.ball(s * .05, .33, .17, .017, IRON, seg=5, rings=4) for s in (-1, 1)]; [m.box(s * .05, .365, .175, .06, .014, .02, IRON, bev=.004, rz=s * .5) for s in (-1, 1)]     # eyebrows, of course
-    m = k('flipflop'); [(m.slab([(math.cos(q) * .055 + x, math.sin(q) * .13) for q in [i * PI / 5 for i in range(10)]], 0, .02, c, 'paint', .006)) for x, c in ((-.08, '#e2557f'), (.08, '#3fc1b4'))]
+    m = k('flipflop')
+    for x, c in ((-.08, '#e2557f'), (.08, '#3fc1b4')):
+        m.push(x, 0, 0, rx=-PI / 2)
+        m.slab([(math.cos(q) * .055, math.sin(q) * .13) for q in [i * PI / 5 for i in range(10)]], 0, .02, c, 'paint', .006)
+        m.tube([(-.046, 0, .018), (0, .069, .048), (.046, 0, .018)], .009, CREAM, seg=5)
+        m.pop()
     m = k('cone'); m.box(0, .02, 0, .36, .04, .36, '#d8b13c', bev=.012); m.lathe([(.13, .04), (.1, .16), (.1, .16), (.065, .32), (.065, .32), (.03, .48), (0, .48)], '#d8b13c', 'paint', 12, cols=[None, None, CREAM, None, None, None])
     m = k('wetsign'); [m.slab([(-.16, 0), (.16, 0), (.12, .58), (-.12, .58)], -.012, .012, '#e8c23c', 'paint', .008, back=True) for _ in (0,)]; m.push(0, 0, -.18, .3); m.slab([(-.16, 0), (.16, 0), (.12, .58), (-.12, .58)], -.012, .012, '#e8c23c', 'paint', .008, back=True); m.pop(); duck2d(m, .01, .3, .016, .09, IRON, th=.004)
     m = k('suitcase'); m.box(0, .2, 0, .62, .4, .2, '#a8683f', 'canvas', .04); [m.box(s * .2, .2, 0, .05, .42, .22, WOOD2, bev=.01) for s in (-1, 1)]; m.tube([(-.07, .4, 0), (-.05, .46, 0), (.05, .46, 0), (.07, .4, 0)], .014, WOOD2, seg=5)
@@ -322,7 +352,7 @@ def outside(k):
             if v == 1 and i == 1: [m.box(x, y, .5, 1.5, .05, .06, IRON, bev=.01) for y in (.75, 1.25)]; m.box(x, .7, .3, 1.6, .06, .7, IRON, 'plate', .02); [m.box(x - .7 + j * .2, 1.0, .6, .025, .56, .025, IRON, bev=0) for j in range(8)]; [m.ball(x - .45 + j * .3, .82, .4, .16, ['#7f9464', '#c5463c', '#7f9464', '#e8b45c'][j], seg=7, rings=5, lump=.15) for j in range(4)]
         if v == 1: [m.box(x, 1.5, .03, .16, 3.0, .09, WOOD2, 'beam', .02, .01, grain='y') for x in (-2.9, -1, 1, 2.9)]; [m.box(x, .3, .03, 1.9, .14, .09, WOOD2, 'beam', .02, .01) for x in (-2, 0, 2)]
     m = k('roof'); gable(m, 6.3, 5.4, 2.7, '#7b83a0'); chimney(m, 1.7, 1.6, -1.6); m.cyl(-1.4, 1.75, .9, .3, .3, WOOD2, seg=4, rx=PI / 2) if 0 else None
-    m = k('roof2'); gable(m, 6.3, 5.4, 3.5, '#8a7486'); chimney(m, -1.8, 1.4, -.8); m.push(0, 0, 0)
+    m = k('roof2'); gable(m, 6.3, 5.4, 3.5, '#8a7486'); chimney(m, -1.8, 1.4, -.8); m.push(0, .1, -2.35, 0, PI / 2)
     m.box(0, 1.35, 2.35, 1.6, 1.5, 1.2, '#93807a', 'plaster', .03); m.box(0, 1.4, 2.97, .8, .9, .04, lit, bev=.0, glow=LIT + .28, skip='blrud'); m.box(0, 1.4, 2.98, .05, .9, .05, WOOD2, bev=.01); m.box(0, 1.4, 2.98, .8, .05, .05, WOOD2, bev=.01); [m.box(s * .48, 2.36, 2.3, 1.3, .1, 1.6, '#8a7486', 'shingle', .03, rz=s * -.75) for s in (-1, 1)]; m.pop()
     m = k('roof3'); m.box(0, .2, -2.6, 6.2, .4, 5.4, '#8a8690', 'ashlar', .05); [m.box(-2.6 + i * 1.3, .6, .0, .7, .5, .35, '#8a8690', 'ashlar', .05, .01) for i in range(5)]; m.lathe([(1.0, .4), (1.05, 2.0), (1.05, 2.0), (1.2, 2.05), (.0, 3.2)], WOOD, 'beam', 12, 1.2, .8, -2.6, cols=[None, None, '#7b83a0', '#7b83a0'], grain=True); [m.box(1.2 + a * .7, .6, -2.6 + b * .7, .12, 1.4, .12, WOOD2, 'beam', .02) for a in (-1, 1) for b in (-1, 1)]; m.tube([(-1.6, .4, -1.5), (-1.6, 3.2, -1.5)], .03, IRON2); m.tube([(-2.1, 3.0, -1.5), (-1.1, 3.0, -1.5)], .02, IRON2); m.tube([(-2.0, 2.7, -1.5), (-1.2, 2.7, -1.5)], .02, IRON2)
     m = k('eave'); m.box(0, .05, .28, 2.04, .12, .7, '#7b83a0', 'shingle', .03, .008, rx=.45); m.box(0, -.12, .48, 2.04, .1, .12, IRON, 'paint', .04); m.cyl(-.9, -.35, .5, .012, .3, CREAM, seg=4) if 0 else None      # roof edge above walls under the sky

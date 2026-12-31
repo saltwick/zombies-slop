@@ -11,7 +11,7 @@ const TURNS: Array[String] = ["table", "crate", "vat", "barrels", "boat", "drum"
 const BIG: Array[String] = ["barrel", "crate_s", "planter", "chair", "suitcase", "sack", "stool"]
 ## What the "Show small plants" setting leaves out.
 const PLANTS: Array[String] = ["tuft", "tuft2", "mushrooms", "ivy", "planter"]
-const WALL_Y := {"shelf": 1.95, "frame": 2.35, "clock": 2.7, "sign": 2.5, "poster": 2.05, "buoy": 2.3, "ivy": 1.9}
+const WALL_Y := {"shelf": 1.95, "frame": 2.35, "clock": 2.7, "sign": 2.5, "poster": 2.05, "buoy": 1.8, "ivy": 1.9}
 
 var shell: WorldShell
 var trims: WorldTrims
@@ -24,13 +24,18 @@ var mats: WorldMats
 var glows: Array[Dictionary] = []         # light of bulb strings and set pieces, for WorldLights
 var spinners: Array[MeshInstance3D] = []
 
-func build(t: WorldTrims, parent: Node3D, m: WorldMats) -> void:
+func build(s: WorldShell, t: WorldTrims, parent: Node3D, m: WorldMats) -> void:
 	trims = t
-	shell = t.shell
+	shell = s
 	g = shell.g
 	bin = shell.bin
 	root = parent
 	mats = m
+	var big := WorldSetPieces.new()
+	big.build(self)
+	glows.append_array(big.glows)
+	spinners.append_array(big.spinners)
+	trims.build(shell)
 	_furniture()
 	_colliders()
 	_rugs()
@@ -42,10 +47,6 @@ func build(t: WorldTrims, parent: Node3D, m: WorldMats) -> void:
 	_overhead()
 	_map_decor()
 	_hazard_sources()
-	var big := WorldSetPieces.new()
-	big.build(self)
-	glows.append_array(big.glows)
-	spinners.append_array(big.spinners)
 
 func _roll(a: int, b: int) -> float:
 	return WorldShell.hash01(a, b)
@@ -89,6 +90,8 @@ func _furniture() -> void:
 			continue
 		var swap: Dictionary = shell.theme_of(g.room_ids[g.span_room[on]]).get("swap", {}) if on >= 0 else {}
 		var part: String = str(swap.get(kind, kind))
+		if part == "luggage" and (c.x + c.y) % 2:
+			part = "luggage_sport"
 		var mesh: ArrayMesh = WorldKit.prop("boat") if kind == "boat" and WorldKit.has_prop("boat") else WorldKit.find(part)
 		if mesh == null and kind != "":
 			part = "crate"
@@ -127,7 +130,10 @@ func _colliders() -> void:
 		var at: Vector3 = MapCompiler.vec(c["at"])
 		var size: Vector3 = Vector3(float(c["r"]) * 2.0, float(c["h"]), float(c["r"]) * 2.0) if c.has("r") else Vector3(float(c["size"][0]), float(c["h"]), float(c["size"][1]))
 		bin.room = shell.room_ix(g.room_at(at + Vector3(0, 0.1, 0)))
-		model_in(str(c.get("look", "barrel" if c.has("r") else "crate")), at, deg_to_rad(float(c.get("yaw", 0.0))), size)
+		var look := str(c.get("look", "barrel" if c.has("r") else "crate"))
+		if look == "planks" and size.z > size.x:
+			look = "sleepers"
+		model_in(look, at, deg_to_rad(float(c.get("yaw", 0.0))), size)
 
 ## Fits a model into a box: shape kept when it is nearly right, stretched when it must fill the collider.
 func model_in(look: String, at: Vector3, yaw: float, size: Vector3) -> void:
@@ -249,10 +255,10 @@ func _along_walls() -> void:
 		var seed_a: int = int(w["cell"]) * 4 + int(w["dir"])
 		var foot := Vector3(w["pos"].x, w["lo"], w["pos"].z)
 		var h: float = float(w["hi"]) - float(w["lo"])
-		if h > 2.9 and not th.get("books", false):
+		if h > 2.9 and minf(w.y[2], w.y[3]) - w.lo > 2.9 and not th.get("books", false):
 			_wall_bit(th, foot, w, seed_a)
 	for w: Dictionary in shell.walls:
-		if w["kind"] == WorldShell.HEADER or not w["level"] or w["window"] != "" or shell.is_door(w["span"]) or float(w["hi"]) - float(w["lo"]) < 1.2 or trims.busy.has(Vector2i(w["cell"], w["dir"])) or spots.has(int(w["cell"])):
+		if w.sea or w["kind"] == WorldShell.HEADER or not w["level"] or w["window"] != "" or shell.is_door(w["span"]) or float(w["hi"]) - float(w["lo"]) < 1.2 or trims.busy.has(Vector2i(w["cell"], w["dir"])) or spots.has(int(w["cell"])):
 			continue
 		if shell.prop_cells.has(int(w["cell"])):
 			continue
@@ -265,12 +271,14 @@ func _wall_bit(th: Dictionary, foot: Vector3, w: Dictionary, seed_a: int) -> voi
 		r -= float(e[1]) * lerpf(0.5, 1.6, density)
 		if r < 0.0:
 			var part: String = e[0]
+			if part == "shelf":
+				shell.reserve(foot + Vector3.UP * 2.1, Vector3(1.7, 1.1, 1.15), w.yaw)
 			if not foliage and PLANTS.has(part):
 				return
 			if part == "poster":
 				_poster(foot + Vector3(0, WALL_Y[part], 0), w, seed_a)
 				return
-			var off: float = (_roll(seed_a, 52) - 0.5) * 0.7
+			var off: float = (_roll(seed_a, 52) - 0.5) * 0.14
 			var side := Vector3(w["n"].z, 0, -w["n"].x)
 			bin.put("common", part, foot + side * off + w["n"] * 0.05 + Vector3(0, float(WALL_Y.get(part, 2.0)), 0), w["yaw"])
 			return
@@ -278,13 +286,13 @@ func _wall_bit(th: Dictionary, foot: Vector3, w: Dictionary, seed_a: int) -> voi
 ## Bills, one to three of them, each a little askew. The pictures are simple shapes in poster colours.
 func _poster(at: Vector3, w: Dictionary, seed_a: int) -> void:
 	var side := Vector3(w["n"].z, 0, -w["n"].x)
-	var n: int = 1 + int(_roll(seed_a, 60) * 2.6)
+	var n: int = 1 + int(_roll(seed_a, 60) * 1.9)
 	for k: int in n:
 		var v: int = int(_roll(seed_a, 61 + k) * 5.99)
 		var part: String = "poster%d" % v if WorldKit.has("common", "poster%d" % v) else "poster"
 		var tilt: float = (_roll(seed_a, 70 + k) - 0.5) * 0.16
-		var pos: Vector3 = at + side * ((k - (n - 1) * 0.5) * 0.62) + w["n"] * (0.012 + k * 0.004) + Vector3(0, (_roll(seed_a, 80 + k) - 0.5) * 0.35, 0)
-		bin.stamp(WorldKit.mesh("common", part), Transform3D(Basis(Vector3.UP, w["yaw"]) * Basis(Vector3.BACK, tilt), pos))
+		var pos: Vector3 = at + side * ((k - (n - 1) * 0.5) * 0.54) + w["n"] * (0.012 + k * 0.004) + Vector3(0, (_roll(seed_a, 80 + k) - 0.5) * 0.35, 0)
+		bin.stamp(WorldKit.mesh("common", part), Transform3D(Basis(Vector3.UP, w["yaw"]) * Basis(Vector3.BACK, tilt) * Basis.from_scale(Vector3.ONE * 0.8), pos))
 
 func _wall_clutter(th: Dictionary, w: Dictionary) -> void:
 	var seed_a: int = int(w["cell"]) * 4 + int(w["dir"])
@@ -309,6 +317,8 @@ func _wall_clutter(th: Dictionary, w: Dictionary) -> void:
 			if r >= 0.0:
 				continue
 			var off: float = (0.62 - t * 0.55 if corner != 0 else (_roll(seed_a, 95 + t) - 0.5) * 1.5)
+			if big and corner and th.kit == "pier":
+				off -= 0.52
 			var out: float = 0.42 if big else 0.27 + _roll(seed_a, 97 + t) * 0.12
 			var k: float = 0.88 + _roll(seed_a, 99 + t) * 0.3
 			if foliage or not PLANTS.has(e[0]):
@@ -323,6 +333,10 @@ func _box_spots() -> void:
 	for it: Dictionary in g.items_of("box"):
 		bin.room = shell.room_ix(it["room"])
 		var at := Transform3D(Basis(Vector3.UP, it["yaw"]), PropsView.position_of(it) + Vector3.UP * 0.012)
+		# Paint the marker on the wall when its footprint straddles stair treads.
+		if it.node >= 0 and g.span_dir[it.node] != 0:
+			at.origin = it.pos - it.facing * 0.23 + Vector3.UP * 1.56
+			at = at.rotated_local(Vector3.RIGHT, PI * 0.5)
 		var paint := Color("#ffdf91")
 		for sign: int in [-1, 1]:
 			_stripe(at, 0, sign * 0.415, 1.72, 0.05, paint)
@@ -376,7 +390,7 @@ func _marks() -> void:
 					bin.put("common", str(m["drain"]), at, 0.0 if (x + z) % 2 else PI * 0.5)
 	for w: Dictionary in shell.walls:                       # the foot of every raised floor
 		var e: String = str(shell.theme_of(w["room"]).get("marks", {}).get("edge", ""))
-		if e != "" and w["kind"] == WorldShell.RISER and w["level"] and not w["thin"] and float(w["hi"]) - float(w["lo"]) < 4.6:
+		if e != "" and w["kind"] == WorldShell.RISER and w["level"] and not w["thin"] and g.span_dir[w.span] == 0 and float(w["hi"]) - float(w["lo"]) < 4.6:
 			bin.room = shell.room_ix(w["room"])
 			bin.put("common", e, Vector3(w["pos"].x, w["lo"], w["pos"].z) + w["n"] * 0.45, w["yaw"])
 
@@ -439,9 +453,10 @@ func _pipes(room: String, part: String, chance: float) -> void:
 	var bare: Dictionary = {}
 	for w: Dictionary in trims.free_walls:
 		bare[Vector2i(w["cell"], w["dir"])] = true
+	var ends: Dictionary = {}
 	var out: float = {"pipe": 0.4, "pipe_s": 0.32, "cable": 0.3}[part]
 	for w: Dictionary in shell.walls:
-		if w["room"] != room or w["kind"] == WorldShell.RISER or shell.is_sky(w["span"]) or shell.is_door(w["span"]) or float(w["hi"]) < float(w["top"]) - 0.05:
+		if w.sea or w["room"] != room or w["kind"] == WorldShell.RISER or shell.is_sky(w["span"]) or shell.is_door(w["span"]) or float(w["hi"]) < float(w["top"]) - 0.05:
 			continue
 		# Leave room for the name over a thin doorway in a low ceiling.
 		if w["kind"] == WorldShell.HEADER and float(w["hi"]) - float(w["floor"]) - drop < 3.7:
@@ -449,34 +464,88 @@ func _pipes(room: String, part: String, chance: float) -> void:
 		if _roll(rid + int(w["dir"]), part.length() * 17) > chance * 0.8:
 			continue
 		var at: Vector3 = Vector3(w["pos"].x, float(w["hi"]) - drop, w["pos"].z) + w["n"] * out
+		var along := Vector3(w.n.z, 0, -w.n.x)
+		if not shell.clear_at(at, along.abs() * 1.9 + Vector3.ONE * 0.25):
+			continue
 		bin.put("common", part, at, w["yaw"])
-		if part == "pipe" and w["kind"] == WorldShell.FULL and bare.has(Vector2i(w["cell"], w["dir"])) and _roll(int(w["cell"]), 141) < 0.16:
+		for hand: int in [-1, 1]:
+			var end := at + along * hand
+			if not ends.erase(end):
+				ends[end] = along * hand
+		if part == "pipe" and w["kind"] == WorldShell.FULL and bare.has(Vector2i(w["cell"], w["dir"])) and shell.clear_at(at - Vector3.UP * 1.5, Vector3(1.0, 3.0, 1.0)) and _roll(int(w["cell"]), 141) < 0.16:
 			bin.put("common", "pipe_drop", at, w["yaw"], Vector3(1, minf(1.0, (float(w["hi"]) - drop - float(w["lo"])) / 3.0), 1))
 
-## Garlands from wall to wall, one every few cells.
+	# Only contiguous, actually stamped pipe sections share a joint.
+	for end: Vector3 in ends:
+		var dir: Vector3 = ends[end]
+		# Two straight runs already cross inside a square corner. Turn
+		# only free ends up to the ceiling, with the same bore as the run.
+		var corner := false
+		for other: Vector3 in ends:
+			var delta := other - end
+			if absf(delta.y) < 0.01 and dir.dot(ends[other]) == 0 and delta.dot(dir) < 0 and delta.dot(ends[other]) > 0 and delta.length() < 0.85:
+				corner = true
+				break
+		if not corner:
+			bin.put("common", part + "_return", end, atan2(dir.x, dir.z))
+
+## Extend a line across the whole room, even if the map encodes it as
+## several rectangles. A door header counts as an anchor, a quay does not.
+func _anchor(at: Vector3, normal: Vector3) -> bool:
+	for w: Dictionary in shell.walls:
+		if w.sea or w.n != normal or at.y < w.lo or at.y > w.hi:
+			continue
+		if absf(at.x - w.pos.x) < 0.2 and absf(at.z - w.pos.z) < 0.2:
+			return true
+	return false
+
 func _strings(room: String, ix: int, part: String, chance: float, row: Dictionary) -> void:
+	var used := {}
+	var y: float = float(row.h) + minf(float(row.ceil) - (1.6 if row.get("sky", false) else 0.75), 4.8 if part == "bunting" else 5.6)
 	for p: Variant in row.get("rects", [row]):
 		var r: Dictionary = MapCompiler.rect(p)
-		var w: int = int(r["x1"]) - int(r["x0"]) + 1
-		var d: int = int(r["z1"]) - int(r["z0"]) + 1
-		var along_x: bool = w <= d
-		var lines: int = d if along_x else w
-		var cells: int = w if along_x else d
-		var every: int = 3
-		for l: int in range(1 if part == "bunting" else 2, lines, every):
+		var w: int = r.x1 - r.x0 + 1
+		var d: int = r.z1 - r.z0 + 1
+		var axis := Vector3.RIGHT if w <= d else Vector3.BACK
+		for l: int in range(1 if part == "bunting" else 2, maxi(d, w), 3):
 			if _roll(ix * 31 + l, part.length()) > chance:
 				continue
-			var row_at: Array[Vector3] = []
-			for k: int in cells:
-				var x: int = int(r["x0"]) + (k if along_x else l)
-				var z: int = int(r["z0"]) + (l if along_x else k)
-				var i: int = z * g.width + x
-				var y: float = float(row["h"]) + minf(float(row["ceil"]) - (0.75 if not bool(row.get("sky", false)) else 1.6), 4.8 if part == "bunting" else 5.6)
-				if g.cell_count[i] > 0 and g.room_ids[g.span_room[g.cell_first[i]]] == room and y - shell.base[g.cell_first[i]] >= 2.9 and y < shell.top_of(g.cell_first[i]) - 0.3:
-					row_at.append(Vector3(x * 2.0 + 1.0, y, z * 2.0 + 1.0))
-			if row_at.size() < cells:
+			var centre := Vector3(int(r.x0) * 2 + 1, y, int(r.z0) * 2 + 1)
+			centre += (Vector3.BACK if w <= d else Vector3.RIGHT) * (l * 2)
+			var ends: Array[Vector3] = []
+			for hand: int in [-1, 1]:
+				var q := centre
+				while true:
+					var t := g.node_at(q)
+					if t < 0 or g.span_room[t] != ix or y - shell.base[t] < 2.9 or y > shell.top_of(t) - 0.3:
+						break
+					q += axis * hand * 2
+				var last := q - axis * hand
+				if _anchor(last, -axis * hand):
+					ends.append(last)
+			if ends.size() != 2 or used.has(ends[0]) or ends[0].distance_to(ends[1]) < 3.9:
 				continue
-			for k: int in cells:
-				bin.put("common", part, row_at[k], 0.0 if along_x else PI * 0.5)
+			var length := ends[0].distance_to(ends[1])
+			var span := axis * length + Vector3(0.05, 0.5, 0.05)
+			var mid := (ends[0] + ends[1]) * 0.5 - Vector3.UP * 0.22
+			if not shell.clear_at(mid, span):
+				continue
+			if part == "bunting" and row.get("sky", false):
+				# A high landing can put a row of flags across open leaves.
+				var lift := 0.0
+				for door: Dictionary in g.doors.values():
+					if absf(door.dir.dot(axis)) > 0.9 and minf(door.pos.distance_to(ends[0]), door.pos.distance_to(ends[1])) < 3.6:
+						lift = maxf(lift, door.pos.y + 3.65 - y)
+				var up := Vector3.UP * lift
+				if lift > 0 and _anchor(ends[0] + up, axis) and _anchor(ends[1] + up, -axis) and shell.clear_at(mid + up, span):
+					ends[0] += up
+					ends[1] += up
+			used[ends[0]] = true
+			for hand: int in 2:
+				var normal := axis if hand == 0 else -axis
+				bin.put("common", "hook", ends[hand], atan2(normal.x, normal.z))
+			for k: int in roundi(length * 0.5):
+				var at := ends[0] + axis * (k * 2 + 1)
+				bin.put("common", part, at, 0.0 if w <= d else PI * 0.5)
 				if part == "bulbs" and k % 3 == 1:
-					glows.append({"room": room, "pos": row_at[k] - Vector3(0, 0.5, 0), "color": Color("#ffd8a0").srgb_to_linear(), "tint": Color("#ffd8a0"), "energy": 1.5, "range": 8.0, "power": true, "light": null, "bare": true})
+					glows.append({"room": room, "pos": at - Vector3(0, 0.5, 0), "color": Color("#ffd8a0").srgb_to_linear(), "tint": Color("#ffd8a0"), "energy": 1.5, "range": 8.0, "power": true, "light": null, "bare": true})

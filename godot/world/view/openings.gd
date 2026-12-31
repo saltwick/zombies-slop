@@ -57,22 +57,45 @@ func _door(id: String, d: Dictionary) -> void:
 		var n: Vector3 = dir * s                     # looks out of the gap into a room
 		var yaw: float = atan2(n.x, n.z)
 		var foot: Vector3 = pos + n * (deep * 0.5 if not d["thin"] else 0.0)
-		foot.y = g.floor_at(foot + n * 0.5 + Vector3(0, 1.2, 0)) if g.has_method("floor_at") else pos.y
+		if not d.thin:
+			foot.y = g.floor_at(foot + n * 0.5 + Vector3(0, 1.2, 0))
 		var room: String = g.room_at(foot + n * 0.6 + Vector3(0, 0.3, 0))
 		var kit: String = shell.theme_of(room if room != "" else str(d.get("a", "")))["kit"]
 		var k: float = wide / 4.0
 		shell.bin.room = shell.room_ix(room)
 		if not d["thin"] or s > 0.0:
-			shell.bin.put(kit, "doorframe", foot, yaw, Vector3(k, 1.0, 1.0))
+			# Keep the crest below the next floor. The lintel covers the top of the leaves.
+			var frame := WorldKit.mesh(kit, "doorframe")
+			var sy := minf(1.0, 3.62 / frame.get_aabb().end.y)
+			shell.bin.put(kit, "doorframe", foot, yaw, Vector3(k, sy, 1.0))
 			var side := Vector3(n.z, 0, -n.x)
-			var into: Vector3 = -n * 0.12
-			var leaf: ArrayMesh = WorldKit.mesh(kit, "leaf")
+			var leaf := WorldKit.mesh(kit, "leaf")
 			if leaf:
-				# hinge left: extends to +x of the frame. Swings into the passage, or right round against the wall in a thin one.
-				var swing: float = PI * 0.5 if not d["thin"] else PI * 0.94
-				row["leaves"].append([_leaf(leaf, foot + into - side * (wide * 0.5 - 0.02), yaw), yaw + swing, 0.0])
-				var right: MeshInstance3D = _leaf(leaf, foot + into + side * (wide * 0.5 - 0.02), yaw + PI)
-				row["leaves"].append([right, yaw + PI - swing, 0.07])
+				# Stop inside the width of the opening. Choose the flat landing for
+				# the swing when one face leads directly down a flight of stairs.
+				var swing := PI * 0.5
+				var half := wide * 0.45
+				if d.thin:
+					# Sample the leaf tips against the threshold itself. The floor
+					# half a metre beyond the threshold can already be a step.
+					var back := absf(g.floor_at(foot - n * half + Vector3.UP) - foot.y)
+					var front := absf(g.floor_at(foot + n * half + Vector3.UP) - foot.y)
+					if back > front + 0.1:
+						swing = -swing
+					elif front < 0.1:
+						for other: Dictionary in g.doors.values():
+							var gap: Vector3 = other.pos - foot
+							if absf(gap.y) < 2.8 and n.dot(other.dir) == 0 and absf(gap.dot(side)) < wide + 0.5 and gap.dot(n) < 0 and gap.dot(n) > -wide:
+								swing = -swing
+								break
+				shell.reserve(foot - n * signf(swing) * half * 0.5 + Vector3.UP * 1.45, Vector3(2 * half, 2.9, half), yaw)
+				var box := leaf.get_aabb()
+				for hand: int in [-1, 1]:
+					var angle := yaw if hand < 0 else yaw + PI
+					var hinge := foot + side * hand * half - n * (0.0 if d.thin else 0.12)
+					var panel := _leaf(leaf, hinge, angle)
+					panel.scale = Vector3((half - 0.006) / box.end.x, 2.96 / box.end.y, 1.0)
+					row.leaves.append([panel, angle - hand * swing, 0.07 if hand > 0 else 0.0])
 		row["signs"].append(_door_sign(d, foot + n * 0.42, yaw))
 		_room_name(d, room, foot, n, yaw, wide)
 	_doors[id] = row
@@ -91,7 +114,10 @@ func _room_name(d: Dictionary, room: String, foot: Vector3, n: Vector3, yaw: flo
 		return
 	var text: String = g.door_destination(d, foot + n * 0.6).trim_prefix("The ").trim_prefix("the ")
 	var size := Vector2(minf(wide, 4.0) - 0.4, 0.46)
-	var at := Transform3D(Basis(Vector3.UP, yaw), foot + n * 0.34 + Vector3(0, 3.33, 0))
+	# A bright low fixture can obscure the name from several metres back.
+	var reach := 3.0 if g.ceil_at(foot + n * 0.6 + Vector3.UP) - foot.y < 4.0 else 1.1
+	shell.reserve(foot + n * (reach * 0.5) + Vector3.UP * 3.33, Vector3(size.x, 0.6, reach), yaw)
+	var at := Transform3D(Basis(Vector3.UP, yaw), foot + n * 0.43 + Vector3(0, 3.33, 0))
 	var h: float = minf(0.3, 0.3 * (size.x - 0.3) / maxf(WorldText.width(text) * 0.3, 0.1))
 	shell.bin.stamp(WorldKit.mesh("landmarks", "board"), at * Transform3D(Basis.from_scale(Vector3(minf(size.x, WorldText.width(text) * h + 0.4), size.y, 1.0)), Vector3.ZERO))
 	WorldText.stamp(shell.bin, text, h, at.translated_local(Vector3(0, 0, 0.07)), Color("#ffe2a8"), 1.02)
@@ -113,7 +139,7 @@ func _open_door(id: String, instant: bool) -> void:
 		if ctx.fx.has_method("rubble"):
 			ctx.fx.rubble(p, 3.8, Color("bd8354"), 10)
 
-## Bangs open, overshoots, settles. The second one is a little lazier than the first.
+## Bangs open, bounces, settles. The second one is a little lazier than the first.
 static func swing(t: float) -> float:
 	if t <= 0.0:
 		return 0.0
@@ -134,6 +160,8 @@ func _window(id: String, w: Dictionary) -> void:
 	_windows.append({"id": id, "pos": face, "basis": Basis(Vector3.UP, yaw), "n": BOARDS})
 	if w.has("pocket"):
 		_alcove(w["pocket"], n, face)
+		if shell.sea.get(w.room, -1) == WorldShell.DIRS.find(Vector2i(-int(n.x), -int(n.z))):
+			shell.bin.put("sets", "boathouse", face, yaw, Vector3(1, 1, w.pocket))
 
 ## Drop the baked light to zero behind the jamb. A passing zombie and its
 ## eyes should be the first things visible through a gap in the boards.
@@ -241,6 +269,28 @@ func _blocker(id: String, b: Dictionary) -> void:
 	var wide: float = size.x if absf(dir.z) > 0.5 else size.z
 	var deep: float = size.x if absf(dir.x) > 0.5 else size.z
 	var look: String = str(b.get("look", "barricade"))
+	if b.get("door", false):
+		# A layout-locked route is a solid wall. Dress both exposed faces,
+		# including the two ends of a thick passage.
+		for hand: int in [-1, 1]:
+			var n := dir * hand
+			var yaw := atan2(n.x, n.z)
+			var face: Vector3 = b.pos + n * (MapGrid.WALL_HALF if b.thin else deep * 0.5)
+			var room := g.room_at(face + n * 0.5 + Vector3.UP)
+			var kit: String = shell.theme_of(room).kit
+			shell.bin.room = shell.room_ix(room)
+			shell.reserve(face + Vector3.UP * 1.65, Vector3(wide, 3.3, 1.2), yaw)
+			var at := Transform3D(Basis(Vector3.UP, yaw), face)
+			shell.bin.put(kit, "doorframe", face, yaw, Vector3(wide / 4, 1, 1))
+			var leaf := WorldKit.mesh(kit, "leaf")
+			for side: int in [-1, 1]:
+				var hinge := at * Vector3(side * wide * 0.45, 0, 0.12)
+				shell.bin.put(kit, "leaf", hinge, yaw + (PI if side > 0 else 0.0), Vector3(wide * 0.45 / leaf.get_aabb().end.x, 2.96 / leaf.get_aabb().end.y, 1))
+				var board := at.translated_local(Vector3(0, 1.5, 0.3 + side * 0.05)).rotated_local(Vector3.BACK, side * atan2(2, wide))
+				shell.bin.stamp(WorldKit.find("board0"), board.scaled_local(Vector3(Vector2(wide, 2).length() / 2.2, 1, 1)))
+			var sign_at := at.translated_local(Vector3(0, 1.55, 0.44))
+			shell.bin.stamp(WorldKit.find("boardwood"), sign_at.scaled_local(Vector3(2.1, 0.6, 1)))
+			WorldText.stamp(shell.bin, "CLOSED", 0.36, sign_at.translated_local(Vector3(0, 0, 0.08)), Color("#ffcc79"), 1.1)
 	var model: String = str(LOOKS.get(look, "barricade_large" if look.begins_with("barric") or not WorldKit.has_prop(look) else look))
 	var mesh: ArrayMesh = null if look == "slide_duck" else WorldKit.prop(model)      # client/slide_view.gd draws that one
 	if mesh:
@@ -307,8 +357,6 @@ func tick(dt: float) -> void:
 				leaf.set_meta("shut", leaf.rotation.y)
 			var k: float = swing(d["t"] - l[2])
 			leaf.rotation.y = lerpf(leaf.get_meta("shut"), l[1], k)
-			if l[2] > 0.0:                         # this hinge was never good
-				leaf.rotation.z = 0.05 * smoothstep(0.3, 0.6, d["t"])
 		if d["t"] > 2.0:
 			d["t"] = -1.0
 	var i: int = 0

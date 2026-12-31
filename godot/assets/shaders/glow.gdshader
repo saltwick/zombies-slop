@@ -7,8 +7,14 @@ varying float v_on;
 void vertex() {
 	v_on = UV2.y > 1.5 ? power : 1.0;
 	if (UV2.x > 0.01) {
+		// A wall lamp faces into its room. The far side of a thin wall
+		// must not see the corners of its camera-facing halo.
 		vec3 c = (MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
-		c += vec3(UV * UV2.x, 0.0) + normalize(-c) * 0.35;
+		float size = UV2.x;
+		if (abs(NORMAL.y) < 0.5 && dot(mat3(MODELVIEW_MATRIX) * NORMAL, c) > 0.0) {
+			size = 0.0;
+		}
+		c += vec3(UV * size, 0.0) + normalize(-c) * 0.35;
 		POSITION = PROJECTION_MATRIX * vec4(c, 1.0);
 	}
 }

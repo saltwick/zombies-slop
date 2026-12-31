@@ -34,6 +34,29 @@ The camera crosses each threshold in both directions, down the middle and 48 cm 
 
 A failure prints the seed, door, eye and direction. Look in `.shots/door_views/` for the first bad view per door and the same view with all rooms on (`_all`). Check a real purchase and walk too when changing the doors.
 
+## Surface survey
+
+Run on a display from the Godot directory. The first run needs `uv` to get NumPy, Embree (`embreex`) and Pillow. The labels use DejaVu Sans Bold. The default seed is 5. A nonzero `--seed=N` rolls a different layout.
+
+```
+tools/maps/survey.sh classic                 # also big, resort, or all (one game at a time)
+tools/maps/survey.sh all --seed=7
+tools/maps/survey.sh shot resort 41,1.65,51,0,5 lobby
+tools/maps/survey.sh recheck resort .shots/survey_before/resort   # the old cameras again, before | after, what got darker
+tools/maps/survey.sh shot classic 41,1.65,57,-45,0 doorway --closed --seed=5
+tools/test.sh survey
+```
+
+Look in `.shots/survey/<map>/` for numbered sheets, full 1280×720 pictures and `index.txt` / `index.json`. Each sheet has up to six 960×540 tiles in reading order. The level is the floor height in metres, including the actual step height on stairs. Copy a pose from the text index to `shot` with the same seed. Positions are eye coordinates, yaw and pitch are Godot degrees (zero faces −Z, positive yaw turns left, positive pitch looks up). Add `--closed` for SHUT tiles. Single pictures go in `shots/` and survive a new survey. Each survey rebuilds the map and replaces the previous survey for that map.
+
+The scenario runs the game's WorldView and attractions at rest with power on, windows unboarded, no HUD, actors, fog or steam, and the dark look at 1.35× exposure. It tries a standing eye per 4 m square per room and level, stair centres and raised corners of tall halls. Mesh probes reject cramped eyes. Forty directions per eye include steep views of floors and ceilings. The planner samples the transformed triangles at two points per square metre on average, including decorative meshes without collision. It traces rays against the meshes and checks the room visibility switch, angle, distance (24 m or less), projected size and frustum margin. A separate pass with doors shut scores only the shut leaves within 10 m. Other surfaces count once, with doors open.
+
+Coverage is the fraction of area samples seen by at least one candidate that the chosen pictures also see. Greedy selection adds the most new area, aiming for 86% (87% for shut leaves) or stopping below 9 m² of additional area (2 m² shut). A reverse pass drops redundant views. Gains use selection order, before grouping by room. Room totals use the surface's room where known, so looking into another room counts there. The indexes list the largest 4 m cubes of missed candidate-visible area and of area outside all candidates. The latter also includes buried and overlapping geometry. Culling warnings flag possible missing surfaces along clear rays with room switching disabled. Replay a listed pose with and without `--uncull` on `shot` to compare. Showing all rooms may also change lighting and reveal intentionally separate teleport destinations. A warning alone does not establish a hole.
+
+This estimates visibility, not walkable reachability or a proof that every pixel is correct. Small props can fall between samples. The sky dome, glow sprites, glass overlays, particles and shader motion are outside the estimate. Water is treated as a surface, so submerged bottoms can be obscured. Screenshots retain the actual shaders, including time-dependent reflections. Use the door crossing test too when changing openings.
+
+The whole round (pictures, cheap reviewers, what counts as a fault, repairs, proof) is the project skill `.agents/skills/map-review/`, for Claude Code, Codex and Antigravity.
+
 ## Space
 Cells of 2 m, `x` to the right, `z` down the page, heights in metres. A cell holds zero or more **spans**: an open space with a floor and a ceiling. A room makes one span per cell it covers, so a room at `h` 4 over a room at `h` 0 gives two storeys. The lower one automatically ends 0.3 m below the upper floor. Everything not covered by a room is solid rock.
 
